@@ -82,6 +82,12 @@ for (const filePath of files) {
     if (slug.startsWith('formats/')) {
       const fmtId = slug.replace('formats/', '');
       focusKeyword = `${fmtId} file`;
+    } else if (slug.startsWith('topics/')) {
+      focusKeyword = slug.replace('topics/', '').replace(/-/g, ' ');
+    } else if (slug.startsWith('guides/')) {
+      focusKeyword = slug.replace('guides/', '').replace(/-/g, ' ');
+    } else if (/^(de|es|fr|it|pl)\//.test(slug)) {
+      focusKeyword = slug.split('/')[1].replace(/-/g, ' ');
     } else if (slug === 'formats') {
       focusKeyword = 'file formats';
     } else if (slug === '') {

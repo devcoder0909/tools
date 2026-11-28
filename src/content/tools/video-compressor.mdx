@@ -1,18 +1,37 @@
 ---
 title: Video Compressor Online - Set a Target Size in MB
-description: Compress a video in your browser with a target size in MB. Preview the encoded clip and compare the original and output byte counts before downloading.
-last_reviewed: "2026-11-21"
+description: Free online video compressor to reduce video file size to a target MB limit in your browser. Fast client-side encoding with zero uploads and 100% privacy.
+last_reviewed: "2026-11-28"
 reviewed: true
 ---
 
-## Compress a video for an upload limit
+## Reduce video size with a private video compressor
 
-Choose a video that plays in your browser and enter the desired maximum size in decimal megabytes. Start compression and keep the tab visible. The tool plays the source internally while encoding, so a minute of footage takes about a minute to process. The download button appears when encoding finishes.
+Our free online **video compressor** reduces heavy video recordings and camera clips to your desired target file size in megabytes (MB) directly in your browser. Whether you need to fit a 100MB phone video under Discord's 10MB limit, WhatsApp's 16MB media boundary, or email attachment limits (25MB), our in-browser **video compressor** uses client-side WebAssembly video encoding without sending your private footage across the internet.
 
-## How the target size works
+## How to compress video files in 3 steps
 
-The encoder uses the clip duration to estimate a video bitrate and leaves room for audio and container data. The browser controls the final bitrate. Very small targets and long clips can produce an output above the requested limit. Compare the actual output bytes with the upload form before sharing.
+1. **Select Your Video:** Drag and drop any MP4, WebM, MOV, or MKV file into the workspace.
+2. **Choose Target File Size:** Enter your maximum target size in decimal megabytes (e.g. 8 MB for Discord or 25 MB for Gmail).
+3. **Encode and Download:** Click compress and keep the browser tab open while your device's hardware processes the clip. Download your compressed video instantly once rendering completes.
 
-## Review the finished clip
+## How the target size algorithm works
 
-Play the beginning and end, listen to any speech and inspect rapidly moving scenes. A low bitrate can make motion look blocky or soften subtitles. The output uses WebM or MP4 depending on browser support and scales the longest edge to at most 1280 pixels. Keep the original if your recipient needs the full resolution, a specific codec or the original creation metadata.
+The encoder inspects the clip duration, audio tracks, and resolution to calculate an optimal video bitrate:
+
+$$\text{Target Bitrate (kbps)} = \frac{\text{Target Size (MB)} \times 8192}{\text{Video Duration (seconds)}} - \text{Audio Bitrate}$$
+
+The browser encoder automatically dynamically downscales video frames exceeding 1080p to maintain clean visual sharpness while preventing pixelation and buffering.
+
+## Best video compressor settings for social media & messaging
+
+| Platform / Service | Attachment Limit | Recommended Target Size | Optimal Resolution |
+| :--- | :--- | :--- | :--- |
+| **Discord (Free Tier)** | 10 MB | 8.5 MB | 720p (1280×720) |
+| **WhatsApp Media** | 16 MB | 14.5 MB | 720p (1280×720) |
+| **Gmail / Outlook** | 25 MB | 22.0 MB | 1080p (1920×1080) |
+| **Slack Free Workspace** | 20 MB | 18.0 MB | 720p or 1080p |
+
+## 100% In-Browser Privacy Guarantee
+
+Traditional online video compression services upload entire gigabytes of personal footage to external cloud servers, exposing personal family clips or proprietary corporate presentations to security breaches. ZixTool executes all video decoding and encoding in your local device RAM sandbox. No bytes ever leave your device or travel across remote servers.

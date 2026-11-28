@@ -12,9 +12,9 @@
     guide: 'image-upload-requirements',
   },
   {
-    slug: 'json-csv-tools', title: 'JSON and CSV Tools: Format and Convert Data',
-    description: 'Find JSON formatter, JSON to CSV and CSV to JSON tools, with practical checks for nested data, headers and spreadsheet imports.',
-    intro: 'Choose a tool based on whether you need to inspect JSON, convert records into a table, or turn a CSV table into structured JSON data.',
+    slug: 'json-csv-tools', title: 'JSON CSV Tools: Convert, Format & Inspect Data Online',
+    description: 'Free online json csv tools. Format and validate JSON, convert JSON to CSV tables, and parse CSV to JSON with 100% in-browser privacy and zero file uploads.',
+    intro: 'Explore free online json csv tools to format JSON, convert records into a table, or turn a CSV table into structured JSON data with zero server uploads.',
     sections: [
       { title: 'Format JSON for inspection', text: 'A JSON formatter makes nested objects and arrays easier to read by adding indentation. Formatting changes the presentation of valid data, not its meaning. If the input fails validation, inspect commas, quotation marks and brackets before trying again. Keep the source available so you can compare the result.' },
       { title: 'Convert JSON to CSV', text: 'CSV is a row-and-column format. It works best when JSON contains an array of records with consistent fields. Nested objects, arrays, missing fields and mixed value types need special attention because a flat table may not represent them as expected. Inspect the exported headers and compare several records with the source before importing.' },
