@@ -417,7 +417,8 @@ export function runYoastAudit(input: SeoAuditInput): SeoAuditReport {
   // 9. Keyphrase Density
   let kwCount = 0;
   if (keyword && wordCount > 0) {
-    const regex = new RegExp(`\\b${keyword.replace(/[-\\/\\\\^$*+?.()|[\\]{}]/g, '\\$&')}\\b`, 'gi');
+    const escaped = keyword.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&');
+    const regex = new RegExp(`(?<![\\p{L}\\p{N}])${escaped}(?![\\p{L}\\p{N}])`, 'giu');
     const matches = cleanContent.match(regex);
     kwCount = matches ? matches.length : 0;
   }

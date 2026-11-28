@@ -3,6 +3,7 @@ export interface SearchGuide {
   title: string;
   description: string;
   answer: string;
+  focusKeyword?: string;
   updated: string;
   published?: string;
   tools: string[];
@@ -14,7 +15,8 @@ export const searchGuides: SearchGuide[] = [
   {
     slug: 'gta-6-price-standard-vs-ultimate-edition',
     title: 'GTA 6 Price in India and the US: Standard vs Ultimate Edition',
-    description: 'Compare GTA 6 prices for PS5 in India and US launch prices, see which cars come with Ultimate Edition, and check what the physical box includes.',
+    description: 'Compare GTA 6 price for PS5 in India and US launch editions, see which cars come with Ultimate Edition, and check what the physical box includes.',
+    focusKeyword: 'gta 6 price',
     answer: 'On November 24, 2026, PlayStation Store India listed GTA 6 at ₹5,999 for Standard and ₹7,499 for Ultimate on PS5. The US launch prices were $79.99 and $99.99. Both editions include the game. Ultimate adds vehicles, customization options and other story bonuses.',
     updated: '2026-11-24',
     tools: ['currency-converter'],
@@ -65,6 +67,7 @@ For purchases after the promotional window, open the add-ons section under the b
     slug: 'image-upload-requirements',
     title: 'Image Upload Requirements: Photo & KB Guide',
     description: 'Fix image upload requirements and rejected photo errors. Check KB limits, pixel dimensions, and format rules with our practical troubleshooting guide.',
+    focusKeyword: 'image upload requirements',
     answer: 'A photo can meet a KB limit and still be rejected. Check the actual file format, width and height, byte size, and any crop or background rules separately. Change only the property that fails the destination’s instructions.',
     updated: '2026-11-19',
     tools: ['image-compressor', 'photo-compressor', 'passport-photo-resizer', 'resize-image', 'compress-image-to-20kb', 'compress-image-to-50kb', 'compress-image-to-100kb', 'compress-image-to-200kb', 'compress-image-to-500kb', 'compress-image-to-1mb', 'png-to-jpg', 'heic-to-jpg'],
@@ -105,6 +108,7 @@ Keep the original until the application confirms submission. If the instructions
     slug: 'pdf-file-size-limits',
     title: 'PDF File Size Limits: How to Fix Failed Uploads',
     description: 'Learn how to fix PDF file size limits when document uploads fail. Compare scanned and text files, compress photos, and verify document legibility.',
+    focusKeyword: 'pdf file size limits',
     answer: 'A PDF’s size depends on its contents. Scanned pages often need image recompression; rewriting PDF object streams alone may make little difference. Start from the source document when possible, then verify size, readability, and page order.',
     updated: '2026-11-19',
     tools: ['merge-pdf', 'split-pdf', 'compress-pdf', 'rotate-pdf', 'jpg-to-pdf', 'png-to-pdf', 'heic-to-pdf'],
@@ -144,6 +148,7 @@ For a file that cannot become small enough while retaining required detail, ask 
     slug: 'json-to-csv-data-checklist',
     title: 'JSON to CSV Data Checklist: Spreadsheets & Nested Keys',
     description: 'Follow our JSON to CSV data checklist to convert nested objects into spreadsheet columns without data loss, formatting corruption, or missing keys.',
+    focusKeyword: 'json to csv',
     answer: 'Before converting JSON to CSV, decide what each row represents and how nested values should become columns. Validate the JSON, preserve identifiers as text, then compare row counts and representative values after importing the CSV.',
     updated: '2026-11-19',
     tools: ['json-formatter', 'json-to-csv', 'csv-to-json', 'diff-checker', 'base64-encoder', 'url-encoder-decoder'],
@@ -181,8 +186,9 @@ Do not paste access tokens or unnecessary personal data into examples you intend
   },
   {
     slug: 'restaurant-tipping-and-bill-splitting',
-    title: 'Restaurant Tipping and Bill Splitting Guide: Etiquette & Math',
+    title: 'Restaurant Tipping & Bill Splitting Guide: Etiquette & Math',
     description: 'Master restaurant tipping etiquette, pre-tax gratuity math, and fair bill splitting for groups. Learn standard tip percentages and avoid double-tipping.',
+    focusKeyword: 'restaurant tipping',
     answer: 'Calculate tips on the pre-tax food subtotal using standard percentages (15% standard, 18% good, 20% exceptional). For groups, check for auto-gratuity before adding a tip, and split total cost evenly unless alcohol or orders vary substantially.',
     updated: '2026-11-21',
     tools: ['tip-calculator', 'percentage-calculator', 'discount-calculator'],
@@ -253,7 +259,8 @@ For broader technical workflows, explore our [image upload guide](/guides/image-
   {
     slug: 'gta-6-pc-system-requirements-and-hardware-guide',
     title: 'GTA 6 PC Specs & Storage Guide: Hardware Calculator',
-    description: 'Check estimated GTA 6 PC requirements, storage GB needs, 4K ultrawide aspect ratios, and gameplay clip compression with our practical hardware guide.',
+    description: 'Check estimated GTA 6 PC specs, storage GB needs, 4K ultrawide aspect ratios, and gameplay clip compression with our practical hardware guide.',
+    focusKeyword: 'gta 6 pc specs',
     answer: 'Grand Theft Auto VI demands upwards of 200GB NVMe SSD storage space based on current-generation console installations. While official PC specifications remain unannounced by Rockstar Games, 4K resolution and ray tracing require high VRAM and modern multi-threaded processors. Use our resolution and video compression calculators to plan display setups and share gameplay clips within web upload limits.',
     updated: '2026-11-22',
     tools: [
@@ -322,7 +329,8 @@ All image optimizations execute entirely within your client browser RAM, ensurin
   {
     slug: 'gta-6-video-and-screenshot-optimization-guide',
     title: 'GTA 6 Video & Screenshot Guide: 4K Clips & Discord',
-    description: 'Learn how to compress 4K 60fps GTA 6 gameplay clips for Discord 10MB limits, calculate video bitrates, and export lossless 4K Vice City wallpapers.',
+    description: 'Learn how to compress 4K 60fps GTA 6 video gameplay clips for Discord 10MB limits, calculate video bitrates, and export lossless 4K Vice City wallpapers.',
+    focusKeyword: 'gta 6 video',
     answer: 'High-definition 4K 60fps Grand Theft Auto VI gameplay recordings generate 400MB to 600MB per minute of footage, exceeding Discord and WhatsApp file upload caps. By calculating targeted video bitrates and downsampling uncompressed 4K PNG screenshots into high-efficiency WebP or JPEG files, creators can share sharp Vice City media instantly without cloud server uploads.',
     updated: '2026-11-22',
     tools: [
@@ -399,7 +407,8 @@ ZixTool executes all video compression, image transcoding, and calculations dire
   {
     slug: 'gta-6-map-size-comparison-and-scale-guide',
     title: 'GTA 6 Map Size vs GTA 5: Leonida Scale & Distance Guide',
-    description: 'Compare the estimated GTA 6 Leonida map size with GTA 5 Los Santos. Calculate square miles, travel times, and render distances with our gamer guide.',
+    description: 'Compare estimated GTA 6 map size in Leonida with GTA 5 Los Santos. Calculate square miles, travel times, and render distances with our gamer guide.',
+    focusKeyword: 'gta 6 map size',
     answer: 'Cartographic analysis of leaked development coordinates and official trailer telemetry estimates the state of Leonida in Grand Theft Auto VI at approximately 75 to 80 square miles—roughly 2.4 to 2.6 times the landmass of GTA 5’s Los Santos and Blaine County. With over 70% enterable interiors and dense urban verticality, Leonida represents the largest open-world playspace ever engineered by Rockstar Games.',
     updated: '2026-11-22',
     tools: [
@@ -481,7 +490,8 @@ To crop widescreen vista captures into vertical smartphone wallpapers, use our [
   {
     slug: 'gta-6-ps5-pro-and-pc-60-fps-performance-guide',
     title: 'GTA 6 PS5 Pro & PC 60 FPS: Performance & Settings Guide',
-    description: 'Will GTA 6 run at 60 FPS on PS5 Pro and PC? Analyze ray tracing, PSSR upscaling, CPU bottleneck constraints, and graphics settings with our tech guide.',
+    description: 'Will GTA 6 PS5 Pro run at 60 FPS alongside PC? Analyze ray tracing, PSSR upscaling, CPU bottleneck constraints, and graphics settings with our tech guide.',
+    focusKeyword: 'gta 6 ps5 pro',
     answer: 'While the PS5 Pro features a 67% compute boost and PSSR AI upscaling, its Zen 2 CPU architecture shares the same fundamental 3.5GHz to 3.85GHz clock constraints as the base PS5. Because Grand Theft Auto VI relies heavily on complex world simulation, pedestrian pathfinding AI, dynamic crowd routines, and physics calculations, console releases are expected to target a locked 30 FPS Fidelity mode, with PC hardware requiring high-IPC modern processors to achieve native 60 FPS and 120 FPS performance.',
     updated: '2026-11-22',
     tools: [
@@ -535,8 +545,9 @@ To crop widescreen vista captures into vertical smartphone wallpapers, use our [
 ,
   {
     slug: 'gta-6-trailer-2-and-release-timeline-guide',
-    title: 'GTA 6 Release Date and Trailer Timeline',
-    description: 'Find the GTA 6 console release date and watch Trailer 1, Trailer 2 and the launch trailer in order with dates from Rockstar Games.',
+    title: 'GTA 6 Trailer 2 & Release Timeline Guide | ZixTool',
+    description: 'Find the official GTA 6 trailer timeline, console release schedule, and watch Trailer 1, Trailer 2 and the launch trailer in chronological order.',
+    focusKeyword: 'gta 6 trailer',
     answer: 'Rockstar released GTA VI on November 19, 2026 for PlayStation 5 and Xbox Series X|S. Trailer 2 arrived on May 6, 2025. The launch announcement names the console editions and gives no Windows release date.',
     updated: '2026-11-26',
     tools: ['gta-6-release-countdown', 'gta-6-pc-specs-calculator', 'date-difference-calculator'],
@@ -566,6 +577,7 @@ To crop widescreen vista captures into vertical smartphone wallpapers, use our [
     slug: 'gta-6-vehicles-and-police-ai-chase-guide',
     title: 'GTA 6 Car Physics: Handling, Damage and Police Chase Clips',
     description: 'Compare GTA 6 car handling, braking distance, collision damage and police chases in gameplay clips. Learn which details two recordings can demonstrate.',
+    focusKeyword: 'gta 6 car',
     answer: 'Compare two cars on the same road with the same camera, approach and braking landmark. Watch where each car stops, how it moves through a turn and whether it repeats the run after a collision.',
     published: '2026-11-22',
     updated: '2026-11-24',
@@ -603,8 +615,9 @@ To crop widescreen vista captures into vertical smartphone wallpapers, use our [
 ,
   {
     slug: 'gta-6-official-download-and-pre-load-guide',
-    title: 'GTA 6 Download for PS5 and Xbox: Platforms and Install Size',
-    description: 'Find the official GTA 6 console download, check how much storage to free on PS5 or Xbox Series X|S, and see which platforms Rockstar lists.',
+    title: 'GTA 6 Download for PS5 & Xbox: Platforms & Install Size',
+    description: 'Find the official GTA 6 download for consoles, check how much storage to free on PS5 or Xbox Series X|S, and see which platforms Rockstar lists.',
+    focusKeyword: 'gta 6 download',
     answer: 'GTA VI is available on PS5 and Xbox Series X|S. Rockstar says to allow up to 212 GB of available console space depending on your device. Start with the platform links on the official GTA VI site.',
     updated: '2026-11-26',
     tools: ['gta-6-release-countdown', 'gta-6-pc-specs-calculator'],
@@ -640,6 +653,7 @@ To crop widescreen vista captures into vertical smartphone wallpapers, use our [
     slug: 'gta-6-cheat-codes-and-phone-numbers-guide',
     title: 'GTA 6 Cheat Codes & Phone Numbers: In-Game Secrets Guide',
     description: 'Explore expected GTA 6 cheat codes, smartphone dialer numbers, button combos, and achievement locks. Discover Vice City secrets and gameplay modifiers.',
+    focusKeyword: 'gta 6 cheat codes',
     answer: 'Grand Theft Auto VI continues Rockstar Games’ traditional sandbox heritage with hidden controller button combinations and in-game smartphone dialer cheat codes that spawn sports cars, modify gravitational physics, alter weather systems, and trigger temporary invincibility, with activation automatically disabling trophy and achievement progress for the current session.',
     updated: '2026-11-22',
     tools: [
@@ -716,7 +730,8 @@ Set precision alerts for publisher news with our [Online Timer](/online-timer/).
   {
     slug: 'gta-6-characters-lucia-and-jason-guide',
     title: 'GTA 6 Characters Guide: Lucia, Jason & Leonida Cast',
-    description: 'Complete Grand Theft Auto VI character guide covering Lucia Caminos, Jason Duval, voice cast actors, Leonida criminal conspiracies, and vehicle stash outfits.',
+    description: 'Complete GTA 6 characters guide covering Lucia Caminos, Jason Duval, voice cast actors, Leonida criminal conspiracies, and vehicle stash outfits.',
+    focusKeyword: 'gta 6 characters',
     answer: 'Grand Theft Auto VI centers on dual protagonists Lucia Caminos and Jason Duval as they navigate high-stakes robberies and law enforcement across the state of Leonida. Featuring performance capture by Manni L. Perez and Dylan Rourke, the campaign introduces dynamic partner mechanics including strategic vehicle trunk outfit stashing to evade evolving police descriptions. Plan your gameplay recordings and monitor launch countdowns using our browser-based utility tools.',
     updated: '2026-11-22',
     tools: [
@@ -804,7 +819,8 @@ No. Each protagonist maintains an individual inventory, personal vehicle, and wa
   {
     slug: 'gta-6-soundtrack-and-radio-stations-guide',
     title: 'GTA 6 Soundtrack Guide: Radio Stations & Song List',
-    description: 'Explore the complete Grand Theft Auto VI soundtrack, 20+ Leonida radio stations, Cocoteo FM, Atlantic Records album, Justice score, and secret music unlocks.',
+    description: 'Explore the complete GTA 6 soundtrack, 20+ Leonida radio stations, Cocoteo FM, Atlantic Records album, Justice score, and secret music unlocks.',
+    focusKeyword: 'gta 6 soundtrack',
     answer: 'Grand Theft Auto VI features over 20 terrestrial and digital radio stations spanning Vice City, coastal keys, and the rural Grassrivers. Anchored by the flagship station Cocoteo FM, an official Atlantic Records companion album featuring Travis Scott, and a dynamic 50-track electronic score by Justice, the audio landscape reflects contemporary Florida culture. Time your gameplay clips and convert audio formats using our client-side tools.',
     updated: '2026-11-22',
     tools: [
@@ -904,7 +920,8 @@ Rockstar's console announcement lists no PC edition or custom radio feature for 
   {
     slug: 'gta-6-global-release-times-and-timezone-guide',
     title: 'GTA 6 Release Times in US Time Zones and Worldwide',
-    description: 'Check when GTA 6 unlocked in Eastern, Central, Mountain and Pacific time and see how the PS5 and Xbox preload schedules differed.',
+    description: 'Check official GTA 6 release times across Eastern, Central, Mountain and Pacific zones and see how the PS5 and Xbox preload schedules differed.',
+    focusKeyword: 'gta 6 release times',
     answer: 'Grand Theft Auto VI unlocked at midnight local time on November 19, 2026 on PS5 and Xbox Series X|S. In the US, New York reached its unlock three hours before Los Angeles.',
     updated: '2026-11-26',
     tools: ['gta-6-release-countdown', 'date-difference-calculator'],
@@ -943,6 +960,7 @@ At the moment the game unlocked in New York, it was still 9 p.m. on November 18 
     slug: 'gta-6-interactive-map-and-coordinates-guide',
     title: 'GTA 6 Map Guide: Leonida Locations and Printable Map',
     description: 'Find the official printable GTA 6 map, locate Vice City and the Leonida Keys, and choose a map for exploring, sharing directions or planning a route.',
+    focusKeyword: 'gta 6 map',
     answer: 'Leonida is the state in Grand Theft Auto VI. Vice City is one destination within it. To download a map you can save or print, open Rockstar Games’ Media page and choose Leonida Map & Cover Art Poster.',
     published: '2026-11-22',
     updated: '2026-11-24',

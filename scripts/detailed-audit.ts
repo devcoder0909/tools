@@ -4,6 +4,8 @@ import * as cheerio from 'cheerio';
 import { getAllTools } from '../src/registry';
 import { siteConfig } from '../src/config/site';
 import { runYoastAudit } from '../src/utils/seo-engine';
+import { localizedPages } from '../src/config/localized-pages';
+import { searchGuides } from '../src/content/guides';
 
 const DIST_DIR = path.resolve('dist');
 const tools = getAllTools();
@@ -85,9 +87,13 @@ for (const filePath of files) {
     } else if (slug.startsWith('topics/')) {
       focusKeyword = slug.replace('topics/', '').replace(/-/g, ' ');
     } else if (slug.startsWith('guides/')) {
-      focusKeyword = slug.replace('guides/', '').replace(/-/g, ' ');
+      const guideSlug = slug.replace('guides/', '');
+      const guide = searchGuides.find((g) => g.slug === guideSlug);
+      focusKeyword = guide?.focusKeyword || guideSlug.replace(/-/g, ' ');
     } else if (/^(de|es|fr|it|pl)\//.test(slug)) {
-      focusKeyword = slug.split('/')[1].replace(/-/g, ' ');
+      const [lang, pageSlug] = slug.split('/');
+      const loc = localizedPages.find((p) => p.lang === lang && p.slug === pageSlug);
+      focusKeyword = loc?.focusKeyword || pageSlug.replace(/-/g, ' ');
     } else if (slug === 'formats') {
       focusKeyword = 'file formats';
     } else if (slug === '') {

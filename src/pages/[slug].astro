@@ -89,6 +89,7 @@ const webAppJsonLd = {
   applicationCategory: tool.kind === 'finance' ? 'FinanceApplication' : tool.kind === 'media' ? 'MultimediaApplication' : 'UtilitiesApplication',
   operatingSystem: 'All',
   browserRequirements: 'Requires a modern browser with JavaScript enabled',
+  softwareVersion: '2.5.0',
   isAccessibleForFree: true,
   inLanguage: tool.lang || 'en',
   keywords: keywordsString,
@@ -98,6 +99,12 @@ const webAppJsonLd = {
     priceCurrency: 'USD',
   },
   description: tool.description,
+  featureList: [
+    'Client-side local processing',
+    'Zero data tracking or server transmission',
+    'Real-time instant calculation and conversion',
+    'Full mobile and desktop browser compatibility',
+  ],
 };
 
 const faqJsonLd = tool.faq && tool.faq.length > 0 ? {

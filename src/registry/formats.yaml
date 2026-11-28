@@ -61,7 +61,7 @@
   last_reviewed: "2026-11-13"
   reviewer: "ZixTool Team"
   title: "JPG File: What It Is & How to Convert | ZixTool"
-  description: "Learn how JPG and JPEG files store photos, why repeated saves can reduce quality, and which image format to choose when you need transparency."
+  description: "Comprehensive guide to the JPG file format. Learn how JPG files store photos, why compression reduces size, and how to convert JPG images online."
   content: |
     ## What is a JPG / JPEG File?
 
@@ -147,7 +147,7 @@
   last_reviewed: "2026-11-25"
   reviewer: "ZixTool Team"
   title: "What Is a WebP File? Open It or Convert to JPG or PNG"
-  description: "Open a .webp image in your browser, save a JPG for a photo upload, or choose PNG to keep a transparent background. Learn what happens to animated images."
+  description: "Learn how a WebP file works, open it in your browser, and convert WebP to JPG or PNG while keeping transparent backgrounds with zero server uploads."
   content: |
     ## Should I convert WebP to JPG or PNG?
 

@@ -22,11 +22,13 @@ const { page } = Astro.props;
 const tools = getAllTools();
 const baseTool = tools.find((t) => t.slug === page.baseToolSlug);
 
+const isCalculator = ['tip-calculator', 'percentage-calculator', 'age-calculator'].includes(page.baseToolSlug);
+
 const breadcrumbs = [
   { name: 'Home', href: '/' },
   {
-    name: page.baseToolSlug === 'tip-calculator' ? 'Calculators' : 'Tools',
-    href: page.baseToolSlug === 'tip-calculator' ? '/calculators/' : '/tools/',
+    name: isCalculator ? 'Calculators' : 'Tools',
+    href: isCalculator ? '/calculators/' : '/tools/',
   },
   { name: page.h1, href: `/${page.lang}/${page.slug}/` },
 ];
@@ -37,9 +39,10 @@ const webAppJsonLd = {
   '@id': `${siteConfig.url}/${page.lang}/${page.slug}/#application`,
   name: page.h1,
   url: `${siteConfig.url}/${page.lang}/${page.slug}/`,
-  applicationCategory: page.baseToolSlug === 'tip-calculator' ? 'UtilitiesApplication' : 'MultimediaApplication',
+  applicationCategory: isCalculator ? 'UtilitiesApplication' : 'MultimediaApplication',
   operatingSystem: 'All',
   browserRequirements: 'Requires a modern browser with JavaScript enabled',
+  softwareVersion: '2.5.0',
   isAccessibleForFree: true,
   inLanguage: page.lang,
   offers: {
@@ -48,6 +51,12 @@ const webAppJsonLd = {
     priceCurrency: 'EUR',
   },
   description: page.description,
+  featureList: [
+    'Local in-browser execution with WebAssembly',
+    'Total user privacy and data security',
+    'Zero server uploads or latency',
+    'Responsive mobile interface',
+  ],
 };
 ---
 
@@ -84,8 +93,8 @@ const webAppJsonLd = {
 
     <!-- Interactive Tool Engine -->
     <div class="my-6">
-      {page.baseToolSlug === 'tip-calculator' && (
-        <CalculatorShell client:load toolId="tip-calculator" toolName={page.h1} />
+      {isCalculator && (
+        <CalculatorShell client:load toolId={page.baseToolSlug} toolName={page.h1} />
       )}
       {page.baseToolSlug === 'heic-to-jpg' && baseTool && (
         <ToolShell
