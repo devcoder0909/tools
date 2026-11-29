@@ -64,6 +64,7 @@ export function buildSitemaps() {
     { url: `${siteConfig.url}/formats/`, priority: '0.8' },
     { url: `${siteConfig.url}/privacy-explained/`, priority: '0.7' },
     { url: `${siteConfig.url}/about/`, priority: '0.5' },
+    { url: `${siteConfig.url}/editorial-policy/`, priority: '0.5' },
     { url: `${siteConfig.url}/privacy/`, priority: '0.3' },
     { url: `${siteConfig.url}/cookies/`, priority: '0.3' },
     { url: `${siteConfig.url}/terms/`, priority: '0.3' },

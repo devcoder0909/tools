@@ -4,6 +4,8 @@ import * as cheerio from 'cheerio';
 import { getAllTools } from '../src/registry';
 import { siteConfig } from '../src/config/site';
 import { runYoastAudit, type SeoAuditInput, type SeoAuditReport } from '../src/utils/seo-engine';
+import { localizedPages } from '../src/config/localized-pages';
+import { searchGuides } from '../src/content/guides';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 
@@ -74,7 +76,7 @@ export function runFullYoastAudit() {
       });
     }
 
-    const contentEl = $('article').length > 0 ? $('article').clone() : $('main').length > 0 ? $('main').clone() : $('body').clone();
+    const contentEl = $('article').length === 1 ? $('article').clone() : $('main').length > 0 ? $('main').clone() : $('body').clone();
     contentEl.find('header, nav, footer, script, style, svg').remove();
     const contentText = contentEl.html() || contentEl.text();
 
@@ -107,15 +109,22 @@ export function runFullYoastAudit() {
     const toolDef = toolMap.get(slug);
     let focusKeyword = toolDef?.seo?.primary_kw || toolDef?.name?.toLowerCase();
 
-    if (!focusKeyword) {
+    const localizedPage = localizedPages.find(p => `${p.lang}/${p.slug}` === slug);
+    if (localizedPage) {
+      focusKeyword = localizedPage.focusKeyword;
+    } else if (slug.startsWith('guides/')) {
+      const guideSlug = slug.replace('guides/', '');
+      const guideDef = searchGuides.find(g => g.slug === guideSlug);
+      focusKeyword = guideDef?.focusKeyword || guideSlug.replace(/-/g, ' ');
+    } else if (slug.startsWith('topics/')) {
+      const topicSlug = slug.replace('topics/', '');
+      focusKeyword = topicSlug.replace(/-/g, ' ');
+    } else if (!focusKeyword) {
       if (slug.startsWith('formats/')) {
         const fmtId = slug.replace('formats/', '');
         focusKeyword = `${fmtId} file`;
       } else if (slug === 'formats') {
         focusKeyword = 'file formats';
-      } else if (slug.startsWith('guides/')) {
-        const guideSlug = slug.replace('guides/', '');
-        focusKeyword = guideSlug.replace(/-/g, ' ');
       } else if (slug === 'guides') {
         focusKeyword = 'troubleshooting guides';
       } else if (slug === '') {
@@ -126,6 +135,8 @@ export function runFullYoastAudit() {
         focusKeyword = 'free online calculators';
       } else if (slug === 'privacy-explained') {
         focusKeyword = 'privacy explained';
+      } else if (slug === 'editorial-policy') {
+        focusKeyword = 'editorial policy';
       } else if (slug === 'contact') {
         focusKeyword = 'contact';
       } else if (slug === 'about') {
@@ -171,7 +182,7 @@ export function runFullYoastAudit() {
   let yellowPages = 0;
   let redPages = 0;
 
-  for (const { report, urlPath } of indexableReports) {
+  for (const { report } of indexableReports) {
     totalScoreSum += report.overallScore;
     totalReadabilitySum += report.readabilityScore;
     if (report.status === 'good') greenPages++;

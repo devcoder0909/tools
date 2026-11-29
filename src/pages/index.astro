@@ -335,13 +335,113 @@ const organizationJsonLd = {
       </div>
     </section>
 
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-8" aria-labelledby="task-guides">
-      <h2 id="task-guides" class="text-2xl font-bold mb-4">Troubleshoot a rejected file</h2>
-      <ul class="space-y-3 text-slate-700">
-        <li><a class="text-emerald-800 underline" href="/guides/image-upload-requirements/">Check photo upload requirements</a> if a form rejects an image that already meets its KB limit.</li>
-        <li><a class="text-emerald-800 underline" href="/guides/pdf-file-size-limits/">Check PDF file size limits</a> before reducing or splitting a document.</li>
-        <li><a class="text-emerald-800 underline" href="/guides/json-to-csv-data-checklist/">Check a JSON to CSV export</a> if columns, leading zeroes or nested records look different in a spreadsheet.</li>
-      </ul>
+    <!-- Authoritative Practical Guides & Problem-Solving Hub -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10" aria-labelledby="task-guides">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h2 id="task-guides" class="text-2xl font-bold text-slate-900 tracking-tight">
+            Practical Guides & Troubleshooting
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">
+            Authoritative technical explanations, algorithmic breakdowns, and troubleshooting for digital formats and financial math.
+          </p>
+        </div>
+        <a href="/guides/" class="text-sm font-semibold text-emerald-600 hover:text-emerald-700 hover:underline inline-flex items-center gap-1">
+          Browse all 22 guides &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <a href="/guides/heic-vs-jpg-apple-format-guide/" class="p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-emerald-400 hover:shadow-card transition flex flex-col justify-between group">
+          <div>
+            <span class="text-2xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Image Formats</span>
+            <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
+              HEIC vs JPG: Apple Formats & Local Conversion Guide
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
+              Compare HEIC and JPEG compression, 10-bit HDR dynamic range, and learn how client-side WebAssembly converts photos without uploading.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-emerald-600 mt-4 inline-flex items-center">
+            Read guide &rarr;
+          </span>
+        </a>
+
+        <a href="/guides/image-compression-lossy-vs-lossless/" class="p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-emerald-400 hover:shadow-card transition flex flex-col justify-between group">
+          <div>
+            <span class="text-2xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Performance</span>
+            <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
+              Lossy vs Lossless Image Compression: Formats & Web Speed
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
+              Compare MozJPEG, WebP, and AVIF codecs. Understand chroma subsampling and finding the 75–85 quality sweet spot for Core Web Vitals.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-emerald-600 mt-4 inline-flex items-center">
+            Read guide &rarr;
+          </span>
+        </a>
+
+        <a href="/guides/pdf-security-and-redaction-guide/" class="p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-emerald-400 hover:shadow-card transition flex flex-col justify-between group">
+          <div>
+            <span class="text-2xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Document Privacy</span>
+            <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
+              PDF Security & Redaction Guide: Protect Sensitive Records
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
+              Why black highlight rectangles leave underlying text exposed, and how client-side processing prevents data leaks under GDPR & HIPAA.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-emerald-600 mt-4 inline-flex items-center">
+            Read guide &rarr;
+          </span>
+        </a>
+
+        <a href="/guides/restaurant-tipping-and-bill-splitting/" class="p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-emerald-400 hover:shadow-card transition flex flex-col justify-between group">
+          <div>
+            <span class="text-2xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Everyday Math</span>
+            <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
+              Restaurant Tipping & Bill Splitting Guide: Etiquette & Math
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
+              Master pre-tax vs post-tax tipping rules, mental math shortcuts, auto-gratuity checks, and fair group check division.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-emerald-600 mt-4 inline-flex items-center">
+            Read guide &rarr;
+          </span>
+        </a>
+
+        <a href="/guides/percentage-math-in-business-and-finance/" class="p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-emerald-400 hover:shadow-card transition flex flex-col justify-between group">
+          <div>
+            <span class="text-2xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Business & Finance</span>
+            <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
+              Percentage Math in Finance: Margin, Markup & Growth Math
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
+              Avoid pricing deficits by understanding markup vs margin, compounding discount formulas, and reverse sales tax extraction.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-emerald-600 mt-4 inline-flex items-center">
+            Read guide &rarr;
+          </span>
+        </a>
+
+        <a href="/guides/date-and-age-calculation-math/" class="p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-emerald-400 hover:shadow-card transition flex flex-col justify-between group">
+          <div>
+            <span class="text-2xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Calendar Science</span>
+            <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
+              Date and Age Calculation: Calendar Math & Leap Year Rules
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
+              Learn the 400-year Gregorian cycle, calendar month borrowing algorithms, and JavaScript UTC timezone offset pitfalls.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-emerald-600 mt-4 inline-flex items-center">
+            Read guide &rarr;
+          </span>
+        </a>
+      </div>
     </section>
 
     <!-- Format Guides & Specifications Hub -->

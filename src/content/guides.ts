@@ -13,8 +13,281 @@ export interface SearchGuide {
 
 export const searchGuides: SearchGuide[] = [
   {
+    "slug": "heic-vs-jpg-apple-format-guide",
+    "title": "HEIC vs JPG: Apple Formats & Local Conversion Guide",
+    "description": "Compare HEIC vs JPG formats. Learn why iPhones use HEIF compression, how compatibility differs, and how to convert HEIC to JPG securely in your browser.",
+    "focusKeyword": "heic vs jpg",
+    "answer": "HEIC uses modern HEVC compression to store photos at roughly half the file size of JPEG while offering 10-bit and 16-bit color depth. However, Windows, Android, and most desktop browsers lack native HEIC rendering, making browser-based conversion to JPEG essential for universal compatibility.",
+    "updated": "2026-11-29",
+    "tools": [
+      "heic-to-jpg",
+      "image-compressor",
+      "png-to-jpg",
+      "jpg-to-png"
+    ],
+    "sections": [
+      {
+        "id": "compression-science",
+        "title": "HEVC Intracoding vs Discrete Cosine Transform",
+        "body": "The fundamental efficiency gap between HEIC (High Efficiency Image Container) and JPEG stems from two decades of video and image coding evolution. Standard JPEG relies on the **Discrete Cosine Transform (DCT)** operating on fixed 8x8 pixel blocks. While revolutionary when standardized in 1992, 8x8 block partitioning forces high-contrast boundaries to create noticeable blockiness and ringing artifacts when heavily compressed.\n\nIn contrast, HEIC employs the High Efficiency Video Coding (HEVC / H.265) intra-frame standard. Instead of rigid 8x8 blocks, HEIC uses variable-size **Coding Tree Units (CTUs)** ranging from 4x4 up to 32x32 pixels, coupled with directional intra-prediction across 35 distinct spatial angles. This architectural advantage allows HEIC to allocate bits dynamically: smooth gradients like skies receive large prediction blocks with minimal overhead, while complex textures like foliage receive dense spatial quantization. The empirical result is a 40% to 50% byte savings compared to JPEG at identical Peak Signal-to-Noise Ratio (PSNR) benchmarks."
+      },
+      {
+        "id": "color-depth-and-hdr",
+        "title": "Bit Depth and Dynamic Range: 8-Bit sRGB vs 10-Bit HDR",
+        "body": "Beyond raw file size reduction, HEIC fundamentally outperforms legacy JPEG in color representation:\n\n| Specification | Legacy JPEG (JFIF) | Apple HEIC / HEIF |\n| --- | --- | --- |\n| Color Channel Depth | Strict 8-bit (256 shades/channel) | 10-bit & 12-bit (1,024 to 4,096 shades) |\n| Total Color Palette | 16.7 Million Colors | Over 1.07 Billion Colors |\n| Color Space Support | Standard sRGB | Display P3 Wide Gamut |\n| High Dynamic Range | SDR Only | ISO 21496-1 Gain Map HDR |\n| Alpha Transparency | Not Supported | Native 8-bit/16-bit Auxiliary Layer |\n| Multi-Image Sequences | Single Image Only | Bursts, Live Photos & Stereo Depth |\n\nBecause iPhones capture photos using Wide Color (Display P3) sensors, converting a photo from HEIC to standard 8-bit JPEG inevitably maps wide-gamut shades into narrower sRGB boundaries. However, JPEG remains the universal standard for web publishing, legacy enterprise systems, and cross-platform document submissions."
+      },
+      {
+        "id": "compatibility-breakdown",
+        "title": "Cross-Platform Compatibility and Software Support Matrix",
+        "body": "While Apple introduced HEIF as default in iOS 11 and macOS High Sierra, desktop operating systems and web applications exhibit uneven support:\n\n- **Windows 10 & Windows 11:** Windows does not decode HEIC natively out of the box. Users must download the paid HEVC Video Extensions from the Microsoft Store or install third-party decoders.\n- **Android Devices:** Android 9 (Pie) and later include native HEIC decoding, but older handsets and custom OEM skins frequently fail to render HEIC files in messaging apps.\n- **Web Browsers:** As of 2026, Apple Safari natively renders HEIC images, while Google Chrome, Mozilla Firefox, and Microsoft Edge do not support inline HEIC decoding due to HEVC patent licensing fees.\n- **Government and Job Application Portals:** Most visa, passport, and university portals reject `.heic` and `.heif` extensions, requiring strict `.jpg` or `.png` submissions."
+      },
+      {
+        "id": "client-side-conversion-engine",
+        "title": "How Client-Side WebAssembly Protects Your Private Photos",
+        "body": "Most online file converters force users to upload personal camera photos, family albums, and confidential receipts to remote cloud servers. This traditional server-side conversion architecture creates severe privacy hazards, long queue delays, and risks unauthorized data mining.\n\nZixTool operates differently. Our [HEIC to JPG converter](/heic-to-jpg/) runs an optimized WebAssembly (Wasm) binary of `libheif` compiled directly into your web browser. When you drop a photo onto the canvas:\n\n1. The HEIC binary stream is read into isolated browser memory (`ArrayBuffer`).\n2. The WebAssembly decoder unpacks the HEVC bitstream into raw RGBA pixel arrays in RAM.\n3. The browser canvas re-encodes the uncompressed pixels into standard JPEG or PNG buffers.\n4. The resulting file is generated locally as an Object URL (`blob:`) ready for instant download.\n\nAt no point is a single byte transmitted across the network, ensuring complete confidentiality for sensitive personal documents."
+      },
+      {
+        "id": "iphone-settings-and-workflow",
+        "title": "iPhone Camera Settings: High Efficiency vs Most Compatible",
+        "body": "If you frequently transfer photos to a Windows PC or web portals without wanting to convert each file manually, you can change your iPhone default capture format:\n\n1. Open your iPhone **Settings** app.\n2. Scroll down and tap **Camera**.\n3. Tap **Formats** at the top of the menu.\n4. Select **Most Compatible** instead of **High Efficiency**.\n\n*Note on Tradeoffs:* Selecting *Most Compatible* forces your iPhone to record 1080p video and 12MP photos in standard H.264 and JPEG, consuming approximately double the internal storage. For 4K 60fps video and Cinematic mode, Apple requires *High Efficiency*. Keeping your iPhone in *High Efficiency* and using our instant browser-based [HEIC to JPG converter](/heic-to-jpg/) allows you to enjoy maximum storage savings on device while retaining the ability to produce universal JPEGs whenever needed."
+      }
+    ],
+    "sources": [
+      {
+        "name": "ISO/IEC 23008-12: High Efficiency Image File Format (HEIF)",
+        "url": "https://www.iso.org/standard/66067.html"
+      },
+      {
+        "name": "Apple Developer: Working with HEIF and HEVC",
+        "url": "https://developer.apple.com/documentation/avfoundation/cameras_and_media_capture/capturing_still_and_live_photos"
+      },
+      {
+        "name": "W3C Image Formats and Web Architecture Documentation",
+        "url": "https://www.w3.org/TR/web-images/"
+      }
+    ]
+  },
+  {
+    "slug": "image-compression-lossy-vs-lossless",
+    "title": "Lossy vs Lossless Image Compression: Formats & Web Speed",
+    "description": "Understand lossy vs lossless image compression. Compare MozJPEG, WebP, and AVIF algorithms to optimize website images without quality degradation.",
+    "focusKeyword": "lossy vs lossless image compression",
+    "answer": "Lossless compression (PNG, WebP Lossless) preserves 100% of original pixel values through reversible entropy coding, making it ideal for diagrams and text. Lossy compression (MozJPEG, WebP Lossy, AVIF) selectively removes imperceptible high-frequency color data, slashing file sizes by 60% to 85% to accelerate web page loading speeds.",
+    "updated": "2026-11-29",
+    "tools": [
+      "image-compressor",
+      "photo-compressor",
+      "compress-image-to-50kb",
+      "compress-image-to-100kb",
+      "compress-image-to-200kb"
+    ],
+    "sections": [
+      {
+        "id": "compression-mechanics",
+        "title": "Mathematical Foundations: Entropy Coding vs Quantization",
+        "body": "All digital image compression falls into two distinct algorithmic categories:\n\n- **Lossless Compression:** Uses reversible statistical encoding (such as DEFLATE, LZ77, and Huffman coding) to find repeated patterns in pixel bitstreams without altering a single value. When uncompressed, the decoded bitmap matches the original image bit-for-bit. Formats like PNG and WebP Lossless are essential when medical imaging, vector graphics, typography, or UI screenshots demand pristine pixel precision.\n- **Lossy Compression:** Exploits the limitations of human visual perception through psychovisual quantization. The human eye is far more sensitive to subtle variations in luminance (brightness) than to high-frequency variations in chrominance (color). Lossy algorithms transform spatial pixels into frequency coefficients and divide high-frequency components by quantization matrix values, permanently discarding details the human eye cannot discern at standard viewing distances."
+      },
+      {
+        "id": "chroma-subsampling-explained",
+        "title": "Chroma Subsampling: YCbCr 4:4:4 vs 4:2:2 vs 4:2:0",
+        "body": "Before compression algorithms apply discrete transforms, lossy encoders convert RGB pixels into the **YCbCr color space**, separating luminance (Y) from blue-difference (Cb) and red-difference (Cr) chroma channels:\n\n1. **4:4:4 (No Subsampling):** Retains full horizontal and vertical resolution across all color channels. Required for crisp red text, thin geometric line art, and interface icons.\n2. **4:2:2 (Half Horizontal Resolution):** Samples chroma at half the horizontal rate while maintaining full vertical resolution. Commonly used in professional video production.\n3. **4:2:0 (Quarter Color Resolution):** Discards 75% of the raw color data by sampling chroma at half the rate both horizontally and vertically. Because natural photographs contain gradual color blends, 4:2:0 reduces raw uncompressed memory bandwidth by 50% with virtually zero perceptible degradation to the human eye."
+      },
+      {
+        "id": "codec-performance-comparison",
+        "title": "Modern Image Codec Benchmark: MozJPEG, WebP, and AVIF",
+        "body": "Selecting the optimal image codec requires balancing compression efficiency with browser decoding performance:\n\n| Codec | Compression Efficiency | CPU Decoding Overhead | Browser Compatibility | Best Application |\n| --- | --- | --- | --- | --- |\n| MozJPEG (Enhanced JPEG) | Baseline | Ultra-low (Hardware accelerated) | 100% universal | Legacy email clients & fallback photos |\n| WebP (Google) | 25% to 34% smaller than JPEG | Very low | 97.5% global support | Modern production web assets & e-commerce |\n| AVIF (AOMedia / AV1) | 40% to 55% smaller than JPEG | Moderate (Software decoder on older CPUs) | 93% modern browsers | High-traffic heroes & bandwidth-sensitive mobile |\n\nFor high-performance websites targeting Google Core Web Vitals (Largest Contentful Paint < 2.5s), serving responsive AVIF with WebP fallbacks delivers optimal speed gains across all device tiers."
+      },
+      {
+        "id": "quality-factor-thresholds",
+        "title": "Optimal Quality Settings: The 75-85 Quality Sweet Spot",
+        "body": "In JPEG and WebP encoding, the quality parameter is not a linear percentage of visual fidelity; it indexes mathematical quantization tables. Notice the diminishing returns in file size and visual metrics:\n\n- **Quality 90 to 100:** File sizes swell exponentially (200% to 400% larger) while offering negligible visual improvements detectable only under 400% magnification.\n- **Quality 75 to 85 (The Sweet Spot):** Delivers clean photographic clarity with no perceptible ringing or macroblocking while eliminating 65% to 80% of raw byte weight.\n- **Quality 50 to 70:** Visible banding appears in smooth skies and shadow areas, but enables ultra-compact files for thumbnails or bandwidth-constrained portals.\n\nUse our preset utilities like [Compress Image to 50KB](/compress-image-to-50kb/) or [Compress Image to 100KB](/compress-image-to-100kb/) to automatically hit exact file size targets for official government portals."
+      },
+      {
+        "id": "browser-canvas-optimization",
+        "title": "Client-Side Canvas Encoding and Memory Management",
+        "body": "ZixTool executes all image compression locally using browser APIs. When you select an image, our tool draws the raw frame onto an offscreen canvas and uses the native browser compressor to generate optimized JPEG or WebP blobs in real time. This architecture eliminates upload latency entirely and guarantees absolute data privacy for your visual assets."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Google Developers: Image Optimization Guide",
+        "url": "https://web.dev/fast/#optimize-your-images"
+      },
+      {
+        "name": "IETF RFC 7932: Brotli / Lossless Compression Standards",
+        "url": "https://www.rfc-editor.org/rfc/rfc7932"
+      },
+      {
+        "name": "W3C PNG Specification (Third Edition)",
+        "url": "https://www.w3.org/TR/png-3/"
+      }
+    ]
+  },
+  {
+    "slug": "pdf-security-and-redaction-guide",
+    "title": "PDF Security and Redaction Guide: Protect Sensitive Data",
+    "description": "Master PDF security and redaction. Learn why black highlight boxes leak text and how client-side WebAssembly tools protect sensitive records locally.",
+    "focusKeyword": "pdf security and redaction",
+    "answer": "True PDF redaction permanently deletes underlying text streams, font glyph mappings, and raster layers from the document structure. Drawing a black visual rectangle merely creates an opaque graphical overlay, leaving the underlying sensitive text fully extractable via simple copy-paste or search commands.",
+    "updated": "2026-11-29",
+    "tools": [
+      "merge-pdf",
+      "split-pdf",
+      "pdf-to-text",
+      "rotate-pdf"
+    ],
+    "sections": [
+      {
+        "id": "the-black-box-trap",
+        "title": "The Visual Overlay Trap: Why Black Rectangles Fail",
+        "body": "Understanding genuine **PDF security and redaction** is vital for legal and financial document management. One of the most catastrophic and recurring data security blunders in legal, medical, and governmental history is the **visual redaction illusion**. Users open a PDF in a basic viewer, select a drawing tool or black highlighter, draw an opaque black box over Social Security numbers or trade secrets, and believe the text is destroyed.\n\nIn the internal architecture of Portable Document Format (ISO 32000-2), visual drawings and text objects inhabit completely independent layers:\n\n1. **Text Content Stream:** Text is stored as character codes enclosed in `BT` (Begin Text) and `ET` (End Text) operators with coordinate matrices.\n2. **Annotation Layer:** Drawing shapes (`/Square` or `/Highlight` dictionaries) are rendered as vector graphics positioned on top of the text.\n\nBecause the underlying text stream remains untouched, proper PDF security and redaction requires stripping underlying vector streams completely. Anyone opening a document with only visual overlays can click inside the black rectangle, press `Ctrl+A` or `Ctrl+C`, paste into Notepad, and instantly read the supposedly redacted data. Several high-profile federal court filings and corporate litigation disclosures have suffered catastrophic data leaks due to this exact mistake."
+      },
+      {
+        "id": "true-redaction-process",
+        "title": "Structural Sanitization: How True Redaction Operates",
+        "body": "Legitimate redaction is a destructive, irreversible cryptographic and structural sanitization operation. A genuine redaction engine performs four mandatory steps:\n\n- **Text Stream Clipping & Removal:** Removes the exact glyph operators, font references, and coordinate data falling within the bounding box coordinates.\n- **Image Pixel Replacement:** If the underlying element is a scanned bitmap, the specific pixel region is overwritten with black pixels directly in the raw image buffer, preventing unmasking.\n- **Search Index Destruction:** Removes words from cached full-text search indexes (`/SearchTree`) and optical character recognition (OCR) auxiliary streams.\n- **Metadata Scrubbing:** Clears document information dictionaries (`/Info`), including author names, internal company server paths, printing dates, and revision histories."
+      },
+      {
+        "id": "cloud-converter-hazards",
+        "title": "Cloud Document Converters and Enterprise Compliance Hazards",
+        "body": "Uploading confidential PDFs (tax returns, employment agreements, medical charts) to public cloud converters violates fundamental data protection regulations:\n\n- **GDPR Article 28:** Requires explicit Data Processing Agreements (DPAs) before transferring European personal data to third-party processors.\n- **HIPAA Security Rule:** Prohibits transmitting Protected Health Information (PHI) across unverified, non-BAA cloud infrastructure.\n- **Corporate Confidentiality:** Free cloud services frequently retain uploaded files in temporary scratch disks or training datasets for large language models.\n\nUsing local, client-side tools like ZixTool's [Merge PDF](/merge-pdf/) and [Split PDF](/split-pdf/) ensures that sensitive financial and legal records remain confined strictly within your local machine."
+      },
+      {
+        "id": "client-side-pdf-architecture",
+        "title": "Zero-Server Architecture with Client-Side PDF Engines",
+        "body": "ZixTool processes document manipulations entirely within browser client memory using WebAssembly and `pdf-lib`. When you split, rotate, or merge multi-page PDFs on ZixTool, your device CPU handles the byte modifications directly in local RAM. You can turn on Airplane Mode or disconnect your Wi-Fi router entirely, and the document processing tools will continue operating seamlessly without transmitting a single byte across the network."
+      },
+      {
+        "id": "verification-checklist",
+        "title": "Pre-Flight Verification Checklist Before Distributing PDFs",
+        "body": "Before emailing or publishing any sanitized or merged PDF, follow this strict verification protocol:\n\n1. **Select All Test:** Open the exported PDF in a browser tab. Press `Ctrl+A` to highlight all text on the page. Ensure no selectable text highlights under opaque boxes.\n2. **Search Verification:** Press `Ctrl+F` and search for words that were supposedly removed.\n3. **Property Inspection:** Open Document Properties (`Ctrl+D`) and verify that author name, company name, and source software do not disclose confidential metadata.\n4. **Text Extraction Audit:** Use our [PDF to Text converter](/pdf-to-text/) to extract raw text strings and ensure no hidden data lingers in discarded streams."
+      }
+    ],
+    "sources": [
+      {
+        "name": "ISO 32000-2: Document Management - Portable Document Format (PDF 2.0)",
+        "url": "https://www.iso.org/standard/75839.html"
+      },
+      {
+        "name": "National Security Agency (NSA): Redaction of Electronic Documents Best Practices",
+        "url": "https://www.nsa.gov/"
+      },
+      {
+        "name": "NIST Special Publication 800-88: Guidelines for Media Sanitization",
+        "url": "https://csrc.nist.gov/publications/detail/sp/800-88/rev-1/final"
+      }
+    ]
+  },
+  {
+    "slug": "percentage-math-in-business-and-finance",
+    "title": "Percentage Math in Business & Finance: Markup & Margins",
+    "description": "Learn percentage math in business and finance. Calculate markup vs margin, percentage change, compound discounts, and sales tax accurately.",
+    "focusKeyword": "percentage math in business",
+    "answer": "Percentage math underpins core business metrics. Crucially, Markup measures profit as a percentage of cost ((Price - Cost) / Cost * 100), while Gross Margin measures profit as a percentage of sales revenue ((Price - Cost) / Price * 100). Confusing margin and markup leads to underpriced goods and unexpected business deficits.",
+    "updated": "2026-11-29",
+    "tools": [
+      "percentage-calculator",
+      "discount-calculator",
+      "tip-calculator"
+    ],
+    "sections": [
+      {
+        "id": "margin-vs-markup",
+        "title": "The Critical Difference: Gross Margin vs Pricing Markup",
+        "body": "Mastering **percentage math in business** protects company cash flow and long-term solvency. No single mathematical error damages retail, e-commerce, and consulting margins more frequently than conflating **Markup** with **Gross Profit Margin**:\n\n- **Markup:** The percentage added directly to the wholesale Cost of Goods Sold (COGS) to arrive at a selling price.\n- **Gross Margin:** The percentage of final selling price that remains as gross profit after paying for the product.\n\n### Conversion Reference Table\n\n| Desired Profit Margin | Required Wholesale Markup | Example: $50 Cost Item Price |\n| --- | --- | --- |\n| 15.0% | 17.65% | $58.82 |\n| 25.0% | 33.33% | $66.67 |\n| 33.3% | 50.00% | $75.00 |\n| 50.0% | 100.00% | $100.00 |\n| 60.0% | 150.00% | $125.00 |\n\nIf you buy inventory for $100 and apply a 50% markup, your retail price is $150. Your profit is $50, which yields a **33.3% gross margin** ($50 / $150), NOT 50%. Understanding percentage math in business ensures that pricing sheets yield actual sustainable profits. Calculate your figures instantly with our [Percentage Calculator](/percentage-calculator/)."
+      },
+      {
+        "id": "percentage-change-vs-points",
+        "title": "Percentage Change vs Percentage Points: Avoiding Common Errors",
+        "body": "In financial analysis, macroeconomic reporting, and interest rate discussions, mixing up percentage changes with percentage points causes significant misunderstandings:\n\n- **Percentage Point Change:** The absolute arithmetic difference between two percentages. If a central bank benchmark rate climbs from 4.0% to 5.0%, the rate has increased by **1.0 percentage point** (5.0 - 4.0 = 1.0).\n- **Relative Percentage Change:** The proportional rate of change relative to the initial value: (5.0 - 4.0) / 4.0 * 100 = +25.0%.\n\nStating that interest rates rose by \"1%\" when they rose by 1 percentage point obscures a massive 25% surge in debt servicing costs. Always distinguish between *percentage points* (absolute change) and *percent* (relative change)."
+      },
+      {
+        "id": "compounding-discounts",
+        "title": "Sequential and Compounding Discounts: Why 30% + 20% ≠ 50%",
+        "body": "Retail promotions frequently offer stackable discounts (e.g., \"Take 30% off site-wide, plus an extra 20% off at checkout\"). Shoppers and store clerks frequently assume this equals a 50% discount. In reality, sequential discounts compound multiplicatively:\n\nFinal Price = Original Price * (1 - d1) * (1 - d2)\n\nFor a $100 retail jacket:\n1. First markdown (30%): $100 * (1 - 0.30) = $70.00.\n2. Second markdown (20% applied to the reduced price): $70.00 * (1 - 0.20) = $56.00.\n\nThe customer pays $56.00, which corresponds to an effective **44% total discount**, not 50%. Use our dedicated [Discount Calculator](/discount-calculator/) to quickly determine true promotional savings before shopping."
+      },
+      {
+        "id": "reverse-tax-math",
+        "title": "Reverse Sales Tax Math: Extracting Pre-Tax Subtotals",
+        "body": "When reconciling business expense receipts or filing quarterly VAT/GST reports, you frequently have a grand total and need to extract the original pre-tax amount. Multiplying backwards produces an erroneous number. The mathematically correct formula divides by the tax factor:\n\nPre-Tax Subtotal = Gross Total / (1 + Tax Rate)\n\nFor example, if an invoice totals $1,160.00 in a jurisdiction with a 16% tax rate:\nPre-Tax Amount = $1,160.00 / (1 + 0.16) = $1,000.00.\n\nSubtracting 16% directly from $1,160.00 would incorrectly yield $974.40 (an error of $25.60). Always divide by (1 + rate) to extract exact pre-tax accounting figures."
+      },
+      {
+        "id": "practical-finance-tools",
+        "title": "Fast Financial Calculation Tools on ZixTool",
+        "body": "Whether you are managing retail margins, calculating restaurant gratuities, or computing compound markdowns, ZixTool offers free, instant browser-based math utilities:\n\n- [Percentage Calculator](/percentage-calculator/): Compute percentage of a number, percentage increase, and percentage difference.\n- [Discount Calculator](/discount-calculator/): Calculate final sale prices, savings amount, and double discounts.\n- [Tip Calculator](/tip-calculator/): Calculate exact pre-tax gratuities and fair per-person bill splits."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Corporate Finance Institute (CFI): Margin vs Markup Accounting Guide",
+        "url": "https://corporatefinanceinstitute.com/"
+      },
+      {
+        "name": "Internal Revenue Service (IRS): Business Tax Accounting Methods (Publication 334)",
+        "url": "https://www.irs.gov/publications/p334"
+      },
+      {
+        "name": "Financial Industry Regulatory Authority (FINRA): Understanding Investment Calculations",
+        "url": "https://www.finra.org/"
+      }
+    ]
+  },
+  {
+    "slug": "date-and-age-calculation-math",
+    "title": "Date and Age Calculation: Calendar Math & Leap Year Rules",
+    "description": "Master date and age calculation with calendar math, leap years, time zone offsets, and chronological age rules. Learn how date arithmetic works across systems.",
+    "focusKeyword": "date and age calculation",
+    "answer": "Accurate chronological age computation requires comparing exact year, month, and day offsets against non-uniform calendar months and Gregorian leap year rules. Simply dividing elapsed days by 365 or subtracting birth year from current year introduces recurring off-by-one errors until the birth anniversary occurs.",
+    "updated": "2026-11-29",
+    "tools": [
+      "age-calculator",
+      "percentage-calculator"
+    ],
+    "sections": [
+      {
+        "id": "gregorian-calendar-rules",
+        "title": "The 400-Year Gregorian Calendar Leap Year Rule",
+        "body": "Common intuition holds that a leap year occurs every four years. While true for the Julian calendar, this rule produces an error of roughly 3 days every 400 years against astronomical solar years. In 1582, Pope Gregory XIII established the **Gregorian Calendar Rule**, now codified in ISO 8601:\n\n1. A year is a leap year if it is evenly divisible by 4...\n2. ...EXCEPT end-of-century years (ending in 00), which are NOT leap years...\n3. ...UNLESS the century year is also evenly divisible by 400.\n\nUnder this rule:\n- **Year 1900:** Divisible by 4, but ends in 00 and is not divisible by 400. Common year (365 days).\n- **Year 2000:** Divisible by 4, ends in 00, and is divisible by 400 (2000 / 400 = 5). Leap year (366 days).\n- **Year 2100:** Not divisible by 400. Common year (365 days).\n\nThis system yields an average calendar year length of 365.2425 days, closely matching the mean tropical solar year of 365.2422 days."
+      },
+      {
+        "id": "chronological-age-algorithm",
+        "title": "The Exact Chronological Age Algorithm (Years, Months, Days)",
+        "body": "Calculating a person's exact age in years, months, and days requires an algorithmic \"borrowing\" approach similar to manual long subtraction:\n\n1. **Day Comparison:** Compare current day with birth day. If current day >= birth day, day difference is simply Current Day - Birth Day. If current day < birth day, borrow the exact number of days from the preceding month (which may be 28, 29, 30, or 31 days depending on the calendar month and leap year status).\n2. **Month Comparison:** If a month was borrowed, decrement current month by 1. If current month >= birth month, month difference is Current Month - Birth Month. If current month < birth month, borrow 12 months from current year and add to current month.\n3. **Year Difference:** Subtract birth year from adjusted current year.\n\nOur [Age Calculator](/age-calculator/) automates this exact calendar-aware arithmetic, giving you a comprehensive breakdown down to total days, weeks, hours, and minutes lived."
+      },
+      {
+        "id": "timezone-and-utc-gotchas",
+        "title": "JavaScript Date Parsing Pitfalls: UTC Midnight vs Local Time",
+        "body": "Software developers frequently write buggy age calculators due to standard ECMAScript date parsing behavior:\n\nWhen a user enters a date string like \"1995-10-15\", JavaScript's Date constructor parses date-only ISO strings as midnight UTC (00:00:00Z). In Western hemispheres (e.g. New York at UTC-4), this shifts the local time to the prior evening (1995-10-14 20:00:00), causing age calculations to be off by one full day. Robust date tools must parse year, month, and day integers directly rather than relying on UTC date string conversions."
+      },
+      {
+        "id": "legal-and-milestone-age",
+        "title": "Statutory Age Thresholds and Legal Anniversary Traditions",
+        "body": "Under common law legal traditions (such as the United Kingdom and various US state statutes), a person legally attains a given age on the day **preceding** their birthday anniversary. The rationale stems from the legal fiction that the law does not recognize fractions of a day; thus, the full year concludes at midnight ending the day before.\n\nHowever, modern statutory frameworks (such as voting rights, driver licensing, and retirement eligibility) almost universally designate the exact calendar day of birth as the threshold milestone. ZixTool's [Age Calculator](/age-calculator/) tracks milestone dates and computes remaining days until your upcoming birthday."
+      },
+      {
+        "id": "calendar-tools-directory",
+        "title": "Explore ZixTool Date and Calculation Utilities",
+        "body": "In addition to chronological age calculations, ZixTool provides everyday productivity tools:\n\n- [Age Calculator](/age-calculator/): Calculate exact age, weekday of birth, and countdown to next celebration.\n- [Percentage Calculator](/percentage-calculator/): Calculate statistical changes and proportional distributions.\n- [Browse All Online Calculators](/calculators/): Access financial, date, and mathematical utilities."
+      }
+    ],
+    "sources": [
+      {
+        "name": "ISO 8601: Date and Time Format International Standard",
+        "url": "https://www.iso.org/iso-8601-date-and-time-format.html"
+      },
+      {
+        "name": "US Naval Observatory: Astronomical Foundations of the Gregorian Calendar",
+        "url": "https://www.usno.navy.mil/"
+      },
+      {
+        "name": "National Institute of Standards and Technology (NIST) Time and Frequency Division",
+        "url": "https://www.nist.gov/pml/time-and-frequency-division"
+      }
+    ]
+  },
+  {
     slug: 'gta-6-price-standard-vs-ultimate-edition',
-    title: 'GTA 6 Price in India and the US: Standard vs Ultimate Edition',
+    title: 'GTA 6 Price in India & US: Standard vs Ultimate Edition',
     description: 'Compare GTA 6 price for PS5 in India and US launch editions, see which cars come with Ultimate Edition, and check what the physical box includes.',
     focusKeyword: 'gta 6 price',
     answer: 'On November 24, 2026, PlayStation Store India listed GTA 6 at ₹5,999 for Standard and ₹7,499 for Ultimate on PS5. The US launch prices were $79.99 and $99.99. Both editions include the game. Ultimate adds vehicles, customization options and other story bonuses.',

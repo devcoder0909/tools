@@ -3,81 +3,142 @@ import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { siteConfig } from '../config/site';
 
+const title = 'About ZixTool: Fast, Private Client-Side Web Utilities';
+const description = 'Learn about ZixTool: our mission to build fast, free, privacy-first web utilities and file converters that process data in your browser without cloud servers.';
+const canonical = `${siteConfig.url}/about/`;
+
 const breadcrumbs = [
   { name: 'Home', href: '/' },
   { name: 'About Us', href: '/about/' },
 ];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: title,
+  description: description,
+  url: canonical,
+  mainEntity: {
+    '@type': 'Organization',
+    name: siteConfig.brand,
+    url: siteConfig.url,
+    logo: `${siteConfig.url}/images/brand/logo.webp`,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: siteConfig.contactEmail,
+      contactType: 'customer support',
+    },
+    sameAs: ['https://github.com/devcoder0909/tools'],
+  },
+};
 ---
 
-<Layout
-  title={`About Us - Why We Built ${siteConfig.brand}`}
-  description={`Learn about ${siteConfig.brand}: our mission to build fast, free, privacy-first image and file conversion tools that never upload your data.`}
-  canonical={`${siteConfig.url}/about/`}
->
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+<Layout title={title} description={description} canonical={canonical} jsonLd={jsonLd}>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 text-slate-700 leading-relaxed">
     <Breadcrumbs items={breadcrumbs} />
 
-    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">
-      About {siteConfig.brand}
-    </h1>
-    <p class="text-base text-slate-600 mb-8 leading-relaxed">
-      Learn all about {siteConfig.brand}: a digital utilities project by {siteConfig.company} focused on privacy, speed, and simple file conversions.
-    </p>
+    <header class="my-6 border-b border-slate-200 pb-6">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+        About {siteConfig.brand}
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed">
+        Building high-performance, privacy-first digital utilities and calculators that run entirely in your web browser.
+      </p>
+    </header>
 
-    <div class="prose max-w-none text-slate-700 space-y-6 text-sm sm:text-base leading-relaxed">
-      <h2 class="text-xl font-bold text-slate-900">Why Most Online Converters Are Risky</h2>
-      <p>
-        Most file converters make you upload files to remote servers. You wait in slow queues while their cloud processes your data. Then you download the file back.
-      </p>
-      <p>
-        This old model creates real issues for users:
-      </p>
-      <ul class="list-disc pl-5 space-y-2">
-        <li>
-          <strong>Privacy Concerns:</strong> Your photos, IDs, tax papers, and bills get saved on third-party disks. They can get leaked or shared.
-        </li>
-        <li>
-          <strong>Wasted Data & Time:</strong> Uploading big camera files uses up your mobile plan. It takes minutes to send and fetch the same data.
-        </li>
-        <li>
-          <strong>Annoying Paywalls:</strong> Old platforms limit how many files you can convert each hour. Some make you wait or ask for paid sign-ups.
-        </li>
-      </ul>
-
-      <h2 class="text-xl font-bold text-slate-900">How ZixTool Runs in Your Browser</h2>
-      <p>
-        Modern web browsers are fast and capable. They come with tools like HTML5 Canvas and WebAssembly. We built {siteConfig.brand} to do all work directly on your own device.
-      </p>
-      <p>
-        When you add an image, your browser loads it into memory. It decodes, resizes, and converts every pixel right on your computer or phone.
-      </p>
-      <p>
-        We do not run expensive backend servers. We only serve fast web pages. That is why our tools stay free, private, and unlimited for everyone.
-      </p>
-
-      <h2 class="text-xl font-bold text-slate-900">Our Core Values</h2>
-      <p>
-        Every tool on {siteConfig.brand} follows four simple rules:
-      </p>
-      <ol class="list-decimal pl-5 space-y-2">
-        <li><strong>Zero File Uploads:</strong> Your files never leave your web browser.</li>
-        <li><strong>No Wait Queues:</strong> Your files are ready as soon as your device finishes.</li>
-        <li><strong>Clear Results:</strong> You always see exact file sizes before you download.</li>
-        <li><strong>Open & Easy to Verify:</strong> You can check your browser Network tab at any time.</li>
-      </ol>
-
-      <div class="mt-8 p-6 bg-slate-50 border border-slate-200/90 rounded-2xl shadow-card">
-        <h3 class="text-base font-bold text-slate-900 mb-2">Need to reach our engineering team?</h3>
-        <p class="text-sm text-slate-600 mb-4">
-          We welcome bug reports, format suggestions, and developer feedback from the community.
+    <div class="prose max-w-none space-y-8 text-sm sm:text-base leading-relaxed">
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">Why Traditional Web Converters Are Broken</h2>
+        <p>
+          For over two decades, the standard architecture of online utility websites has remained fundamentally unchanged: you select a file on your device, upload it over the internet to a third-party server, wait in a processing queue while remote servers manipulate the data, and download the finished result back to your computer.
         </p>
-        <a
-          href={`mailto:${siteConfig.contactEmail}`}
-          class="inline-block px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-xs transition cursor-pointer"
-        >
-          Email {siteConfig.contactEmail}
-        </a>
-      </div>
+        <p>
+          This server-centric model introduces severe risks and operational friction for everyday users:
+        </p>
+        <ul class="list-disc pl-5 space-y-2">
+          <li>
+            <strong>Severe Privacy & Compliance Hazards:</strong> Uploading confidential tax returns, medical bills, family photos, or business contracts to unknown remote servers exposes sensitive personal data to disk storage retention, accidental data leaks, and third-party scraping.
+          </li>
+          <li>
+            <strong>Unnecessary Bandwidth Consumption:</strong> Sending multi-megabyte high-resolution camera photos or multi-page PDF documents over cellular connections drains mobile data plans and causes significant latency, especially in bandwidth-constrained regions.
+          </li>
+          <li>
+            <strong>Artificial Paywalls & Queues:</strong> Legacy cloud converters impose arbitrary hourly conversion limits, file size caps, artificial waiting countdowns, and aggressive subscription upsells simply to cover their heavy cloud compute and bandwidth bills.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">The Client-Side Revolution: How ZixTool Works</h2>
+        <p>
+          Modern consumer devices—from budget smartphones to modern laptops—possess immense computational power. Web standards like <strong>WebAssembly (Wasm)</strong>, <strong>HTML5 Canvas</strong>, <strong>TypedArrays</strong>, and <strong>Web Workers</strong> allow web browsers to execute compiled C, C++, and Rust code at near-native speeds directly on your local CPU and GPU.
+        </p>
+        <p>
+          {siteConfig.brand} was designed from the ground up to leverage this modern browser capability:
+        </p>
+        <div class="my-4 p-5 bg-slate-50 border border-slate-200 rounded-xl space-y-3 font-mono text-xs sm:text-sm text-slate-800">
+          <p class="font-bold text-slate-900 font-sans">The ZixTool Zero-Upload Data Pipeline:</p>
+          <p>1. Local File Selection → Browser FileReader / File API creates an in-memory stream.</p>
+          <p>2. Hardware-Accelerated Decoding → WebAssembly (libheif, pdf-lib) processes byte buffers in RAM.</p>
+          <p>3. Instant Transformation → Pixel resampling or PDF linearization executes on local CPU cores.</p>
+          <p>4. Client-Side Blob Export → An in-memory Object URL is created for instant, one-click download.</p>
+        </div>
+        <p>
+          Because your files are never transmitted across the network, processing is instantaneous, unlimited, and immune to server outages. You can even disconnect your internet connection or activate Airplane Mode, and our tools will continue functioning flawlessly.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">Our Core Engineering Principles</h2>
+        <p>
+          Every tool, calculator, and guide published on {siteConfig.brand} adheres to four non-negotiable principles:
+        </p>
+        <ol class="list-decimal pl-5 space-y-3">
+          <li>
+            <strong>Strict Zero-Server Retention:</strong> We do not run server-side file processing pipelines. Your files, calculations, and inputs remain inside your browser sandbox. We never store, log, or inspect your data.
+          </li>
+          <li>
+            <strong>Open Mathematical Verification:</strong> Calculators and conversion algorithms are built upon documented international specifications (ISO 8601, ISO 32000-2, IETF RFCs) and audited for floating-point accuracy.
+          </li>
+          <li>
+            <strong>No Paywalls, Accounts, or Dark Patterns:</strong> We do not require registration, credit cards, or premium memberships. All utilities are free and accessible to everyone.
+          </li>
+          <li>
+            <strong>Verifiable Privacy:</strong> We encourage tech-savvy users to open their browser Developer Tools (`F12`), navigate to the **Network** tab, and monitor all outbound requests. You will see zero file payloads transmitted during any conversion.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">Editorial Standards & Quality Commitment</h2>
+        <p>
+          In an internet landscape increasingly overwhelmed by low-quality, automated "AI slop" websites, {siteConfig.brand} prioritizes genuine utility, clean design, and authoritative technical documentation. Our guides and tools are created, maintained, and fact-checked by experienced software engineers.
+        </p>
+        <p>
+          To learn more about how we verify calculation formulas, review technical articles, and handle bug disclosures, please consult our official <a href="/editorial-policy/" class="text-emerald-700 underline font-semibold">Editorial & Verification Policy</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">Open Source & Community Collaboration</h2>
+        <p>
+          Transparency builds trust. {siteConfig.brand} maintains an active open-source footprint on <a href="https://github.com/devcoder0909/tools" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">GitHub</a>. Developers from around the world can inspect our source code, audit our client-side WebAssembly bindings, suggest new features, or submit pull requests.
+        </p>
+        <div class="mt-6 p-6 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Have Questions or Suggestions?</h3>
+            <p class="text-sm text-slate-600 mt-1">
+              Reach our engineering and editorial team directly with feature suggestions, bug reports, or partnership inquiries.
+            </p>
+          </div>
+          <a
+            href={`mailto:${siteConfig.contactEmail}`}
+            class="inline-flex items-center justify-center px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-xs transition"
+          >
+            Email Support
+          </a>
+        </div>
+      </section>
     </div>
   </div>
 </Layout>

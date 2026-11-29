@@ -20,6 +20,7 @@ export const footerLinks: NavItem[] = [
   { label: 'Image Converters', href: '/tools/#converters' },
   { label: 'Calculators', href: '/calculators/' },
   { label: 'About', href: '/about/' },
+  { label: 'Editorial Policy', href: '/editorial-policy/' },
   { label: 'Contact', href: '/contact/' },
   { label: 'Privacy', href: '/privacy/' },
   { label: 'Terms', href: '/terms/' },
