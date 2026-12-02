@@ -1,4 +1,5 @@
 {
+  "specVersion": "1.0",
   "schema_version": "1.0",
   "publisher": {
     "name": "ZixTool",
@@ -10,6 +11,69 @@
     "llms_txt": "https://zixtool.online/llms.txt",
     "robots_txt": "https://zixtool.online/robots.txt"
   },
+  "entries": [
+    {
+      "identifier": "urn:air:zixtool:wordle:game",
+      "displayName": "ZixTool Multilingual Wordle Game",
+      "type": "text/html",
+      "url": "https://zixtool.online/wordle/",
+      "representativeQueries": [
+        "play wordle online free",
+        "daily 5 letter word game",
+        "wordle unlimited practice"
+      ]
+    },
+    {
+      "identifier": "urn:air:zixtool:wordle:hint",
+      "displayName": "Today's Wordle Hints",
+      "type": "text/html",
+      "url": "https://zixtool.online/wordle/hint/",
+      "representativeQueries": [
+        "wordle hint today",
+        "progressive wordle clues without spoilers"
+      ]
+    },
+    {
+      "identifier": "urn:air:zixtool:wordle:answer",
+      "displayName": "Today's Wordle Answer",
+      "type": "text/html",
+      "url": "https://zixtool.online/wordle/answer/",
+      "representativeQueries": [
+        "wordle answer today",
+        "today wordle solution and definition"
+      ]
+    },
+    {
+      "identifier": "urn:air:zixtool:wordle:solver",
+      "displayName": "Multilingual Wordle Solver",
+      "type": "text/html",
+      "url": "https://zixtool.online/wordle/solver/",
+      "representativeQueries": [
+        "wordle solver 5 letter word finder",
+        "filter wordle green yellow gray letters"
+      ]
+    },
+    {
+      "identifier": "urn:air:zixtool:calculators:tip",
+      "displayName": "ZixTool Tip Calculator",
+      "type": "text/html",
+      "url": "https://zixtool.online/tip-calculator/",
+      "representativeQueries": [
+        "restaurant tip calculator split bill",
+        "pre-tax vs post-tax gratuity calculator"
+      ]
+    },
+    {
+      "identifier": "urn:air:zixtool:calculators:percentage",
+      "displayName": "ZixTool Percentage Calculator",
+      "type": "text/html",
+      "url": "https://zixtool.online/percentage-calculator/",
+      "representativeQueries": [
+        "percentage increase decrease calculator",
+        "reverse percentage calculator"
+      ]
+    }
+  ],
   "featured_calculators": [
     {
       "name": "Tip Calculator",

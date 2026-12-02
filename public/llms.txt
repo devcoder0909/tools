@@ -133,9 +133,17 @@ Zero-Upload Architecture: https://zixtool.online/privacy-explained/
 - [Wordle Solver](https://zixtool.online/wordle/solver/): Client-side 5-letter constraint solver with green positions, yellow column exclusions, gray filters, and information-ranked probes across 7 languages.
 - [Wordle Archive](https://zixtool.online/wordle/archive/): Searchable historical puzzles filtered strictly up to completed UTC dates.
 - [Yesterday's Wordle Answer](https://zixtool.online/wordle/yesterday/): Completed prior UTC edition with verified solution and post-game breakdown.
-- [How to Play Wordle](https://zixtool.online/wordle/how-to-play/) & [Wordle Strategies](https://zixtool.online/wordle/strategies/): Beginner duplicate-tile rules, opening word tables, and rhyming trap tactics.
-- [Wordle Français](https://zixtool.online/wordle/fr/): Native French Wordle with AZERTY keyboard, normalized accents, [Indices](https://zixtool.online/wordle/fr/indice/), [Réponse](https://zixtool.online/wordle/fr/reponse/), and [Solveur](https://zixtool.online/wordle/fr/solveur/).
-- [Wordle Español](https://zixtool.online/wordle/es/): Native Spanish Wordle with normalized tildes, [Pistas](https://zixtool.online/wordle/es/pista/), [Respuesta](https://zixtool.online/wordle/es/respuesta/), and [Solucionador](https://zixtool.online/wordle/es/solucionador/).
-- [International Editions]: [Wordle Deutsch](https://zixtool.online/wordle/de/), [Wordle Português](https://zixtool.online/wordle/pt/), [Wordle Italiano](https://zixtool.online/wordle/it/), and [Wordle Nederlands](https://zixtool.online/wordle/nl/).
+- [How to Play Wordle](https://zixtool.online/wordle/how-to-play/): Beginner guide covering tile colors, duplicate-letter rules, and Hard Mode.
+- [Wordle Strategies](https://zixtool.online/wordle/strategies/): Starting word coverage comparison, two-turn sweeps, and rhyming trap tactics.
+- [Wordle Français](https://zixtool.online/wordle/fr/): Native French Wordle with AZERTY keyboard, normalized accents, daily hints, answers, and solver.
+- [Indices Wordle Français](https://zixtool.online/wordle/fr/indice/): Five progressive French clues step by step without spoilers.
+- [Solveur Wordle Français](https://zixtool.online/wordle/fr/solveur/): Smart French 5-letter candidate filter with green, yellow, and gray constraints.
+- [Wordle Español](https://zixtool.online/wordle/es/): Native Spanish Wordle with normalized tildes, daily hints, answers, and solver.
+- [Pistas Wordle Español](https://zixtool.online/wordle/es/pista/): Five gradual Spanish clues without spoilers.
+- [Solucionador Wordle Español](https://zixtool.online/wordle/es/solucionador/): Interactive Spanish 5-letter word finder and solver.
+- [Wordle Deutsch](https://zixtool.online/wordle/de/): German daily 5-letter Wordle puzzle with umlaut normalization and unlimited rounds.
+- [Wordle Português](https://zixtool.online/wordle/pt/): Portuguese daily 5-letter Wordle puzzle with normalized accents and cedilla support.
+- [Wordle Italiano](https://zixtool.online/wordle/it/): Italian daily 5-letter Wordle puzzle and unlimited training mode.
+- [Wordle Nederlands](https://zixtool.online/wordle/nl/): Dutch daily 5-letter Wordle puzzle with IJ input support and unlimited practice.
 
 
