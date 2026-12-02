@@ -1,0 +1,29 @@
+---
+import WordlePageView from '../../components/wordle/WordlePageView.astro';
+import { WORDLE_ROUTE_MAP } from '../../wordle/routes';
+import type { RouteKey } from '../../wordle/types';
+
+export function getStaticPaths() {
+  const paths: { params: { section: string }; props: { routeKey: RouteKey } }[] = [];
+  for (const [routeKey, langs] of Object.entries(WORDLE_ROUTE_MAP) as [
+    RouteKey,
+    Partial<Record<string, string>>,
+  ][]) {
+    if (routeKey === 'home') continue;
+    const enPath = langs.en;
+    if (!enPath) continue;
+    const section = enPath.replace(/^\/wordle\/|\/$/g, '');
+    if (section) {
+      paths.push({
+        params: { section },
+        props: { routeKey },
+      });
+    }
+  }
+  return paths;
+}
+
+const { routeKey } = Astro.props;
+---
+
+<WordlePageView lang="en" routeKey={routeKey} />

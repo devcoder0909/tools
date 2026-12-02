@@ -254,7 +254,11 @@ export default function PdfShell({ toolId }: PdfShellProps) {
   };
 
   const isMerge = toolId === 'merge-pdf';
-  const isJpgToPdf = toolId === 'jpg-to-pdf' || toolId === 'png-to-pdf' || toolId === 'images-to-pdf';
+  const isJpgToPdf =
+    toolId === 'jpg-to-pdf' ||
+    toolId === 'png-to-pdf' ||
+    toolId === 'images-to-pdf' ||
+    toolId === 'webp-to-pdf';
   const isSplit = toolId === 'split-pdf';
   const isCompress = toolId === 'compress-pdf';
   const isPdfToJpg = toolId === 'pdf-to-jpg';
@@ -350,12 +354,12 @@ export default function PdfShell({ toolId }: PdfShellProps) {
   return (
     <div
       data-hydrated={hydrated ? 'true' : undefined}
-      class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-card mb-8 transition-all"
+      class="bg-white border border-slate-200 rounded-xl p-5 sm:p-7 mb-8"
     >
       {/* Upload Zone */}
       <div
         onClick={() => fileInputRef.current?.click()}
-        class="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-xl sm:rounded-2xl p-8 sm:p-12 text-center bg-slate-50/50 hover:bg-emerald-50/10 transition cursor-pointer mb-6 group"
+        class="border-2 border-dashed border-slate-300 hover:border-emerald-700 rounded-xl p-8 sm:p-12 text-center bg-slate-50/60 hover:bg-emerald-50/20 transition cursor-pointer mb-6 group"
       >
         <input
           ref={fileInputRef}

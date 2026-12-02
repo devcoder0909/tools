@@ -1,0 +1,47 @@
+---
+title: "Sales Tax Calculator | Forward & Reverse GST VAT"
+subtitle: "Add state sales tax, Canadian GST/HST/PST, or reverse-extract tax from gross receipts."
+description: "Free sales tax calculator with forward and reverse tax modes for US states, Canada GST/HST/PST, and UK/EU VAT rates. Instant math in your browser."
+last_reviewed: "2026-11-29"
+reviewer: "ZixTool Editorial Team"
+reviewed: true
+---Use our free **sales tax calculator** to compute pre-tax totals, added sales tax (US state tax, Canadian GST/HST/PST, or UK/EU VAT), and exact gross checkout prices in seconds. Need to extract the pre-tax price from a tax-inclusive receipt total? Switch seamlessly between **Add Sales Tax** and **Reverse Tax** modes at the top of the calculator—complete with instant regional presets and multi-currency formatting (`$`, `CA$`, `€`, `£`).
+
+## Forward vs. Reverse Sales Tax Formulas
+
+Sales tax arithmetic depends on whether your starting price excludes tax (standard US and Canadian store shelf tags) or already includes tax (European/UK VAT shelf pricing and credit card totals):
+
+### 1. Forward Sales Tax (Price Before Tax → Total After Tax)
+
+$$\text{Tax Amount} = \text{Pre-Tax Subtotal} \times \left(\frac{\text{Tax Rate \%}}{100}\right)$$
+
+$$\text{Gross Total} = \text{Pre-Tax Subtotal} + \text{Tax Amount}$$
+
+- **Example (Ontario 13% HST):** On a CA$200.00 electronics purchase: `Tax = $200 × 0.13 = $26.00`, giving a checkout total of **$226.00**.
+
+### 2. Reverse Sales Tax (Gross Receipt Total → Pre-Tax Subtotal)
+
+Never multiply the tax-inclusive total by the tax rate and subtract! Instead divide by `1 + rate`:
+
+$$\text{Pre-Tax Subtotal} = \frac{\text{Gross Total}}{1 + \left(\frac{\text{Tax Rate \%}}{100}\right)}$$
+
+- **Example (UK 20% VAT):** An invoice totals **£120.00** including 20% VAT. Dividing `£120 ÷ 1.20` recovers the exact **£100.00** net price and **£20.00** recoverable VAT portion.
+
+## US, Canadian & European Sales Tax / VAT Reference Table
+
+| Country / Jurisdiction | Tax System Name | Standard Rate Range | Pricing Convention |
+| :--- | :--- | :--- | :--- |
+| **United States (States + Local)** | State + County/City Sales Tax | `0%` (DE/MT/NH/OR) to `10.25%+` | Added at checkout register |
+| **Canada — Alberta, Yukon, NT** | Federal GST only | `5.0%` GST | Added at checkout |
+| **Canada — Ontario** | Harmonized Sales Tax (HST) | `13.0%` HST | Added at checkout |
+| **Canada — British Columbia** | GST + PST | `12.0%` (`5% + 7%`) | Added at checkout |
+| **Canada — Quebec** | GST + QST | `14.975%` (`5% + 9.975%`) | Added at checkout |
+| **Canada — Atlantic Provinces** | HST (NS, NB, NL, PEI) | `15.0%` HST | Added at checkout |
+| **United Kingdom** | Value Added Tax (VAT) | `20.0%` standard (`5%` / `0%` reduced) | Usually included in sticker price |
+| **European Union (DE / FR / ES / IT)** | VAT / MwSt / TVA / IVA | `19% – 22%` standard | Included in retail shelf price |
+
+## Sales Tax Tips for Dining & Retail Discounts
+
+- **Discounts Apply Before Sales Tax:** In the US and Canada, retail store coupons reduce the taxable price *first*, lowering both the item cost and total tax paid. Verify combined coupon savings and tax using our [discount calculator](/discount-calculator/).
+- **Avoid Tipping on Sales Tax at Restaurants:** Always calculate restaurant gratuities on your pre-tax food subtotal using our [tip calculator](/tip-calculator/) or [Canadian tip calculator](/canadian-tip-calculator/).
+- **Need Reverse Percent or Pricing Math?** Explore our [reverse percentage calculator](/reverse-percentage-calculator/), business [margin calculator](/margin-calculator/), and [GST calculator](/gst-calculator/).

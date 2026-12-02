@@ -1,49 +1,58 @@
 ---
 title: "Reverse Percentage Calculator | Find Original Value"
-subtitle: "Calculate original amount before percentage increase or discount."
-description: "Free reverse percentage calculator to find the original value before a percentage increase, discount, or sales tax. Simple formulas and instant results."
-last_reviewed: "2026-11-28"
+subtitle: "Find the original price or starting amount before a discount, markup, or sales tax."
+description: "Free reverse percentage calculator to find the original price before a discount, markup, or sales tax. Instant pre-tax and pre-sale calculations in your browser."
+last_reviewed: "2026-11-29"
 reviewer: "ZixTool Editorial Team"
 reviewed: true
 ---
 
-Use our free **reverse percentage calculator** to find the original value, pre-sale price, or pre-tax amount before a percentage change occurred. Whether you want to calculate the initial price of a clearance item, find out how much an investment was worth prior to a gain, or back out sales tax from a final invoice total, our online tool performs exact backwards percentage calculations in real time.
+Use our free **reverse percentage calculator** to recover the original value before a discount, sales tax, VAT, or price increase was applied. Select whether your current number comes from a percentage **decrease** (clearance sale) or a percentage **increase** (tax or markup), enter the percentage rate, and view the exact starting amount instantly.
 
 ## What is a reverse percentage?
 
-A reverse percentage problem involves finding the starting number (the base or original value) when you only know the final outcome and the percentage change applied to it. 
+A reverse percentage solves backward from a known final outcome when you do not know the starting figure. It is the exact inverse of applying a percentage change:
 
-People frequently make the mistake of calculating the percentage directly on the final price. For example, if a jacket on sale costs $80 after a 20% discount, adding 20% back to $80 gives $96 ($80 + $16), which is **incorrect**. The original price was actually $100, because 20% of $100 is $20 ($100 - $20 = $80). Because the original percentage was taken from a larger base number, finding the true starting amount requires the reverse percentage formula.
+- **Retail Discount Reverse Check:** A coat sells for **$80** after a **20% discount**. Adding 20% back to $80 gives $96, which is **wrong**. Why? Because the 20% cut came off a higher starting tag. Divide `$80` by `0.80` to find the true **$100** original price.
+- **Receipt Pre-Tax Back-Out:** A dinner check totals **$108** with **8% sales tax**. Subtracting 8% from $108 gives $99.36, which is **wrong**. Divide `$108` by `1.08` to find the exact **$100** pre-tax food subtotal.
 
-## The reverse percentage formulas
+## The Two Reverse Percentage Formulas
 
-Depending on whether the final value resulted from a discount (decrease) or a markup/tax (increase), use the corresponding mathematical formula:
+Choose the formula that matches how the final number was created:
 
-### 1. Reverse Percentage Formula for a Discount or Decrease
+### 1. Recovering Original Price Before a Discount (Decrease)
 
-$$\text{Original Value} = \frac{\text{Final Value}}{1 - \left(\frac{\text{Percentage}}{100}\right)}$$
+$$\text{Original Price} = \frac{\text{Sale Price}}{1 - \left(\frac{\text{Discount \%}}{100}\right)}$$
 
-**Worked Example:** An electronics store sells a laptop for $425 after a 15% markdown.
-- Percentage as decimal: $15\% = 0.15$
-- Denominator: $1 - 0.15 = 0.85$
-- Original price: $\frac{425}{0.85} = \$500.00$
+- **Worked Example:** You paid **$127.50** for headphones advertised at **15% off**.
+  - Multiplier: `1 − 0.15 = 0.85`
+  - Original price: `$127.50 ÷ 0.85 = $150.00` (you saved `$22.50`).
 
-### 2. Reverse Percentage Formula for an Increase or Sales Tax
+### 2. Recovering Base Amount Before Tax or Markup (Increase)
 
-$$\text{Original Value} = \frac{\text{Final Value}}{1 + \left(\frac{\text{Percentage}}{100}\right)}$$
+$$\text{Original Amount} = \frac{\text{Total Amount}}{1 + \left(\frac{\text{Increase or Tax \%}}{100}\right)}$$
 
-**Worked Example:** A restaurant bill is $108.00 including an 8% sales tax.
-- Percentage as decimal: $8\% = 0.08$
-- Denominator: $1 + 0.08 = 1.08$
-- Pre-tax subtotal: $\frac{108}{1.08} = \$100.00$
+- **Worked Example:** An invoice total is **$226.00** including **13% Ontario HST**.
+  - Multiplier: `1 + 0.13 = 1.13`
+  - Pre-tax subtotal: `$226.00 ÷ 1.13 = $200.00` (the HST portion is `$26.00`).
 
-## Practical applications of reverse percentage calculations
+## Pre-Sale & Pre-Tax Reverse Lookup Table
 
-Reversing a percentage is a daily requirement across finance, shopping, and accounting:
+See how dividing by `1 − d` or `1 + t` converts common $100 final amounts back to their true origin:
 
-- **Retail Shopping:** Determining whether a "50% off" sale is genuinely cheaper than previous list prices.
-- **Invoice & VAT Back-Out:** Calculating taxable business expenses from receipts that list only the gross inclusive total. Check our dedicated [GST calculator](/gst-calculator/) for tax deductions.
-- **Salary Increases:** Figuring out what a worker earned before a recent 5% cost-of-living pay raise.
-- **Dining Gratuities:** Calculating food subtotals from credit card receipts. Pair this with our [restaurant tip calculator](/restaurant-tip-calculator/) and [tip calculator](/tip-calculator/).
+| Final Amount | Rate Applied | Scenario | Correct Multiplier | True Original Value | Common Wrong Answer (`± Rate` on Final) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **$100.00** | 10% Discount | Pre-sale MSRP | `÷ 0.90` | **$111.11** | $110.00 |
+| **$100.00** | 20% Discount | Pre-sale MSRP | `÷ 0.80` | **$125.00** | $120.00 |
+| **$100.00** | 25% Discount | Pre-sale MSRP | `÷ 0.75` | **$133.33** | $125.00 |
+| **$100.00** | 50% Discount | Pre-sale MSRP | `÷ 0.50` | **$200.00** | $150.00 |
+| **$100.00** | 10% Sales Tax | Pre-tax subtotal | `÷ 1.10` | **$90.91** | $90.00 |
+| **$100.00** | 13% HST (Canada) | Pre-tax subtotal | `÷ 1.13` | **$88.50** | $87.00 |
+| **$100.00** | 20% VAT (UK / EU) | Pre-VAT net price | `÷ 1.20` | **$83.33** | $80.00 |
 
-For forward calculations, percent differences, and ratio analysis, check out our standard [percentage calculator](/percentage-calculator/) and [discount calculator](/discount-calculator/).
+## Practical Business & Everyday Uses
+
+- **Accounting & VAT Recovery:** Separate net revenue from gross Point-of-Sale receipts using our dedicated [sales tax calculator](/sales-tax-calculator/) or [GST calculator](/gst-calculator/).
+- **Retail Sale Auditing:** Verify whether "40% off" clearance tags match historic retail pricing alongside our [discount calculator](/discount-calculator/).
+- **Pricing & Profit Modeling:** Work backward from wholesale costs using our [margin calculator](/margin-calculator/) and forward growth [percentage increase calculator](/percentage-increase-calculator/).
+- **Dining Check Verification:** Split pre-tax restaurant subtotals cleanly via our [tip calculator](/tip-calculator/) or explore all modes in the main [percentage calculator](/percentage-calculator/).

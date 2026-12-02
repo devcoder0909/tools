@@ -13,12 +13,57 @@ const breadcrumbs = [
   { name: 'Home', href: '/' },
   { name: 'Calculators', href: '/calculators/' },
 ];
+
+const allCalculatorsList = [...financeTools, ...mathCalculators];
+const calculatorFaqs = [
+  {
+    q: 'Are ZixTool calculators free without banner ads or accounts?',
+    a: 'Yes. Every tip, percentage, discount, loan, salary, age, and body fat calculator runs immediately without sign-ups, popups, or subscriptions.',
+  },
+  {
+    q: 'Do ZixTool financial and health calculators upload my inputs?',
+    a: 'No. Calculations compute locally in your browser using deterministic TypeScript math functions with zero server storage.',
+  },
+  {
+    q: 'Can I bookmark or embed a specific calculator scenario?',
+    a: 'Yes. Supported calculators generate direct pre-filled share links and lightweight zero-ad embed snippets for personal bookmarks or sites.',
+  },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Free Online Calculators for Tips, Math & Finance',
+    url: `${siteConfig.url}/calculators/`,
+    description: 'Use free online calculators for tips, percentages, age, body composition, and finance locally in your browser.',
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: allCalculatorsList.map((calc, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: calc.name,
+        url: `${siteConfig.url}/${calc.slug}/`,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: calculatorFaqs.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  },
+];
 ---
 
 <Layout
   title={`Free Online Calculators for Tips, Math & Loans | ${siteConfig.brand}`}
   description="Use free online calculators for tips, percentages, age, and finance. Fast, accurate in-browser tools with zero registration and 100% private processing."
   canonical={`${siteConfig.url}/calculators/`}
+  jsonLd={jsonLd}
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
     <Breadcrumbs items={breadcrumbs} />
@@ -38,9 +83,13 @@ const breadcrumbs = [
           { slug: 'tip-calculator', task: 'Calculate a tip and split the bill', detail: 'See the tip, total and amount each guest owes.' },
           { slug: 'haircut-tip-calculator', task: 'Calculate haircut and salon tip', detail: 'Standard 15% to 25% tips for barbers, stylists, and assistants.' },
           { slug: 'body-fat-percentage-calculator', task: 'Calculate body fat percentage', detail: 'Measure body composition using the US Army and Navy method.' },
+          { slug: 'army-body-fat-calculator', task: 'Calculate US Army body fat (AR 600-9)', detail: 'One-site navel abdomen tape test and active-duty pass/fail check.' },
           { slug: 'age-calculator', task: 'Calculate age on a specific date', detail: 'Enter a birthday and the date you want to check.' },
           { slug: 'percentage-calculator', task: 'Calculate a percentage or percent change', detail: 'Find a share of a total or compare two values.' },
           { slug: 'discount-calculator', task: 'Find the sale price after a discount', detail: 'Check the savings and total after optional sales tax.' },
+          { slug: 'sales-tax-calculator', task: 'Add or reverse US, Canada & EU sales tax', detail: 'Calculate state sales tax, HST/GST, or extract tax from gross totals.' },
+          { slug: 'margin-calculator', task: 'Calculate profit margin and markup', detail: 'Find gross margin %, retail markup, or selling price from target margin.' },
+          { slug: 'salary-to-hourly-calculator', task: 'Convert annual salary to hourly rate', detail: 'Break down hourly, biweekly, and monthly gross compensation.' },
         ].map(({ slug, task, detail }) => (
           <a href={`/${slug}/`} class="rounded-xl border border-slate-200 p-4 hover:border-emerald-600 focus-visible:outline-emerald-600">
             <strong class="block text-emerald-800">{task}</strong>
@@ -193,6 +242,24 @@ const breadcrumbs = [
           <div class="mt-3.5 text-xs font-semibold text-emerald-700 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Apri &rarr;</div>
         </a>
       </div>
+      <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2 text-xs text-slate-700">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="font-bold text-slate-900">Percentage Calculators (EU):</span>
+          <a href="/de/prozentrechner/" class="text-emerald-700 hover:underline">Prozentrechner (DE)</a>
+          <a href="/es/calculadora-de-porcentajes/" class="text-emerald-700 hover:underline">Calculadora de Porcentajes (ES)</a>
+          <a href="/fr/calculateur-de-pourcentage/" class="text-emerald-700 hover:underline">Calculateur de Pourcentage (FR)</a>
+          <a href="/pl/kalkulator-procentowy/" class="text-emerald-700 hover:underline">Kalkulator Procentowy (PL)</a>
+          <a href="/it/calcolo-percentuale/" class="text-emerald-700 hover:underline">Calcolo Percentuale (IT)</a>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="font-bold text-slate-900">Age Calculators (EU):</span>
+          <a href="/de/altersrechner/" class="text-emerald-700 hover:underline">Altersrechner (DE)</a>
+          <a href="/es/calculadora-de-edad/" class="text-emerald-700 hover:underline">Calculadora de Edad (ES)</a>
+          <a href="/fr/calculateur-d-age/" class="text-emerald-700 hover:underline">Calculateur d'&Acirc;ge (FR)</a>
+          <a href="/pl/kalkulator-wieku/" class="text-emerald-700 hover:underline">Kalkulator Wieku (PL)</a>
+          <a href="/it/calcolo-eta/" class="text-emerald-700 hover:underline">Calcolo Et&agrave; (IT)</a>
+        </div>
+      </div>
     </section>
 
     <section class="my-8 max-w-3xl space-y-3 text-slate-700" aria-labelledby="choosing-calculator">
@@ -201,7 +268,21 @@ const breadcrumbs = [
       <p>For an application, check your <a class="underline" href="/age-calculator/#article-how-old-will-i-be-on-a-cutoff-date">age on the cutoff date</a>. If you only know the year, <a class="underline" href="/age-calculator/#age-by-year">calculate age from a birth year</a>. For a project deadline, use the <a class="underline" href="/date-difference-calculator/">date difference calculator</a> to count the interval between two dates.</p>
       <p>If a price drops from $80 to $60, the reduction is 25%. If the values you’re comparing are already percentages, see how to calculate <a class="underline" href="/percentage-calculator/#article-what-is-the-difference-between-percent-change-and-percentage-points">percent change and percentage points</a>. If values grow over time, use the <a class="underline" href="/percentage-increase-calculator/">percentage increase calculator</a>. To compare two separate values against their midpoint, use the <a class="underline" href="/percentage-difference-calculator/">percentage difference calculator</a>.</p>
       <p>For a shared restaurant check, see how to tell <a class="underline" href="/tip-calculator/#article-is-the-suggested-tip-on-my-receipt-before-or-after-sales-tax">whether the suggested tip includes sales tax</a>. For grooming and salon services, consult the <a class="underline" href="/haircut-tip-calculator/">haircut tip calculator</a>.</p>
-      <p>To assess personal fitness and body composition beyond scale weight, measure circumference with our <a class="underline" href="/body-fat-percentage-calculator/">body fat percentage calculator</a>.</p>
+      <p>To assess personal fitness and body composition beyond scale weight, measure circumference with our <a class="underline" href="/body-fat-percentage-calculator/">body fat percentage calculator</a> or check current active-duty standards on our <a class="underline" href="/army-body-fat-calculator/">Army body fat calculator</a>.</p>
+      <p>Planning home financing or semester grades? Estimate monthly home payments with our <a class="underline" href="/mortgage-calculator/">mortgage calculator</a>, solve exact required exam scores using the <a class="underline" href="/final-grade-calculator/">final grade calculator</a>, check reading speed via our <a class="underline" href="/reading-time-calculator/">reading time calculator</a>, or convert weather temperatures cleanly with the <a class="underline" href="/celsius-to-fahrenheit/">Celsius to Fahrenheit converter</a>.</p>
+      <p>Browse structured category hubs for <a class="underline" href="/topics/percentage-and-margin-calculators/">percentage and margin calculators</a>, <a class="underline" href="/topics/tip-and-bill-splitting-calculators/">tip and bill splitting calculators</a>, <a class="underline" href="/topics/age-and-date-calculators/">age and date calculators</a>, and <a class="underline" href="/topics/body-fat-and-fitness-calculators/">body fat and fitness calculators</a>.</p>
+    </section>
+
+    <section class="my-10 pt-6 border-t border-slate-200 max-w-3xl" aria-labelledby="calc-faq-heading">
+      <h2 id="calc-faq-heading" class="text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        {calculatorFaqs.map((faq) => (
+          <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-1">{faq.q}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{faq.a}</p>
+          </div>
+        ))}
+      </div>
     </section>
   </div>
 </Layout>

@@ -6,6 +6,9 @@ import { siteConfig } from '../src/config/site';
 import { runYoastAudit, type SeoAuditInput, type SeoAuditReport } from '../src/utils/seo-engine';
 import { localizedPages } from '../src/config/localized-pages';
 import { searchGuides } from '../src/content/guides';
+import { getAllWordlePageListings } from '../src/wordle/pages-data';
+
+const wordleListings = getAllWordlePageListings();
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 
@@ -116,6 +119,10 @@ export function runFullYoastAudit() {
       const guideSlug = slug.replace('guides/', '');
       const guideDef = searchGuides.find(g => g.slug === guideSlug);
       focusKeyword = guideDef?.focusKeyword || guideSlug.replace(/-/g, ' ');
+    } else if (slug === 'wordle' || slug.startsWith('wordle/')) {
+      const targetPath = `/${slug}/`;
+      const wordleMatch = wordleListings.find(w => w.path === targetPath);
+      focusKeyword = wordleMatch?.focusKeyword || 'wordle';
     } else if (slug.startsWith('topics/')) {
       const topicSlug = slug.replace('topics/', '');
       focusKeyword = topicSlug.replace(/-/g, ' ');

@@ -548,7 +548,7 @@ export default function DeveloperShell({ toolId }: DeveloperShellProps) {
   }, [csvJsonInput, csvAutoType]);
 
   return (
-    <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-card mb-8 transition-all">
+    <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-7 mb-8">
       {/* 1. JWT Decoder */}
       {toolId === 'jwt-decoder' && (
         <div class="space-y-6">
@@ -846,10 +846,9 @@ export default function DeveloperShell({ toolId }: DeveloperShellProps) {
       {toolId === 'my-ip-address' && (
         <div class="space-y-6 max-w-2xl mx-auto">
           {/* Main Hero Card displaying Public IP */}
-          <div class="bg-gradient-to-br from-slate-50 via-emerald-50/30 to-slate-50 border border-emerald-100 rounded-3xl p-6 sm:p-8 text-center shadow-card relative overflow-hidden">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-2xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-3 border border-emerald-200">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Live Public Internet Protocol Address
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl p-6 sm:p-8 text-center relative">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-2xs font-bold uppercase tracking-wider bg-white text-slate-700 mb-3 border border-slate-200">
+              Public Internet Protocol Address
             </div>
 
             <div class="my-4">

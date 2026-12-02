@@ -1,0 +1,153 @@
+import { describe, expect, it } from 'vitest';
+import {
+  computeReversePercentage,
+  computeStackedDiscount,
+  computeSalesTax,
+  computeMarginOrMarkup,
+  computeSalaryBreakdown,
+  computeReverseTip,
+  computeReverseDiscount,
+  computeAgeDifference,
+  computeBodyFatSuite,
+  getBornWeekday,
+  getNextAgeMilestone,
+} from '../../src/utils/calculator-math';
+
+describe('calculator math utilities', () => {
+  it('computes reverse percentage before discount or tax', () => {
+    const disc = computeReversePercentage(80, 20, 'decrease');
+    expect('error' in disc).toBe(false);
+    if (!('error' in disc)) {
+      expect(disc.originalValue).toBeCloseTo(100, 6);
+      expect(disc.difference).toBeCloseTo(20, 6);
+    }
+
+    const tax = computeReversePercentage(108, 8, 'increase');
+    expect('error' in tax).toBe(false);
+    if (!('error' in tax)) {
+      expect(tax.originalValue).toBeCloseTo(100, 6);
+      expect(tax.difference).toBeCloseTo(8, 6);
+    }
+
+    const invalid = computeReversePercentage(50, 100, 'decrease');
+    expect('error' in invalid).toBe(true);
+  });
+
+  it('computes stacked double discounts sequentially plus tax', () => {
+    const res = computeStackedDiscount(100, 40, 20, 10);
+    expect(res).toEqual({
+      savings: '52.00',
+      discountedPrice: '48.00',
+      taxAmount: '4.80',
+      finalPrice: '52.80',
+      effectiveDiscountPct: '52.0',
+    });
+  });
+
+  it('computes forward and reverse sales tax', () => {
+    const fwd = computeSalesTax(100, 13, 'forward');
+    expect(fwd?.taxAmount).toBeCloseTo(13, 6);
+    expect(fwd?.grossAmount).toBeCloseTo(113, 6);
+
+    const rev = computeSalesTax(113, 13, 'reverse');
+    expect(rev?.netAmount).toBeCloseTo(100, 6);
+    expect(rev?.taxAmount).toBeCloseTo(13, 6);
+  });
+
+  it('computes gross margin vs markup and reverse pricing from target margin', () => {
+    const fromPrice = computeMarginOrMarkup(100, 133.3333, 'from-price');
+    expect('error' in fromPrice).toBe(false);
+    if (!('error' in fromPrice)) {
+      expect(fromPrice.grossMarginPct).toBeCloseTo(25, 2);
+      expect(fromPrice.markupPct).toBeCloseTo(33.33, 2);
+    }
+
+    const fromMargin = computeMarginOrMarkup(100, 25, 'from-margin');
+    expect('error' in fromMargin).toBe(false);
+    if (!('error' in fromMargin)) {
+      expect(fromMargin.revenue).toBeCloseTo(133.3333, 3);
+      expect(fromMargin.markupPct).toBeCloseTo(33.3333, 3);
+    }
+  });
+
+  it('computes salary to hourly breakdowns symmetrically', () => {
+    const annual = computeSalaryBreakdown(52000, 'annual', 40, 52);
+    expect(annual?.hourly).toBeCloseTo(25, 6);
+    expect(annual?.biweekly).toBeCloseTo(2000, 6);
+
+    const hourly = computeSalaryBreakdown(25, 'hourly', 40, 52);
+    expect(hourly?.annual).toBeCloseTo(52000, 6);
+  });
+
+  it('computes weekday born and next day milestone accurately', () => {
+    const birth = new Date('1998-05-15T00:00:00Z');
+    const asOf = new Date('2025-01-01T00:00:00Z');
+    expect(getBornWeekday(new Date('1998-05-15T12:00:00'))).toBe('Friday');
+    const milestone = getNextAgeMilestone(birth, asOf);
+    expect(milestone.label).toBe('10,000 days old');
+    expect(milestone.dateIso).toBe('2025-09-30');
+  });
+
+  it('computes reverse tip and reverse discounts accurately', () => {
+    const revTip = computeReverseTip(60, 72);
+    expect('error' in revTip).toBe(false);
+    if (!('error' in revTip)) {
+      expect(revTip.tipAmount).toBeCloseTo(12, 6);
+      expect(revTip.tipPercent).toBeCloseTo(20, 6);
+    }
+
+    const findPct = computeReverseDiscount('find-pct', 100, 72);
+    expect('error' in findPct).toBe(false);
+    if (!('error' in findPct)) {
+      expect(findPct.discountPct).toBeCloseTo(28, 6);
+      expect(findPct.savings).toBeCloseTo(28, 6);
+    }
+
+    const findOrig = computeReverseDiscount('find-original', 64, 20);
+    expect('error' in findOrig).toBe(false);
+    if (!('error' in findOrig)) {
+      expect(findOrig.originalPrice).toBeCloseTo(80, 6);
+    }
+  });
+
+  it('computes symmetric chronological age difference between birthdays', () => {
+    const diff = computeAgeDifference('1998-05-15', '1995-05-15');
+    expect(diff?.years).toBe(3);
+    expect(diff?.months).toBe(0);
+    expect(diff?.days).toBe(0);
+    expect(diff?.olderLabel).toBe('Person 2 is older');
+  });
+
+  it('computes Navy, Army Directive 2023-11 one-site, BMI estimate, and fitness target weight', () => {
+    const male = computeBodyFatSuite({
+      gender: 'male',
+      unit: 'imperial',
+      age: 25,
+      height: 70,
+      weight: 170,
+      neck: 15,
+      waist: 34,
+      hip: 38,
+    });
+    expect(male.navyPercent).toBeCloseTo(17.43, 1);
+    expect(male.armyOneSitePercent).toBeCloseTo(20.29, 1);
+    expect(male.armyMaxLimit).toBe(22);
+    expect(male.armyPasses).toBe(true);
+    expect(male.targetFitnessWeight).toBeCloseTo(165.1, 0);
+
+    const female = computeBodyFatSuite({
+      gender: 'female',
+      unit: 'imperial',
+      age: 25,
+      height: 65,
+      weight: 140,
+      neck: 13,
+      waist: 28,
+      hip: 38,
+    });
+    expect(female.navyPercent).toBeCloseTo(25.67, 1);
+    expect(female.armyOneSitePercent).toBeCloseTo(24.31, 1);
+    expect(female.armyMaxLimit).toBe(32);
+    expect(female.armyPasses).toBe(true);
+  });
+});

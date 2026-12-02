@@ -268,7 +268,7 @@ export default function GeneratorShell({ toolId }: GeneratorShellProps) {
   ];
 
   return (
-    <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-card mb-8 transition-all">
+    <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-7 mb-8">
       {/* 1. QR Code Generator */}
       {toolId === 'qr-code-generator' && (
         <div class="space-y-6">
@@ -415,7 +415,7 @@ export default function GeneratorShell({ toolId }: GeneratorShellProps) {
 
             <div class="flex flex-col items-center justify-center p-6 bg-slate-50/80 rounded-xl border border-slate-200/80">
               {qrDataUrl ? (
-                <img src={qrDataUrl} alt="Generated QR code preview" class="w-64 h-64 rounded-xl shadow-card mb-4 bg-white p-2 border border-slate-100" />
+                <img src={qrDataUrl} alt="Generated QR code preview" class="w-64 h-64 rounded-xl mb-4 bg-white p-2 border border-slate-200" />
               ) : (
                 <div class="w-64 h-64 flex items-center justify-center bg-white border border-dashed border-slate-200 text-slate-400 rounded-xl mb-4 text-xs">
                   Enter data to preview QR
@@ -561,7 +561,7 @@ export default function GeneratorShell({ toolId }: GeneratorShellProps) {
           </div>
 
           <div class="flex flex-col items-center justify-center p-6 bg-slate-50/80 rounded-xl border border-slate-200/80">
-            <canvas ref={barcodeCanvasRef} class="rounded-lg shadow-card mb-4 bg-white p-2" />
+            <canvas ref={barcodeCanvasRef} class="rounded-lg border border-slate-200 mb-4 bg-white p-2" />
             <a
               href={barcodeCanvasUrl}
               download={`barcode-${barcodeText}.png`}

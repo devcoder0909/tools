@@ -340,7 +340,7 @@ export default function TextShell({ toolId, toolName: _toolName }: TextShellProp
     ? Number(wordLimit) - stats.words : null;
 
   return (
-    <div class="text-shell bg-white border border-slate-200/90 rounded-2xl shadow-card p-5 sm:p-7 my-6 transition-all">
+    <div class="text-shell bg-white border border-slate-200 rounded-xl p-5 sm:p-7 my-6">
       {/* Word & Character Counter */}
       {(toolId === 'word-counter' || toolId === 'character-counter') && (
         <div class="space-y-6">

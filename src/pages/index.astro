@@ -8,7 +8,17 @@ const allTools = getIndexableTools();
 const converters = allTools.filter((t) => t.kind === 'converter');
 const pdfTools = allTools.filter((t) => t.kind === 'pdf');
 const calculators = allTools.filter((t) => t.kind === 'finance' || t.kind === 'calculator');
-const featuredCalculatorSlugs = ['age-calculator', 'tip-calculator', 'percentage-calculator', 'discount-calculator', 'emi-calculator', 'compound-interest-calculator'];
+const featuredCalculatorSlugs = [
+  'tip-calculator',
+  'percentage-calculator',
+  'percentage-increase-calculator',
+  'discount-calculator',
+  'age-calculator',
+  'body-fat-percentage-calculator',
+  'army-body-fat-calculator',
+  'haircut-tip-calculator',
+  'salary-to-hourly-calculator',
+];
 const featuredCalculators = featuredCalculatorSlugs.flatMap(slug => calculators.filter(tool => tool.slug === slug));
 const generatorsAndMedia = allTools.filter((t) => t.kind === 'generator' || t.kind === 'media' || t.kind === 'developer' || t.kind === 'text');
 const formatHubs = getFormatHubs().filter(format => format.indexable);
@@ -39,15 +49,25 @@ const featuredTools = featuredSlugs
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${siteConfig.url}/#website`,
   name: 'ZixTool',
   url: siteConfig.url,
+  inLanguage: 'en',
   description: 'Free online file converters, image compressors, and PDF utilities. Convert iPhone photos to JPG, resize documents, and calculate finances in your browser.',
-
+  publisher: {
+    '@id': `${siteConfig.url}/#organization`,
+  },
+  potentialAction: {
+    '@type': 'SearchAction',
+    target: `${siteConfig.url}/tools/?q={search_term_string}`,
+    'query-input': 'required name=search_term_string',
+  },
 };
 
 const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${siteConfig.url}/#organization`,
   name: 'ZixTool',
   url: siteConfig.url,
   logo: `${siteConfig.url}/images/brand/logo.png`,
@@ -70,19 +90,18 @@ const organizationJsonLd = {
   canonical={`${siteConfig.url}/`}
   jsonLd={[websiteJsonLd, organizationJsonLd]}
 >
-  <div class="relative overflow-hidden">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-16 relative">
-      <!-- Hero Section -->
-      <section aria-labelledby="hero-title" class="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
-        <h1 id="hero-title" class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-[1.15] mb-4">
-          Free Online File Converters, Image Compressors &amp; Utilities
-        </h1>
-        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-          Choose a tool for the file you have and the result you need. Convert photos, reduce image sizes, organize PDF pages, or calculate a payment.
-        </p>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <!-- Hero Section -->
+    <section aria-labelledby="hero-title" class="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+      <h1 id="hero-title" class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-[-0.025em] leading-[1.12] mb-4">
+        Free Online File Converters, Image Compressors &amp; Utilities
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
+        Choose a tool for the file you have and the result you need. Convert photos, reduce image sizes, organize PDF pages, or calculate a payment cleanly inside your browser without uploading files.
+      </p>
 
-        <!-- Quick-Intent Shortcuts (Bespoke SVG Iconography) -->
-        <div class="flex flex-wrap items-center justify-center gap-2 mt-6" aria-label="Most Requested Tools">
+      <!-- Quick-Intent Shortcuts (Bespoke SVG Iconography) -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-6" aria-label="Most Requested Tools">
           <a href="/compress-image-to-50kb/" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 hover:text-emerald-700 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 shadow-2xs hover:shadow-xs transition duration-200">
             <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
             <span>Compress to 50KB</span>
@@ -115,6 +134,18 @@ const organizationJsonLd = {
             <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" /></svg>
             <span>QR Generator</span>
           </a>
+          <a href="/tip-calculator/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition duration-200">
+            <span>Tip Calculator</span>
+          </a>
+          <a href="/percentage-calculator/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition duration-200">
+            <span>Percentage Calculator</span>
+          </a>
+          <a href="/percentage-increase-calculator/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition duration-200">
+            <span>% Increase</span>
+          </a>
+          <a href="/army-body-fat-calculator/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition duration-200">
+            <span>Army Body Fat</span>
+          </a>
         </div>
       </section>
 
@@ -125,16 +156,16 @@ const organizationJsonLd = {
 
     <!-- Interactive Search & Category Filter Section -->
     <section class="mb-14" aria-labelledby="explore-heading">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs">
+      <div class="bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
         <div class="max-w-2xl mx-auto text-center mb-6">
           <h2 id="explore-heading" class="text-2xl font-bold text-slate-900 tracking-tight">
-            Explore 70+ Smart Online Utilities
+            Explore {allTools.length}+ Online Utilities
           </h2>
-          <p class="text-sm text-slate-500 mt-1">Search the full directory or browse featured tools by category.</p>
+          <p class="text-sm text-slate-600 mt-1">Search the full directory or filter tools by category below.</p>
         </div>
         <form role="search" action="/tools/" method="get" class="mx-auto mb-6 flex max-w-xl gap-2">
-          <input type="search" id="home-tool-search" name="q" enterkeyhint="search" aria-label="Search tools and guides" placeholder="Search tools and guides" class="min-w-0 flex-1 rounded-xl border border-slate-300 px-3 py-3 text-base focus:ring-2 focus:ring-emerald-600" />
-          <button type="submit" class="rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white">Search</button>
+          <input type="search" id="home-tool-search" name="q" enterkeyhint="search" aria-label="Search tools and guides" placeholder="Search tools and guides (e.g. tip, compress, pdf)..." class="min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-emerald-700/15 focus:border-emerald-700 transition" />
+          <button type="submit" class="rounded-lg bg-emerald-700 hover:bg-emerald-800 px-5 text-sm font-semibold text-white transition cursor-pointer">Search</button>
         </form>
 
         <!-- Category Tabs (Bespoke SVG icons) -->
@@ -182,30 +213,26 @@ const organizationJsonLd = {
         {featuredTools.map((tool) => (
           <a
             href={`/${tool!.slug}/`}
-            class="home-tool-card p-4 rounded-2xl border border-slate-200/80 bg-white hover:border-emerald-500 hover:shadow-sm transition group flex flex-col justify-between"
+            class="home-tool-card p-4 sm:p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors duration-150 group flex flex-col justify-between"
             data-category={tool!.kind}
             data-name={tool!.name.toLowerCase()}
             data-desc={tool!.description.toLowerCase()}
           >
             <div>
               <div class="flex items-center justify-between mb-2">
-                <span class="text-2xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 group-hover:bg-emerald-50 group-hover:text-emerald-700 transition-colors">
+                <span class="text-2xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-700 group-hover:bg-emerald-50 group-hover:text-emerald-800 transition-colors">
                   {tool!.kind}
                 </span>
-                <span class="text-emerald-600 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+                <span class="text-emerald-700 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">
                   Open &rarr;
                 </span>
               </div>
-              <h3 class="font-bold text-slate-900 group-hover:text-emerald-600 text-sm sm:text-base mb-1 transition-colors">
+              <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 text-sm sm:text-base mb-1.5 transition-colors">
                 {tool!.name}
               </h3>
-              <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+              <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">
                 {tool!.description}
               </p>
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-2xs text-slate-400">
-              <span>Client-Side</span>
-              <span class="font-medium text-emerald-600 group-hover:underline">100% Free</span>
             </div>
           </a>
         ))}
@@ -230,22 +257,18 @@ const organizationJsonLd = {
         {pdfTools.slice(0, 6).map((tool) => (
           <a
             href={`/${tool.slug}/`}
-            class="home-tool-card p-5 rounded-2xl border border-slate-200 bg-white hover:border-emerald-500 hover:shadow-xs transition duration-200 group flex flex-col justify-between"
+            class="home-tool-card p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors duration-150 group flex flex-col justify-between"
             data-category="pdf"
             data-name={tool.name.toLowerCase()}
             data-desc={tool.description.toLowerCase()}
           >
             <div>
               <div class="flex items-center justify-between mb-2">
-                <span class="text-2xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 group-hover:bg-emerald-50 group-hover:text-emerald-700 transition-colors">PDF Suite</span>
-                <span class="text-emerald-600 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">Launch &rarr;</span>
+                <span class="text-2xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-700 group-hover:bg-emerald-50 group-hover:text-emerald-800 transition-colors">PDF</span>
+                <span class="text-emerald-700 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Open &rarr;</span>
               </div>
-              <h3 class="font-bold text-slate-900 group-hover:text-emerald-600 text-base mb-1 transition-colors">{tool.name}</h3>
-              <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">{tool.description}</p>
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-2xs text-slate-400">
-              <span>PDF Utility</span>
-              <span class="text-slate-600 font-medium">Free &amp; Private</span>
+              <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 text-base mb-1 transition-colors">{tool.name}</h3>
+              <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">{tool.description}</p>
             </div>
           </a>
         ))}
@@ -259,9 +282,9 @@ const organizationJsonLd = {
           <h2 id="image-suite-heading" class="text-2xl font-bold text-slate-900 tracking-tight">
             Image Converters & Target Size Compression
           </h2>
-          <p class="text-sm text-slate-500">Transcode HEIC, JPG, PNG, WebP and compress photos strictly below 20KB, 50KB, or 100KB.</p>
+          <p class="text-sm text-slate-600">Transcode HEIC, JPG, PNG, WebP and compress photos strictly below 20KB, 50KB, or 100KB.</p>
         </div>
-        <a href="/tools/#converters" class="text-sm font-semibold text-emerald-600 hover:underline">
+        <a href="/tools/#converters" class="text-sm font-semibold text-emerald-700 hover:underline">
           View all converters &rarr;
         </a>
       </div>
@@ -270,24 +293,20 @@ const organizationJsonLd = {
         {converters.slice(0, 6).map((tool) => (
           <a
             href={`/${tool.slug}/`}
-            class="home-tool-card p-5 rounded-2xl border border-slate-200/80 bg-white hover:border-emerald-500 hover:shadow-sm transition group flex flex-col justify-between"
+            class="home-tool-card p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors duration-150 group flex flex-col justify-between"
             data-category="converter"
             data-name={tool.name.toLowerCase()}
             data-desc={tool.description.toLowerCase()}
           >
             <div>
               <div class="flex items-center justify-between mb-2">
-                <span class="text-2xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">
+                <span class="text-2xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-700 group-hover:bg-emerald-50 group-hover:text-emerald-800 transition-colors">
                   {tool.slug.includes('compress') ? 'Compression' : 'Converter'}
                 </span>
-                <span class="text-emerald-600 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">Open &rarr;</span>
+                <span class="text-emerald-700 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Open &rarr;</span>
               </div>
-              <h3 class="font-bold text-slate-900 group-hover:text-emerald-600 text-base mb-1 transition-colors">{tool.name}</h3>
-              <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">{tool.description}</p>
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between text-2xs text-slate-400">
-              <span>High Quality</span>
-              <span class="text-emerald-600 font-medium">Direct Download</span>
+              <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 text-base mb-1 transition-colors">{tool.name}</h3>
+              <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">{tool.description}</p>
             </div>
           </a>
         ))}
@@ -312,26 +331,31 @@ const organizationJsonLd = {
         {featuredCalculators.map((calc) => (
           <a
             href={`/${calc.slug}/`}
-            class="home-tool-card p-5 rounded-2xl border border-slate-200 bg-white hover:border-emerald-500 hover:shadow-xs transition duration-200 group flex flex-col justify-between"
+            class="home-tool-card p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors duration-150 group flex flex-col justify-between"
             data-category="finance"
             data-name={calc.name.toLowerCase()}
             data-desc={calc.description.toLowerCase()}
           >
             <div>
               <div class="flex items-center justify-between mb-2">
-                <span class="text-2xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 group-hover:bg-emerald-50 group-hover:text-emerald-700 transition-colors">
+                <span class="text-2xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-700 group-hover:bg-emerald-50 group-hover:text-emerald-800 transition-colors">
                   {calc.kind}
                 </span>
-                <span class="text-emerald-600 text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity">Launch &rarr;</span>
+                <span class="text-emerald-700 text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity">Open &rarr;</span>
               </div>
-              <h3 class="font-bold text-slate-900 group-hover:text-emerald-600 text-base mb-1 transition-colors">{calc.name}</h3>
-              <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">{calc.description}</p>
-            </div>
-            <div class="mt-3 pt-2.5 border-t border-slate-100 text-2xs text-slate-400 flex justify-between">
-              <span class="text-emerald-600 font-medium">Open calculator &rarr;</span>
+              <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 text-base mb-1 transition-colors">{calc.name}</h3>
+              <p class="text-xs text-slate-600 line-clamp-2 leading-relaxed">{calc.description}</p>
             </div>
           </a>
         ))}
+      </div>
+
+      <div class="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-700">
+        <span class="font-bold text-slate-900">Calculator Topic Hubs:</span>
+        <a href="/topics/tip-and-bill-splitting-calculators/" class="text-emerald-700 hover:underline font-medium">Tip &amp; Bill Splitting Hub</a>
+        <a href="/topics/percentage-and-margin-calculators/" class="text-emerald-700 hover:underline font-medium">Percentage &amp; Margin Hub</a>
+        <a href="/topics/age-and-date-calculators/" class="text-emerald-700 hover:underline font-medium">Age &amp; Date Hub</a>
+        <a href="/topics/body-fat-and-fitness-calculators/" class="text-emerald-700 hover:underline font-medium">Army &amp; Navy Body Fat Hub</a>
       </div>
     </section>
 
@@ -347,14 +371,14 @@ const organizationJsonLd = {
           </p>
         </div>
         <a href="/guides/" class="text-sm font-semibold text-emerald-600 hover:text-emerald-700 hover:underline inline-flex items-center gap-1">
-          Browse all 22 guides &rarr;
+          Browse all 23 guides &rarr;
         </a>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <a href="/guides/heic-vs-jpg-apple-format-guide/" class="p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-emerald-400 hover:shadow-card transition flex flex-col justify-between group">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="/guides/heic-vs-jpg-apple-format-guide/" class="p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors flex flex-col justify-between group">
           <div>
-            <span class="text-2xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Image Formats</span>
+            <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Image Formats</span>
             <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
               HEIC vs JPG: Apple Formats & Local Conversion Guide
             </h3>
@@ -362,14 +386,14 @@ const organizationJsonLd = {
               Compare HEIC and JPEG compression, 10-bit HDR dynamic range, and learn how client-side WebAssembly converts photos without uploading.
             </p>
           </div>
-          <span class="text-xs font-semibold text-emerald-600 mt-4 inline-flex items-center">
+          <span class="text-xs font-semibold text-emerald-700 mt-4 inline-flex items-center">
             Read guide &rarr;
           </span>
         </a>
 
-        <a href="/guides/image-compression-lossy-vs-lossless/" class="p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-emerald-400 hover:shadow-card transition flex flex-col justify-between group">
+        <a href="/guides/image-compression-lossy-vs-lossless/" class="p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors flex flex-col justify-between group">
           <div>
-            <span class="text-2xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Performance</span>
+            <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Performance</span>
             <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
               Lossy vs Lossless Image Compression: Formats & Web Speed
             </h3>
@@ -377,14 +401,14 @@ const organizationJsonLd = {
               Compare MozJPEG, WebP, and AVIF codecs. Understand chroma subsampling and finding the 75–85 quality sweet spot for Core Web Vitals.
             </p>
           </div>
-          <span class="text-xs font-semibold text-emerald-600 mt-4 inline-flex items-center">
+          <span class="text-xs font-semibold text-emerald-700 mt-4 inline-flex items-center">
             Read guide &rarr;
           </span>
         </a>
 
-        <a href="/guides/pdf-security-and-redaction-guide/" class="p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-emerald-400 hover:shadow-card transition flex flex-col justify-between group">
+        <a href="/guides/pdf-security-and-redaction-guide/" class="p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors flex flex-col justify-between group">
           <div>
-            <span class="text-2xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Document Privacy</span>
+            <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Document Privacy</span>
             <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
               PDF Security & Redaction Guide: Protect Sensitive Records
             </h3>
@@ -392,14 +416,14 @@ const organizationJsonLd = {
               Why black highlight rectangles leave underlying text exposed, and how client-side processing prevents data leaks under GDPR & HIPAA.
             </p>
           </div>
-          <span class="text-xs font-semibold text-emerald-600 mt-4 inline-flex items-center">
+          <span class="text-xs font-semibold text-emerald-700 mt-4 inline-flex items-center">
             Read guide &rarr;
           </span>
         </a>
 
-        <a href="/guides/restaurant-tipping-and-bill-splitting/" class="p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-emerald-400 hover:shadow-card transition flex flex-col justify-between group">
+        <a href="/guides/restaurant-tipping-and-bill-splitting/" class="p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors flex flex-col justify-between group">
           <div>
-            <span class="text-2xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Everyday Math</span>
+            <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Everyday Math</span>
             <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
               Restaurant Tipping & Bill Splitting Guide: Etiquette & Math
             </h3>
@@ -407,14 +431,14 @@ const organizationJsonLd = {
               Master pre-tax vs post-tax tipping rules, mental math shortcuts, auto-gratuity checks, and fair group check division.
             </p>
           </div>
-          <span class="text-xs font-semibold text-emerald-600 mt-4 inline-flex items-center">
+          <span class="text-xs font-semibold text-emerald-700 mt-4 inline-flex items-center">
             Read guide &rarr;
           </span>
         </a>
 
-        <a href="/guides/percentage-math-in-business-and-finance/" class="p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-emerald-400 hover:shadow-card transition flex flex-col justify-between group">
+        <a href="/guides/percentage-math-in-business-and-finance/" class="p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors flex flex-col justify-between group">
           <div>
-            <span class="text-2xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Business & Finance</span>
+            <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Business & Finance</span>
             <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
               Percentage Math in Finance: Margin, Markup & Growth Math
             </h3>
@@ -422,14 +446,14 @@ const organizationJsonLd = {
               Avoid pricing deficits by understanding markup vs margin, compounding discount formulas, and reverse sales tax extraction.
             </p>
           </div>
-          <span class="text-xs font-semibold text-emerald-600 mt-4 inline-flex items-center">
+          <span class="text-xs font-semibold text-emerald-700 mt-4 inline-flex items-center">
             Read guide &rarr;
           </span>
         </a>
 
-        <a href="/guides/date-and-age-calculation-math/" class="p-5 rounded-2xl border border-slate-200/90 bg-white hover:border-emerald-400 hover:shadow-card transition flex flex-col justify-between group">
+        <a href="/guides/date-and-age-calculation-math/" class="p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors flex flex-col justify-between group">
           <div>
-            <span class="text-2xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Calendar Science</span>
+            <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Calendar Science</span>
             <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
               Date and Age Calculation: Calendar Math & Leap Year Rules
             </h3>
@@ -437,7 +461,22 @@ const organizationJsonLd = {
               Learn the 400-year Gregorian cycle, calendar month borrowing algorithms, and JavaScript UTC timezone offset pitfalls.
             </p>
           </div>
-          <span class="text-xs font-semibold text-emerald-600 mt-4 inline-flex items-center">
+          <span class="text-xs font-semibold text-emerald-700 mt-4 inline-flex items-center">
+            Read guide &rarr;
+          </span>
+        </a>
+
+        <a href="/guides/best-ad-free-tip-and-percentage-calculators/" class="p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors flex flex-col justify-between group">
+          <div>
+            <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Calculator Comparison</span>
+            <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
+              Best Ad-Free Tip Calculator & Percentage Comparison
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
+              Compare pre-tax toggles, Reverse Tip checks, penny-fair bill splits, and offline support across leading free web calculators.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-emerald-700 mt-4 inline-flex items-center">
             Read guide &rarr;
           </span>
         </a>
@@ -576,11 +615,26 @@ const organizationJsonLd = {
             </ul>
           </div>
         </div>
+
+        <!-- Multilingual Wordle Suite Links -->
+        <div class="mt-6 pt-5 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold uppercase tracking-wider text-emerald-700">Wordle Suite:</span>
+            <a href="/wordle/" class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-800 font-semibold hover:bg-emerald-100">Wordle Online</a>
+            <a href="/wordle/today/" class="px-2.5 py-1 rounded-md bg-slate-50 text-slate-700 hover:bg-slate-100">Today's Puzzle</a>
+            <a href="/wordle/hint/" class="px-2.5 py-1 rounded-md bg-slate-50 text-slate-700 hover:bg-slate-100">Wordle Hint</a>
+            <a href="/wordle/answer/" class="px-2.5 py-1 rounded-md bg-slate-50 text-slate-700 hover:bg-slate-100">Answer Today</a>
+            <a href="/wordle/solver/" class="px-2.5 py-1 rounded-md bg-slate-50 text-slate-700 hover:bg-slate-100">Solver</a>
+            <a href="/wordle/fr/" class="px-2.5 py-1 rounded-md bg-slate-50 text-slate-700 hover:bg-slate-100">Français</a>
+            <a href="/wordle/es/" class="px-2.5 py-1 rounded-md bg-slate-50 text-slate-700 hover:bg-slate-100">Español</a>
+            <a href="/wordle/de/" class="px-2.5 py-1 rounded-md bg-slate-50 text-slate-700 hover:bg-slate-100">Deutsch</a>
+            <a href="/wordle/pt/" class="px-2.5 py-1 rounded-md bg-slate-50 text-slate-700 hover:bg-slate-100">Português</a>
+            <a href="/wordle/it/" class="px-2.5 py-1 rounded-md bg-slate-50 text-slate-700 hover:bg-slate-100">Italiano</a>
+            <a href="/wordle/nl/" class="px-2.5 py-1 rounded-md bg-slate-50 text-slate-700 hover:bg-slate-100">Nederlands</a>
+          </div>
+        </div>
       </div>
     </section>
-
-
-    </div>
   </div>
 
   <!-- Interactive Live Filter & Search Logic -->

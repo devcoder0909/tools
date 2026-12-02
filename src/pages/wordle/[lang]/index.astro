@@ -1,0 +1,17 @@
+---
+import WordlePageView from '../../../components/wordle/WordlePageView.astro';
+import { WORDLE_ROUTE_MAP } from '../../../wordle/routes';
+import type { WordleLang } from '../../../wordle/types';
+
+export function getStaticPaths() {
+  const langs = Object.keys(WORDLE_ROUTE_MAP.home).filter((l) => l !== 'en') as WordleLang[];
+  return langs.map((lang) => ({
+    params: { lang },
+    props: { lang },
+  }));
+}
+
+const { lang } = Astro.props;
+---
+
+<WordlePageView lang={lang} routeKey="home" />

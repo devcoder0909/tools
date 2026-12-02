@@ -49,11 +49,18 @@ Zero-Upload Architecture: https://zixtool.online/privacy-explained/
 - [BMI Calculator](https://zixtool.online/bmi-calculator/): Calculate Body Mass Index using Metric (kg/cm) and Imperial (lbs/ft-in) units with WHO weight categories.
 - [Currency Converter](https://zixtool.online/currency-converter/): Convert international exchange rates between USD, EUR, GBP, INR, JPY, CAD, and AUD offline.
 - [Scientific Calculator](https://zixtool.online/scientific-calculator/): In-browser scientific calculator supporting trigonometry, logarithms, powers, and parenthetical expressions.
-- [Percentage Calculator](https://zixtool.online/percentage-calculator/): 3-way percentage calculator for percentage of numbers, percentage increase/decrease, and fractions.
-- [Age Calculator](https://zixtool.online/age-calculator/): Calculate exact chronological age in years, months, days, hours, and minutes with leap-year precision.
+- [Percentage Calculator](https://zixtool.online/percentage-calculator/): 5-mode percentage calculator for % of a number, % increase/decrease, percentage difference, and reverse percentages.
+- [Percentage Increase Calculator](https://zixtool.online/percentage-increase-calculator/): Compute exact percentage growth, multipliers, and comparative deltas between two figures.
+- [Reverse Percentage Calculator](https://zixtool.online/reverse-percentage-calculator/): Solve original pre-discount or pre-tax price from a final value and percentage rate.
+- [Age Calculator](https://zixtool.online/age-calculator/): Calculate exact chronological age in years, months, days, hours, birth year, and age gap with leap-year precision.
 - [Date Difference Calculator](https://zixtool.online/date-difference-calculator/): Compute total days, weeks, and calendar intervals between two dates.
-- [Discount Calculator](https://zixtool.online/discount-calculator/): Calculate retail sale discounts, original prices, and final savings.
-- [Tip Calculator](https://zixtool.online/tip-calculator/): Calculate restaurant gratuity and split bills evenly among dining groups.
+- [Discount Calculator](https://zixtool.online/discount-calculator/): Calculate retail sale discounts, stacked coupons, reverse % off, and checkout sales tax.
+- [Tip Calculator](https://zixtool.online/tip-calculator/): Calculate restaurant gratuity pre-tax or post-tax, reverse tip %, and split bills evenly across USD, CAD, EUR, GBP, and PLN.
+- [Body Fat Percentage Calculator](https://zixtool.online/body-fat-percentage-calculator/): Calculate body fat %, lean body mass, and fat mass using U.S. Navy, 2023+ U.S. Army AR 600-9 one-site, and BMI methods.
+- [Army Body Fat Calculator](https://zixtool.online/army-body-fat-calculator/): Official 2023+ U.S. Army Directive 2023-11 (AR 600-9) one-site abdominal circumference body fat calculator and age-group limit check.
+- [Sales Tax Calculator](https://zixtool.online/sales-tax-calculator/): Forward and reverse sales tax / GST / HST / VAT calculator for US states, Canada, and Europe.
+- [Profit Margin Calculator](https://zixtool.online/margin-calculator/): Compute gross margin %, retail markup %, unit profit, and target selling price.
+- [Salary to Hourly Calculator](https://zixtool.online/salary-to-hourly-calculator/): Convert annual salary into hourly, daily, weekly, biweekly, and monthly gross pay across USD, CAD, EUR, and GBP.
 - [DPI Calculator](https://zixtool.online/dpi-calculator/): Calculate display pixel density (PPI), dot pitch, physical display size, and photo print dimensions in inches and centimeters.
 - [Aspect Ratio Calculator](https://zixtool.online/aspect-ratio-calculator/): Calculate missing photo, video, and monitor resolutions for 16:9, 4:3, 21:9, and custom dimensions.
 
@@ -98,6 +105,8 @@ Zero-Upload Architecture: https://zixtool.online/privacy-explained/
 - [GTA 6 Map Size Comparison & Scale](https://zixtool.online/guides/gta-6-map-size-comparison-and-scale-guide/): Spatial scale analysis measuring Leonida's 125 km² area against GTA 5, RDR2, and real-world South Florida.
 - [GTA 6 Download & Pre-Load Guide](https://zixtool.online/guides/gta-6-official-download-and-pre-load-guide/): Official digital pre-order verification, PlayStation Network/Xbox store safety, and anti-malware verification.
 
+- [Format Hub Index](https://zixtool.online/formats/): Technical guides covering HEIC, WebP, AVIF, PNG, JPG, GIF, BMP, TIFF, SVG, and PDF internals.
+
 ## Technical Specifications & Format Hubs
 
 - [HEIC Format Guide](https://zixtool.online/formats/heic/): Technical specifications, Apple compression architecture, and compatibility matrix.
@@ -105,4 +114,28 @@ Zero-Upload Architecture: https://zixtool.online/privacy-explained/
 - [AVIF Format Guide](https://zixtool.online/formats/avif/): AV1 image compression, HDR support, and next-generation web delivery.
 - [PNG Format Guide](https://zixtool.online/formats/png/): Lossless Deflate compression, 8-bit/16-bit alpha channels, and raster graphics standards.
 - [JPG Format Guide](https://zixtool.online/formats/jpg/): Discrete Cosine Transform lossy encoding, EXIF metadata, and universal device support.
+
+## Calculator Topic Hubs & Comparison Guides
+
+- [Percentage & Margin Calculators Hub](https://zixtool.online/topics/percentage-and-margin-calculators/): Complete guide to percentage math, compound growth, stacked discounts, sales tax, and margins.
+- [Tip & Bill Splitting Calculators Hub](https://zixtool.online/topics/tip-and-bill-splitting-calculators/): Dining, barber, Canadian GST/HST tipping, pre-tax toggles, and penny-fair guest splitting.
+- [Age and Date Calculators Hub](https://zixtool.online/topics/age-and-date-calculators/): Exact chronological age, birth-year lookups, weekday counts, time cards, and hourly wage math.
+- [Army & Navy Body Fat Calculators Hub](https://zixtool.online/topics/body-fat-and-fitness-calculators/): 2023+ U.S. Army Directive 2023-11 (AR 600-9) one-site tape math alongside U.S. Navy body composition formulas.
+- [Best Ad-Free Tip Calculator & Percentage Comparison](https://zixtool.online/guides/best-ad-free-tip-and-percentage-calculators/): Side-by-side comparison of ZixTool vs Calculator.net, Omni Calculator, NerdWallet, and Geekzilla.io.
+- [AI Agent Discovery Catalog](https://zixtool.online/.well-known/ai-catalog.json): Machine-readable index of ZixTool calculators, embeddable endpoints, and topic hubs.
+
+## Multilingual Wordle Platform (Independent 5-Letter Word Game Suite)
+
+- [Wordle Online Free (English)](https://zixtool.online/wordle/): Daily UTC 5-letter puzzle, Unlimited Practice mode, local streak tracking, Dark/High-Contrast modes, and Hard Mode.
+- [Today's Wordle Puzzle](https://zixtool.online/wordle/today/): Deterministic daily puzzle refreshed at 00:00 UTC with category context and difficulty scoring.
+- [Wordle Hint Today](https://zixtool.online/wordle/hint/): Five progressive, spoiler-safe clues (theme, category, opening letter, vowel profile, strong hint).
+- [Wordle Answer Today](https://zixtool.online/wordle/answer/): Spoiler-guarded daily answer reveal with dictionary meaning, example sentence, and difficulty breakdown.
+- [Wordle Solver](https://zixtool.online/wordle/solver/): Client-side 5-letter constraint solver with green positions, yellow column exclusions, gray filters, and information-ranked probes across 7 languages.
+- [Wordle Archive](https://zixtool.online/wordle/archive/): Searchable historical puzzles filtered strictly up to completed UTC dates.
+- [Yesterday's Wordle Answer](https://zixtool.online/wordle/yesterday/): Completed prior UTC edition with verified solution and post-game breakdown.
+- [How to Play Wordle](https://zixtool.online/wordle/how-to-play/) & [Wordle Strategies](https://zixtool.online/wordle/strategies/): Beginner duplicate-tile rules, opening word tables, and rhyming trap tactics.
+- [Wordle Français](https://zixtool.online/wordle/fr/): Native French Wordle with AZERTY keyboard, normalized accents, [Indices](https://zixtool.online/wordle/fr/indice/), [Réponse](https://zixtool.online/wordle/fr/reponse/), and [Solveur](https://zixtool.online/wordle/fr/solveur/).
+- [Wordle Español](https://zixtool.online/wordle/es/): Native Spanish Wordle with normalized tildes, [Pistas](https://zixtool.online/wordle/es/pista/), [Respuesta](https://zixtool.online/wordle/es/respuesta/), and [Solucionador](https://zixtool.online/wordle/es/solucionador/).
+- [International Editions]: [Wordle Deutsch](https://zixtool.online/wordle/de/), [Wordle Português](https://zixtool.online/wordle/pt/), [Wordle Italiano](https://zixtool.online/wordle/it/), and [Wordle Nederlands](https://zixtool.online/wordle/nl/).
+
 

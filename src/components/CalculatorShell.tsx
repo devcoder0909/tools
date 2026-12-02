@@ -1,6 +1,20 @@
-import { useState, useMemo } from 'preact/hooks';
+import { useState, useMemo, useEffect } from 'preact/hooks';
 import { countDateRange } from '../utils/date-range';
+import {
+  computeReversePercentage,
+  computeStackedDiscount,
+  computeSalesTax,
+  computeMarginOrMarkup,
+  computeSalaryBreakdown,
+  computeReverseTip,
+  computeReverseDiscount,
+  computeAgeDifference,
+  computeBodyFatSuite,
+  getBornWeekday,
+  getNextAgeMilestone,
+} from '../utils/calculator-math';
 import BirthYearCalculator from './BirthYearCalculator';
+import { CopyResultButton, WorkspaceChrome } from './CalculatorWorkspaceBar';
 
 interface CalculatorShellProps {
   toolId: string;
@@ -9,16 +23,25 @@ interface CalculatorShellProps {
 
 export default function CalculatorShell({ toolId, toolName: _toolName }: CalculatorShellProps) {
   // Percentage Calculator State
-  const [percMode, setPercMode] = useState<'calc' | 'isWhat' | 'change' | 'difference'>(
-    toolId === 'percentage-difference-calculator' ? 'difference' : toolId === 'percentage-increase-calculator' ? 'change' : 'calc'
+  const [percMode, setPercMode] = useState<'calc' | 'isWhat' | 'change' | 'difference' | 'reverse'>(
+    toolId === 'reverse-percentage-calculator'
+      ? 'reverse'
+      : toolId === 'percentage-difference-calculator'
+      ? 'difference'
+      : toolId === 'percentage-increase-calculator'
+      ? 'change'
+      : 'calc'
   );
-  const [pVal1, setPVal1] = useState<string>('15');
-  const [pVal2, setPVal2] = useState<string>('250');
+  const [pVal1, setPVal1] = useState<string>(toolId === 'reverse-percentage-calculator' ? '80' : '15');
+  const [pVal2, setPVal2] = useState<string>(toolId === 'reverse-percentage-calculator' ? '20' : '250');
+  const [revDirection, setRevDirection] = useState<'decrease' | 'increase'>('decrease');
 
   // Age Calculator State
   const todayIso = new Date().toISOString().split('T')[0];
   const [birthDate, setBirthDate] = useState<string>('1998-05-15');
   const [targetDate, setTargetDate] = useState<string>(todayIso);
+  const [ageMode, setAgeMode] = useState<'dob' | 'difference'>('dob');
+  const [ageSecondDob, setAgeSecondDob] = useState<string>('1995-08-22');
 
   // Date Difference Calculator State
   const [startDate, setStartDate] = useState<string>(todayIso);
@@ -29,70 +52,118 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
   // Discount Calculator State
   const [origPrice, setOrigPrice] = useState<string>('80');
   const [discountPercent, setDiscountPercent] = useState<string>('20');
+  const [extraDiscountPercent, setExtraDiscountPercent] = useState<string>('0');
   const [salesTaxPercent, setSalesTaxPercent] = useState<string>('0');
+  const [discMode, setDiscMode] = useState<'sale' | 'find-pct' | 'find-original'>('sale');
+  const [discCurrency, setDiscCurrency] = useState<string>('$');
+  const [discAltVal1, setDiscAltVal1] = useState<string>('100');
+  const [discAltVal2, setDiscAltVal2] = useState<string>('72');
 
   // Tip Calculator State
+  const [tipCurrency, setTipCurrency] = useState<string>(toolId === 'canadian-tip-calculator' ? 'CA$' : '$');
+  const [tipMode, setTipMode] = useState<'standard' | 'reverse'>('standard');
+  const [tipRevTotal, setTipRevTotal] = useState<string>('78');
   const [billAmount, setBillAmount] = useState<string>(toolId === 'haircut-tip-calculator' ? '45' : '65');
   const [tipRate, setTipRate] = useState<string>(toolId === 'haircut-tip-calculator' ? '20' : '18');
   const [splitCount, setSplitCount] = useState<string>('2');
   const [tipTaxPercent, setTipTaxPercent] = useState<string>('0');
+  const [hairAssistantTip, setHairAssistantTip] = useState<string>('0');
   const [tipPreTax, setTipPreTax] = useState<boolean>(true);
   const [tipRounding, setTipRounding] = useState<'none' | 'round-total' | 'round-person'>('none');
   const [tipCopied, setTipCopied] = useState<boolean>(false);
 
+  // Sales Tax Calculator State
+  const [stAmount, setStAmount] = useState<string>('100');
+  const [stRate, setStRate] = useState<string>('8.25');
+  const [stMode, setStMode] = useState<'forward' | 'reverse'>('forward');
+  const [stCurrency, setStCurrency] = useState<string>('$');
+
+  // Profit Margin & Markup Calculator State
+  const [mgCost, setMgCost] = useState<string>('60');
+  const [mgSecond, setMgSecond] = useState<string>('100');
+  const [mgMode, setMgMode] = useState<'from-price' | 'from-margin'>('from-price');
+  const [mgCurrency, setMgCurrency] = useState<string>('$');
+
+  // Salary to Hourly Calculator State
+  const [salAmount, setSalAmount] = useState<string>('75000');
+  const [salPeriod, setSalPeriod] = useState<'annual' | 'hourly'>('annual');
+  const [salHours, setSalHours] = useState<string>('40');
+  const [salWeeks, setSalWeeks] = useState<string>('52');
+  const [salCurrency, setSalCurrency] = useState<string>('$');
+
   // Body Fat Calculator State
   const [bfGender, setBfGender] = useState<'male' | 'female'>('male');
-  const [bfHeight, setBfHeight] = useState<string>('178');
-  const [bfWeight, setBfWeight] = useState<string>('75');
-  const [bfNeck, setBfNeck] = useState<string>('38');
-  const [bfWaist, setBfWaist] = useState<string>('86');
-  const [bfHip, setBfHip] = useState<string>('96');
+  const [bfUnit, setBfUnit] = useState<'metric' | 'imperial'>('imperial');
+  const [bfAge, setBfAge] = useState<string>('28');
+  const [bfHeight, setBfHeight] = useState<string>('70');
+  const [bfWeight, setBfWeight] = useState<string>('170');
+  const [bfNeck, setBfNeck] = useState<string>('15');
+  const [bfWaist, setBfWaist] = useState<string>('34');
+  const [bfHip, setBfHip] = useState<string>('38');
 
-  const bfResult = useMemo(() => {
-    const h = parseFloat(bfHeight) || 178;
-    const w = parseFloat(bfWeight) || 75;
-    const neck = parseFloat(bfNeck) || 38;
-    const waist = parseFloat(bfWaist) || 86;
-    const hip = parseFloat(bfHip) || 96;
-
-    let bf = 0;
-    if (bfGender === 'male') {
-      if (waist > neck && h > 0) {
-        bf = 86.010 * Math.log10(waist - neck) - 70.041 * Math.log10(h) + 36.76;
-      }
-    } else {
-      if (waist + hip > neck && h > 0) {
-        bf = 163.205 * Math.log10(waist + hip - neck) - 97.684 * Math.log10(h) - 78.387;
-      }
-    }
-    bf = Math.max(2, Math.min(65, bf));
-    const fatMass = (w * bf) / 100;
-    const leanMass = Math.max(0, w - fatMass);
-
-    let category = 'Fitness';
-    let badgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-300';
-    if (bfGender === 'male') {
-      if (bf < 6) { category = 'Essential Fat'; badgeColor = 'bg-amber-100 text-amber-800 border-amber-300'; }
-      else if (bf < 14) { category = 'Athletes'; badgeColor = 'bg-blue-100 text-blue-800 border-blue-300'; }
-      else if (bf < 18) { category = 'Fitness'; badgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-300'; }
-      else if (bf < 25) { category = 'Acceptable / Average'; badgeColor = 'bg-slate-100 text-slate-800 border-slate-300'; }
-      else { category = 'Above Average / Obesity Risk'; badgeColor = 'bg-rose-100 text-rose-800 border-rose-300'; }
-    } else {
-      if (bf < 14) { category = 'Essential Fat'; badgeColor = 'bg-amber-100 text-amber-800 border-amber-300'; }
-      else if (bf < 21) { category = 'Athletes'; badgeColor = 'bg-blue-100 text-blue-800 border-blue-300'; }
-      else if (bf < 25) { category = 'Fitness'; badgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-300'; }
-      else if (bf < 32) { category = 'Acceptable / Average'; badgeColor = 'bg-slate-100 text-slate-800 border-slate-300'; }
-      else { category = 'Above Average / Obesity Risk'; badgeColor = 'bg-rose-100 text-rose-800 border-rose-300'; }
-    }
-
-    return {
-      bodyFatPercent: bf.toFixed(1),
-      fatMass: fatMass.toFixed(1),
-      leanMass: leanMass.toFixed(1),
-      category,
-      badgeColor,
+  const switchBfUnit = (nextUnit: 'metric' | 'imperial') => {
+    if (nextUnit === bfUnit) return;
+    const cmFactor = nextUnit === 'metric' ? 2.54 : 1 / 2.54;
+    const kgFactor = nextUnit === 'metric' ? 0.45359237 : 1 / 0.45359237;
+    const fmt = (val: string, f: number) => {
+      const n = parseFloat(val);
+      return Number.isFinite(n) ? (n * f).toFixed(1) : val;
     };
-  }, [bfGender, bfHeight, bfWeight, bfNeck, bfWaist, bfHip]);
+    setBfHeight(fmt(bfHeight, cmFactor));
+    setBfNeck(fmt(bfNeck, cmFactor));
+    setBfWaist(fmt(bfWaist, cmFactor));
+    setBfHip(fmt(bfHip, cmFactor));
+    setBfWeight(fmt(bfWeight, kgFactor));
+    setBfUnit(nextUnit);
+  };
+
+  const bfResult = useMemo(
+    () =>
+      computeBodyFatSuite({
+        gender: bfGender,
+        unit: bfUnit,
+        age: parseFloat(bfAge) || 28,
+        height: parseFloat(bfHeight) || 0,
+        weight: parseFloat(bfWeight) || 0,
+        neck: parseFloat(bfNeck) || 0,
+        waist: parseFloat(bfWaist) || 0,
+        hip: parseFloat(bfHip) || 0,
+      }),
+    [bfGender, bfUnit, bfAge, bfHeight, bfWeight, bfNeck, bfWaist, bfHip]
+  );
+
+  const ageDiffResult = useMemo(
+    () => computeAgeDifference(birthDate, ageSecondDob),
+    [birthDate, ageSecondDob]
+  );
+
+  const tipRevResult = useMemo(
+    () => computeReverseTip(parseFloat(billAmount), parseFloat(tipRevTotal)),
+    [billAmount, tipRevTotal]
+  );
+
+  const discAltResult = useMemo(
+    () =>
+      discMode === 'sale'
+        ? null
+        : computeReverseDiscount(discMode, parseFloat(discAltVal1), parseFloat(discAltVal2)),
+    [discMode, discAltVal1, discAltVal2]
+  );
+
+  const salesTaxResult = useMemo(
+    () => computeSalesTax(parseFloat(stAmount), parseFloat(stRate), stMode),
+    [stAmount, stRate, stMode]
+  );
+
+  const marginResult = useMemo(
+    () => computeMarginOrMarkup(parseFloat(mgCost), parseFloat(mgSecond), mgMode),
+    [mgCost, mgSecond, mgMode]
+  );
+
+  const salaryResult = useMemo(
+    () => computeSalaryBreakdown(parseFloat(salAmount), salPeriod, parseFloat(salHours), parseFloat(salWeeks)),
+    [salAmount, salPeriod, salHours, salWeeks]
+  );
 
   // GPA Calculator State
   const [courses, setCourses] = useState([
@@ -304,17 +375,29 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
       const difference = 200 * (Math.abs(v1 - v2) / scale) / (v1 / scale + v2 / scale);
       const main = difference.toLocaleString(undefined, { maximumFractionDigits: 2 }) + '%';
       return { main, formula: `|${v1} − ${v2}| ÷ ((${v1} + ${v2}) ÷ 2) × 100 ≈ ${main}` };
+    } else if (percMode === 'reverse') {
+      const out = computeReversePercentage(v1, v2, revDirection);
+      if ('error' in out) return { main: out.error, formula: '' };
+      return {
+        main: out.originalValue.toLocaleString(undefined, { maximumFractionDigits: 4 }),
+        formula: out.formula,
+        subLabel: `${revDirection === 'decrease' ? 'Discount saved' : 'Tax / increase added'}: ${out.difference.toLocaleString(undefined, { maximumFractionDigits: 2 })}`,
+      };
     } else {
       if (v1 === 0) return { main: 'Cannot compute change from zero', formula: '' };
       const diff = v2 - v1;
-      const res = (diff / v1) * 100;
+      const denom = Math.abs(v1);
+      const res = (diff / denom) * 100;
       const direction = res >= 0 ? 'increase' : 'decrease';
+      const signedDiff = `${diff >= 0 ? '+' : ''}${diff.toLocaleString(undefined, { maximumFractionDigits: 4 })}`;
+      const ratio = (diff / denom).toLocaleString(undefined, { maximumFractionDigits: 4 });
       return {
         main: `${Math.abs(res).toLocaleString(undefined, { maximumFractionDigits: 2 })}% ${direction}`,
-        formula: `((${v2} − ${v1}) ÷ ${v1}) × 100 = ${res.toLocaleString(undefined, { maximumFractionDigits: 4 })}%`,
+        subLabel: `Step 1: Diff = ${signedDiff} · Step 2: Ratio = ${ratio} · Step 3: ×100 = ${res >= 0 ? '+' : ''}${res.toLocaleString(undefined, { maximumFractionDigits: 2 })}%`,
+        formula: `((${v2} − ${v1}) ÷ ${v1 < 0 ? `|${v1}|` : v1}) × 100 = ${res.toLocaleString(undefined, { maximumFractionDigits: 4 })}%`,
       };
     }
-  }, [percMode, pVal1, pVal2]);
+  }, [percMode, pVal1, pVal2, revDirection]);
 
   // 2. Age Calculations
   const ageResult = useMemo(() => {
@@ -340,8 +423,12 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
     }
 
     const totalDays = Math.floor((end.getTime() - start.getTime()) / 86400000);
+    const totalMonths = years * 12 + months;
     const totalWeeks = Math.floor(totalDays / 7);
     const totalHours = totalDays * 24;
+    const totalMinutes = totalHours * 60;
+    const bornWeekday = getBornWeekday(start);
+    const nextMilestone = getNextAgeMilestone(start, end);
 
     // Next birthday calculation
     const thisYearBirthday = new Date(end.getFullYear(), start.getMonth(), start.getDate());
@@ -354,10 +441,14 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
       years,
       months,
       days,
+      totalMonths,
       totalDays,
       totalWeeks,
       totalHours,
+      totalMinutes,
       daysToBirthday,
+      bornWeekday,
+      nextMilestone,
     };
   }, [birthDate, targetDate]);
 
@@ -367,24 +458,16 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
     [toolId, startDate, endDate, includeEndDay]);
 
   // 4. Discount Calculations
-  const discountResult = useMemo(() => {
-    const p = parseFloat(origPrice);
-    const d = parseFloat(discountPercent);
-    const t = parseFloat(salesTaxPercent || '0');
-    if (isNaN(p) || isNaN(d) || p < 0 || d < 0) return null;
-
-    const savings = (p * d) / 100;
-    const discountedPrice = Math.max(0, p - savings);
-    const taxAmount = (discountedPrice * (isNaN(t) ? 0 : t)) / 100;
-    const finalPrice = discountedPrice + taxAmount;
-
-    return {
-      savings: savings.toFixed(2),
-      discountedPrice: discountedPrice.toFixed(2),
-      taxAmount: taxAmount.toFixed(2),
-      finalPrice: finalPrice.toFixed(2),
-    };
-  }, [origPrice, discountPercent, salesTaxPercent]);
+  const discountResult = useMemo(
+    () =>
+      computeStackedDiscount(
+        parseFloat(origPrice),
+        parseFloat(discountPercent),
+        parseFloat(extraDiscountPercent || '0'),
+        parseFloat(salesTaxPercent || '0')
+      ),
+    [origPrice, discountPercent, extraDiscountPercent, salesTaxPercent]
+  );
 
   // 5. Tip Calculations
   const tipResult = useMemo(() => {
@@ -401,45 +484,64 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
     const taxCents = cents(billCents / 100 * taxRate / 100);
     const baseForTip = tipPreTax ? billCents : billCents + taxCents;
     let tipCents = cents(baseForTip / 100 * rate / 100);
-    let totalCents = billCents + taxCents + tipCents;
+    const assistantCents = toolId === 'haircut-tip-calculator'
+      ? Math.max(0, cents(Number.isFinite(parseFloat(hairAssistantTip)) ? parseFloat(hairAssistantTip) : 0))
+      : 0;
+    let totalCents = billCents + taxCents + tipCents + assistantCents;
     if (tipRounding === 'round-total') totalCents = Math.ceil(totalCents / 100) * 100;
     if (tipRounding === 'round-person') totalCents = Math.ceil(totalCents / count / 100) * 100 * count;
     if (!Number.isSafeInteger(totalCents)) return null;
-    tipCents = totalCents - billCents - taxCents;
+    tipCents = totalCents - billCents - taxCents - assistantCents;
 
     const lowerShare = Math.floor(totalCents / count);
     const higherCount = totalCents % count;
     const lowerCount = count - higherCount;
     const group = (size: number, share: number) =>
-      size + (size === 1 ? ' guest pays $' : ' guests pay $') + money(share);
+      size + (size === 1 ? ' guest pays ' : ' guests pay ') + tipCurrency + money(share);
     const allocation = higherCount ? group(lowerCount, lowerShare) + ' and ' + group(higherCount, lowerShare + 1) + '.' : '';
-    const perPersonTip = tipCents / count / 100;
+    const perPersonTip = (tipCents + assistantCents) / count / 100;
     const perPersonFoodAndTax = (billCents + taxCents) / count / 100;
 
     return {
       bill: money(billCents),
       taxAmount: money(taxCents),
       tip: money(tipCents),
+      assistantTip: money(assistantCents),
+      totalCombinedTip: money(tipCents + assistantCents),
       total: money(totalCents),
       allocation,
       perPersonTotal: money(lowerShare),
       perPersonTip: perPersonTip.toFixed(2),
       perPersonFoodAndTax: perPersonFoodAndTax.toFixed(2),
       effectiveTipPercent: baseForTip > 0 ? ((tipCents / baseForTip) * 100).toFixed(1) : rate.toFixed(1),
+      comparisons: ['15', '18', '20', '25']
+        .filter((r) => r !== tipRate)
+        .map((r) => {
+          const cmpTip = cents((baseForTip / 100) * (Number(r) / 100));
+          const cmpTot = billCents + taxCents + cmpTip + assistantCents;
+          return {
+            rate: r,
+            tip: money(cmpTip),
+            total: money(cmpTot),
+            perPerson: money(Math.round(cmpTot / count)),
+          };
+        }),
     };
-  }, [billAmount, tipRate, splitCount, tipTaxPercent, tipPreTax, tipRounding]);
+  }, [billAmount, tipRate, splitCount, tipTaxPercent, tipPreTax, tipRounding, tipCurrency, toolId, hairAssistantTip]);
 
   const handleCopyTipSummary = () => {
     if (!tipResult) return;
     const count = parseInt(splitCount, 10) || 1;
+    const isHaircut = toolId === 'haircut-tip-calculator';
     const summary = [
-      `🧾 Restaurant Bill Split Summary:`,
-      `• Food Subtotal: $${tipResult.bill}`,
-      parseFloat(tipResult.taxAmount) > 0 ? `• Tax: $${tipResult.taxAmount}` : null,
-      `• Gratuity (${tipRate}%): $${tipResult.tip}`,
-      `• Grand Total: $${tipResult.total}`,
-      tipResult.allocation || `• Split between ${count} guests: $${tipResult.perPersonTotal} each ($${tipResult.perPersonTip} tip/person)`,
-      `Calculated via ZixTool (https://zixtool.online/tip-calculator/)`
+      isHaircut ? `Salon & Haircut Tip Summary:` : `🧾 Restaurant Bill Split Summary:`,
+      `• ${isHaircut ? 'Service Subtotal' : 'Food Subtotal'}: ${tipCurrency}${tipResult.bill}`,
+      parseFloat(tipResult.taxAmount) > 0 ? `• Tax: ${tipCurrency}${tipResult.taxAmount}` : null,
+      `• ${isHaircut ? 'Stylist Gratuity' : 'Gratuity'} (${tipRate}%): ${tipCurrency}${tipResult.tip}`,
+      parseFloat(tipResult.assistantTip) > 0 ? `• Shampoo / Assistant Tip: ${tipCurrency}${tipResult.assistantTip}` : null,
+      `• Grand Total: ${tipCurrency}${tipResult.total}`,
+      tipResult.allocation || `• Split between ${count} guests: ${tipCurrency}${tipResult.perPersonTotal} each (${tipCurrency}${tipResult.perPersonTip} tip/person)`,
+      `Calculated via ZixTool (https://zixtool.online/${toolId}/)`
     ].filter(Boolean).join('\n');
 
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -449,8 +551,114 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
     }
   };
 
+  const [shareCopied, setShareCopied] = useState<boolean>(false);
+
+  const isShareableTool = [
+    'tip-calculator',
+    'restaurant-tip-calculator',
+    'canadian-tip-calculator',
+    'haircut-tip-calculator',
+    'percentage-calculator',
+    'reverse-percentage-calculator',
+    'percentage-increase-calculator',
+    'percentage-difference-calculator',
+    'age-calculator',
+    'chronological-age-calculator',
+    'discount-calculator',
+    'body-fat-percentage-calculator',
+    'army-body-fat-calculator',
+  ].includes(toolId);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.location.search) return;
+    const p = new URLSearchParams(window.location.search);
+    const numOk = (v: string | null) => v !== null && /^-?\d+(?:\.\d+)?$/.test(v.trim());
+    const dateOk = (v: string | null) => v !== null && /^\d{4}-\d{2}-\d{2}$/.test(v.trim());
+    const currencies = ['$', 'CA$', '€', '£', 'zł'];
+
+    if (toolId.includes('tip-calculator')) {
+      if (numOk(p.get('bill'))) setBillAmount(p.get('bill')!);
+      if (numOk(p.get('rate'))) setTipRate(p.get('rate')!);
+      if (numOk(p.get('split'))) setSplitCount(p.get('split')!);
+      if (numOk(p.get('tax'))) setTipTaxPercent(p.get('tax')!);
+      if (p.get('pre') === '0') setTipPreTax(false);
+      if (p.get('cur') && currencies.includes(p.get('cur')!)) setTipCurrency(p.get('cur')!);
+    } else if (toolId.includes('percentage')) {
+      const m = p.get('m');
+      if (m && ['calc', 'isWhat', 'change', 'difference', 'reverse'].includes(m)) {
+        setPercMode(m as typeof percMode);
+      }
+      if (numOk(p.get('p1'))) setPVal1(p.get('p1')!);
+      if (numOk(p.get('p2'))) setPVal2(p.get('p2')!);
+    } else if (toolId === 'age-calculator' || toolId === 'chronological-age-calculator') {
+      if (p.get('m') === 'difference') setAgeMode('difference');
+      if (dateOk(p.get('dob'))) setBirthDate(p.get('dob')!);
+      if (dateOk(p.get('to'))) setTargetDate(p.get('to')!);
+      if (dateOk(p.get('dob2'))) setAgeSecondDob(p.get('dob2')!);
+    } else if (toolId === 'discount-calculator') {
+      if (numOk(p.get('price'))) setOrigPrice(p.get('price')!);
+      if (numOk(p.get('disc'))) setDiscountPercent(p.get('disc')!);
+      if (numOk(p.get('extra'))) setExtraDiscountPercent(p.get('extra')!);
+      if (numOk(p.get('tax'))) setSalesTaxPercent(p.get('tax')!);
+      if (p.get('cur') && ['$', 'CA$', '€', '£'].includes(p.get('cur')!)) setDiscCurrency(p.get('cur')!);
+    } else if (toolId === 'body-fat-percentage-calculator' || toolId === 'army-body-fat-calculator') {
+      if (p.get('g') === 'female' || p.get('g') === 'male') setBfGender(p.get('g') as 'male' | 'female');
+      if (p.get('u') === 'metric' || p.get('u') === 'imperial') setBfUnit(p.get('u') as 'metric' | 'imperial');
+      if (numOk(p.get('age'))) setBfAge(p.get('age')!);
+      if (numOk(p.get('h'))) setBfHeight(p.get('h')!);
+      if (numOk(p.get('w'))) setBfWeight(p.get('w')!);
+      if (numOk(p.get('n'))) setBfNeck(p.get('n')!);
+      if (numOk(p.get('wa'))) setBfWaist(p.get('wa')!);
+      if (numOk(p.get('hip'))) setBfHip(p.get('hip')!);
+    }
+  }, [toolId]);
+
+  const handleCopyShareLink = () => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams();
+    if (toolId.includes('tip-calculator')) {
+      params.set('bill', billAmount);
+      params.set('rate', tipRate);
+      params.set('split', splitCount);
+      if (parseFloat(tipTaxPercent) > 0) params.set('tax', tipTaxPercent);
+      params.set('cur', tipCurrency);
+    } else if (toolId.includes('percentage')) {
+      params.set('m', percMode);
+      params.set('p1', pVal1);
+      params.set('p2', pVal2);
+    } else if (toolId === 'age-calculator' || toolId === 'chronological-age-calculator') {
+      params.set('m', ageMode);
+      params.set('dob', birthDate);
+      if (ageMode === 'difference') params.set('dob2', ageSecondDob);
+      else params.set('to', targetDate);
+    } else if (toolId === 'discount-calculator') {
+      params.set('price', origPrice);
+      params.set('disc', discountPercent);
+      if (parseFloat(extraDiscountPercent) > 0) params.set('extra', extraDiscountPercent);
+      if (parseFloat(salesTaxPercent) > 0) params.set('tax', salesTaxPercent);
+      params.set('cur', discCurrency);
+    } else if (toolId === 'body-fat-percentage-calculator' || toolId === 'army-body-fat-calculator') {
+      params.set('g', bfGender);
+      params.set('u', bfUnit);
+      params.set('age', bfAge);
+      params.set('h', bfHeight);
+      params.set('w', bfWeight);
+      params.set('n', bfNeck);
+      params.set('wa', bfWaist);
+      if (bfGender === 'female') params.set('hip', bfHip);
+    }
+    const shareUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+    window.history.replaceState({}, '', `${window.location.pathname}?${params.toString()}`);
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(shareUrl);
+    }
+    setShareCopied(true);
+    setTimeout(() => setShareCopied(false), 2200);
+  };
+
   return (
-    <div class="calculator-shell bg-white border border-slate-200/90 rounded-2xl shadow-card p-5 sm:p-7 my-6 transition-all">
+    <div class="calculator-shell bg-white border border-slate-200 rounded-xl p-5 sm:p-7 my-6">
+      <WorkspaceChrome toolId={toolId} toolName={_toolName} />
       {/* Percentage Calculator */}
       {(toolId === 'percentage-calculator' || toolId === 'reverse-percentage-calculator' || toolId === 'percentage-increase-calculator' || toolId === 'percentage-difference-calculator') && (
         <div class="space-y-6">
@@ -491,6 +699,10 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
             <button type="button" aria-pressed={percMode === 'difference'} onClick={() => setPercMode('difference')}
               class={`px-4 py-2 text-xs font-semibold rounded-xl ${percMode === 'difference' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>
               Percentage difference
+            </button>
+            <button type="button" aria-pressed={percMode === 'reverse'} onClick={() => setPercMode('reverse')}
+              class={`px-4 py-2 text-xs font-semibold rounded-xl ${percMode === 'reverse' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>
+              Reverse %
             </button>
           </div>
 
@@ -667,17 +879,109 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                 </div>
               </>
             )}
+
+            {percMode === 'reverse' && (
+              <>
+                <div class="sm:col-span-2 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setRevDirection('decrease')}
+                    class={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition ${
+                      revDirection === 'decrease'
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                    }`}
+                  >
+                    After Discount / Decrease (-%)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRevDirection('increase')}
+                    class={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition ${
+                      revDirection === 'increase'
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                        : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                    }`}
+                  >
+                    After Tax / Increase (+%)
+                  </button>
+                </div>
+                <div class="space-y-1.5">
+                  <label for="reverse-final" class="block text-xs font-bold text-slate-700">Final Value (After %)</label>
+                  <input
+                    id="reverse-final"
+                    type="number"
+                    value={pVal1}
+                    onInput={(e) => setPVal1((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 font-mono text-base sm:text-lg font-bold"
+                    placeholder="e.g. 80"
+                  />
+                </div>
+                <div class="space-y-1.5">
+                  <label for="reverse-pct" class="block text-xs font-bold text-slate-700">
+                    {revDirection === 'decrease' ? 'Discount Applied (%)' : 'Increase / Tax Applied (%)'}
+                  </label>
+                  <input
+                    id="reverse-pct"
+                    type="number"
+                    min="0"
+                    value={pVal2}
+                    onInput={(e) => setPVal2((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 font-mono text-base sm:text-lg font-bold"
+                    placeholder="e.g. 20"
+                  />
+                  <div class="flex flex-wrap gap-1 pt-1">
+                    {['5', '8', '10', '13', '15', '20', '25', '30'].map((pct) => (
+                      <button
+                        key={pct}
+                        type="button"
+                        onClick={() => setPVal2(pct)}
+                        class={`px-2 py-0.5 text-2xs font-semibold rounded-md border transition ${
+                          pVal2 === pct
+                            ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
+                            : 'bg-white text-slate-700 border-slate-200 hover:bg-emerald-50'
+                        }`}
+                      >
+                        {pct}%
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
           </div>
 
           {percentageResult && (
-            <div class="mt-6 p-5 bg-emerald-50/70 border border-emerald-200/80 rounded-xl">
-              <span class="text-xs uppercase font-bold tracking-wider text-emerald-700">Calculation Result</span>
-              <div class="text-3xl sm:text-4xl font-extrabold text-emerald-950 mt-1 mb-2">
-                {percentageResult.main}
+            <div class="mt-6 p-5 sm:p-6 bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[11px] uppercase font-bold tracking-wider text-emerald-800">
+                    {percMode === 'reverse' ? 'Original Value Before Percentage' : 'Calculation Result'}
+                  </span>
+                  <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight tabular-nums mt-1 mb-2">
+                    {percentageResult.main}
+                  </div>
+                </div>
+                <CopyResultButton value={percentageResult.main} />
               </div>
+              {'subLabel' in percentageResult && percentageResult.subLabel && (
+                <div class="text-xs font-semibold text-emerald-800 mb-2">{percentageResult.subLabel}</div>
+              )}
               {percentageResult.formula && (
-                <div class="text-xs font-mono text-emerald-800 bg-white/70 px-3 py-1.5 rounded inline-block">
+                <div class="text-xs font-mono text-slate-800 bg-white border border-slate-200 px-3 py-1.5 rounded-lg inline-block">
                   Formula: {percentageResult.formula}
+                </div>
+              )}
+              {percMode === 'calc' && Number.isFinite(parseFloat(pVal2)) && (
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mt-4 pt-3.5 border-t border-slate-200 text-xs">
+                  {[10, 15, 20, 25, 50].map((pct) => (
+                    <div key={pct} class="bg-white px-3 py-2 rounded-lg border border-slate-200">
+                      <span class="text-2xs font-bold text-slate-500 block">{pct}% of {pVal2}</span>
+                      <span class="font-mono font-bold text-slate-900">
+                        {((pct / 100) * parseFloat(pVal2)).toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>
@@ -688,56 +992,129 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
       {/* Age Calculator */}
       {(toolId === 'age-calculator' || toolId === 'chronological-age-calculator') && (
         <div class="space-y-6">
-          <a href="#age-by-year" class="text-sm font-semibold text-emerald-800 underline">Only know the birth year?</a>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Date of Birth</label>
-              <input
-                type="date"
-                value={birthDate}
-                onChange={(e) => setBirthDate((e.target as HTMLInputElement).value)}
-                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:border-emerald-500 font-medium"
-              />
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-3.5">
+            <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-100/90 border border-slate-200/70 gap-1">
+              <button
+                type="button"
+                onClick={() => setAgeMode('dob')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer ${
+                  ageMode === 'dob' ? 'bg-white text-emerald-800 shadow-xs ring-1 ring-slate-950/[0.06]' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Exact Date of Birth
+              </button>
+              <button
+                type="button"
+                onClick={() => setAgeMode('difference')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer ${
+                  ageMode === 'difference' ? 'bg-white text-emerald-800 shadow-xs ring-1 ring-slate-950/[0.06]' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Age Difference Between Two People
+              </button>
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Age as of Date</label>
-              <input
-                type="date"
-                value={targetDate}
-                onChange={(e) => setTargetDate((e.target as HTMLInputElement).value)}
-                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:border-emerald-500 font-medium"
-              />
-            </div>
+            <a href="#age-by-year" class="text-xs sm:text-sm font-semibold text-emerald-800 hover:text-emerald-700 underline underline-offset-2">Only know the birth year?</a>
           </div>
 
-          {ageResult && 'error' in ageResult && <p role="status">{ageResult.error}</p>}
-          {ageResult && !('error' in ageResult) && (
-            <div class="p-6 bg-emerald-50/70 border border-emerald-200/80 rounded-xl space-y-4">
-              <div>
-                <span class="text-xs uppercase font-bold tracking-wider text-emerald-700">Exact Chronological Age</span>
-                <div class="text-2xl sm:text-3xl font-extrabold text-emerald-950 mt-1">
-                  {ageResult.years} years, {ageResult.months} months, {ageResult.days} days
+          {ageMode === 'dob' ? (
+            <>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Date of Birth</label>
+                  <input
+                    type="date"
+                    value={birthDate}
+                    onChange={(e) => setBirthDate((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:border-emerald-500 font-medium"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Age as of Date</label>
+                  <input
+                    type="date"
+                    value={targetDate}
+                    onChange={(e) => setTargetDate((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 focus:border-emerald-500 font-medium"
+                  />
                 </div>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-emerald-200/80/60 text-sm">
-                <div class="bg-white/80 p-3 rounded-lg">
-                  <div class="text-xs text-slate-500">Total Weeks</div>
-                  <div class="font-bold text-slate-900">{ageResult.totalWeeks.toLocaleString()}</div>
+
+              {ageResult && 'error' in ageResult && <p role="status">{ageResult.error}</p>}
+              {ageResult && !('error' in ageResult) && (
+                <div class="p-6 bg-emerald-50/70 border border-emerald-200/80 rounded-xl space-y-4">
+                  <div>
+                    <span class="text-xs uppercase font-bold tracking-wider text-emerald-700">Exact Chronological Age</span>
+                    <div class="text-2xl sm:text-3xl font-extrabold text-emerald-950 mt-1">
+                      {ageResult.years} years, {ageResult.months} months, {ageResult.days} days
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-emerald-200/80/60 text-sm">
+                    <div class="bg-white/80 p-3 rounded-lg">
+                      <div class="text-xs text-slate-500">Total Months</div>
+                      <div class="font-bold text-slate-900">{ageResult.totalMonths.toLocaleString()}</div>
+                    </div>
+                    <div class="bg-white/80 p-3 rounded-lg">
+                      <div class="text-xs text-slate-500">Total Weeks</div>
+                      <div class="font-bold text-slate-900">{ageResult.totalWeeks.toLocaleString()}</div>
+                    </div>
+                    <div class="bg-white/80 p-3 rounded-lg">
+                      <div class="text-xs text-slate-500">Total Days</div>
+                      <div class="font-bold text-slate-900">{ageResult.totalDays.toLocaleString()}</div>
+                    </div>
+                    <div class="bg-white/80 p-3 rounded-lg">
+                      <div class="text-xs text-slate-500">Total Hours ({ageResult.totalMinutes.toLocaleString()} min)</div>
+                      <div class="font-bold text-slate-900">{ageResult.totalHours.toLocaleString()}</div>
+                    </div>
+                    <div class="bg-white/80 p-3 rounded-lg">
+                      <div class="text-xs text-slate-500">Born on a</div>
+                      <div class="font-bold text-slate-900">{ageResult.bornWeekday}</div>
+                    </div>
+                    <div class="bg-white/80 p-3 rounded-lg">
+                      <div class="text-xs text-slate-500">Next Birthday (Turns {ageResult.years + 1})</div>
+                      <div class="font-bold text-emerald-700">In {ageResult.daysToBirthday} days</div>
+                    </div>
+                  </div>
+                  <div class="text-xs text-emerald-900/90 bg-white/70 px-3.5 py-2 rounded-lg border border-emerald-200/60 flex flex-wrap justify-between gap-2">
+                    <span>Next Milestone: <strong>{ageResult.nextMilestone.label}</strong></span>
+                    <span class="font-mono font-semibold">{ageResult.nextMilestone.dateIso}</span>
+                  </div>
                 </div>
-                <div class="bg-white/80 p-3 rounded-lg">
-                  <div class="text-xs text-slate-500">Total Days</div>
-                  <div class="font-bold text-slate-900">{ageResult.totalDays.toLocaleString()}</div>
+              )}
+            </>
+          ) : (
+            <>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Person 1 Date of Birth</label>
+                  <input
+                    type="date"
+                    value={birthDate}
+                    onChange={(e) => setBirthDate((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 font-medium"
+                  />
                 </div>
-                <div class="bg-white/80 p-3 rounded-lg">
-                  <div class="text-xs text-slate-500">Total Hours</div>
-                  <div class="font-bold text-slate-900">{ageResult.totalHours.toLocaleString()}</div>
-                </div>
-                <div class="bg-white/80 p-3 rounded-lg">
-                  <div class="text-xs text-slate-500">Next Birthday</div>
-                  <div class="font-bold text-emerald-700">In {ageResult.daysToBirthday} days</div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Person 2 Date of Birth</label>
+                  <input
+                    type="date"
+                    value={ageSecondDob}
+                    onChange={(e) => setAgeSecondDob((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 font-medium"
+                  />
                 </div>
               </div>
-            </div>
+              {ageDiffResult && (
+                <div class="p-6 bg-emerald-50/70 border border-emerald-200/80 rounded-xl space-y-3">
+                  <span class="text-xs uppercase font-bold tracking-wider text-emerald-700">{ageDiffResult.olderLabel}</span>
+                  <div class="text-2xl sm:text-3xl font-extrabold text-emerald-950">
+                    {ageDiffResult.years} years, {ageDiffResult.months} months, {ageDiffResult.days} days
+                  </div>
+                  <div class="text-xs text-slate-600 font-mono">
+                    Total calendar gap: {ageDiffResult.totalDays.toLocaleString()} days
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </div>
       )}
@@ -815,78 +1192,208 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
       {/* Discount Calculator */}
       {toolId === 'discount-calculator' && (
         <div class="space-y-6">
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Original Price ($)</label>
-              <input
-                type="number"
-                value={origPrice}
-                onInput={(e) => setOrigPrice((e.target as HTMLInputElement).value)}
-                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-lg"
-                placeholder="100"
-              />
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-3">
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => setDiscMode('sale')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-xl transition ${
+                  discMode === 'sale' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Sale Price &amp; Stacked Coupons
+              </button>
+              <button
+                type="button"
+                onClick={() => { setDiscMode('find-pct'); setDiscAltVal1('100'); setDiscAltVal2('72'); }}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-xl transition ${
+                  discMode === 'find-pct' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Find % Off
+              </button>
+              <button
+                type="button"
+                onClick={() => { setDiscMode('find-original'); setDiscAltVal1('80'); setDiscAltVal2('20'); }}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-xl transition ${
+                  discMode === 'find-original' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Reverse Original Price
+              </button>
             </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Discount (%)</label>
-              <input
-                type="number"
-                value={discountPercent}
-                onInput={(e) => setDiscountPercent((e.target as HTMLInputElement).value)}
-                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-lg"
-                placeholder="20"
-              />
-              <div class="flex flex-wrap gap-1 mt-1.5">
-                {['10', '15', '20', '25', '30', '50'].map((d) => (
-                  <button
-                    key={d}
-                    type="button"
-                    onClick={() => setDiscountPercent(d)}
-                    class={`px-2 py-0.5 text-2xs font-semibold rounded-md border transition ${
-                      discountPercent === d
-                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
-                        : 'bg-white text-slate-700 border-slate-200 hover:bg-emerald-50'
-                    }`}
-                  >
-                    {d}%
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Sales Tax (%) [Optional]</label>
-              <input
-                type="number"
-                value={salesTaxPercent}
-                onInput={(e) => setSalesTaxPercent((e.target as HTMLInputElement).value)}
-                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-lg"
-                placeholder="0"
-              />
-            </div>
+            <select
+              aria-label="Discount Currency"
+              value={discCurrency}
+              onChange={(e) => setDiscCurrency((e.target as HTMLSelectElement).value)}
+              class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-800"
+            >
+              <option value="$">$ USD</option>
+              <option value="CA$">CA$ CAD</option>
+              <option value="€">€ EUR</option>
+              <option value="£">£ GBP</option>
+            </select>
           </div>
 
-          {discountResult && (
-            <div class="p-6 bg-emerald-50/70 border border-emerald-200/80 rounded-xl space-y-4">
-              <div>
-                <span class="text-xs uppercase font-bold tracking-wider text-emerald-700">Final Discounted Price</span>
-                <div class="text-3xl sm:text-4xl font-extrabold text-emerald-950 mt-1">
-                  ${discountResult.finalPrice}
+          {discMode === 'sale' ? (
+            <>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Original Price ({discCurrency})</label>
+                  <input
+                    type="number"
+                    value={origPrice}
+                    onInput={(e) => setOrigPrice((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-lg"
+                    placeholder="100"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Discount (%)</label>
+                  <input
+                    type="number"
+                    value={discountPercent}
+                    onInput={(e) => setDiscountPercent((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-lg"
+                    placeholder="20"
+                  />
+                  <div class="flex flex-wrap gap-1 mt-1.5">
+                    {['10', '15', '20', '25', '30', '50'].map((d) => (
+                      <button
+                        key={d}
+                        type="button"
+                        onClick={() => setDiscountPercent(d)}
+                        class={`px-2 py-0.5 text-2xs font-semibold rounded-md border transition ${
+                          discountPercent === d
+                            ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
+                            : 'bg-white text-slate-700 border-slate-200 hover:bg-emerald-50'
+                        }`}
+                      >
+                        {d}%
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Extra Stacked Discount (%)</label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    value={extraDiscountPercent}
+                    onInput={(e) => setExtraDiscountPercent((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-lg"
+                    placeholder="0"
+                  />
+                  <span class="text-2xs text-slate-500 mt-1 block">Optional extra coupon / clearance off</span>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Sales Tax (%) [Optional]</label>
+                  <input
+                    type="number"
+                    value={salesTaxPercent}
+                    onInput={(e) => setSalesTaxPercent((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-lg"
+                    placeholder="0"
+                  />
                 </div>
               </div>
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-emerald-200/80/60 text-sm">
-                <div class="bg-white/80 p-3 rounded-lg">
-                  <div class="text-xs text-slate-500">Total Savings</div>
-                  <div class="font-bold text-emerald-700">${discountResult.savings}</div>
+
+              {discountResult && (
+                <div class="p-5 sm:p-6 bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl space-y-4">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <span class="text-[11px] uppercase font-bold tracking-wider text-emerald-800">Final Discounted Price</span>
+                      <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight tabular-nums mt-1 font-mono">
+                        {discCurrency}{discountResult.finalPrice}
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      {parseFloat(extraDiscountPercent) > 0 && (
+                        <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                          Effective Combined Discount: {discountResult.effectiveDiscountPct}%
+                        </span>
+                      )}
+                      <CopyResultButton value={`${discCurrency}${discountResult.finalPrice}`} />
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-200 text-sm">
+                    <div class="bg-white p-3 rounded-lg border border-slate-200">
+                      <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Total Savings</div>
+                      <div class="font-bold font-mono text-emerald-700 mt-0.5">{discCurrency}{discountResult.savings}</div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200">
+                      <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Price Before Tax</div>
+                      <div class="font-bold font-mono text-slate-900 mt-0.5">{discCurrency}{discountResult.discountedPrice}</div>
+                    </div>
+                    <div class="bg-white p-3 rounded-lg border border-slate-200">
+                      <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Estimated Sales Tax</div>
+                      <div class="font-bold font-mono text-slate-900 mt-0.5">{discCurrency}{discountResult.taxAmount}</div>
+                    </div>
+                  </div>
                 </div>
-                <div class="bg-white/80 p-3 rounded-lg">
-                  <div class="text-xs text-slate-500">Price Before Tax</div>
-                  <div class="font-bold text-slate-900">${discountResult.discountedPrice}</div>
+              )}
+            </>
+          ) : (
+            <>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">
+                    {discMode === 'find-pct' ? `Original Sticker Price (${discCurrency})` : `Discounted Sale Price (${discCurrency})`}
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={discAltVal1}
+                    onInput={(e) => setDiscAltVal1((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-lg font-bold"
+                  />
                 </div>
-                <div class="bg-white/80 p-3 rounded-lg">
-                  <div class="text-xs text-slate-500">Estimated Sales Tax</div>
-                  <div class="font-bold text-slate-900">${discountResult.taxAmount}</div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">
+                    {discMode === 'find-pct' ? `Sale Price Paid (${discCurrency})` : 'Discount Rate (%)'}
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={discAltVal2}
+                    onInput={(e) => setDiscAltVal2((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-lg font-bold"
+                  />
                 </div>
               </div>
-            </div>
+              {discAltResult && ('error' in discAltResult ? (
+                <p role="status" class="text-sm text-rose-700 font-medium">{discAltResult.error}</p>
+              ) : (
+                <div class="p-5 sm:p-6 bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl space-y-3">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <span class="text-[11px] uppercase font-bold tracking-wider text-emerald-800">
+                        {discMode === 'find-pct' ? 'Effective Discount Rate' : 'Original Pre-Discount Price'}
+                      </span>
+                      <div class="text-3xl font-extrabold text-slate-900 font-mono tracking-tight mt-1">
+                        {discMode === 'find-pct'
+                          ? `${discAltResult.discountPct.toFixed(2)}% off`
+                          : `${discCurrency}${discAltResult.originalPrice.toFixed(2)}`}
+                      </div>
+                    </div>
+                    <CopyResultButton value={discMode === 'find-pct' ? `${discAltResult.discountPct.toFixed(2)}% off` : `${discCurrency}${discAltResult.originalPrice.toFixed(2)}`} />
+                  </div>
+                  <div class="grid grid-cols-2 gap-3 text-sm pt-2">
+                    <div class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-2xs">
+                      <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Amount Saved</div>
+                      <div class="font-bold font-mono text-emerald-700 mt-0.5">{discCurrency}{discAltResult.savings.toFixed(2)}</div>
+                    </div>
+                    <div class="bg-white/80 p-3 rounded-lg">
+                      <div class="text-xs text-slate-500">Original vs Sale</div>
+                      <div class="font-bold text-slate-900">{discCurrency}{discAltResult.originalPrice.toFixed(2)} → {discCurrency}{discAltResult.salePrice.toFixed(2)}</div>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </>
           )}
         </div>
       )}
@@ -894,9 +1401,113 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
       {/* Tip Calculator */}
       {(toolId === 'tip-calculator' || toolId === 'restaurant-tip-calculator' || toolId === 'canadian-tip-calculator' || toolId === 'haircut-tip-calculator') && (
         <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setTipMode('standard')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-xl transition ${
+                  tipMode === 'standard' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Calculate Tip &amp; Split
+              </button>
+              <button
+                type="button"
+                onClick={() => setTipMode('reverse')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-xl transition ${
+                  tipMode === 'reverse' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Reverse Tip (What % Paid?)
+              </button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label for="tip-currency" class="text-2xs font-bold text-slate-500 uppercase">Currency:</label>
+              <select
+                id="tip-currency"
+                value={tipCurrency}
+                onChange={(e) => setTipCurrency((e.target as HTMLSelectElement).value)}
+                class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-800 cursor-pointer"
+              >
+                <option value="$">$ USD</option>
+                <option value="CA$">CA$ CAD</option>
+                <option value="€">€ EUR</option>
+                <option value="£">£ GBP</option>
+                <option value="zł">zł PLN</option>
+              </select>
+            </div>
+          </div>
+
+          {tipMode === 'reverse' ? (
+            <div class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Bill Subtotal ({tipCurrency})</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={billAmount}
+                    onInput={(e) => setBillAmount((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 font-mono text-lg"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Total Amount Paid ({tipCurrency})</label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={tipRevTotal}
+                    onInput={(e) => setTipRevTotal((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 font-mono text-lg"
+                  />
+                </div>
+              </div>
+              {tipRevResult && ('error' in tipRevResult ? (
+                <p role="status" class="text-sm text-rose-700 font-medium">{tipRevResult.error}</p>
+              ) : (
+                <div class="p-6 bg-emerald-50/70 border border-emerald-200/80 rounded-xl space-y-3">
+                  <span class="text-xs uppercase font-bold tracking-wider text-emerald-700">Tip Percentage Paid</span>
+                  <div class="text-3xl sm:text-4xl font-extrabold text-emerald-950 font-mono">
+                    {tipRevResult.tipPercent.toFixed(1)}%
+                  </div>
+                  <div class="text-xs text-slate-700 font-medium">
+                    Tip Amount Paid: <strong class="text-emerald-800">{tipCurrency}{tipRevResult.tipAmount.toFixed(2)}</strong>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-2xs font-bold text-slate-500 uppercase tracking-wider mr-1">Service Presets:</span>
+                {[
+                  { label: 'Cafe / Europe', rate: '10' },
+                  { label: 'Delivery', rate: '15' },
+                  { label: 'Restaurant', rate: '18' },
+                  { label: 'Salon / Barber', rate: '20' },
+                  { label: 'Fine Dining', rate: '25' },
+                ].map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => setTipRate(preset.rate)}
+                    class={`px-2.5 py-1 text-2xs font-semibold rounded-lg border transition ${
+                      tipRate === preset.rate
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
+                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Bill Subtotal ($)</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Bill Subtotal ({tipCurrency})</label>
               <input
                 type="number"
                 min="0"
@@ -1030,7 +1641,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                   tipRounding === 'round-total' ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
                 }`}
               >
-                Round Up Total Bill ($)
+                Round Up Total Bill ({tipCurrency})
               </button>
               <button
                 type="button"
@@ -1039,153 +1650,277 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                   tipRounding === 'round-person' ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
                 }`}
               >
-                Round Up Per Person ($)
+                Round Up Per Person ({tipCurrency})
               </button>
             </div>
+            {toolId === 'haircut-tip-calculator' && (
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/60">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-semibold text-slate-700">Shampoo / Assistant Cash Tip:</span>
+                  {['0', '3', '5', '10'].map((amt) => (
+                    <button
+                      key={amt}
+                      type="button"
+                      onClick={() => setHairAssistantTip(amt)}
+                      class={`px-2 py-0.5 rounded font-medium transition ${
+                        hairAssistantTip === amt ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
+                      }`}
+                    >
+                      {amt === '0' ? 'None' : `+${tipCurrency}${amt}`}
+                    </button>
+                  ))}
+                  <input
+                    type="number"
+                    min="0"
+                    step="1"
+                    aria-label="Shampoo or assistant tip amount"
+                    value={hairAssistantTip}
+                    onInput={(e) => setHairAssistantTip((e.target as HTMLInputElement).value)}
+                    class="w-16 px-2 py-0.5 rounded border border-slate-300 font-mono"
+                  />
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="text-slate-500">Presets:</span>
+                  {[
+                    { label: 'Barber $35', bill: '35', rate: '20' },
+                    { label: 'Cut & Style $65', bill: '65', rate: '20' },
+                    { label: 'Color $180', bill: '180', rate: '20' },
+                  ].map((p) => (
+                    <button
+                      key={p.label}
+                      type="button"
+                      onClick={() => {
+                        setBillAmount(p.bill);
+                        setTipRate(p.rate);
+                        setSplitCount('1');
+                      }}
+                      class="px-2 py-0.5 rounded bg-white border border-slate-300 text-slate-700 hover:border-emerald-500"
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {tipResult && (
-            <div class="p-6 bg-emerald-50/70 border border-emerald-200/80 rounded-xl space-y-5">
+            <div class="p-5 sm:p-6 bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl space-y-5">
               <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3">
                 <div>
-                  <span class="text-xs uppercase font-bold tracking-wider text-emerald-700">
+                  <span class="text-xs uppercase font-bold tracking-wider text-emerald-800">
                     Per Person Share ({splitCount} {parseInt(splitCount, 10) === 1 ? 'Guest' : 'Guests'})
                   </span>
                   {tipResult.allocation ? (
-                    <div class="mt-1 text-xl font-bold text-emerald-950">{tipResult.allocation}</div>
+                    <div class="mt-1 text-xl font-bold text-slate-900">{tipResult.allocation}</div>
                   ) : (
-                    <div class="text-3xl sm:text-4xl font-extrabold text-emerald-950 mt-1">${tipResult.perPersonTotal}</div>
+                    <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums mt-1">{tipCurrency}{tipResult.perPersonTotal}</div>
                   )}
                 </div>
                 <div class="sm:text-right text-xs text-slate-600 space-y-0.5">
-                  <div>Food &amp; Tax: <strong>${tipResult.perPersonFoodAndTax}</strong> / person</div>
-                  <div>Gratuity: <strong>${tipResult.perPersonTip}</strong> / person</div>
+                  <div>Food &amp; Tax: <strong>{tipCurrency}{tipResult.perPersonFoodAndTax}</strong> / person</div>
+                  <div>Gratuity: <strong>{tipCurrency}{tipResult.perPersonTip}</strong> / person</div>
                 </div>
               </div>
 
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-emerald-200/80/60 text-sm">
-                <div class="bg-white/80 p-3 rounded-lg border border-emerald-100">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-200 text-sm">
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
                   <div class="text-2xs text-slate-500 uppercase font-bold">Food Subtotal</div>
-                  <div class="font-bold text-slate-900 mt-0.5">${tipResult.bill}</div>
+                  <div class="font-bold font-mono text-slate-900 mt-0.5">{tipCurrency}{tipResult.bill}</div>
                 </div>
                 {parseFloat(tipResult.taxAmount) > 0 && (
-                  <div class="bg-white/80 p-3 rounded-lg border border-emerald-100">
+                  <div class="bg-white p-3 rounded-lg border border-slate-200">
                     <div class="text-2xs text-slate-500 uppercase font-bold">Sales Tax ({tipTaxPercent}%)</div>
-                    <div class="font-bold text-slate-900 mt-0.5">${tipResult.taxAmount}</div>
+                    <div class="font-bold font-mono text-slate-900 mt-0.5">{tipCurrency}{tipResult.taxAmount}</div>
                   </div>
                 )}
-                <div class="bg-white/80 p-3 rounded-lg border border-emerald-100">
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
                   <div class="text-2xs text-slate-500 uppercase font-bold">Total Gratuity ({tipRate}%)</div>
-                  <div class="font-bold text-emerald-700 mt-0.5">${tipResult.tip}</div>
+                  <div class="font-bold font-mono text-emerald-700 mt-0.5">{tipCurrency}{tipResult.tip}</div>
                 </div>
-                <div class="bg-white/80 p-3 rounded-lg border border-emerald-100">
+                {parseFloat(tipResult.assistantTip) > 0 && (
+                  <div class="bg-white p-3 rounded-lg border border-slate-200">
+                    <div class="text-2xs text-slate-500 uppercase font-bold">Assistant Cash Tip</div>
+                    <div class="font-bold font-mono text-emerald-700 mt-0.5">{tipCurrency}{tipResult.assistantTip}</div>
+                  </div>
+                )}
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
                   <div class="text-2xs text-slate-500 uppercase font-bold">Grand Total (Bill + Tip)</div>
-                  <div class="font-bold text-slate-900 mt-0.5">${tipResult.total}</div>
+                  <div class="font-bold font-mono text-slate-900 mt-0.5">{tipCurrency}{tipResult.total}</div>
                 </div>
               </div>
 
+              {tipResult.comparisons.length > 0 && (
+                <div class="grid grid-cols-3 gap-2 text-2xs text-slate-600 pt-1">
+                  {tipResult.comparisons.map((c) => (
+                    <div key={c.rate} class="bg-white px-2.5 py-2 rounded-lg border border-slate-200">
+                      <span class="font-bold text-slate-800">{c.rate}% option:</span>{' '}
+                      <span class="font-mono">{tipCurrency}{c.tip} tip · {tipCurrency}{c.total}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
+
               <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
-                <span class="text-2xs text-emerald-800/80">
+                <span class="text-2xs text-slate-600">
                   {tipRounding !== 'none'
                     ? `* Rounded up: effective gratuity rate ${tipResult.effectiveTipPercent}%`
                     : `* Exact calculation: 100% computed locally in browser memory`}
                 </span>
-                <button
-                  type="button"
-                  onClick={handleCopyTipSummary}
-                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition"
-                >
-                  <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-                  </svg>
-                  <span>{tipCopied ? 'Copied Breakdown!' : 'Copy Split Summary'}</span>
-                </button>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBillAmount(toolId === 'haircut-tip-calculator' ? '45' : '65');
+                      setTipRate(toolId === 'haircut-tip-calculator' ? '20' : '18');
+                      setSplitCount('2');
+                      setTipTaxPercent('0');
+                      setHairAssistantTip('0');
+                      setTipRounding('none');
+                    }}
+                    class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition"
+                  >
+                    Reset
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleCopyTipSummary}
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                    </svg>
+                    <span>{tipCopied ? 'Copied Breakdown!' : 'Copy Split Summary'}</span>
+                  </button>
+                </div>
               </div>
             </div>
+          )}
+            </>
           )}
         </div>
       )}
 
-      {/* Body Fat Percentage Calculator */}
-      {toolId === 'body-fat-percentage-calculator' && (
+      {/* Body Fat & Army Body Fat Percentage Calculator */}
+      {(toolId === 'body-fat-percentage-calculator' || toolId === 'army-body-fat-calculator') && (
         <div class="space-y-6">
-          <div class="flex items-center gap-4 border-b border-slate-200/80 pb-4">
-            <span class="text-xs font-bold text-slate-700">Gender:</span>
-            <div class="flex gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200/80 pb-4">
+            <div class="flex items-center gap-3">
+              <span class="text-xs font-bold text-slate-700">Gender:</span>
+              <div class="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setBfGender('male')}
+                  class={`px-4 py-2 text-xs font-semibold rounded-xl transition ${
+                    bfGender === 'male' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  Male
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBfGender('female')}
+                  class={`px-4 py-2 text-xs font-semibold rounded-xl transition ${
+                    bfGender === 'female' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  }`}
+                >
+                  Female
+                </button>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-700">Units:</span>
               <button
                 type="button"
-                onClick={() => setBfGender('male')}
-                class={`px-4 py-2 text-xs font-semibold rounded-xl transition ${
-                  bfGender === 'male' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                onClick={() => switchBfUnit('imperial')}
+                class={`px-3 py-1.5 text-xs font-semibold rounded-lg transition ${
+                  bfUnit === 'imperial' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
-                Male
+                US (in / lbs)
               </button>
               <button
                 type="button"
-                onClick={() => setBfGender('female')}
-                class={`px-4 py-2 text-xs font-semibold rounded-xl transition ${
-                  bfGender === 'female' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                onClick={() => switchBfUnit('metric')}
+                class={`px-3 py-1.5 text-xs font-semibold rounded-lg transition ${
+                  bfUnit === 'metric' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
-                Female
+                Metric (cm / kg)
               </button>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Height (cm)</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Age (Years)</label>
               <input
                 type="number"
-                min="100"
-                max="250"
+                min="14"
+                max="100"
+                value={bfAge}
+                onInput={(e) => setBfAge((e.target as HTMLInputElement).value)}
+                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-base"
+              />
+              <span class="text-2xs text-slate-500 mt-1 block">Used for Army AR 600-9 &amp; BMI comparison</span>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">
+                Height ({bfUnit === 'imperial' ? 'inches' : 'cm'})
+              </label>
+              <input
+                type="number"
+                step="0.1"
                 value={bfHeight}
                 onInput={(e) => setBfHeight((e.target as HTMLInputElement).value)}
                 class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-base"
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Weight (kg)</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">
+                Weight ({bfUnit === 'imperial' ? 'lbs' : 'kg'})
+              </label>
               <input
                 type="number"
-                min="30"
-                max="300"
+                step="0.1"
                 value={bfWeight}
                 onInput={(e) => setBfWeight((e.target as HTMLInputElement).value)}
                 class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-base"
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Neck Circumference (cm)</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">
+                Neck Circumference ({bfUnit === 'imperial' ? 'inches' : 'cm'})
+              </label>
               <input
                 type="number"
-                min="20"
-                max="80"
+                step="0.1"
                 value={bfNeck}
                 onInput={(e) => setBfNeck((e.target as HTMLInputElement).value)}
                 class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-base"
               />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Waist Circumference (cm)</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">
+                Waist / Abdomen ({bfUnit === 'imperial' ? 'inches' : 'cm'})
+              </label>
               <input
                 type="number"
-                min="40"
-                max="180"
+                step="0.1"
                 value={bfWaist}
                 onInput={(e) => setBfWaist((e.target as HTMLInputElement).value)}
                 class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-base"
               />
-              <span class="text-2xs text-slate-500 mt-1 block">Navel level (men) / narrowest waist (women)</span>
+              <span class="text-2xs text-slate-500 mt-1 block">Navel level (Army / men) or narrowest waist</span>
             </div>
             {bfGender === 'female' && (
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Hip Circumference (cm)</label>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">
+                  Hip Circumference ({bfUnit === 'imperial' ? 'inches' : 'cm'})
+                </label>
                 <input
                   type="number"
-                  min="40"
-                  max="180"
+                  step="0.1"
                   value={bfHip}
                   onInput={(e) => setBfHip((e.target as HTMLInputElement).value)}
                   class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-base"
@@ -1195,34 +1930,422 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
             )}
           </div>
 
-          <div class="p-6 bg-emerald-50/70 border border-emerald-200/80 rounded-xl space-y-4">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-              <div>
-                <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Estimated Body Fat Percentage</span>
-                <div class="text-3xl sm:text-4xl font-extrabold text-emerald-800 font-mono mt-1">
-                  {bfResult.bodyFatPercent}%
+          <div class="p-5 sm:p-6 bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl space-y-5">
+            {toolId === 'army-body-fat-calculator' ? (
+              <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                <div>
+                  <span class="text-xs font-bold text-emerald-800 uppercase tracking-wider">2023+ U.S. Army One-Site Body Fat (AR 600-9)</span>
+                  <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 font-mono mt-1">
+                    {bfResult.armyOneSitePercent.toFixed(1)}% <span class="text-lg font-bold text-slate-600">(Rounded {bfResult.armyRoundedPercent}%)</span>
+                  </div>
+                </div>
+                <span class={`inline-flex px-3 py-1 rounded-md text-xs font-bold border ${bfResult.armyPasses ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-rose-50 text-rose-800 border-rose-200'}`}>
+                  {bfResult.armyPasses ? `Passes ≤${bfResult.armyMaxLimit}% Army limit` : `Exceeds ${bfResult.armyMaxLimit}% Army limit`}
+                </span>
+              </div>
+            ) : (
+              <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                <div>
+                  <span class="text-[11px] font-bold text-emerald-800 uppercase tracking-wider">Estimated Body Fat (U.S. Navy Method)</span>
+                  <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight font-mono mt-1">
+                    {bfResult.navyPercent.toFixed(1)}%
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class={`inline-flex px-3 py-1 rounded-md text-xs font-bold border ${bfResult.badgeColor}`}>
+                    {bfResult.category}
+                  </span>
+                  <CopyResultButton value={`${bfResult.navyPercent.toFixed(1)}%`} />
                 </div>
               </div>
-              <span class={`inline-flex px-3 py-1 rounded-full text-xs font-bold border ${bfResult.badgeColor}`}>
-                {bfResult.category}
-              </span>
+            )}
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-2xs font-semibold text-slate-500">
+                <span>Essential (2%)</span>
+                <span>Athletes</span>
+                <span>Fitness</span>
+                <span>Average</span>
+                <span>35%+</span>
+              </div>
+              <div class="relative h-2.5 rounded-full overflow-hidden bg-gradient-to-r from-amber-300 via-emerald-400 to-rose-400">
+                <div
+                  class="absolute top-0 bottom-0 w-1.5 -ml-0.75 bg-slate-900 rounded-full ring-2 ring-white transition-all duration-300"
+                  style={`left: ${bfResult.markerPct}%`}
+                />
+              </div>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
-              <div class="p-3 bg-white rounded-lg border border-emerald-100">
-                <span class="text-2xs text-slate-500 uppercase font-bold">Fat Mass</span>
-                <div class="font-bold text-slate-900 mt-0.5">{bfResult.fatMass} kg</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
+              <div class="p-3 bg-white rounded-lg border border-slate-200">
+                <span class="text-2xs text-slate-500 uppercase font-bold tracking-wider">Fat Mass</span>
+                <div class="font-bold text-slate-900 font-mono mt-0.5">{bfResult.fatMass.toFixed(1)} {bfUnit === 'imperial' ? 'lbs' : 'kg'}</div>
               </div>
-              <div class="p-3 bg-white rounded-lg border border-emerald-100">
-                <span class="text-2xs text-slate-500 uppercase font-bold">Lean Body Mass</span>
-                <div class="font-bold text-slate-900 mt-0.5">{bfResult.leanMass} kg</div>
+              <div class="p-3 bg-white rounded-lg border border-slate-200">
+                <span class="text-2xs text-slate-500 uppercase font-bold tracking-wider">Lean Body Mass</span>
+                <div class="font-bold text-slate-900 font-mono mt-0.5">{bfResult.leanMass.toFixed(1)} {bfUnit === 'imperial' ? 'lbs' : 'kg'}</div>
               </div>
-              <div class="p-3 bg-white rounded-lg border border-emerald-100 col-span-2 sm:col-span-1">
-                <span class="text-2xs text-slate-500 uppercase font-bold">Method</span>
-                <div class="font-bold text-slate-900 mt-0.5">U.S. Navy / Army</div>
+              {toolId === 'army-body-fat-calculator' ? (
+                <div class="p-3 bg-white rounded-lg border border-slate-200">
+                  <span class="text-2xs text-slate-500 uppercase font-bold tracking-wider">U.S. Navy Method</span>
+                  <div class="font-bold text-slate-900 font-mono mt-0.5">{bfResult.navyPercent.toFixed(1)}%</div>
+                  <span class="text-2xs text-slate-500">{bfResult.category}</span>
+                </div>
+              ) : (
+                <div class="p-3 bg-white rounded-lg border border-slate-200">
+                  <span class="text-2xs text-slate-500 uppercase font-bold tracking-wider">2023+ U.S. Army Tape</span>
+                  <div class="font-bold text-slate-900 font-mono mt-0.5">{bfResult.armyOneSitePercent.toFixed(1)}% ({bfResult.armyRoundedPercent}%)</div>
+                  <span class={`text-2xs font-semibold ${bfResult.armyPasses ? 'text-emerald-700' : 'text-rose-700'}`}>
+                    {bfResult.armyPasses ? `Passes ≤${bfResult.armyMaxLimit}% limit` : `Exceeds ${bfResult.armyMaxLimit}% limit`}
+                  </span>
+                </div>
+              )}
+              <div class="p-3 bg-white rounded-lg border border-slate-200">
+                <span class="text-2xs text-slate-500 uppercase font-bold tracking-wider">BMI Estimate</span>
+                <div class="font-bold text-slate-900 font-mono mt-0.5">{bfResult.bmiBodyFatPercent.toFixed(1)}%</div>
+                <span class="text-2xs text-slate-500">BMI: {bfResult.bmi.toFixed(1)}</span>
+              </div>
+            </div>
+
+            {toolId === 'army-body-fat-calculator' && (
+              <div class="text-xs text-slate-700 bg-white px-3.5 py-2.5 rounded-lg border border-slate-200 leading-relaxed">
+                <strong class="text-slate-900">AR 600-9 Directive 2023-11 Notes:</strong>{' '}
+                Average 3 exhaled waist readings at the navel rounded down/nearest 0.5&nbsp;in (Table&nbsp;B-1 weight screen still governs first). Soldiers scoring <strong>540+ on ACFT (&ge;80/event)</strong> qualify for tape exemption; failures may request supplemental DXA, BOD&nbsp;POD, or InBody&nbsp;770 assessment.
+              </div>
+            )}
+
+            <div class="text-xs text-slate-800 bg-white px-3.5 py-2.5 rounded-lg border border-slate-200 flex flex-wrap justify-between gap-2">
+              <span>Target Fitness Body Fat Goal (<strong>{bfResult.targetFitnessPct}%</strong> keeping current lean mass):</span>
+              <strong class="font-mono text-emerald-800">{bfResult.targetFitnessWeight.toFixed(1)} {bfUnit === 'imperial' ? 'lbs' : 'kg'}</strong>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Sales Tax Calculator */}
+      {toolId === 'sales-tax-calculator' && (
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
+            <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-100/90 border border-slate-200/70 gap-1">
+              <button
+                type="button"
+                onClick={() => setStMode('forward')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer ${
+                  stMode === 'forward' ? 'bg-white text-emerald-800 shadow-xs ring-1 ring-slate-950/[0.06]' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Add Sales Tax (Before Tax)
+              </button>
+              <button
+                type="button"
+                onClick={() => setStMode('reverse')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer ${
+                  stMode === 'reverse' ? 'bg-white text-emerald-800 shadow-xs ring-1 ring-slate-950/[0.06]' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Reverse Tax (Tax-Included)
+              </button>
+            </div>
+            <select
+              aria-label="Currency"
+              value={stCurrency}
+              onChange={(e) => setStCurrency((e.target as HTMLSelectElement).value)}
+              class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-800 shadow-2xs"
+            >
+              <option value="$">$ USD</option>
+              <option value="CA$">CA$ CAD</option>
+              <option value="€">€ EUR</option>
+              <option value="£">£ GBP</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">
+                {stMode === 'forward' ? `Pre-Tax Subtotal (${stCurrency})` : `Tax-Inclusive Total (${stCurrency})`}
+              </label>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={stAmount}
+                onInput={(e) => setStAmount((e.target as HTMLInputElement).value)}
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-lg font-bold"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Tax / VAT Rate (%)</label>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={stRate}
+                onInput={(e) => setStRate((e.target as HTMLInputElement).value)}
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-lg font-bold"
+              />
+              <div class="flex flex-wrap gap-1 mt-1.5">
+                {[
+                  { label: 'AB 5%', r: '5' },
+                  { label: 'CA 7.25%', r: '7.25' },
+                  { label: 'NY 8.875%', r: '8.875' },
+                  { label: 'ON 13%', r: '13' },
+                  { label: 'EU 19%', r: '19' },
+                  { label: 'UK 20%', r: '20' },
+                ].map((p) => (
+                  <button
+                    key={p.label}
+                    type="button"
+                    onClick={() => setStRate(p.r)}
+                    class={`px-2 py-0.5 text-2xs font-semibold rounded-md border transition cursor-pointer ${
+                      stRate === p.r
+                        ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
+                        : 'border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-300 text-slate-700'
+                    }`}
+                  >
+                    {p.label}
+                  </button>
+                ))}
               </div>
             </div>
           </div>
+
+          {salesTaxResult && (
+            <div class="p-5 sm:p-6 bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[11px] uppercase font-bold tracking-wider text-emerald-800">
+                    {stMode === 'forward' ? 'Final Total After Tax' : 'Pre-Tax Base Amount'}
+                  </span>
+                  <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight tabular-nums mt-1 font-mono">
+                    {stCurrency}{(stMode === 'forward' ? salesTaxResult.grossAmount : salesTaxResult.netAmount).toFixed(2)}
+                  </div>
+                </div>
+                <CopyResultButton value={`${stCurrency}${(stMode === 'forward' ? salesTaxResult.grossAmount : salesTaxResult.netAmount).toFixed(2)}`} />
+              </div>
+              <div class="grid grid-cols-3 gap-3 pt-3.5 border-t border-slate-200 text-sm">
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Before Tax</div>
+                  <div class="font-bold font-mono text-slate-900 mt-0.5">{stCurrency}{salesTaxResult.netAmount.toFixed(2)}</div>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Sales Tax ({stRate}%)</div>
+                  <div class="font-bold font-mono text-emerald-700 mt-0.5">{stCurrency}{salesTaxResult.taxAmount.toFixed(2)}</div>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Gross Total</div>
+                  <div class="font-bold font-mono text-slate-900 mt-0.5">{stCurrency}{salesTaxResult.grossAmount.toFixed(2)}</div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Profit Margin & Markup Calculator */}
+      {toolId === 'margin-calculator' && (
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
+            <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-100/90 border border-slate-200/70 gap-1">
+              <button
+                type="button"
+                onClick={() => setMgMode('from-price')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer ${
+                  mgMode === 'from-price' ? 'bg-white text-emerald-800 shadow-xs ring-1 ring-slate-950/[0.06]' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Cost &amp; Revenue &rarr; Margin
+              </button>
+              <button
+                type="button"
+                onClick={() => setMgMode('from-margin')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer ${
+                  mgMode === 'from-margin' ? 'bg-white text-emerald-800 shadow-xs ring-1 ring-slate-950/[0.06]' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Cost &amp; Target Margin % &rarr; Price
+              </button>
+            </div>
+            <select
+              aria-label="Currency"
+              value={mgCurrency}
+              onChange={(e) => setMgCurrency((e.target as HTMLSelectElement).value)}
+              class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-800 shadow-2xs"
+            >
+              <option value="$">$ USD</option>
+              <option value="CA$">CA$ CAD</option>
+              <option value="€">€ EUR</option>
+              <option value="£">£ GBP</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Unit Cost / COGS ({mgCurrency})</label>
+              <input
+                type="number"
+                min="0"
+                step="0.01"
+                value={mgCost}
+                onInput={(e) => setMgCost((e.target as HTMLInputElement).value)}
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-lg font-bold"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">
+                {mgMode === 'from-price' ? `Selling Price / Revenue (${mgCurrency})` : 'Target Gross Margin (%)'}
+              </label>
+              <input
+                type="number"
+                min="0"
+                step="0.1"
+                value={mgSecond}
+                onInput={(e) => setMgSecond((e.target as HTMLInputElement).value)}
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-lg font-bold"
+              />
+            </div>
+          </div>
+
+          {'error' in marginResult ? (
+            <p class="text-sm text-rose-600 font-semibold">{marginResult.error}</p>
+          ) : (
+            <div class="p-5 sm:p-6 bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl grid grid-cols-2 sm:grid-cols-4 gap-3 text-sm">
+              <div class="bg-white p-3.5 rounded-lg border border-slate-200">
+                <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Gross Margin</div>
+                <div class="text-xl font-extrabold text-emerald-800 font-mono mt-0.5">{marginResult.grossMarginPct.toFixed(2)}%</div>
+              </div>
+              <div class="bg-white p-3.5 rounded-lg border border-slate-200">
+                <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Markup %</div>
+                <div class="text-xl font-extrabold text-slate-900 font-mono mt-0.5">{marginResult.markupPct.toFixed(2)}%</div>
+              </div>
+              <div class="bg-white p-3.5 rounded-lg border border-slate-200">
+                <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Gross Profit</div>
+                <div class="text-xl font-extrabold text-emerald-700 font-mono mt-0.5">{mgCurrency}{marginResult.profit.toFixed(2)}</div>
+              </div>
+              <div class="bg-white p-3.5 rounded-lg border border-slate-200">
+                <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Selling Price</div>
+                <div class="text-xl font-extrabold text-slate-900 font-mono mt-0.5">{mgCurrency}{marginResult.revenue.toFixed(2)}</div>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Salary to Hourly Calculator */}
+      {toolId === 'salary-to-hourly-calculator' && (
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 pb-4">
+            <div class="inline-flex flex-wrap p-1 rounded-xl bg-slate-100/90 border border-slate-200/70 gap-1">
+              <button
+                type="button"
+                onClick={() => setSalPeriod('annual')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer ${
+                  salPeriod === 'annual' ? 'bg-white text-emerald-800 shadow-xs ring-1 ring-slate-950/[0.06]' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Annual Salary &rarr; Hourly
+              </button>
+              <button
+                type="button"
+                onClick={() => setSalPeriod('hourly')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer ${
+                  salPeriod === 'hourly' ? 'bg-white text-emerald-800 shadow-xs ring-1 ring-slate-950/[0.06]' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Hourly Wage &rarr; Annual
+              </button>
+            </div>
+            <select
+              aria-label="Currency"
+              value={salCurrency}
+              onChange={(e) => setSalCurrency((e.target as HTMLSelectElement).value)}
+              class="text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-800 shadow-2xs"
+            >
+              <option value="$">$ USD</option>
+              <option value="CA$">CA$ CAD</option>
+              <option value="€">€ EUR</option>
+              <option value="£">£ GBP</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">
+                {salPeriod === 'annual' ? `Annual Salary (${salCurrency})` : `Hourly Rate (${salCurrency})`}
+              </label>
+              <input
+                type="number"
+                min="0"
+                step="0.5"
+                value={salAmount}
+                onInput={(e) => setSalAmount((e.target as HTMLInputElement).value)}
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-lg font-bold"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Hours per Week</label>
+              <input
+                type="number"
+                min="1"
+                max="120"
+                value={salHours}
+                onInput={(e) => setSalHours((e.target as HTMLInputElement).value)}
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-lg font-bold"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Weeks per Year</label>
+              <input
+                type="number"
+                min="1"
+                max="52"
+                value={salWeeks}
+                onInput={(e) => setSalWeeks((e.target as HTMLInputElement).value)}
+                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 bg-white font-mono text-lg font-bold"
+              />
+            </div>
+          </div>
+
+          {salaryResult && (
+            <div class="p-5 sm:p-6 bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl space-y-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-[11px] uppercase font-bold tracking-wider text-emerald-800">
+                    {salPeriod === 'annual' ? 'Equivalent Hourly Rate' : 'Equivalent Annual Salary'}
+                  </span>
+                  <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight tabular-nums mt-1 font-mono">
+                    {salCurrency}{(salPeriod === 'annual' ? salaryResult.hourly : salaryResult.annual).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </div>
+                </div>
+                <CopyResultButton value={`${salCurrency}${(salPeriod === 'annual' ? salaryResult.hourly : salaryResult.annual).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-3.5 border-t border-slate-200 text-sm">
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Hourly</div>
+                  <div class="font-bold font-mono text-slate-900 mt-0.5">{salCurrency}{salaryResult.hourly.toFixed(2)}</div>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Weekly</div>
+                  <div class="font-bold font-mono text-slate-900 mt-0.5">{salCurrency}{salaryResult.weekly.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Biweekly</div>
+                  <div class="font-bold font-mono text-slate-900 mt-0.5">{salCurrency}{salaryResult.biweekly.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Monthly</div>
+                  <div class="font-bold font-mono text-slate-900 mt-0.5">{salCurrency}{salaryResult.monthly.toLocaleString(undefined, { maximumFractionDigits: 2 })}</div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-2xs">
+                  <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Daily (5-day)</div>
+                  <div class="font-bold font-mono text-slate-900 mt-0.5">{salCurrency}{salaryResult.daily.toFixed(2)}</div>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-slate-200/80 shadow-2xs">
+                  <div class="text-2xs uppercase font-bold tracking-wider text-slate-500">Annual Total</div>
+                  <div class="font-bold font-mono text-emerald-700 mt-0.5">{salCurrency}{salaryResult.annual.toLocaleString(undefined, { maximumFractionDigits: 0 })}</div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
@@ -1282,15 +2405,15 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
       {toolId === 'gpa-calculator' && (
         <div class="space-y-6 max-w-2xl mx-auto">
           {/* GPA Score Card */}
-          <div class="bg-gradient-to-br from-emerald-50/70 to-teal-50/30 border border-emerald-200/80 rounded-2xl p-6 text-center">
-            <span class="text-xs uppercase font-bold text-emerald-700 tracking-wider">
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl p-6 text-center">
+            <span class="text-xs uppercase font-bold text-emerald-800 tracking-wider">
               Cumulative Grade Point Average (GPA)
             </span>
-            <p class="text-4xl sm:text-5xl font-extrabold text-emerald-800 my-2 font-mono">
+            <p class="text-4xl sm:text-5xl font-extrabold text-slate-900 my-2 font-mono">
               {gpaResult.gpa} <span class="text-xl text-slate-400">/ 4.0</span>
             </p>
             <p class="text-xs font-semibold text-emerald-700">{gpaResult.standing}</p>
-            <div class="flex justify-center gap-6 mt-4 pt-3 border-t border-emerald-200/80/60 text-xs text-slate-600">
+            <div class="flex justify-center gap-6 mt-4 pt-3 border-t border-slate-200 text-xs text-slate-600">
               <span>Total Credits: <strong>{gpaResult.totalCredits}</strong></span>
               <span>Total Grade Points: <strong>{gpaResult.totalPoints}</strong></span>
             </div>
@@ -1765,6 +2888,29 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
               )}
             </div>
           )}
+        </div>
+      )}
+
+      {isShareableTool && (
+        <div class="mt-6 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+          <span class="inline-flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            <span>Pre-fill &amp; bookmark this calculation with a direct permalink.</span>
+          </span>
+          <button
+            type="button"
+            onClick={handleCopyShareLink}
+            class={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl border text-xs font-semibold transition cursor-pointer shadow-2xs ${
+              shareCopied
+                ? 'bg-emerald-600 border-emerald-600 text-white'
+                : 'border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-300 text-slate-700 hover:text-emerald-800'
+            }`}
+          >
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+            <span>{shareCopied ? 'Copied Share Link!' : 'Copy Share Link'}</span>
+          </button>
         </div>
       )}
     </div>

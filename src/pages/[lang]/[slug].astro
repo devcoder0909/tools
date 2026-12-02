@@ -33,7 +33,181 @@ const breadcrumbs = [
   { name: page.h1, href: `/${page.lang}/${page.slug}/` },
 ];
 
-const webAppJsonLd = {
+const faqTranslations: Record<string, Record<string, { heading: string; items: { q: string; a: string }[] }>> = {
+  de: {
+    'tip-calculator': {
+      heading: 'Häufige Fragen zum Trinkgeld',
+      items: [
+        { q: 'Wie viel Trinkgeld gibt man im Restaurant?', a: 'In Deutschland und Österreich sind 5% bis 10% üblich. In den USA und Kanada erwartet man 15% bis 20% auf den Nettopreis.' },
+        { q: 'Berechnet das Tool vor oder nach Steuern?', a: 'Sie können die Mehrwertsteuer oder US-Steuer optional angeben und den Anteil exakt auf den Nettobetrag stützen.' },
+        { q: 'Bleiben meine Rechnungsdaten privat?', a: 'Ja. Alle Beträge werden lokal im Browser berechnet und verlassen nie Ihr Gerät.' },
+      ],
+    },
+    'heic-to-jpg': {
+      heading: 'Häufige Fragen zu HEIC und JPG',
+      items: [
+        { q: 'Warum öffnen Windows oder Formulare kein HEIC?', a: 'Windows benötigt oft kostenpflichtige Codecs. JPEG wird dagegen weltweit von jedem Gerät und Online-Portal akzeptiert.' },
+        { q: 'Werden meine privaten iPhone-Fotos hochgeladen?', a: 'Nein. Die Umwandlung läuft per WebAssembly direkt im Arbeitsspeicher Ihres Browsers.' },
+        { q: 'Kann ich mehrere HEIC-Dateien gleichzeitig umwandeln?', a: 'Ja. Ziehen Sie beliebig viele Bilder in das Feld und laden Sie die fertigen JPG-Dateien einzeln oder gesammelt herunter.' },
+      ],
+    },
+    'percentage-calculator': {
+      heading: 'Häufige Fragen zur Prozentrechnung',
+      items: [
+        { q: 'Wie berechne ich die prozentuale Steigerung?', a: 'Ziehen Sie den alten Wert vom neuen ab, teilen Sie durch den alten Wert und multiplizieren Sie mit 100.' },
+        { q: 'Wie rechne ich 19% MwSt. aus einem Bruttopreis heraus?', a: 'Teilen Sie den Bruttobetrag durch 1,19 im Modus Rückwärts-Prozent, um den genauen Nettobetrag zu erhalten.' },
+        { q: 'Funktioniert der Rechner auch ohne Internet?', a: 'Ja. Nach dem Laden rechnet das Tool komplett offline direkt in Ihrem Browser.' },
+      ],
+    },
+    'age-calculator': {
+      heading: 'Häufige Fragen zur Altersberechnung',
+      items: [
+        { q: 'Werden Schaltjahre und kurze Monate berücksichtigt?', a: 'Ja. Der Rechner zählt Schalttage am 29. Februar und die exakten Tage jedes Kalendermonats exakt mit.' },
+        { q: 'Kann ich den Altersunterschied zwischen zwei Personen prüfen?', a: 'Ja. Wechseln Sie oben auf Altersunterschied und wählen Sie zwei Geburtsdaten für die genaue Differenz.' },
+        { q: 'Speichert ZixTool mein Geburtsdatum?', a: 'Nein. Ihre Daten werden niemals übertragen oder gespeichert.' },
+      ],
+    },
+  },
+  es: {
+    'tip-calculator': {
+      heading: 'Preguntas frecuentes sobre propinas',
+      items: [
+        { q: '¿Cuánto porcentaje se deja de propina?', a: 'En España suele ser del 5% al 10%. En Estados Unidos y Canadá la norma es del 15% al 20% antes de impuestos.' },
+        { q: '¿Puedo dividir cuentas impares sin perder céntimos?', a: 'Sí. La calculadora reparte cada céntimo restante de forma clara entre los comensales.' },
+        { q: '¿Se envían mis datos a algún servidor?', a: 'No. Cada cálculo ocurre 100% en tu propio navegador sin guardar registros.' },
+      ],
+    },
+    'heic-to-jpg': {
+      heading: 'Preguntas frecuentes sobre HEIC y JPG',
+      items: [
+        { q: '¿Por qué Windows o las webs oficiales rechazan archivos HEIC?', a: 'Muchos sistemas antiguos y formularios de trámites solo admiten JPG o PNG estándar.' },
+        { q: '¿Mis fotos del iPhone salen de mi dispositivo?', a: 'No. WebAssembly procesa tus imágenes localmente en memoria RAM sin subidas a la nube.' },
+        { q: '¿Pierde calidad la foto al pasar de HEIC a JPG?', a: 'Ajustamos la compresión alta por defecto para conservar máxima nitidez y colores reales.' },
+      ],
+    },
+    'percentage-calculator': {
+      heading: 'Preguntas frecuentes sobre porcentajes',
+      items: [
+        { q: '¿Cómo extraigo el IVA del 21% desde un precio total?', a: 'Divide el precio final entre 1,21 o usa la pestaña de porcentaje inverso para ver la base imponible al instante.' },
+        { q: '¿Qué diferencia hay entre aumento y diferencia porcentual?', a: 'El aumento compara un valor inicial con uno final. La diferencia mide dos cifras sin orden temporal usando su promedio.' },
+        { q: '¿Funciona esta herramienta en móviles sin registro?', a: 'Sí. Es totalmente gratuita, ligera y no exige cuentas ni pagos.' },
+      ],
+    },
+    'age-calculator': {
+      heading: 'Preguntas frecuentes sobre cálculo de edad',
+      items: [
+        { q: '¿Tiene en cuenta años bisiestos?', a: 'Sí. Nuestro algoritmo calendario incluye exactamente cada 29 de febrero y los días exactos de cada mes.' },
+        { q: '¿Cómo comparo dos fechas de nacimiento?', a: 'Elige el modo Diferencia de Edad en la parte superior para ver años, meses y días entre dos personas.' },
+        { q: '¿Es seguro introducir mi fecha de nacimiento?', a: 'Sí. Todos los cálculos permanecen privados dentro de tu navegador.' },
+      ],
+    },
+  },
+  fr: {
+    'tip-calculator': {
+      heading: 'Questions fréquentes sur le pourboire',
+      items: [
+        { q: 'Quel pourboire laisser au restaurant ?', a: 'En France le service est compris mais 5% à 10% saluent un excellent accueil. En Amérique du Nord, comptez 15% à 20% avant taxes.' },
+        { q: 'Comment partager l’addition au centime près ?', a: 'Indiquez le nombre de convives. L’outil répartit automatiquement le reste exact sans calcul mental.' },
+        { q: 'Mes montants sont-ils stockés en ligne ?', a: 'Jamais. Tout reste calculé localement dans votre navigateur.' },
+      ],
+    },
+    'heic-to-jpg': {
+      heading: 'Questions fréquentes HEIC vers JPG',
+      items: [
+        { q: 'Pourquoi certains sites bloquent les fichiers HEIC ?', a: 'Windows et de nombreux portails administratifs exigent encore le standard universel JPEG.' },
+        { q: 'Vos serveurs reçoivent-ils mes photos iPhone ?', a: 'Non. La conversion locale WebAssembly transforme vos fichiers directement sur votre appareil.' },
+        { q: 'Puis-je traiter tout un lot de photos ?', a: 'Oui. Glissez plusieurs photos HEIC ensemble pour les exporter rapidement au format JPG.' },
+      ],
+    },
+    'percentage-calculator': {
+      heading: 'Questions fréquentes sur les pourcentages',
+      items: [
+        { q: 'Comment retrouver un prix HT depuis un prix TTC ?', a: 'Avec une TVA de 20%, divisez le montant TTC par 1,20 ou utilisez notre mode pourcentage inversé.' },
+        { q: 'Comment calculer une hausse en pourcentage ?', a: 'Soustrayez l’ancienne valeur de la nouvelle, divisez par l’ancienne et multipliez par 100.' },
+        { q: 'La calculatrice fonctionne-t-elle hors ligne ?', a: 'Oui. Une fois la page chargée, chaque mode fonctionne instantanément sur votre appareil.' },
+      ],
+    },
+    'age-calculator': {
+      heading: 'Questions fréquentes sur le calcul d’âge',
+      items: [
+        { q: 'L’outil compte-t-il les années bissextiles ?', a: 'Oui. Chaque 29 février et la durée exacte de chaque mois sont pris en compte.' },
+        { q: 'Puis-je calculer l’écart d’âge entre deux proches ?', a: 'Oui. Sélectionnez l’onglet différence d’âge pour afficher l’écart exact en années, mois et jours.' },
+        { q: 'Votre site garde-t-il ma date de naissance ?', a: 'Non. Aucune donnée personnelle ne quitte votre navigateur.' },
+      ],
+    },
+  },
+  it: {
+    'tip-calculator': {
+      heading: 'Domande frequenti sulla mancia',
+      items: [
+        { q: 'Quanta mancia si lascia al ristorante?', a: 'In Italia il coperto è separato e si lascia dal 5% al 10%. Negli Stati Uniti e in Canada si calcola dal 15% al 20% sul conto netto.' },
+        { q: 'Come dividere il conto alla romana senza errori?', a: 'Inserisci il numero di persone e il calcolatore assegna la quota precisa al centesimo.' },
+        { q: 'I dati inseriti restano privati?', a: 'Sì. Ogni operazione viene eseguita localmente nel browser senza invii remoti.' },
+      ],
+    },
+    'heic-to-jpg': {
+      heading: 'Domande frequenti su HEIC e JPG',
+      items: [
+        { q: 'Perché alcuni portali non aprono i file HEIC?', a: 'Molti sistemi Windows e portali pubblici richiedono ancora file JPG o PNG tradizionali.' },
+        { q: 'Le mie foto restano al sicuro sul dispositivo?', a: 'Certamente. L’elaborazione avviene in memoria locale tramite WebAssembly senza upload sul server.' },
+        { q: 'Posso convertire molte foto insieme?', a: 'Sì. Trascina più foto HEIC nella casella per convertirle tutte in pochi secondi.' },
+      ],
+    },
+    'percentage-calculator': {
+      heading: 'Domande frequenti sul calcolo percentuale',
+      items: [
+        { q: 'Come scorporare l’IVA al 22% da un totale?', a: 'Dividi il prezzo lordo per 1,22 oppure attiva la modalità percentuale inversa sopra.' },
+        { q: 'Qual è la differenza tra variazione e differenza percentuale?', a: 'La variazione parte dal valore iniziale; la differenza confronta due valori sullo stesso piano tramite la loro media.' },
+        { q: 'Il servizio richiede iscrizione?', a: 'No. Tutti i calcolatori ZixTool sono gratuiti e immediati senza account.' },
+      ],
+    },
+    'age-calculator': {
+      heading: 'Domande frequenti sul calcolo dell’età',
+      items: [
+        { q: 'Il calcolo considera gli anni bisestili?', a: 'Sì. Ogni febbraio da 29 giorni e la lunghezza effettiva dei mesi sono gestiti con precisione.' },
+        { q: 'Posso confrontare due date di nascita?', a: 'Sì. Usa la scheda dedicata alla differenza di età per conoscere anni, mesi e giorni esatti.' },
+        { q: 'La data di nascita viene salvata?', a: 'No. Tutti i calcoli si svolgono privatamente nella memoria del tuo browser.' },
+      ],
+    },
+  },
+  pl: {
+    'tip-calculator': {
+      heading: 'Pytania o napiwki',
+      items: [
+        { q: 'Jaki napiwek daje się w Polsce?', a: 'Zwykle zostawia się 10% rachunku. Przy większej grupie sprawdź najpierw paragon.' },
+        { q: 'Czy podzielę rachunek co do grosza?', a: 'Tak. Wpisz liczbę osób. Narzędzie poda równe kwoty.' },
+        { q: 'Czy dane zostają w przeglądarce?', a: 'Tak. Nic nie trafia na obcy serwer.' },
+      ],
+    },
+    'heic-to-jpg': {
+      heading: 'Pytania o format HEIC i JPG',
+      items: [
+        { q: 'Czemu warto zmienić HEIC na JPG?', a: 'JPG otwiera się na każdym PC i w każdym formularzu.' },
+        { q: 'Czy zdjęcia lecą do chmury?', a: 'Nie. Pliki zmieniają się lokalnie w pamięci RAM.' },
+        { q: 'Czy wrzucę kilka zdjęć naraz?', a: 'Tak. Upuść wiele zdjęć i pobierz gotowe pliki JPG.' },
+      ],
+    },
+    'percentage-calculator': {
+      heading: 'Pytania o procenty',
+      items: [
+        { q: 'Jak odliczyć 23% VAT z ceny brutto?', a: 'Podziel cenę brutto przez 1,23. Dostaniesz dokładną kwotę netto.' },
+        { q: 'Czym jest wzrost procentowy?', a: 'To różnica między nową i starą ceną podzielona przez starą cenę.' },
+        { q: 'Czy narzędzie działa bez konta?', a: 'Tak. Jest całkiem darmowe i szybkie.' },
+      ],
+    },
+    'age-calculator': {
+      heading: 'Pytania o wiek',
+      items: [
+        { q: 'Czy narzędzie liczy lata przestępne?', a: 'Tak. Każdy dzień 29 lutego trafia do wyniku.' },
+        { q: 'Czy sprawdzę różnicę wieku dwóch osób?', a: 'Tak. Wybierz zakładkę różnicy wieku u góry strony.' },
+        { q: 'Czy zapisujecie moją datę urodzenia?', a: 'Nie. Dane nie opuszczają Twojego ekranu.' },
+      ],
+    },
+  },
+};
+const localizedFaq = faqTranslations[page.lang]?.[page.baseToolSlug];
+
+const webAppJsonLd: Record<string, any> = {
   '@context': 'https://schema.org',
   '@type': 'WebApplication',
   '@id': `${siteConfig.url}/${page.lang}/${page.slug}/#application`,
@@ -45,6 +219,17 @@ const webAppJsonLd = {
   softwareVersion: '2.5.0',
   isAccessibleForFree: true,
   inLanguage: page.lang,
+  dateModified: '2026-11-30T00:00:00+05:30',
+  author: {
+    '@type': 'Organization',
+    name: siteConfig.brand,
+    url: `${siteConfig.url}/about/`,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.brand,
+    url: siteConfig.url,
+  },
   offers: {
     '@type': 'Offer',
     price: '0',
@@ -58,6 +243,20 @@ const webAppJsonLd = {
     'Responsive mobile interface',
   ],
 };
+const pageJsonLd = localizedFaq
+  ? [
+      webAppJsonLd,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: localizedFaq.items.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      },
+    ]
+  : webAppJsonLd;
 ---
 
 <Layout
@@ -66,7 +265,7 @@ const webAppJsonLd = {
   canonical={`${siteConfig.url}/${page.lang}/${page.slug}/`}
   lang={page.lang}
   alternates={page.alternates}
-  jsonLd={webAppJsonLd}
+  jsonLd={pageJsonLd}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <!-- Breadcrumbs -->
@@ -132,6 +331,19 @@ const webAppJsonLd = {
     <!-- Localized SEO Content Article -->
     <article class="mt-10 pt-8 border-t border-slate-200/80">
       <div set:html={page.contentHtml} />
+      {localizedFaq && (
+        <section class="mt-8 pt-6 border-t border-slate-200/80 space-y-4">
+          <h2 class="text-xl sm:text-2xl font-bold text-slate-900">{localizedFaq.heading}</h2>
+          <div class="space-y-3">
+            {localizedFaq.items.map((item) => (
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h3 class="text-base font-bold text-slate-900 mb-1">{item.q}</h3>
+                <p class="text-sm text-slate-700 leading-relaxed">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </article>
   </div>
 </Layout>

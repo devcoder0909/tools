@@ -350,7 +350,7 @@ export default function FinanceShell({ toolId }: FinanceShellProps) {
   }, [currFrom, currTo, currencyRates]);
 
   return (
-    <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-card mb-8 transition-all">
+    <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-7 mb-8">
       {/* ======================================================== */}
       {/* 1. SIP CALCULATOR (GROWW / ZERODHA HIGH-CONVERTING STYLE) */}
       {/* ======================================================== */}
@@ -593,15 +593,15 @@ export default function FinanceShell({ toolId }: FinanceShellProps) {
             </div>
 
             {/* Right Column: Visual Maturity Summary & Ratio Bar */}
-            <div class="lg:col-span-5 bg-gradient-to-br from-slate-50 via-emerald-50/30 to-teal-50/30 border border-emerald-100 rounded-3xl p-6 flex flex-col justify-between shadow-2xs">
+            <div class="lg:col-span-5 bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl p-6 flex flex-col justify-between">
               <div>
-                <div class="flex items-center justify-between text-2xs font-bold uppercase tracking-wider text-emerald-800 mb-2">
+                <div class="flex items-center justify-between text-2xs font-bold uppercase tracking-wider text-slate-500 mb-2">
                   <span>Total Maturity Value</span>
-                  <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                  <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-emerald-800">
                     {sipCalc.multiplier}x Multiplier
                   </span>
                 </div>
-                <p class="text-3xl sm:text-4xl font-black text-emerald-950 font-mono tracking-tight my-1">
+                <p class="text-3xl sm:text-4xl font-black text-slate-900 font-mono tracking-tight my-1">
                   {formatMoney(sipCalc.total)}
                 </p>
                 <p class="text-xs text-slate-500 mb-6">
@@ -936,12 +936,12 @@ export default function FinanceShell({ toolId }: FinanceShellProps) {
             </div>
 
             {/* Right Column: Monthly Payment & Cost Breakdown */}
-            <div class="lg:col-span-5 bg-gradient-to-br from-slate-50 via-emerald-50/20 to-slate-50 border border-slate-200 rounded-3xl p-6 flex flex-col justify-between shadow-2xs">
+            <div class="lg:col-span-5 bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl p-6 flex flex-col justify-between">
               <div>
                 <span class="text-2xs uppercase font-bold text-slate-500 tracking-wider block">
                   {toolId === 'mortgage-calculator' ? 'Monthly Mortgage Payment' : 'Monthly Payment (EMI)'}
                 </span>
-                <p class="text-3xl sm:text-4xl font-black text-emerald-800 font-mono tracking-tight my-1">
+                <p class="text-3xl sm:text-4xl font-black text-slate-900 font-mono tracking-tight my-1">
                   {formatMoney(emiCalc.monthlyEmi)} <span class="text-xs font-semibold text-slate-500">/ mo</span>
                 </p>
                 <p class="text-xs text-slate-500 mb-6">
@@ -1286,12 +1286,12 @@ export default function FinanceShell({ toolId }: FinanceShellProps) {
             </div>
 
             {/* Right Column: Maturity Card */}
-            <div class="lg:col-span-5 bg-gradient-to-br from-slate-50 via-emerald-50/20 to-teal-50 border border-emerald-100 rounded-3xl p-6 flex flex-col justify-between shadow-2xs">
+            <div class="lg:col-span-5 bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl p-6 flex flex-col justify-between">
               <div>
                 <span class="text-2xs uppercase font-bold text-slate-500 tracking-wider block">
                   Future Maturity Balance
                 </span>
-                <p class="text-3xl sm:text-4xl font-black text-emerald-900 font-mono tracking-tight my-1">
+                <p class="text-3xl sm:text-4xl font-black text-slate-900 font-mono tracking-tight my-1">
                   {formatMoney(ciCalc.futureValue)}
                 </p>
                 <p class="text-xs text-slate-500 mb-6">
@@ -1621,7 +1621,7 @@ export default function FinanceShell({ toolId }: FinanceShellProps) {
                 </span>
               ) : rateSourceStatus === 'loading' ? (
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-2xs font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-                  <span class="w-2 h-2 rounded-full bg-blue-500 animate-ping"></span>
+                  <span class="w-2 h-2 rounded-full bg-blue-500"></span>
                   Connecting Forex Feed...
                 </span>
               ) : (
@@ -1727,11 +1727,11 @@ export default function FinanceShell({ toolId }: FinanceShellProps) {
           </div>
 
           {/* Prominent Conversion Result Card */}
-          <div class="bg-gradient-to-br from-slate-50 via-emerald-50/25 to-slate-50 border border-emerald-100 rounded-3xl p-6 text-center shadow-2xs">
+          <div class="bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl p-6 text-center">
             <span class="text-2xs uppercase font-bold text-slate-500 tracking-wider">
               {currAmount.toLocaleString()} {currFrom} Equals
             </span>
-            <p class="text-3xl sm:text-4xl lg:text-5xl font-black text-emerald-800 my-2 font-mono tracking-tight">
+            <p class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 my-2 font-mono tracking-tight">
               {currencyRates[currTo]?.symbol} {convertedCurrency.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} <span class="text-lg font-bold text-emerald-700">{currTo}</span>
             </p>
             <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-600 font-medium mt-3 pt-3 border-t border-slate-200/60">

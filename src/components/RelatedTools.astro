@@ -24,9 +24,11 @@ const fromFormat = currentTool.from && currentTool.from !== 'image' && currentTo
   </div>}
   <div class="mb-5">
     <h2 id="related-tools-heading" class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
-      Related File Converters &amp; Tools
+      {currentTool.kind === 'calculator' || currentTool.kind === 'finance' ? 'Related Calculators & Tools' : 'Related File Converters & Tools'}
     </h2>
-    <p class="text-xs sm:text-sm text-slate-500 mt-1">Explore related converters and tools for your next task.</p>
+    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+      {currentTool.kind === 'calculator' || currentTool.kind === 'finance' ? 'Explore related calculators and math utilities for your next task.' : 'Explore related converters and tools for your next task.'}
+    </p>
   </div>
   <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
     {relatedTools.map((tool) => (

@@ -340,25 +340,25 @@ export default function ToolShell({
   };
 
   return (
-    <div class="tool-shell bg-white border border-slate-200/90 rounded-2xl shadow-card p-5 sm:p-7 my-6 transition-all">
+    <div class="tool-shell bg-white border border-slate-200 rounded-xl p-5 sm:p-7 my-6">
       {deviceWarning && (
-        <div class="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-800 flex items-center">
+        <div class="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-800 flex items-center">
           <span class="mr-2 font-bold">Device Notice:</span> {deviceWarning}
         </div>
       )}
 
-      {/* Top Format & Quick Action Bar (CloudConvert & FreeConvert Style) */}
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-5 mb-5 border-b border-slate-100">
-        <div class="flex items-center gap-2.5">
-          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Convert to:</span>
-          <div class="inline-flex rounded-xl p-1 bg-slate-100 border border-slate-200">
+      {/* Top Format & Quick Action Bar */}
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200/80">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Convert to:</span>
+          <div class="inline-flex rounded-lg p-0.5 bg-slate-100 border border-slate-200">
             {['jpg', 'png', 'webp'].map((fmt) => (
               <button
                 key={fmt}
                 type="button"
                 onClick={() => setSelectedFormat(fmt)}
-                class={`px-3 py-1 text-xs font-bold rounded-lg uppercase transition-all ${selectedFormat === fmt
-                  ? 'bg-emerald-600 text-white shadow-xs'
+                class={`px-3 py-1 text-xs font-bold rounded-lg uppercase transition-all cursor-pointer ${selectedFormat === fmt
+                  ? 'bg-white text-emerald-800 shadow-xs ring-1 ring-slate-950/[0.06]'
                   : 'text-slate-600 hover:text-slate-900'
                   }`}
               >

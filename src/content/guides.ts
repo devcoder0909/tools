@@ -8,6 +8,7 @@ export interface SearchGuide {
   published?: string;
   tools: string[];
   sections: { id: string; title: string; body: string }[];
+  faqs?: { q: string; a: string }[];
   sources: { name: string; url: string }[];
 }
 
@@ -72,8 +73,8 @@ export const searchGuides: SearchGuide[] = [
     "title": "Lossy vs Lossless Image Compression: Formats & Web Speed",
     "description": "Understand lossy vs lossless image compression. Compare MozJPEG, WebP, and AVIF algorithms to optimize website images without quality degradation.",
     "focusKeyword": "lossy vs lossless image compression",
-    "answer": "Lossless compression (PNG, WebP Lossless) preserves 100% of original pixel values through reversible entropy coding, making it ideal for diagrams and text. Lossy compression (MozJPEG, WebP Lossy, AVIF) selectively removes imperceptible high-frequency color data, slashing file sizes by 60% to 85% to accelerate web page loading speeds.",
-    "updated": "2026-11-29",
+    "answer": "Lossless compression (PNG, WebP Lossless) keeps 100% of your original pixels cleanly intact, making it best for screenshots and sharp text. Lossy compression (MozJPEG, WebP, AVIF) drops tiny color details the eye rarely notices, shrinking photo sizes by 60% to 85% for faster web loading.",
+    "updated": "2026-11-30",
     "tools": [
       "image-compressor",
       "photo-compressor",
@@ -84,28 +85,28 @@ export const searchGuides: SearchGuide[] = [
     "sections": [
       {
         "id": "compression-mechanics",
-        "title": "Mathematical Foundations: Entropy Coding vs Quantization",
-        "body": "All digital image compression falls into two distinct algorithmic categories:\n\n- **Lossless Compression:** Uses reversible statistical encoding (such as DEFLATE, LZ77, and Huffman coding) to find repeated patterns in pixel bitstreams without altering a single value. When uncompressed, the decoded bitmap matches the original image bit-for-bit. Formats like PNG and WebP Lossless are essential when medical imaging, vector graphics, typography, or UI screenshots demand pristine pixel precision.\n- **Lossy Compression:** Exploits the limitations of human visual perception through psychovisual quantization. The human eye is far more sensitive to subtle variations in luminance (brightness) than to high-frequency variations in chrominance (color). Lossy algorithms transform spatial pixels into frequency coefficients and divide high-frequency components by quantization matrix values, permanently discarding details the human eye cannot discern at standard viewing distances."
+        "title": "Lossless Coding vs. Lossy Shrinking",
+        "body": "Image files shrink using two clear methods:\n\n- **Lossless Files:** Tools find repeated pixel patterns without losing a single byte. When reopened, the image stays identical to the source. Pick **PNG** or **WebP Lossless** for charts, logos, UI screens, and clean typography.\n- **Lossy Files:** Your eyes notice bright-vs-dark shifts far more than tiny color shifts. Lossy encoders keep crisp shapes while dropping faint color noise. That trade-off cuts photo file weight fast without hurting how real photos look."
       },
       {
         "id": "chroma-subsampling-explained",
-        "title": "Chroma Subsampling: YCbCr 4:4:4 vs 4:2:2 vs 4:2:0",
-        "body": "Before compression algorithms apply discrete transforms, lossy encoders convert RGB pixels into the **YCbCr color space**, separating luminance (Y) from blue-difference (Cb) and red-difference (Cr) chroma channels:\n\n1. **4:4:4 (No Subsampling):** Retains full horizontal and vertical resolution across all color channels. Required for crisp red text, thin geometric line art, and interface icons.\n2. **4:2:2 (Half Horizontal Resolution):** Samples chroma at half the horizontal rate while maintaining full vertical resolution. Commonly used in professional video production.\n3. **4:2:0 (Quarter Color Resolution):** Discards 75% of the raw color data by sampling chroma at half the rate both horizontally and vertically. Because natural photographs contain gradual color blends, 4:2:0 reduces raw uncompressed memory bandwidth by 50% with virtually zero perceptible degradation to the human eye."
+        "title": "Chroma Subsampling: 4:4:4 vs 4:2:2 vs 4:2:0",
+        "body": "Encoders first split RGB colors into brightness (**Y**) and two color signals (**Cb**, **Cr**):\n\n1. **4:4:4 (Full Color):** Keeps every pixel sharp across all color channels. Great for bright red text, sharp charts, and app icons.\n2. **4:2:2 (Half Width):** Stores half the color resolution sideways. Common in studio camera video.\n3. **4:2:0 (Quarter Color):** Keeps crisp brightness while shrinking color grids. Because photos blend smoothly, 4:2:0 cuts file weight cleanly with almost no visible blur."
       },
       {
         "id": "codec-performance-comparison",
-        "title": "Modern Image Codec Benchmark: MozJPEG, WebP, and AVIF",
-        "body": "Selecting the optimal image codec requires balancing compression efficiency with browser decoding performance:\n\n| Codec | Compression Efficiency | CPU Decoding Overhead | Browser Compatibility | Best Application |\n| --- | --- | --- | --- | --- |\n| MozJPEG (Enhanced JPEG) | Baseline | Ultra-low (Hardware accelerated) | 100% universal | Legacy email clients & fallback photos |\n| WebP (Google) | 25% to 34% smaller than JPEG | Very low | 97.5% global support | Modern production web assets & e-commerce |\n| AVIF (AOMedia / AV1) | 40% to 55% smaller than JPEG | Moderate (Software decoder on older CPUs) | 93% modern browsers | High-traffic heroes & bandwidth-sensitive mobile |\n\nFor high-performance websites targeting Google Core Web Vitals (Largest Contentful Paint < 2.5s), serving responsive AVIF with WebP fallbacks delivers optimal speed gains across all device tiers."
+        "title": "Codec Benchmark: MozJPEG vs. WebP vs. AVIF",
+        "body": "Pick the image format that balances small size and fast browser loading:\n\n| Format | Size Savings | Speed to Decode | Browser Support | Best Use Case |\n| --- | --- | --- | --- | --- |\n| MozJPEG | Standard baseline | Very fast | 100% support | Email photos and legacy web pages |\n| WebP | 25%–34% smaller | Fast | 97.5% global | Web stores, blogs, and clean thumbnails |\n| AVIF | 40%–55% smaller | Medium | 93% modern | Fast hero photos and mobile sites |\n\nServing WebP with JPEG fallbacks helps sites hit fast Core Web Vitals targets (`LCP` under 2.5 seconds)."
       },
       {
         "id": "quality-factor-thresholds",
-        "title": "Optimal Quality Settings: The 75-85 Quality Sweet Spot",
-        "body": "In JPEG and WebP encoding, the quality parameter is not a linear percentage of visual fidelity; it indexes mathematical quantization tables. Notice the diminishing returns in file size and visual metrics:\n\n- **Quality 90 to 100:** File sizes swell exponentially (200% to 400% larger) while offering negligible visual improvements detectable only under 400% magnification.\n- **Quality 75 to 85 (The Sweet Spot):** Delivers clean photographic clarity with no perceptible ringing or macroblocking while eliminating 65% to 80% of raw byte weight.\n- **Quality 50 to 70:** Visible banding appears in smooth skies and shadow areas, but enables ultra-compact files for thumbnails or bandwidth-constrained portals.\n\nUse our preset utilities like [Compress Image to 50KB](/compress-image-to-50kb/) or [Compress Image to 100KB](/compress-image-to-100kb/) to automatically hit exact file size targets for official government portals."
+        "title": "Best Quality Setting: Why 75–85 Works Best",
+        "body": "Quality sliders tune how aggressively the tool drops fine noise:\n\n- **Quality 90 to 100:** Files grow two to four times bigger for gains only visible under zoom.\n- **Quality 75 to 85 (Sweet Spot):** Keeps clear photos sharp while removing 65% to 80% of raw bytes.\n- **Quality 50 to 70:** Shows soft gradients in skies, yet hits tiny file size limits quickly.\n\nUse preset targets like [Compress Image to 50KB](/compress-image-to-50kb/) or [Compress Image to 100KB](/compress-image-to-100kb/) to pass strict portal size caps fast."
       },
       {
         "id": "browser-canvas-optimization",
-        "title": "Client-Side Canvas Encoding and Memory Management",
-        "body": "ZixTool executes all image compression locally using browser APIs. When you select an image, our tool draws the raw frame onto an offscreen canvas and uses the native browser compressor to generate optimized JPEG or WebP blobs in real time. This architecture eliminates upload latency entirely and guarantees absolute data privacy for your visual assets."
+        "title": "Fast Local Browser Encoding With Zero Uploads",
+        "body": "ZixTool shrinks photos straight inside your browser window. Your image never uploads to a remote cloud disk. That keeps private scans secure and delivers instant previews before you save."
       }
     ],
     "sources": [
@@ -128,8 +129,8 @@ export const searchGuides: SearchGuide[] = [
     "title": "PDF Security and Redaction Guide: Protect Sensitive Data",
     "description": "Master PDF security and redaction. Learn why black highlight boxes leak text and how client-side WebAssembly tools protect sensitive records locally.",
     "focusKeyword": "pdf security and redaction",
-    "answer": "True PDF redaction permanently deletes underlying text streams, font glyph mappings, and raster layers from the document structure. Drawing a black visual rectangle merely creates an opaque graphical overlay, leaving the underlying sensitive text fully extractable via simple copy-paste or search commands.",
-    "updated": "2026-11-29",
+    "answer": "Real PDF redaction permanently wipes text streams, font links, and hidden layers from a file. Drawing a black box only puts a shape on top of the page. Anyone can still highlight, copy, or search the sensitive words hiding underneath.",
+    "updated": "2026-11-30",
     "tools": [
       "merge-pdf",
       "split-pdf",
@@ -139,28 +140,28 @@ export const searchGuides: SearchGuide[] = [
     "sections": [
       {
         "id": "the-black-box-trap",
-        "title": "The Visual Overlay Trap: Why Black Rectangles Fail",
-        "body": "Understanding genuine **PDF security and redaction** is vital for legal and financial document management. One of the most catastrophic and recurring data security blunders in legal, medical, and governmental history is the **visual redaction illusion**. Users open a PDF in a basic viewer, select a drawing tool or black highlighter, draw an opaque black box over Social Security numbers or trade secrets, and believe the text is destroyed.\n\nIn the internal architecture of Portable Document Format (ISO 32000-2), visual drawings and text objects inhabit completely independent layers:\n\n1. **Text Content Stream:** Text is stored as character codes enclosed in `BT` (Begin Text) and `ET` (End Text) operators with coordinate matrices.\n2. **Annotation Layer:** Drawing shapes (`/Square` or `/Highlight` dictionaries) are rendered as vector graphics positioned on top of the text.\n\nBecause the underlying text stream remains untouched, proper PDF security and redaction requires stripping underlying vector streams completely. Anyone opening a document with only visual overlays can click inside the black rectangle, press `Ctrl+A` or `Ctrl+C`, paste into Notepad, and instantly read the supposedly redacted data. Several high-profile federal court filings and corporate litigation disclosures have suffered catastrophic data leaks due to this exact mistake."
+        "title": "Why Black Highlight Boxes Leak Secret PDF Text",
+        "body": "Good **PDF security and redaction** protect client trust and legal privacy. One common mistake happens when users draw a dark box over account digits or tax IDs in a basic viewer and assume the text is gone.\n\nInside a standard PDF file, drawn shapes sit on top of separate text blocks:\n\n1. **Text Layer:** Words stay saved as searchable text codes on the page.\n2. **Shape Layer:** A black box sits over the text like a sticker on a sheet.\n\nBecause the words never disappear, real PDF security and redaction must strip the data itself. Otherwise, anyone can press `Ctrl+A`, copy the page, paste it into a note app, and read every hidden word. Court filings and business reports have leaked sensitive secrets this exact way."
       },
       {
         "id": "true-redaction-process",
-        "title": "Structural Sanitization: How True Redaction Operates",
-        "body": "Legitimate redaction is a destructive, irreversible cryptographic and structural sanitization operation. A genuine redaction engine performs four mandatory steps:\n\n- **Text Stream Clipping & Removal:** Removes the exact glyph operators, font references, and coordinate data falling within the bounding box coordinates.\n- **Image Pixel Replacement:** If the underlying element is a scanned bitmap, the specific pixel region is overwritten with black pixels directly in the raw image buffer, preventing unmasking.\n- **Search Index Destruction:** Removes words from cached full-text search indexes (`/SearchTree`) and optical character recognition (OCR) auxiliary streams.\n- **Metadata Scrubbing:** Clears document information dictionaries (`/Info`), including author names, internal company server paths, printing dates, and revision histories."
+        "title": "Four Steps Every True PDF Redaction Tool Runs",
+        "body": "Real redaction permanently scrubs protected data from the document file:\n\n- **Wipe Text Blocks:** Removes the underlying letter codes inside every marked zone.\n- **Flatten Scan Pixels:** Turns masked scan zones into solid black pixels on the image sheet.\n- **Clear Search Indexes:** Deletes masked terms from internal lookup tables.\n- **Scrub File Info:** Clears author names, local folder paths, and edit history tags."
       },
       {
         "id": "cloud-converter-hazards",
-        "title": "Cloud Document Converters and Enterprise Compliance Hazards",
-        "body": "Uploading confidential PDFs (tax returns, employment agreements, medical charts) to public cloud converters violates fundamental data protection regulations:\n\n- **GDPR Article 28:** Requires explicit Data Processing Agreements (DPAs) before transferring European personal data to third-party processors.\n- **HIPAA Security Rule:** Prohibits transmitting Protected Health Information (PHI) across unverified, non-BAA cloud infrastructure.\n- **Corporate Confidentiality:** Free cloud services frequently retain uploaded files in temporary scratch disks or training datasets for large language models.\n\nUsing local, client-side tools like ZixTool's [Merge PDF](/merge-pdf/) and [Split PDF](/split-pdf/) ensures that sensitive financial and legal records remain confined strictly within your local machine."
+        "title": "Privacy Risks of Public Cloud PDF Websites",
+        "body": "Uploading legal forms, payroll sheets, or medical files to free server sites carries strict compliance risk:\n\n- **GDPR Rules:** Customer files cannot pass through unvetted servers without signed contracts.\n- **HIPAA Safety:** Health records require tight controls instead of open web upload sites.\n- **Server Disk Retention:** Free web sites may cache uploaded files on temporary drives.\n\nRunning local tools like ZixTool [Merge PDF](/merge-pdf/) and [Split PDF](/split-pdf/) keeps sensitive pages right inside your own computer."
       },
       {
         "id": "client-side-pdf-architecture",
-        "title": "Zero-Server Architecture with Client-Side PDF Engines",
-        "body": "ZixTool processes document manipulations entirely within browser client memory using WebAssembly and `pdf-lib`. When you split, rotate, or merge multi-page PDFs on ZixTool, your device CPU handles the byte modifications directly in local RAM. You can turn on Airplane Mode or disconnect your Wi-Fi router entirely, and the document processing tools will continue operating seamlessly without transmitting a single byte across the network."
+        "title": "Local Zero-Server Processing in Browser RAM",
+        "body": "ZixTool handles every PDF job in browser memory with WebAssembly and `pdf-lib`. Splitting, rotating, or merging files runs on your own CPU chips. Turn off Wi-Fi completely and our PDF tools keep working without sending a single byte online."
       },
       {
         "id": "verification-checklist",
-        "title": "Pre-Flight Verification Checklist Before Distributing PDFs",
-        "body": "Before emailing or publishing any sanitized or merged PDF, follow this strict verification protocol:\n\n1. **Select All Test:** Open the exported PDF in a browser tab. Press `Ctrl+A` to highlight all text on the page. Ensure no selectable text highlights under opaque boxes.\n2. **Search Verification:** Press `Ctrl+F` and search for words that were supposedly removed.\n3. **Property Inspection:** Open Document Properties (`Ctrl+D`) and verify that author name, company name, and source software do not disclose confidential metadata.\n4. **Text Extraction Audit:** Use our [PDF to Text converter](/pdf-to-text/) to extract raw text strings and ensure no hidden data lingers in discarded streams."
+        "title": "Quick 4-Point Check Before You Send Any PDF",
+        "body": "Verify your PDF before emailing or sharing public files:\n\n1. **Press Ctrl+A:** Highlight the entire document and make sure no cursor grabs text behind dark bars.\n2. **Test Ctrl+F:** Search for removed words or numbers to confirm zero matches remain.\n3. **Inspect File Properties:** Press `Ctrl+D` to check that author and app info look clean.\n4. **Run Raw Text Extraction:** Drop the file into [PDF to Text](/pdf-to-text/) to verify no hidden words survived."
       }
     ],
     "sources": [
@@ -217,6 +218,20 @@ export const searchGuides: SearchGuide[] = [
         "body": "Whether you are managing retail margins, calculating restaurant gratuities, or computing compound markdowns, ZixTool offers free, instant browser-based math utilities:\n\n- [Percentage Calculator](/percentage-calculator/): Compute percentage of a number, percentage increase, and percentage difference.\n- [Discount Calculator](/discount-calculator/): Calculate final sale prices, savings amount, and double discounts.\n- [Tip Calculator](/tip-calculator/): Calculate exact pre-tax gratuities and fair per-person bill splits."
       }
     ],
+    "faqs": [
+      {
+        "q": "What is the formula for reversing a sales tax or VAT rate?",
+        "a": "Divide the final tax-inclusive total by (1 + tax rate in decimals). For a $113 bill with 13% tax, $113 / 1.13 = $100 pre-tax subtotal."
+      },
+      {
+        "q": "Why is a 50% markup equal to a 33.3% gross profit margin?",
+        "a": "Markup divides profit by cost ($50 / $100 = 50%), whereas gross margin divides that same $50 profit by the $150 selling price ($50 / $150 = 33.33%)."
+      },
+      {
+        "q": "How do stacked coupons like 30% off plus 20% off calculate at checkout?",
+        "a": "Retailers apply the second discount to the reduced balance: (1 - 0.30) * (1 - 0.20) = 0.56 paid, giving 44% effective savings instead of 50%."
+      }
+    ],
     "sources": [
       {
         "name": "Corporate Finance Institute (CFI): Margin vs Markup Accounting Guide",
@@ -268,6 +283,20 @@ export const searchGuides: SearchGuide[] = [
         "id": "calendar-tools-directory",
         "title": "Explore ZixTool Date and Calculation Utilities",
         "body": "In addition to chronological age calculations, ZixTool provides everyday productivity tools:\n\n- [Age Calculator](/age-calculator/): Calculate exact age, weekday of birth, and countdown to next celebration.\n- [Percentage Calculator](/percentage-calculator/): Calculate statistical changes and proportional distributions.\n- [Browse All Online Calculators](/calculators/): Access financial, date, and mathematical utilities."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Why does simple subtraction give the wrong chronological age?",
+        "a": "Subtracting birth year from the current year ignores whether this year's birthday has passed and overlooks 28-, 29-, 30-, and 31-day month lengths."
+      },
+      {
+        "q": "Which years ending in 00 are Gregorian leap years?",
+        "a": "Century years are leap years only when divisible by 400. So 2000 was a 366-day leap year, whereas 1900 and 2100 remain standard 365-day years."
+      },
+      {
+        "q": "Why can ISO date strings shift birthday age by one day in browsers?",
+        "a": "JavaScript parses YYYY-MM-DD strings as UTC midnight, which shifts backward to the previous evening in Americas time zones unless year, month, and day are parsed locally."
       }
     ],
     "sources": [
@@ -384,7 +413,7 @@ Keep the original until the application confirms submission. If the instructions
     focusKeyword: 'pdf file size limits',
     answer: 'A PDF’s size depends on its contents. Scanned pages often need image recompression; rewriting PDF object streams alone may make little difference. Start from the source document when possible, then verify size, readability, and page order.',
     updated: '2026-11-19',
-    tools: ['merge-pdf', 'split-pdf', 'compress-pdf', 'rotate-pdf', 'jpg-to-pdf', 'png-to-pdf', 'heic-to-pdf'],
+    tools: ['merge-pdf', 'split-pdf', 'compress-pdf', 'rotate-pdf', 'jpg-to-pdf', 'png-to-pdf', 'heic-to-pdf', 'pdf-to-word', 'pdf-to-text'],
     sections: [
       { id: 'identify-pdf', title: 'Identify what makes the document large', body: `When dealing with strict **PDF file size limits**, identifying what makes the document large is the essential first step. Try selecting a sentence in your PDF viewer. If you can select individual words, the document may contain text objects. If selecting text is impossible and each page behaves like one picture, it may be a scan. Some PDFs contain both text and images, and an OCR layer can make scanned text selectable, so use this as a clue rather than a complete diagnosis.
 
@@ -493,10 +522,10 @@ If you are tracking promotional shopping savings or calculating coupon markdowns
         title: 'Fast mental math shortcuts to compute tips without a phone',
         body: `You do not need a smartphone or calculator app to determine exact restaurant gratuities at the table. Three simple mental arithmetic tricks make tipping quick:
 
-- **The 10% Foundation Rule:** Shift the decimal point one position to the left. On an $\$84.00$ dining check, $10\%$ is immediately $\$8.40$.
-- **Doubling for 20% (Great Hospitality):** Multiply your $10\%$ number by $2$. For an $\$84.00$ subtotal, $\$8.40 \\times 2 = \\$16.80$.
-- **Splitting the Difference for 15% (Standard Care):** Take your $10\%$ baseline ($\$8.40$), cut it in half ($\$4.20$), and add both pieces together ($\$8.40 + \\$4.20 = \\$12.60$).
-- **The $18\%$ Shortcut:** Calculate $20\%$ first, then deduct approximately one-tenth of that figure (for $\$84.00$, take $\$16.80 - \\$1.70 \\approx \\$15.10$).
+- **The 10% Foundation Rule:** Shift the decimal point one position to the left. On an $84.00 dining check, 10% is immediately $8.40.
+- **Doubling for 20% (Great Hospitality):** Multiply your 10% number by 2. For an $84.00 subtotal, $8.40 × 2 = $16.80.
+- **Splitting the Difference for 15% (Standard Care):** Take your 10% baseline ($8.40), cut it in half ($4.20), and add both pieces together ($8.40 + $4.20 = $12.60).
+- **The 18% Shortcut:** Calculate 20% first, then deduct approximately one-tenth of that figure (for $84.00, take $16.80 − $1.70 ≈ $15.10).
 
 Our browser-based [tip calculator](/tip-calculator/) automates this arithmetic to the exact cent, with options to round totals up to the nearest whole dollar so cash settlements and digital peer-to-peer transfers remain clean.`
       },
@@ -522,6 +551,20 @@ Before writing a figure on the *Tip* or *Gratuity* line of your credit card slip
 3. If an obligatory service fee is charged by the restaurant, check whether the receipt notes that service charges are retained by management rather than distributed to waitstaff. In jurisdictions where service charges do not go to servers, you may choose to leave a modest direct cash tip for your server.
 
 For broader technical workflows, explore our [image upload guide](/guides/image-upload-requirements/), [PDF size guide](/guides/pdf-file-size-limits/), or [JSON to CSV checklist](/guides/json-to-csv-data-checklist/).`
+      }
+    ],
+    faqs: [
+      {
+        q: 'Should restaurant tips be calculated before or after sales tax?',
+        a: 'Standard dining etiquette calculates 15% to 20% tips on the pre-tax food and drink subtotal rather than government sales taxes or municipal hospitality fees.'
+      },
+      {
+        q: 'What is a standard sit-down restaurant tip percentage?',
+        a: 'In the United States and Canada, 15% covers baseline table service, 18% marks good attentive service, and 20% or higher rewards exceptional hospitality.'
+      },
+      {
+        q: 'How do you split an uneven dinner total fairly without losing a cent?',
+        a: 'Divide the total evenly down to exact cents and allocate any remaining 1-cent remainder clearly across the first few guests rather than rounding everyone down.'
       }
     ],
     sources: [
@@ -1005,8 +1048,8 @@ Set precision alerts for publisher news with our [Online Timer](/online-timer/).
     title: 'GTA 6 Characters Guide: Lucia, Jason & Leonida Cast',
     description: 'Complete GTA 6 characters guide covering Lucia Caminos, Jason Duval, voice cast actors, Leonida criminal conspiracies, and vehicle stash outfits.',
     focusKeyword: 'gta 6 characters',
-    answer: 'Grand Theft Auto VI centers on dual protagonists Lucia Caminos and Jason Duval as they navigate high-stakes robberies and law enforcement across the state of Leonida. Featuring performance capture by Manni L. Perez and Dylan Rourke, the campaign introduces dynamic partner mechanics including strategic vehicle trunk outfit stashing to evade evolving police descriptions. Plan your gameplay recordings and monitor launch countdowns using our browser-based utility tools.',
-    updated: '2026-11-22',
+    answer: 'Grand Theft Auto VI follows dual leads Lucia Caminos and Jason Duval across high-stakes heists in the state of Leonida. Played by Manni L. Perez and Dylan Rourke, the pair swap stored outfits from car trunks to shake police chases across Vice City. Prep clips and specs with our fast browser tools.',
+    updated: '2026-11-30',
     tools: [
       'gta-6-pc-specs-calculator',
       'gta-6-release-countdown',
@@ -1020,68 +1063,68 @@ Set precision alerts for publisher news with our [Online Timer](/online-timer/).
     sections: [
       {
         id: 'lucia-caminos-origins-and-penitentiary-background',
-        title: 'Lucia Caminos: Leonida Penitentiary origins and criminal motives',
-        body: `As the first central playable female protagonist in the modern Grand Theft Auto era, **Lucia Caminos** represents a major evolution in Rockstar Games storytelling. The campaign introduces Lucia inside the walls of the high-security Leonida State Penitentiary. Driven by aspirations instilled by her mother during their early years in Liberty City, Lucia pursues financial independence and survival in a sun-drenched, corrupt Vice City.
+        title: 'Lucia Caminos: Prison Origins and Vice City Goals',
+        body: `As the first lead female character in the modern GTA series, **Lucia Caminos** starts her story inside Leonida State Penitentiary. Raised on tough lessons from her mother in Liberty City, Lucia aims for fast paydays and a fresh life across sunny Vice City.
 
-Lucia brings specialized tactical proficiencies to heist planning, close-quarters firearm combat, lock-picking, and rapid escape maneuvers. Her character arc balances hardened survival instincts with intense emotional loyalty to her partner Jason. The narrative dynamic requires balancing trust and risk as small-time convenience store scores escalate into statewide syndicates.
+She brings sharp skills in close combat, lock-picking, and quick getaway timing. Her story weighs cold survival choices against deep loyalty to her partner Jason as corner robberies grow into huge heists.
 
-To prepare your streaming overlays and capture gameplay montages of Lucia, optimize image dimensions with [Image Resizer](/resize-image/) and edit campaign screenshots using our browser-native [Photo Editor](/photo-editor/). You can also plan resolution framing with our [Aspect Ratio Calculator](/aspect-ratio-calculator/).`
+Before sharing streams or clips of Lucia, resize thumbnails with [Image Resizer](/resize-image/), clean screenshots with our [Photo Editor](/photo-editor/), and frame crops cleanly using our [Aspect Ratio Calculator](/aspect-ratio-calculator/).`
       },
       {
         id: 'jason-duval-military-past-and-keys-syndicate',
-        title: 'Jason Duval: military background, smuggling roots, and loyalty',
-        body: `**Jason Duval** serves as the co-lead protagonist alongside Lucia. A former military operator who grew up surrounded by small-town grifters, Jason finds himself entangled in illicit maritime smuggling rings throughout the Leonida Keys. Living on property owned by veteran smuggler Brian Heder, Jason executes supply runs, vehicle enforcement, and tactical security across hostile territory.
+        title: 'Jason Duval: Keys Roots and Partner Chemistry',
+        body: `**Jason Duval** shares top billing alongside Lucia. After time in the army and years around small-time hustlers, Jason gets pulled into coastal smuggling rings across the Leonida Keys. Working on rentals run by Brian Heder, he handles runs and tough street security jobs.
 
-Jason excels in heavy weapons handling, precision marksmanship, maritime navigation, and evasive driving over rugged wetland terrain. His pragmatic, cautious demeanor contrasts sharply with Lucia's daring, high-stakes ambitions, creating compelling narrative tension during collaborative heists.
+Jason brings steady gun handling, boat speed, and off-road driving through wild swamps. His calm focus balances Lucia's bold risks cleanly during co-op heists.
 
-When coordinating dual-character gameplay recordings, check hardware frame-time overhead with our [GTA 6 PC Specs Calculator](/gta-6-pc-specs-calculator/) and compress lengthy mission videos using our client-side [Video Compressor](/video-compressor/). Compare script notes and mission dialogue trees with our [Diff Checker](/diff-checker/).`
+Test your setup ahead of big dual missions using our [GTA 6 PC Specs Calculator](/gta-6-pc-specs-calculator/), shrink clips in [Video Compressor](/video-compressor/), and compare script edits with our [Diff Checker](/diff-checker/).`
       },
       {
         id: 'voice-actors-and-performance-capture-cast',
-        title: 'Voice actors and performance capture: Manni L. Perez and Dylan Rourke',
-        body: `Rockstar Games utilized state-of-the-art volumetric performance capture to capture nuanced facial expressions, emotional inflections, and physical combat choreography for Grand Theft Auto VI:
+        title: 'Voice Cast & Motion Capture Actors',
+        body: `Rockstar captured voice lines and full-body stunts together for GTA 6 characters across four key roles:
 
-- **Lucia Caminos (Manni L. Perez):** Acclaimed New York actor Manni L. Perez delivers both voice performance and full-body motion capture for Lucia. Perez previously voiced minor background characters in Grand Theft Auto V and appeared in network television dramas including Law and Order Special Victims Unit, bringing grounded intensity to the protagonist.
-- **Jason Duval (Dylan Rourke):** Experienced stage and screen actor Dylan Rourke captures Jason's weary, tactical presence, balancing physical intimidation with vulnerable emotional beats.
-- **Brian Heder (Stephen Root):** Legendary character actor Stephen Root voices Brian Heder, a grizzled, cynical drug runner from the golden age of Florida maritime smuggling who acts as a mentor and landlord to Jason.
-- **Cal Hampton (Bobby Moynihan):** Renowned comedian and actor Bobby Moynihan portrays Cal Hampton, Jason's eccentric, paranoid associate who monitors Coast Guard VHF radio frequencies and municipal scanners from a cluttered trailer.
+- **Lucia Caminos (Manni L. Perez):** New York actor Manni L. Perez handles Lucia's voice and motion capture, drawing on gritty drama work to anchor each heist.
+- **Jason Duval (Dylan Rourke):** Stage and screen performer Dylan Rourke plays Jason with calm grit and subtle tension.
+- **Brian Heder (Stephen Root):** Veteran screen actor Stephen Root plays older Florida runner Brian Heder, Jason's shrewd landlord and mentor.
+- **Cal Hampton (Bobby Moynihan):** Comedy veteran Bobby Moynihan plays Cal Hampton, a wired buddy who listens to Coast Guard radio channels from his trailer.
 
-For streamers clipping character cutscenes and dialogue highlights, record high-definition desktop sessions without external software using our [Screen Recorder](/screen-recorder/) and shrink video payloads for Discord sharing using [Video Compressor](/video-compressor/).`
+Record live gameplay highlights with [Screen Recorder](/screen-recorder/) and trim clip sizes with [Video Compressor](/video-compressor/).`
       },
       {
         id: 'vehicle-trunk-stash-mechanic-for-police-evasion',
-        title: 'Vehicle trunk stash system: storing outfits to drop police heat',
-        body: `A groundbreaking gameplay innovation introduced in Grand Theft Auto VI is the **dynamic vehicle trunk stash mechanic**. Law enforcement AI in Leonida actively memorizes suspect physical appearances, clothing colors, and vehicle models following criminal infractions. Evading a 3-star or 4-star wanted level requires active visual disguise:
+        title: 'Trunk Outfits: Swap Clothes to Lose Police Heat',
+        body: `GTA 6 introduces a **car trunk stash tool** built around smart police chases. Officers memorize what you wear and which car you drove after a heist:
 
-1. **Outfit Storage Capacity:** Players can store up to five customized outfits, masks, ballistic vests, and heavy weapon bags directly inside their personal vehicle trunks.
-2. **Dropping Visual Identification:** Accessing your vehicle trunk in an alleyway or out of direct police line-of-sight allows instantaneous outfit changes. Switching from a distinct leather jacket and balaclava to everyday casual attire immediately breaks police visual search radius without visiting a Pay N Spray.
-3. **Weapon Concealment:** Carrying heavy assault rifles openly on the streets of Vice City attracts immediate municipal police attention. Stashing long guns in your car trunk allows Lucia and Jason to walk through crowded commercial promenades with low suspicion.
+1. **Five Outfits Ready:** Store up to five clean outfits, masks, vests, and heavy gun bags inside your car trunk.
+2. **Switch Out of Sight:** Duck down an alley away from sirens and swap into plain clothes. Officers walking past stop recognizing you fast.
+3. **Hide Long Guns:** Walking down busy piers with a rifle draws instant attention. Tossing heavy weapons in the trunk lets you blend right back into city crowds.
 
-Document your vehicle modifications and calculate optimal target storage for game patches using our [Online Calculator](/online-calculator/) and track worldwide launch milestones with the [GTA 6 Release Countdown](/gta-6-release-countdown/).`
+Calculate build sizes on our [Online Calculator](/online-calculator/) and track release hours on our [GTA 6 Release Countdown](/gta-6-release-countdown/).`
       },
       {
         id: 'supporting-cast-and-leonida-criminal-factions',
-        title: 'Leonida underworld: Brian Heder, Cal Hampton, and gang syndicates',
-        body: `The state of Leonida is populated by competing criminal factions, eccentric subcultures, and corporate syndicates that shape the campaign:
+        title: 'Key Factions Across Leonida & Vice City',
+        body: `Rival gangs, coastal crews, and police squads keep Vice City active at every turn:
 
-- **Raul Bautista:** A seasoned metropolitan bank robber who connects Jason and Lucia to commercial vault heists across downtown Vice City.
-- **Real Dimez (Social Media Rap Duo):** An influential Vice City hip-hop group whose viral livestreams provide intelligence on luxury penthouse locations and nightclub events.
-- **Grassrivers Smuggling Cartels:** Specialized airboat operators and backcountry militias controlling illicit narcotics transit through the alligator-infested Everglades.
-- **Vice City Police Department (VCPD):** Equipped with pursuit interceptors, tactical helicopter spotlights, and real-time K-9 tracking units that coordinate dynamic roadblocks.
+- **Raul Bautista:** A veteran bank robber who steers Jason and Lucia toward downtown vault jobs.
+- **Real Dimez (Rap Duo):** Viral Vice City artists whose clips track VIP nightlife spots and clubs.
+- **Grassrivers Crews:** Skilled airboat riders hauling hidden cargo deep through marsh channels.
+- **Vice City Police (VCPD):** Rapid patrol cars, helicopter lights, and tracker teams setting fast roadblocks.
 
-To review hardware readiness for rendering dense urban crowds and complex AI interactions, test your setup with the [GTA 6 PC Specs Calculator](/gta-6-pc-specs-calculator/) and inspect our [GTA 6 Download Guide](/guides/gta-6-official-download-and-pre-load-guide/) for storage deployment strategies.`
+Benchmark busy street scenes with our [GTA 6 PC Specs Calculator](/gta-6-pc-specs-calculator/) or read our [GTA 6 Download Guide](/guides/gta-6-official-download-and-pre-load-guide/).`
       },
       {
         id: 'frequently-asked-questions',
-        title: 'Frequently asked questions about GTA 6 protagonists and story',
-        body: `### Can you switch between Lucia and Jason at any time?
-Yes. Outside of scripted story sequences that mandate a specific protagonist, players can freely switch between Lucia and Jason during free-roam exploration with a single directional-pad input.
+        title: 'Quick Answers on GTA 6 Characters',
+        body: `### Can you switch between Lucia and Jason anytime?
+Yes. Outside locked story beats, players tap once on the D-pad to swap freely between Lucia and Jason across Leonida.
 
-### Is the GTA 6 story campaign playable in two-player cooperative mode?
-No. The core story campaign is an author-driven, single-player cinematic experience. Online multiplayer features operate through a separate, dedicated ecosystem scheduled for post-launch release.
+### Does the GTA 6 story include two-player co-op?
+No. The main campaign stays a single-player story. Online multiplayer launches in its own mode later.
 
-### Do Lucia and Jason share weapons and inventory?
-No. Each protagonist maintains an individual inventory, personal vehicle, and wallet balance. However, shared loot can be transferred through safehouse stashes and vehicle trunks. Check official launch timings and dates with our [GTA 6 Release Countdown](/gta-6-release-countdown/).`
+### Do Lucia and Jason share one wallet or gun bag?
+No. Each character holds their own wallet, cars, and gear, though safe houses and trunks let them pass cash and items across cleanly. Track launch times with our [GTA 6 Release Countdown](/gta-6-release-countdown/).`
       }
     ],
     sources: [
@@ -1285,6 +1328,85 @@ Matching two screenshots to the same width on a phone also tells you little abou
     sources: [
       { name: 'Rockstar Games: printable Leonida map and cover art', url: 'https://www.rockstargames.com/VI/media' },
       { name: 'Rockstar Games: people and places of Leonida', url: 'https://www.rockstargames.com/VI/only-in-leonida' }
+    ]
+  },
+  {
+    slug: 'best-ad-free-tip-and-percentage-calculators',
+    title: 'Best Ad-Free Tip Calculator & Percentage Comparison',
+    description: 'Compare the best ad-free tip calculator and percentage tools: ZixTool vs Calculator.net, NerdWallet, Omni Calculator, and Geekzilla side by side.',
+    focusKeyword: 'best ad-free tip calculator',
+    answer: 'ZixTool stands out as the best ad-free tip calculator and percentage suite because it combines zero banner ads, a pre-tax vs post-tax sales tax toggle, Reverse Tip verification, penny-fair uneven bill splits, and five currencies inside a fast offline shell. Calculator.net and Omni Calculator cover huge math libraries cleanly, while NerdWallet and Geekzilla focus primarily on basic single-mode lookups.',
+    updated: '2026-11-30',
+    published: '2026-11-30',
+    tools: [
+      'tip-calculator',
+      'haircut-tip-calculator',
+      'percentage-calculator',
+      'percentage-increase-calculator',
+      'discount-calculator',
+      'army-body-fat-calculator'
+    ],
+    sections: [
+      {
+        id: 'side-by-side-matrix',
+        title: 'Side-by-Side Feature Matrix: Top Online Calculators',
+        body: `When searching for the **best ad-free tip calculator** or quick percent tool, speed and clutter matter just as much as accurate math. Here is how five free web calculators stack up on restaurant, salon, and shopping features:
+
+| Feature / Tool Capability | ZixTool | Calculator.net | Omni Calculator | NerdWallet | Geekzilla.io |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Ad Banners Above Tool** | None | Yes | Yes (Display ads) | Yes (Sponsor cards) | Light / Simple |
+| **Pre-Tax vs. Post-Tax Toggle** | Yes | No | Yes | No | No |
+| **Reverse Tip (% Already Paid)** | Yes | No | No | No | No |
+| **Penny-Fair Group Split** | Yes | Basic equal split | Basic split | Basic split | Basic split |
+| **Stacked Retail Coupons** | Yes (2nd coupon + tax) | Single discount | Optional add-on | No | No |
+| **Shareable Query URL & Embed** | Yes (Zero JS tracking) | Limited | Heavy widget | No | No |
+| **Offline Browser Extension** | Yes (Zero-permission MV3) | No | No | No | No |`
+      },
+      {
+        id: 'zixtool-vs-calculator-net',
+        title: 'ZixTool vs. Calculator.net and Omni Calculator',
+        body: `Both Calculator.net and Omni Calculator offer wide math catalogs for students and engineers. Yet everyday diners and shoppers often run into extra steps when splitting a dinner check:
+
+- **Pre-Tax Gratuity Check:** Many US state sales taxes exceed 8% to 10%. Without a pre-tax toggle, paying 20% on a taxed bill slips up to 22% of your food order. Our [Tip Calculator](/tip-calculator/) separates food tax cleanly with one click.
+- **Haircut and Salon Cash Add-On:** Barbers and salons frequently have a separate shampoo assistant tip. Our [Haircut Tip Calculator](/haircut-tip-calculator/) adds optional wash cash (**+$3**, **+$5**, **+$10**) right alongside the main cut.
+- **No Popups on Small Phones:** Heavy script tags and sticky footers push sliders off tiny mobile viewports. ZixTool keeps zero popups and runs all math locally in your browser.`
+      },
+      {
+        id: 'zixtool-vs-nerdwallet-and-geekzilla',
+        title: 'Alternatives to NerdWallet and Geekzilla Tip Calculators',
+        body: `High-ranking guides like **NerdWallet Tip Calculator** and **Geekzilla.io Tip Calculator** work fine for simple single-person estimates. Still, two real-world gaps show up once you stand at the table or checkout counter:
+
+- **Checking What Percent You Paid:** Already dropped $78 on a $65 bill? Switch our [Tip Calculator](/tip-calculator/) to **Reverse Tip** to confirm the exact **20.0%** rate in seconds.
+- **Splitting $100 Between 3 Friends:** Instead of telling everyone to pay **$33.33** and leaving the restaurant short a penny, ZixTool prints exact guest allocation: **2 pay $33.33, 1 pays $33.34**.
+- **Compound Sale Discounts:** Looking beyond restaurant checks? Check real final checkout savings with our [Discount Calculator](/discount-calculator/) or find pre-raise totals on our [Percentage Increase Calculator](/percentage-increase-calculator/).`
+      },
+      {
+        id: 'multi-device-and-fitness-tools',
+        title: 'Beyond Tipping: Percentage, Discount & Fitness Checks',
+        body: `Switching between cluttered sites slows down quick daily planning. ZixTool pairs core money calculators with tested offline math utilities:
+
+- **Five-Mode Percentages:** Find percent of a number, percent increase, symmetric percent difference, and reverse original values on our [Percentage Calculator](/percentage-calculator/).
+- **2023+ U.S. Army AR 600-9 Body Fat Test:** Check official one-site navel measurements alongside U.S. Navy tape math using our [Army Body Fat Calculator](/army-body-fat-calculator/).
+- **Offline Chrome & Edge Popup:** Prefer keeping tools pinned inside your browser toolbar? Try the open-source MV3 extension included in our [GitHub Repository](https://github.com/devcoder0909/tools).`
+      }
+    ],
+    faqs: [
+      {
+        q: 'Which tip calculator has no ads blocking buttons on mobile?',
+        a: 'ZixTool runs completely free without banner ads, interstitial popups, or newsletter modals above the calculator controls, keeping presets and the bill splitter visible immediately.'
+      },
+      {
+        q: 'Why does calculating a tip before vs after tax matter?',
+        a: 'In areas with 8% to 13% sales tax, tipping 20% on the post-tax grand total adds nearly 2% extra onto government tax rather than food service. A pre-tax toggle isolates meal cost accurately.'
+      },
+      {
+        q: 'Can Reverse Tip verify what tip percentage was added to a bill?',
+        a: 'Yes. Switch the ZixTool Tip Calculator to Reverse Tip mode, enter the subtotal and final amount paid, and read the exact dollar gratuity and rate instantly.'
+      }
+    ],
+    sources: [
+      { name: 'ZixTool: Open-Source Client-Side Calculator Codebase', url: 'https://github.com/devcoder0909/tools' },
+      { name: 'IRS Topic No. 761: Restaurant Gratuities & Service Charges', url: 'https://www.irs.gov/taxtopics/tc761' }
     ]
   }
 ];

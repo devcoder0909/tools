@@ -7,31 +7,41 @@ reviewed: true
 
 ## Reduce video size with a private video compressor
 
-Our free online **video compressor** reduces heavy video recordings and camera clips to your desired target file size in megabytes (MB) directly in your browser. Whether you need to fit a 100MB phone video under Discord's 10MB limit, WhatsApp's 16MB media boundary, or email attachment limits (25MB), our in-browser **video compressor** uses client-side WebAssembly video encoding without sending your private footage across the internet.
+Our free **video compressor** shrinks large video clips to an exact megabyte target in your browser. It helps your clip pass upload limits for Discord (`10 MB`), WhatsApp (`16 MB`), Slack (`20 MB`), or Gmail (`25 MB`). Every video frame renders on your own computer or phone, so private clips never touch a cloud server.
 
-## How to compress video files in 3 steps
+## How to compress video files in 3 easy steps
 
-1. **Select Your Video:** Drag and drop any MP4, WebM, MOV, or MKV file into the workspace.
-2. **Choose Target File Size:** Enter your maximum target size in decimal megabytes (e.g. 8 MB for Discord or 25 MB for Gmail).
-3. **Encode and Download:** Click compress and keep the browser tab open while your device's hardware processes the clip. Download your compressed video instantly once rendering completes.
+1. **Pick Your Clip:** Drop an MP4, WebM, MOV, or MKV video into the tool box above.
+2. **Set Your Target MB:** Type a limit slightly under the app cap, such as `8.5` MB for Discord or `22` MB for Gmail.
+3. **Compress and Save:** Start the pass and keep the browser tab open while it finishes. Save your new file to disk with one click.
 
-## How the target size algorithm works
+## How target size video compression works
 
-The encoder inspects the clip duration, audio tracks, and resolution to calculate an optimal video bitrate:
+The browser tool inspects clip length and audio bitrate first. Next, it calculates the target video bitrate to fit cleanly inside your requested megabyte budget:
 
 $$\text{Target Bitrate (kbps)} = \frac{\text{Target Size (MB)} \times 8192}{\text{Video Duration (seconds)}} - \text{Audio Bitrate}$$
 
-The browser encoder automatically dynamically downscales video frames exceeding 1080p to maintain clean visual sharpness while preventing pixelation and buffering.
+If a source clip is 4K or oversized, downscaling frames to `720p` or `1080p` prevents ugly blocky squares. Lowering pixel count gives the bitrate more room to keep faces, game HUDs, and text crisp.
 
-## Best video compressor settings for social media & messaging
+## Best target MB sizes by platform
 
-| Platform / Service | Attachment Limit | Recommended Target Size | Optimal Resolution |
+| Platform or App | Hard File Cap | Safe Target Setting | Recommended Resolution |
 | :--- | :--- | :--- | :--- |
-| **Discord (Free Tier)** | 10 MB | 8.5 MB | 720p (1280×720) |
-| **WhatsApp Media** | 16 MB | 14.5 MB | 720p (1280×720) |
-| **Gmail / Outlook** | 25 MB | 22.0 MB | 1080p (1920×1080) |
-| **Slack Free Workspace** | 20 MB | 18.0 MB | 720p or 1080p |
+| **Discord Free Plan** | 10 MB | 8.5 MB | 720p (1280×720) |
+| **WhatsApp Chat Video** | 16 MB | 14.5 MB | 720p (1280×720) |
+| **Slack Free Plan** | 20 MB | 18.0 MB | 720p or 1080p |
+| **Gmail & Outlook** | 25 MB | 22.0 MB | 1080p (1920×1080) |
 
-## 100% In-Browser Privacy Guarantee
+## Quick tips for sharper smaller clips
 
-Traditional online video compression services upload entire gigabytes of personal footage to external cloud servers, exposing personal family clips or proprietary corporate presentations to security breaches. ZixTool executes all video decoding and encoding in your local device RAM sandbox. No bytes ever leave your device or travel across remote servers.
+- **Trim Extra Silence First:** Shorter videos look far sharper at `8 MB` than long clips because every second gets more bits.
+- **Aim Slightly Below the Cap:** Operating systems and chat apps round kilobytes differently, so leave a `10%` to `15%` buffer below the published cap.
+- **Keep the Tab Visible:** Desktop and mobile browsers slow background media tabs, so wait cleanly while the progress bar completes.
+
+## Related media and compression workflows
+
+Need to extract frames, compress listing photos, or record a quick screen walkthrough? Pair this clip reducer with our [image compressor](/image-compressor/), [screen recorder](/screen-recorder/), [crop image](/crop-image/), or inspect how our [zero-upload browser architecture](/privacy-explained/) protects local files.
+
+## 100% private in-browser video engine
+
+Most web video sites force users to upload gigabytes of family clips or work demos onto remote cloud servers. ZixTool runs local decoding and encoding right in browser RAM. Your video files never travel across any external upload queue.

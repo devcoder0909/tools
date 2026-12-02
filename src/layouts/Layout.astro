@@ -2,6 +2,7 @@
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
 import type { PageSeoInput } from '../utils/seo';
 
 export interface Props extends PageSeoInput {}
@@ -23,5 +24,23 @@ const props = Astro.props;
       <slot />
     </main>
     <Footer />
+    <CommandPalette />
+    <style is:global>
+      .m-blk{margin:1rem 0;padding:.875rem 1rem;border-radius:.75rem;background:#f8fafc;border:1px solid #e2e8f0;color:#0f172a;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.9rem;line-height:1.6;text-align:center;overflow-x:auto}
+      .m-in{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.92em;color:#0f172a}
+      .m-txt{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;font-weight:500}
+      .m-f{display:inline-grid;vertical-align:middle;text-align:center;margin:0 .2em;line-height:1.15;font-size:.9em}
+      .m-n{border-bottom:1px solid #64748b;padding:0 .35em .15em}
+      .m-d{padding:.15em .35em 0}
+      .bg-saas-grid{background:none}
+      .calculator-shell{background:#ffffff}
+      .calculator-shell input[type="number"],.calculator-shell input[type="date"],.calculator-shell select{font-variant-numeric:tabular-nums lining-nums;transition:border-color .15s ease,background-color .15s ease}
+      .calculator-shell input:focus,.calculator-shell select:focus{outline:none;border-color:#047857;box-shadow:0 0 0 2px rgba(4,120,87,.14)}
+      .calculator-shell input[type="range"]{accent-color:#047857;cursor:pointer}
+      .calculator-shell .font-mono{font-variant-numeric:tabular-nums lining-nums}
+      @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+      @keyframes cmdkPop{from{opacity:0;transform:translateY(-6px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+      @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    </style>
   </body>
 </html>

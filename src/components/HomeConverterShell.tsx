@@ -222,19 +222,19 @@ export default function HomeConverterShell() {
   };
 
   return (
-    <div class="home-converter-shell bg-white border border-slate-200/90 rounded-2xl shadow-card p-5 sm:p-7 my-6 sm:my-8 max-w-4xl mx-auto transition-all">
+    <div class="home-converter-shell bg-white border border-slate-200 rounded-xl p-5 sm:p-7 my-6 sm:my-8 max-w-4xl mx-auto">
       {/* Format & Optimization Controls Bar */}
-      <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
-        <div class="flex items-center gap-2.5">
-          <label class="text-xs font-bold text-slate-500 uppercase tracking-wider">Convert to:</label>
-          <div class="inline-flex rounded-xl p-1 bg-slate-100 border border-slate-200">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-5 pb-4 border-b border-slate-200/80">
+        <div class="flex items-center gap-3 flex-wrap">
+          <label class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Convert to:</label>
+          <div class="inline-flex rounded-lg p-0.5 bg-slate-100 border border-slate-200">
             {(['jpg', 'png', 'webp'] as const).map((fmt) => (
               <button
                 key={fmt}
                 type="button"
                 onClick={() => setTargetFormat(fmt)}
-                class={`px-3 py-1.5 text-xs font-bold rounded-lg uppercase transition-all ${targetFormat === fmt
-                    ? 'bg-emerald-600 text-white shadow-xs'
+                class={`px-3 py-1.5 text-xs font-bold rounded-lg uppercase transition-all cursor-pointer ${targetFormat === fmt
+                    ? 'bg-white text-emerald-800 shadow-xs ring-1 ring-slate-950/[0.06]'
                     : 'text-slate-600 hover:text-slate-900'
                   }`}
               >

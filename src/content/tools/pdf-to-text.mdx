@@ -33,3 +33,14 @@ If your PDF was created by a physical paper scanner without embedded text, use o
 ## Zero Server Storage & 100% Confidentiality
 
 All character extraction executes client-side in your browser's WebAssembly sandbox. Confidential tax returns, student records, and company memos are never uploaded, logged, or shared across remote cloud infrastructure.
+
+## Common Extraction Pitfalls & Clean Fixes
+
+| Issue Seen in Output | Why It Happens in PDF Streams | Fast Fix Inside ZixTool |
+| :--- | :--- | :--- |
+| **Blank output page** | File stores scanned page images with zero font text objects | Run the file or screenshot through [Image to Text](/image-to-text/) OCR |
+| **Broken accented letters** | Embedded Type 3 custom fonts use non-standard encoding tables | Inspect character codes or copy sections page by page after extracting |
+| **Merged table columns** | PDF draws cells using absolute page coordinates rather than tab stops | Clean CSV structure manually or pair with our [Merge PDF](/merge-pdf/) and [Split PDF](/split-pdf/) tools |
+| **Password prompt blocks read** | File uses PDF encryption requiring an open password | Unlock or export a decrypted copy locally before loading here |
+
+Need an editable `.docx` document with headings preserved instead of plain `.txt`? Switch to our [PDF to Word](/pdf-to-word/) converter, or count extracted words instantly with our [Word Counter](/word-counter/). For long archives, combine multiple source documents cleanly before extracting with [Merge PDF](/merge-pdf/).

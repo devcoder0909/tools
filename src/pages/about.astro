@@ -50,79 +50,82 @@ const jsonLd = {
       <section>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">Why Traditional Web Converters Are Broken</h2>
         <p>
-          For over two decades, the standard architecture of online utility websites has remained fundamentally unchanged: you select a file on your device, upload it over the internet to a third-party server, wait in a processing queue while remote servers manipulate the data, and download the finished result back to your computer.
+          Most online utility sites still work the same slow way they did twenty years ago. You pick a file, upload it to a remote server, wait in a queue, and download the output.
         </p>
         <p>
-          This server-centric model introduces severe risks and operational friction for everyday users:
+          Uploading files to someone else's computer creates three clear problems for everyday users:
         </p>
         <ul class="list-disc pl-5 space-y-2">
           <li>
-            <strong>Severe Privacy & Compliance Hazards:</strong> Uploading confidential tax returns, medical bills, family photos, or business contracts to unknown remote servers exposes sensitive personal data to disk storage retention, accidental data leaks, and third-party scraping.
+            <strong>Privacy and Data Risk:</strong> Sending tax forms, medical PDFs, or family photos to third-party servers puts private records at risk of leaks or tracking.
           </li>
           <li>
-            <strong>Unnecessary Bandwidth Consumption:</strong> Sending multi-megabyte high-resolution camera photos or multi-page PDF documents over cellular connections drains mobile data plans and causes significant latency, especially in bandwidth-constrained regions.
+            <strong>Wasted Mobile Data:</strong> Uploading large photos or multi-page scans burns through data plans and feels slow on weak connections.
           </li>
           <li>
-            <strong>Artificial Paywalls & Queues:</strong> Legacy cloud converters impose arbitrary hourly conversion limits, file size caps, artificial waiting countdowns, and aggressive subscription upsells simply to cover their heavy cloud compute and bandwidth bills.
+            <strong>Paywalls and Wait Timers:</strong> Many cloud sites enforce file limits, daily caps, countdown timers, and paid plans just to cover server bills.
           </li>
         </ul>
       </section>
 
       <section>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">The Client-Side Revolution: How ZixTool Works</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">The Client-Side Shift: How ZixTool Works</h2>
         <p>
-          Modern consumer devices—from budget smartphones to modern laptops—possess immense computational power. Web standards like <strong>WebAssembly (Wasm)</strong>, <strong>HTML5 Canvas</strong>, <strong>TypedArrays</strong>, and <strong>Web Workers</strong> allow web browsers to execute compiled C, C++, and Rust code at near-native speeds directly on your local CPU and GPU.
+          Modern phones and laptops are fast enough to run heavy file and math tasks locally. Standards like <strong>WebAssembly</strong>, <strong>HTML5 Canvas</strong>, and <strong>Web Workers</strong> run compiled code right on your own CPU.
         </p>
         <p>
-          {siteConfig.brand} was designed from the ground up to leverage this modern browser capability:
+          {siteConfig.brand} moves the engine into your browser tab so files stay on your device:
         </p>
         <div class="my-4 p-5 bg-slate-50 border border-slate-200 rounded-xl space-y-3 font-mono text-xs sm:text-sm text-slate-800">
           <p class="font-bold text-slate-900 font-sans">The ZixTool Zero-Upload Data Pipeline:</p>
-          <p>1. Local File Selection → Browser FileReader / File API creates an in-memory stream.</p>
-          <p>2. Hardware-Accelerated Decoding → WebAssembly (libheif, pdf-lib) processes byte buffers in RAM.</p>
-          <p>3. Instant Transformation → Pixel resampling or PDF linearization executes on local CPU cores.</p>
-          <p>4. Client-Side Blob Export → An in-memory Object URL is created for instant, one-click download.</p>
+          <p>1. Local File Read → Browser File API opens your file straight in memory.</p>
+          <p>2. Fast Local Decode → WebAssembly processes bytes on your CPU.</p>
+          <p>3. Instant Transform → Image shrink, PDF edit, or math runs offline.</p>
+          <p>4. Direct Save → Your browser creates an offline link for one-click download.</p>
         </div>
         <p>
-          Because your files are never transmitted across the network, processing is instantaneous, unlimited, and immune to server outages. You can even disconnect your internet connection or activate Airplane Mode, and our tools will continue functioning flawlessly.
+          Because zero bytes cross the web, tasks finish fast with zero queues. Turn on Airplane Mode and every core calculator and tool keeps working.
         </p>
       </section>
 
       <section>
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">Our Core Engineering Principles</h2>
         <p>
-          Every tool, calculator, and guide published on {siteConfig.brand} adheres to four non-negotiable principles:
+          Every tool, calculator, and guide on {siteConfig.brand} follows four plain rules:
         </p>
         <ol class="list-decimal pl-5 space-y-3">
           <li>
-            <strong>Strict Zero-Server Retention:</strong> We do not run server-side file processing pipelines. Your files, calculations, and inputs remain inside your browser sandbox. We never store, log, or inspect your data.
+            <strong>Zero Server Storage:</strong> We run no file upload servers. Your inputs and files stay inside your browser tab. We never save, log, or read your data.
           </li>
           <li>
-            <strong>Open Mathematical Verification:</strong> Calculators and conversion algorithms are built upon documented international specifications (ISO 8601, ISO 32000-2, IETF RFCs) and audited for floating-point accuracy.
+            <strong>Checked Math and Specs:</strong> All tools follow public standards like ISO 8601, ISO 32000-2, and Hodgdon body fat math. Every equation is tested before release.
           </li>
           <li>
-            <strong>No Paywalls, Accounts, or Dark Patterns:</strong> We do not require registration, credit cards, or premium memberships. All utilities are free and accessible to everyone.
+            <strong>No Logins or Paywalls:</strong> We never ask for sign-ups, emails, or credit cards. Every calculator and file tool stays open and free.
           </li>
           <li>
-            <strong>Verifiable Privacy:</strong> We encourage tech-savvy users to open their browser Developer Tools (`F12`), navigate to the **Network** tab, and monitor all outbound requests. You will see zero file payloads transmitted during any conversion.
+            <strong>Verify Traffic Yourself:</strong> Open DevTools (`F12`), pick the **Network** tab, and test any tool. Zero file payloads leave your device.
           </li>
         </ol>
       </section>
 
       <section>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">Editorial Standards & Quality Commitment</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">Editorial Standards and Fact Checks</h2>
         <p>
-          In an internet landscape increasingly overwhelmed by low-quality, automated "AI slop" websites, {siteConfig.brand} prioritizes genuine utility, clean design, and authoritative technical documentation. Our guides and tools are created, maintained, and fact-checked by experienced software engineers.
+          The web has too many vague sites with broken math. {siteConfig.brand} focuses on working tools, clear steps, and real examples checked by software engineers.
         </p>
         <p>
-          To learn more about how we verify calculation formulas, review technical articles, and handle bug disclosures, please consult our official <a href="/editorial-policy/" class="text-emerald-700 underline font-semibold">Editorial & Verification Policy</a>.
+          Read more about how we test formulas, review guides, and handle bug fixes in our <a href="/editorial-policy/" class="text-emerald-700 underline font-semibold">Editorial & Verification Policy</a>.
+        </p>
+        <p>
+          Questions about ZixTool privacy or source code? Everything here stays focused on transparent client-side engineering.
         </p>
       </section>
 
       <section>
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">Open Source & Community Collaboration</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">Open Source Code on GitHub</h2>
         <p>
-          Transparency builds trust. {siteConfig.brand} maintains an active open-source footprint on <a href="https://github.com/devcoder0909/tools" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">GitHub</a>. Developers from around the world can inspect our source code, audit our client-side WebAssembly bindings, suggest new features, or submit pull requests.
+          Open code makes privacy easy to prove. {siteConfig.brand} hosts its code on <a href="https://github.com/devcoder0909/tools" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">GitHub</a> so anyone can inspect tools, report bugs, or suggest updates.
         </p>
         <div class="mt-6 p-6 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>

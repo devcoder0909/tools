@@ -1,4 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import worker from '../../src/worker';
 import { getAllTools, getRelatedTools, getToolsForFormat } from '../../src/registry';
 import { searchGuides } from '../../src/content/guides';
@@ -51,11 +53,82 @@ describe('search architecture', () => {
     }
     expect(fetch).not.toHaveBeenCalled();
   });
-  it('serves canonical HTTPS assets without a redirect loop', async () => {
+  it('serves canonical HTTPS assets with HSTS/CSP headers and without a redirect loop', async () => {
     const request = new Request('https://zixtool.online/merge-pdf/?source=test');
-    const assetResponse = new Response('Tool page');
+    const assetResponse = new Response('Tool page', { status: 200 });
     const fetch = vi.fn().mockResolvedValue(assetResponse);
-    expect(await worker.fetch(request, { ASSETS: { fetch } })).toBe(assetResponse);
+    const out = await worker.fetch(request, { ASSETS: { fetch } });
     expect(fetch).toHaveBeenCalledWith(request);
+    expect(out.status).toBe(200);
+    expect(await out.text()).toBe('Tool page');
+    expect(out.headers.get('Strict-Transport-Security')).toContain('max-age=31536000');
+    expect(out.headers.get('Content-Security-Policy')).toContain("default-src 'self'");
+  });
+  it('strips X-Frame-Options and allows framing on /embed/ widget routes', async () => {
+    const request = new Request('https://zixtool.online/embed/tip-calculator/');
+    const assetResponse = new Response('<div>embed</div>', {
+      status: 200,
+      headers: { 'X-Frame-Options': 'SAMEORIGIN', 'Content-Type': 'text/html' },
+    });
+    const fetch = vi.fn().mockResolvedValue(assetResponse);
+    const out = await worker.fetch(request, { ASSETS: { fetch } });
+    expect(out.status).toBe(200);
+    expect(out.headers.get('X-Frame-Options')).toBeNull();
+    expect(out.headers.get('Content-Security-Policy')).toBe('frame-ancestors *');
+    expect(out.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+  });
+  it('returns permanent 301 for /index.html and extensionless URLs missing trailing slash', async () => {
+    const fetch = vi.fn();
+    const resNoSlash = await worker.fetch(new Request('https://zixtool.online/tip-calculator?bill=50'), { ASSETS: { fetch } });
+    expect(resNoSlash.status).toBe(301);
+    expect(resNoSlash.headers.get('location')).toBe('https://zixtool.online/tip-calculator/?bill=50');
+
+    const resIndex = await worker.fetch(new Request('https://zixtool.online/tip-calculator/index.html'), { ASSETS: { fetch } });
+    expect(resIndex.status).toBe(301);
+    expect(resIndex.headers.get('location')).toBe('https://zixtool.online/tip-calculator/');
+
+    const resRootIndex = await worker.fetch(new Request('https://zixtool.online/index.html'), { ASSETS: { fetch } });
+    expect(resRootIndex.status).toBe(301);
+    expect(resRootIndex.headers.get('location')).toBe('https://zixtool.online/');
+    expect(fetch).not.toHaveBeenCalled();
+  });
+  it('aligns worker and IndexNow submission key with published verification file', async () => {
+    const canonicalKey = 'c0nvert8892df91024gudmud';
+    const keyFile = fs.readFileSync(path.resolve(`public/${canonicalKey}.txt`), 'utf8').trim();
+    expect(keyFile).toBe(canonicalKey);
+    const indexNowScript = fs.readFileSync(path.resolve('scripts/indexnow.ts'), 'utf8');
+    expect(indexNowScript).toContain(canonicalKey);
+
+    const res = await worker.fetch(new Request(`https://zixtool.online/${canonicalKey}.txt`), { ASSETS: { fetch: vi.fn() } });
+    expect(res.status).toBe(200);
+    expect(await res.text()).toBe(canonicalKey);
+  });
+  it('exposes valid AI agent discovery signals in robots.txt and .well-known/ai-catalog.json', () => {
+    const robots = fs.readFileSync(path.resolve('public/robots.txt'), 'utf8');
+    expect(robots).toContain('Content-Signal:');
+    expect(robots).toContain('Sitemap: https://zixtool.online/sitemap-index.xml');
+    const catalog = JSON.parse(fs.readFileSync(path.resolve('public/.well-known/ai-catalog.json'), 'utf8'));
+    expect(catalog.discovery?.llms_txt).toBe('https://zixtool.online/llms.txt');
+    expect(catalog.featured_calculators?.length).toBeGreaterThanOrEqual(8);
+    expect(catalog.topic_hubs?.length).toBeGreaterThanOrEqual(6);
+  });
+  it('routes /api/wordle/ endpoints server-side without trailing-slash redirect and caches wordle-dict assets', async () => {
+    const fetchSpy = vi.fn();
+    const apiRes = await worker.fetch(
+      new Request('https://zixtool.online/api/wordle/daily?lang=en'),
+      { ASSETS: { fetch: fetchSpy } }
+    );
+    expect(apiRes.status).toBe(200);
+    expect(apiRes.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    const dictAsset = new Response('["CRANE"]', { status: 200 });
+    const dictFetch = vi.fn().mockResolvedValue(dictAsset);
+    const dictRes = await worker.fetch(
+      new Request('https://zixtool.online/wordle-dict/en.json/'),
+      { ASSETS: { fetch: dictFetch } }
+    );
+    expect(dictRes.status).toBe(200);
+    expect(dictRes.headers.get('Cache-Control')).toContain('max-age=86400');
   });
 });

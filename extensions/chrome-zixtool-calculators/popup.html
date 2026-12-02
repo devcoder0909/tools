@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZixTool Offline Calculators</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">Z</span>
+        <div>
+          <h1>ZixTool Calculators</h1>
+          <p class="sub">100% Offline &middot; Zero Permissions</p>
+        </div>
+      </div>
+      <a class="web-link" id="open-full-link" href="https://zixtool.online/tip-calculator/" target="_blank" rel="noopener noreferrer">
+        Full Web Tool &nearr;
+      </a>
+    </header>
+
+    <nav class="tabs" role="tablist" aria-label="Calculator tabs">
+      <button type="button" class="tab active" data-tab="tip" role="tab" aria-selected="true">Tip &amp; Split</button>
+      <button type="button" class="tab" data-tab="percent" role="tab" aria-selected="false">Percentage</button>
+      <button type="button" class="tab" data-tab="discount" role="tab" aria-selected="false">Discount</button>
+      <button type="button" class="tab" data-tab="bodyfat" role="tab" aria-selected="false">Army/Navy BF%</button>
+    </nav>
+
+    <main>
+      <section class="panel active" id="panel-tip">
+        <div class="grid-2">
+          <label class="field">
+            <span>Bill Subtotal ($)</span>
+            <input type="number" id="tip-bill" min="0" step="0.01" value="65" />
+          </label>
+          <label class="field">
+            <span>Tip %</span>
+            <input type="number" id="tip-rate" min="0" step="0.5" value="18" />
+          </label>
+        </div>
+        <div class="chips" id="tip-presets">
+          <button type="button" data-rate="15">15%</button>
+          <button type="button" data-rate="18" class="selected">18%</button>
+          <button type="button" data-rate="20">20%</button>
+          <button type="button" data-rate="25">25%</button>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>Guests</span>
+            <input type="number" id="tip-guests" min="1" step="1" value="2" />
+          </label>
+          <label class="field">
+            <span>Sales Tax %</span>
+            <input type="number" id="tip-tax" min="0" step="0.1" value="0" />
+          </label>
+        </div>
+        <div class="result-card" id="tip-output"></div>
+      </section>
+
+      <section class="panel" id="panel-percent">
+        <label class="field">
+          <span>Mode</span>
+          <select id="pct-mode">
+            <option value="percentOf">A% of B (e.g. 15% of 240)</option>
+            <option value="whatPercent">A is what % of B</option>
+            <option value="change">% Increase / Decrease (A &rarr; B)</option>
+            <option value="reverseBeforeIncrease">Original before +A% increase (B &divide; (1 + A%))</option>
+          </select>
+        </label>
+        <div class="grid-2">
+          <label class="field">
+            <span id="pct-label-a">Percentage (A)</span>
+            <input type="number" id="pct-a" step="any" value="15" />
+          </label>
+          <label class="field">
+            <span id="pct-label-b">Number (B)</span>
+            <input type="number" id="pct-b" step="any" value="240" />
+          </label>
+        </div>
+        <div class="result-card" id="pct-output"></div>
+      </section>
+
+      <section class="panel" id="panel-discount">
+        <div class="grid-2">
+          <label class="field">
+            <span>Original Price ($)</span>
+            <input type="number" id="disc-price" min="0" step="0.01" value="100" />
+          </label>
+          <label class="field">
+            <span>First Discount %</span>
+            <input type="number" id="disc-first" min="0" max="100" step="0.5" value="30" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label class="field">
+            <span>Extra Coupon %</span>
+            <input type="number" id="disc-extra" min="0" max="100" step="0.5" value="20" />
+          </label>
+          <label class="field">
+            <span>Sales Tax %</span>
+            <input type="number" id="disc-tax" min="0" step="0.1" value="0" />
+          </label>
+        </div>
+        <div class="result-card" id="disc-output"></div>
+      </section>
+
+      <section class="panel" id="panel-bodyfat">
+        <div class="grid-2">
+          <label class="field">
+            <span>Sex</span>
+            <select id="bf-gender">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Units</span>
+            <select id="bf-unit">
+              <option value="imperial">US (in / lbs)</option>
+              <option value="metric">Metric (cm / kg)</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-3">
+          <label class="field">
+            <span>Age</span>
+            <input type="number" id="bf-age" min="14" max="100" value="28" />
+          </label>
+          <label class="field">
+            <span>Weight</span>
+            <input type="number" id="bf-weight" step="0.1" value="170" />
+          </label>
+          <label class="field">
+            <span>Height</span>
+            <input type="number" id="bf-height" step="0.1" value="70" />
+          </label>
+        </div>
+        <div class="grid-3">
+          <label class="field">
+            <span>Neck</span>
+            <input type="number" id="bf-neck" step="0.1" value="15" />
+          </label>
+          <label class="field">
+            <span>Abdomen / Waist</span>
+            <input type="number" id="bf-waist" step="0.1" value="34" />
+          </label>
+          <label class="field" id="bf-hip-wrap">
+            <span>Hip (Female)</span>
+            <input type="number" id="bf-hip" step="0.1" value="38" />
+          </label>
+        </div>
+        <div class="result-card" id="bf-output"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <button type="button" id="copy-btn">Copy Result</button>
+      <span id="copy-status">Works offline anytime</span>
+    </footer>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

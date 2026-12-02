@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0",
+  "publisher": {
+    "name": "ZixTool",
+    "url": "https://zixtool.online/",
+    "source": "https://github.com/devcoder0909/tools"
+  },
+  "discovery": {
+    "sitemap": "https://zixtool.online/sitemap-index.xml",
+    "llms_txt": "https://zixtool.online/llms.txt",
+    "robots_txt": "https://zixtool.online/robots.txt"
+  },
+  "featured_calculators": [
+    {
+      "name": "Tip Calculator",
+      "url": "https://zixtool.online/tip-calculator/",
+      "embed_url": "https://zixtool.online/embed/tip-calculator/",
+      "summary": "Pre-tax vs post-tax gratuity, reverse receipt tip %, and penny-fair guest split."
+    },
+    {
+      "name": "Haircut Tip Calculator",
+      "url": "https://zixtool.online/haircut-tip-calculator/",
+      "summary": "Salon and barber tipper with optional shampoo/assistant cash add-on."
+    },
+    {
+      "name": "Percentage Calculator",
+      "url": "https://zixtool.online/percentage-calculator/",
+      "embed_url": "https://zixtool.online/embed/percentage-calculator/",
+      "summary": "5-mode % of a number, % change, symmetric % difference, and reverse %."
+    },
+    {
+      "name": "Percentage Increase Calculator",
+      "url": "https://zixtool.online/percentage-increase-calculator/",
+      "embed_url": "https://zixtool.online/embed/percentage-increase-calculator/",
+      "summary": "Percent growth, multipliers, and 1-5 period compound increases."
+    },
+    {
+      "name": "Discount Calculator",
+      "url": "https://zixtool.online/discount-calculator/",
+      "embed_url": "https://zixtool.online/embed/discount-calculator/",
+      "summary": "Stacked coupon markdowns, reverse original price, find % off, and sales tax."
+    },
+    {
+      "name": "Age Calculator",
+      "url": "https://zixtool.online/age-calculator/",
+      "embed_url": "https://zixtool.online/embed/age-calculator/",
+      "summary": "Chronological age, age difference, and 1950-2020 birth year lookups."
+    },
+    {
+      "name": "Body Fat Percentage Calculator",
+      "url": "https://zixtool.online/body-fat-percentage-calculator/",
+      "embed_url": "https://zixtool.online/embed/body-fat-percentage-calculator/",
+      "summary": "Hodgdon U.S. Navy, 2023+ U.S. Army AR 600-9, and Deurenberg BMI methods."
+    },
+    {
+      "name": "Army Body Fat Calculator",
+      "url": "https://zixtool.online/army-body-fat-calculator/",
+      "embed_url": "https://zixtool.online/embed/army-body-fat-calculator/",
+      "summary": "2023+ U.S. Army Directive 2023-11 one-site abdominal circumference test."
+    },
+    {
+      "name": "Multilingual Wordle Platform",
+      "url": "https://zixtool.online/wordle/",
+      "summary": "Daily UTC 5-letter word game, Unlimited Practice, 5-step hints, answer archive, and 7-language solver (EN, FR, ES, DE, PT, IT, NL)."
+    },
+    {
+      "name": "Wordle Solver",
+      "url": "https://zixtool.online/wordle/solver/",
+      "summary": "Constraint solver supporting green, column-excluded yellow, and gray filters across 7 dictionaries."
+    }
+  ],
+  "topic_hubs": [
+    "https://zixtool.online/wordle/",
+    "https://zixtool.online/wordle/fr/",
+    "https://zixtool.online/wordle/es/",
+    "https://zixtool.online/topics/percentage-and-margin-calculators/",
+    "https://zixtool.online/topics/tip-and-bill-splitting-calculators/",
+    "https://zixtool.online/topics/age-and-date-calculators/",
+    "https://zixtool.online/topics/body-fat-and-fitness-calculators/",
+    "https://zixtool.online/topics/image-compression-tools/",
+    "https://zixtool.online/topics/json-csv-tools/"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "ZixTool Offline Calculators",
+  "short_name": "ZixTool Calc",
+  "version": "1.0.0",
+  "description": "Fast, ad-free offline Tip, Percentage, Discount, and US Army/Navy Body Fat calculator. 100% local math with zero permissions.",
+  "permissions": [],
+  "homepage_url": "https://zixtool.online/calculators/",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ZixTool Offline Calculators",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "calculators@zixtool.online",
+      "strict_min_version": "109.0"
+    }
+  }
+}

@@ -148,9 +148,9 @@ export default function BackgroundRemoverShell({ toolName: _toolName = 'Backgrou
   };
 
   return (
-    <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-card mb-8 transition-all">
+    <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-7 mb-8">
       {!imageSrc ? (
-        <label class="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-10 sm:p-14 block text-center bg-slate-50/50 hover:bg-emerald-50/20 transition-all cursor-pointer group">
+        <label class="border-2 border-dashed border-slate-300 hover:border-emerald-700 rounded-xl p-10 sm:p-14 block text-center bg-slate-50 hover:bg-slate-100/70 transition-colors cursor-pointer group">
           <input
             type="file"
             accept="image/png, image/jpeg, image/webp"

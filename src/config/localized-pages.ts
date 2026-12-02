@@ -146,24 +146,23 @@ export const localizedPages: LocalizedPageConfig[] = [
     alternates: toolAlternates['tip-calculator'],
     contentHtml: `
       <section class="prose max-w-none text-slate-700 space-y-6">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Szybkie obliczanie napiwku przez internetowy kalkulator napiwków</h2>
-        <p>Nasz <strong>kalkulator napiwków</strong> to wygodne narzędzie online pozwalające błyskawicznie obliczyć optymalną kwotę napiwku oraz podzielić wspólny rachunek w restauracji, kawiarni czy pizzerii. W Polsce dawanie napiwków nie jest prawnym obowiązkiem, lecz powszechnie przyjętym obyczajem będącym wyrazem uznania dla kelnera za profesjonalną obsługę i miłą atmosferę.</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Jak działa nasz kalkulator napiwków</h2>
+        <p>Nasz darmowy <strong>kalkulator napiwków</strong> pomaga szybko policzyć napiwek i podzielić rachunek w lokalu. Wpisz kwotę z paragonu. Wybierz stawkę w procentach. Podaj liczbę gości przy stole. Wynik zobaczysz od razu na ekranie. W Polsce napiwek jest gestem uznania za dobrą obsługę, a nie obowiązkiem prawnym.</p>
 
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Zwyczaje i standardowe stawki napiwków w Polsce</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Typowe stawki napiwku w Polsce</h2>
         <ul class="list-disc pl-6 space-y-2">
-          <li><strong>10% (Złoty standard w restauracji):</strong> Najczęściej spotykana stawka w polskich lokalach gastronomicznych za satysfakcjonującą i sprawną obsługę.</li>
-          <li><strong>15% do 20% (Wybitna obsługa):</strong> Stosowane w eleganckich lokalach typu fine dining przy doradztwie sommeliera lub wyjątkowo profesjonalnym podejściu do gości.</li>
-          <li><strong>Opłata serwisowa (Serwis):</strong> W przypadku większych grup (powyżej 5–6 osób) restauracje nierzadko doliczają opłatę serwisową w wysokości 10% bezpośrednio do paragonu. Warto to sprawdzić przed dodaniem napiwku.</li>
+          <li><strong>5% do 10% (standard):</strong> Tyle dajemy w kawiarni, bistro lub dobrej restauracji za sprawny serwis.</li>
+          <li><strong>15% (świetna obsługa):</strong> Tyle zostawisz za wyjątkową pomoc kelnera lub w lokalu premium.</li>
+          <li><strong>Doliczony serwis 10%:</strong> Duże grupy gości czasem mają już 10% doliczone na paragonie.</li>
         </ul>
 
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Sprawiedliwy podział rachunku co do grosza</h2>
-        <p>Wspólne wyjście ze znajomymi nie musi kończyć się kłopotliwym liczeniem reszty. Wpisz sumę rachunku, wskaż procent napiwku i liczbę osób. Kalkulator w ułamku sekundy poda dokładną kwotę przypadającą na każdego uczestnika spotkania, gwarantując idealną zgodność grosz do grosza.</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Równy podział rachunku na osoby</h2>
+        <p>Wypad ze znajomymi nie wymaga już trudnych obliczeń przy stole. Wpisz sumę rachunku i liczbę osób. Narzędzie dzieli pełną kwotę równo co do jednego grosza. Zobaczysz od razu kwotę dla każdej osoby. Wypróbuj też nasze główne narzędzia: <a href="/tip-calculator/" class="text-emerald-700 underline font-medium">Tip Calculator</a>, <a href="/discount-calculator/" class="text-emerald-700 underline font-medium">Discount Calculator</a> oraz <a href="/percentage-calculator/" class="text-emerald-700 underline font-medium">Percentage Calculator</a>.</p>
 
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Jak zostawić napiwek przy płatności kartą lub BLIK-iem</h2>
-        <p>W dobie transakcji bezgotówkowych w Polsce większość nowoczesnych terminali płatniczych umożliwia bezpośrednie wprowadzenie kwoty napiwku przed autoryzacją płatności kartą zbliżeniową lub kodem BLIK. Wystarczy poinformować kelnera o kwocie, którą chcesz dodać do rachunku, lub wpisać wyliczoną w naszym kalkulatorze wartość na ekranie terminala. Wciąż popularną i mile widzianą praktyką jest również uregulowanie rachunku za jedzenie kartą i pozostawienie drobnych monet w gotówce na stoliku.</p>
-        <p>Wypróbuj także powiązane kalkulatory w języku angielskim: <a href="/tip-calculator/" class="text-emerald-700 underline font-medium">Tip Calculator</a>, <a href="/discount-calculator/" class="text-emerald-700 underline font-medium">Discount Calculator</a> oraz <a href="/percentage-calculator/" class="text-emerald-700 underline font-medium">Percentage Calculator</a>.</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Płatność kartą, BLIK-iem i gotówką</h2>
+        <p>Większość nowych terminali w Polsce pozwala dodać napiwek przed zbliżeniem karty lub wpisaniem kodu BLIK. Powiedz kelnerowi łączną kwotę przed zapłatą. Możesz też opłacić sam rachunek kartą i zostawić bilon na stole. Całe narzędzie działa prywatnie w Twojej przeglądarce.</p>
 
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Wersje w innych językach europejskich</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Inne wersje językowe kalkulatora</h2>
         <ul class="list-disc pl-6 space-y-1">
           <li>Niemiecki: <a href="/de/trinkgeld-rechner/" class="text-emerald-700 underline">Trinkgeld Rechner</a></li>
           <li>Hiszpański: <a href="/es/calculadora-de-propinas/" class="text-emerald-700 underline">Calculadora de Propinas</a></li>
@@ -347,22 +346,21 @@ export const localizedPages: LocalizedPageConfig[] = [
     alternates: toolAlternates['heic-to-jpg'],
     contentHtml: `
       <section class="prose max-w-none text-slate-700 space-y-6">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Bezpłatna i bezpieczna zamiana plików HEIC na JPG online</h2>
-        <p>Szukasz narzędzia do szybkiej konwersji <strong>HEIC na JPG</strong>? Nasz darmowy konwerter przeglądarkowy pozwala przekształcić zdjęcia zrobione smartfonem iPhone lub tabletem iPad w uniwersalny format JPEG. Apple domyślnie zapisuje fotografie w formacie HEIC w celu oszczędzania pamięci urządzenia, lecz format ten sprawia trudności podczas przesyłania do polskich urzędów, banków i serwisów rekrutacyjnych.</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Szybka zamiana plików HEIC na JPG</h2>
+        <p>Szukasz prostej zamiany <strong>HEIC na JPG</strong>? Nasz darmowy konwerter działa w przeglądarce. Zmienia zdjęcia z iPhone i iPad w zwykłe pliki JPEG. Apple używa formatu HEIC, bo zajmuje mało miejsca. Niestety wiele polskich banków, urzędów i stron go nie otwiera.</p>
 
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Dlaczego warto przekonwertować HEIC na standardowy format JPG?</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Dlaczego warto zmienić HEIC na JPG?</h2>
         <ul class="list-disc pl-6 space-y-2">
-          <li><strong>Zgodność z systemami Windows i Android:</strong> Przeglądaj swoje wspomnienia na dowolnym komputerze stacjonarnym lub laptopie bez konieczności pobierania płatnych kodeków ze sklepu Microsoft Store.</li>
-          <li><strong>Formularze rekrutacyjne i urzędowe:</strong> Prawie wszystkie portale aplikacyjne wymagają załączania zdjęć i dokumentów w powszechnym formacie JPG lub PNG.</li>
-          <li><strong>Druk i fotoksiążki:</strong> Maszyny w punktach fotograficznych bezbłędnie radzą sobie z odczytem plików JPEG.</li>
+          <li><strong>Pełna zgodność z Windows:</strong> Otworzysz zdjęcia na każdym komputerze bez płatnych dodatków.</li>
+          <li><strong>Wnioski i urzędy:</strong> Prawie każdy formularz w sieci wymaga plików JPG lub PNG.</li>
+          <li><strong>Druk i odbitki:</strong> Punkty foto odczytują pliki JPEG od ręki i bez błędów.</li>
         </ul>
 
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Prywatność i bezpieczeństwo w pamięci lokalnej RAM</h2>
-        <p>W przeciwieństwie do tradycyjnych stron konwertujących, ZixTool nie przesyła Twoich zdjęć na żadne serwery w chmurze. Zaawansowany moduł WebAssembly przetwarza grafikę wyłącznie w pamięci podręcznej Twojego urządzenia, co gwarantuje pełne bezpieczeństwo danych osobowych i wizerunku.</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Pełna prywatność zdjęć w pamięci RAM</h2>
+        <p>ZixTool nie wysyła zdjęć na obce serwery. Moduł WebAssembly pracuje lokalnie na Twoim urządzeniu. Twoje dokumenty i prywatne zdjęcia nigdy nie opuszczają komputera ani telefonu.</p>
 
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Jak wyłączyć zapisywanie w formacie HEIC na telefonie iPhone?</h2>
-        <p>Jeśli chcesz, aby każde nowe zdjęcie wykonywane Twoim smartfonem Apple było od razu zapisywane jako plik JPG, możesz w prosty sposób zmienić ustawienia systemowe iOS. Otwórz <em>Ustawienia</em> w telefonie iPhone, przejdź do zakładki <em>Aparat</em>, wybierz sekcję <em>Formaty</em> i zaznacz opcję <strong>„Najbardziej zgodne”</strong> zamiast „High Efficiency”. Dzięki temu telefon będzie tworzył standardowe pliki JPEG. Dla wszystkich dotychczas zapisanych zdjęć nasz darmowy konwerter online pozostaje niezawodnym i szybkim rozwiązaniem.</p>
-        <p>Poznaj również nasze główne narzędzia anglojęzyczne: <a href="/heic-to-jpg/" class="text-emerald-700 underline font-medium">HEIC to JPG Converter</a>, <a href="/png-to-jpg/" class="text-emerald-700 underline font-medium">PNG to JPG</a> oraz <a href="/image-compressor/" class="text-emerald-700 underline font-medium">Image Compressor</a>.</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Jak ustawić format JPG na stałe w iPhone?</h2>
+        <p>Możesz też zmienić format zapisu nowych zdjęć w telefonie. Otwórz <em>Ustawienia</em> i przejdź do sekcji <em>Aparat</em>. Wybierz <em>Formaty</em> i kliknij <strong>„Najbardziej zgodne”</strong>. Od tej chwili telefon zapisze nowe zdjęcia od razu jako JPEG. Do starszych zdjęć użyj naszego narzędzia online. Zobacz też wersje angielskie: <a href="/heic-to-jpg/" class="text-emerald-700 underline font-medium">HEIC to JPG Converter</a>, <a href="/png-to-jpg/" class="text-emerald-700 underline font-medium">PNG to JPG</a> oraz <a href="/image-compressor/" class="text-emerald-700 underline font-medium">Image Compressor</a>.</p>
 
         <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Inne wersje językowe konwertera</h2>
         <ul class="list-disc pl-6 space-y-1">
@@ -491,7 +489,7 @@ export const localizedPages: LocalizedPageConfig[] = [
     slug: 'calculadora-de-porcentajes',
     baseToolSlug: 'percentage-calculator',
     title: 'Calculadora de Porcentajes – Calcular Porcentaje Online',
-    description: 'Calculadora de porcentajes online gratis. Calcule aumentos, descuentos, diferencias porcentuales e IVA de forma instantánea y privada en su navegador.',
+    description: 'Calcule aumentos, descuentos, diferencias porcentuales e IVA al instante con nuestra calculadora de porcentajes online, gratuita y privada en su navegador.',
     h1: 'Calculadora de Porcentajes: Calcular Porcentaje Online',
     badge: 'Calculadora',
     focusKeyword: 'calculadora de porcentajes',
@@ -558,7 +556,7 @@ export const localizedPages: LocalizedPageConfig[] = [
     slug: 'calculateur-de-pourcentage',
     baseToolSlug: 'percentage-calculator',
     title: 'Calculateur de Pourcentage – Calculer un Pourcentage',
-    description: 'Calculateur de pourcentage gratuit en ligne. Calculez les pourcentages, augmentations, remises et TVA instantanément dans votre navigateur sans inscription.',
+    description: 'Calculez instantanément les pourcentages, hausses, remises et taux de TVA avec notre calculateur de pourcentage en ligne, confidentiel et sans inscription.',
     h1: 'Calculateur de Pourcentage: Calculer Pourcentages en Ligne',
     badge: 'Calculateur',
     focusKeyword: 'calculateur de pourcentage',
@@ -632,18 +630,18 @@ export const localizedPages: LocalizedPageConfig[] = [
     alternates: toolAlternates['percentage-calculator'],
     contentHtml: `
       <section class="prose max-w-none text-slate-700 space-y-6">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Precyzyjne obliczanie wartości z internetowym kalkulatorem procentowym</h2>
-        <p>Nasz bezpłatny <strong>kalkulator procentowy</strong> to niezawodne narzędzie online dedykowane studentom, księgowym, przedsiębiorcom oraz wszystkim osobom poszukującym szybkiego sposobu na wyliczenie procentów. Niezależnie od tego, czy planujesz zakupy na wyprzedaży, analizujesz stopę zwrotu z inwestycji czy wyliczasz podatek od towarów i usług, kalkulator gwarantuje bezbłędny wynik w ułamku sekundy.</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Szybkie liczenie przez kalkulator procentowy</h2>
+        <p>Nasz darmowy <strong>kalkulator procentowy</strong> pomaga każdemu szybko policzyć procenty. Przydaje się w szkole, sklepie, domu oraz firmie. Wpisz dwie liczby w pola na górze. Wynik zobaczysz na ekranie od razu. Sprawdzisz też zniżkę na promocji, podatek VAT lub zmianę ceny.</p>
 
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Kluczowe formuły obliczania procentów w praktyce</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Proste wzory na procenty na co dzień</h2>
         <ul class="list-disc pl-6 space-y-2">
-          <li><strong>Obliczanie procentu z danej liczby:</strong> Pomnóż liczbę bazową przez wartość procentową i podziel wynik przez sto: <code>Wartość = (Liczba × Procent) / 100</code>. Przykładowo: 23% z kwoty 200 zł to dokładnie 46 zł.</li>
-          <li><strong>Jaki procent jednej liczby stanowi druga:</strong> Podziel część przez całość i pomnóż przez 100: <code>(Część / Całość) × 100</code>.</li>
-          <li><strong>Zmiana procentowa (Wzrost lub spadek):</strong> Odejmij wartość początkową od wartości końcowej, podziel przez wartość początkową i pomnóż przez 100: <code>((Nowa - Stara) / Stara) × 100</code>.</li>
+          <li><strong>Procent z liczby:</strong> Pomnóż kwotę przez procent i podziel przez 100. Na przykład 23% z 200 zł to 46 zł.</li>
+          <li><strong>Jaki to procent:</strong> Podziel mniejszą liczbę przez większą i pomnóż przez 100.</li>
+          <li><strong>Zmiana procentowa:</strong> Odejmij starą cenę od nowej. Potem wynik podziel przez starą cenę i pomnóż przez 100.</li>
         </ul>
 
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Stawki podatku VAT oraz promocje handlowe w Polsce</h2>
-        <p>W polskim systemie podatkowym podstawowa stawka VAT wynosi 23%, obok stawek obniżonych 8% oraz 5%. Aby obliczyć kwotę brutto z kwoty netto przy stawce 23%, wystarczy pomnożyć cenę netto przez 1,23. W celu wyliczenia kwoty netto z ceny brutto (tzw. ściągnięcie podatku VAT), należy podzielić cenę brutto przez 1,23.</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Stawki VAT 23%, 8%, 5% i szybkie rabaty</h2>
+        <p>W Polsce główna stawka podatku VAT wynosi 23%. Mamy też niższe stawki 8% oraz 5%. Aby dodać 23% VAT do kwoty netto, pomnóż ją przez 1,23. Aby policzyć cenę netto z kwoty brutto, podziel ją przez 1,23. Wybierz tryb <em>Reverse %</em> w kalkulatorze, aby odzyskać kwotę przed podatkiem lub rabatem.</p>
 
         <table class="w-full text-left border-collapse border border-slate-200 text-sm my-4">
           <thead class="bg-slate-50">
@@ -655,7 +653,7 @@ export const localizedPages: LocalizedPageConfig[] = [
           </thead>
           <tbody>
             <tr>
-              <td class="border border-slate-200 p-2.5">Wartość ułamkowa</td>
+              <td class="border border-slate-200 p-2.5">Ułamek procentowy</td>
               <td class="border border-slate-200 p-2.5">Kwota × (Procent / 100)</td>
               <td class="border border-slate-200 p-2.5">15% ze 100 zł = 15 zł</td>
             </tr>
@@ -665,16 +663,16 @@ export const localizedPages: LocalizedPageConfig[] = [
               <td class="border border-slate-200 p-2.5">100 zł netto = 123 zł brutto</td>
             </tr>
             <tr>
-              <td class="border border-slate-200 p-2.5">Rabat promocyjny</td>
-              <td class="border border-slate-200 p-2.5">Cena bazowa × (1 - Rabat/100)</td>
+              <td class="border border-slate-200 p-2.5">Rabat w sklepie</td>
+              <td class="border border-slate-200 p-2.5">Cena × (1 - Rabat/100)</td>
               <td class="border border-slate-200 p-2.5">200 zł rabat 30% = 140 zł</td>
             </tr>
           </tbody>
         </table>
 
-        <p>Poznaj powiązane narzędzia finansowe w języku angielskim: <a href="/percentage-calculator/" class="text-emerald-700 underline font-medium">Percentage Calculator</a>, <a href="/percentage-difference-calculator/" class="text-emerald-700 underline font-medium">Percentage Difference Calculator</a> oraz <a href="/discount-calculator/" class="text-emerald-700 underline font-medium">Discount Calculator</a>.</p>
+        <p>Zobacz też nasze główne wersje: <a href="/percentage-calculator/" class="text-emerald-700 underline font-medium">Percentage Calculator</a>, <a href="/percentage-difference-calculator/" class="text-emerald-700 underline font-medium">Percentage Difference Calculator</a> oraz <a href="/discount-calculator/" class="text-emerald-700 underline font-medium">Discount Calculator</a>.</p>
 
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Wersje w pozostałych językach</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Wersje w innych językach</h2>
         <ul class="list-disc pl-6 space-y-1">
           <li>Niemiecki: <a href="/de/prozentrechner/" class="text-emerald-700 underline">Prozentrechner</a></li>
           <li>Hiszpański: <a href="/es/calculadora-de-porcentajes/" class="text-emerald-700 underline">Calculadora de Porcentajes</a></li>
@@ -968,49 +966,52 @@ export const localizedPages: LocalizedPageConfig[] = [
     alternates: toolAlternates['age-calculator'],
     contentHtml: `
       <section class="prose max-w-none text-slate-700 space-y-6">
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Szybkie ustalenie wieku z wykorzystaniem kalkulatora wieku online</h2>
-        <p>Internetowy <strong>kalkulator wieku</strong> to proste i bezpłatne narzędzie, które pozwala błyskawicznie sprawdzić dokładny wiek metrykalny na podstawie podanej daty urodzenia. Aplikacja natychmiast oblicza liczbę ukończonych lat, miesięcy, tygodni, dni, a także podaje łączną liczbę przeżytych dób oraz czas pozostały do najbliższych urodzin.</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Szybki kalkulator wieku online</h2>
+        <p>Nasz darmowy <strong>kalkulator wieku</strong> szybko liczy dokładny wiek. Podaj datę urodzenia i wybierz dzisiejszą datę. Narzędzie poda lata, miesiące, tygodnie i dni. Zobaczysz też dzień tygodnia oraz czas do kolejnych urodzin. Całość działa od razu na telefonie i komputerze bez rejestracji.</p>
 
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Prawidłowe uwzględnianie lat przestępnych w kalendarzu</h2>
-        <p>Standardowy rok kalendarzowy liczy 365 dni, lecz co cztery lata w kalendarzu gregoriańskim występuje rok przestępny z 366 dniami. Zwykłe odejmowanie roku urodzenia od bieżącego roku jest obarczone błędem, jeśli w danym roku nie obchodziło się jeszcze urodzin. Nasz <strong>kalkulator wieku</strong> precyzyjnie weryfikuje dzień i miesiąc urodzenia, eliminując jakiekolwiek pomyłki w dokumentach urzędowych.</p>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Różnica wieku oraz obliczenia po samym roczniku</h2>
+        <p>Chcesz porównać dwie osoby? Otwórz zakładkę różnicy wieku u góry. Wybierz dwie daty urodzenia. Zobaczysz dokładną różnicę w latach, miesiącach i dniach.</p>
 
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Ważne progi wiekowe w polskim prawie</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Lata przestępne i dokładne dni miesiąca</h2>
+        <p>Zwykły rok ma 365 dni. Co cztery lata rok ma 366 dni i dzień 29 lutego. Proste odjęcie rocznika często daje błąd o jeden rok. Nasz <strong>kalkulator wieku</strong> sprawdza dokładny dzień i miesiąc urodzenia. Wynik jest zawsze pewny do druku i wniosków.</p>
+
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Ważne progi wieku w Polsce</h2>
         <ul class="list-disc pl-6 space-y-2">
-          <li><strong>Ukończenie 13 lat:</strong> Uzyskanie ograniczonej zdolności do czynności prawnych (możliwość zawierania drobnych umów życia codziennego i dysponowania własnym zarobkiem).</li>
-          <li><strong>Ukończenie 18 lat (Pełnoletniość):</strong> Nabycie pełnej zdolności do czynności prawnych, czynne i bierne prawo wyborcze oraz możliwość zdawania egzaminu na prawo jazdy kat. B.</li>
-          <li><strong>Wiek emerytalny (60 lat dla kobiet, 65 lat dla mężczyzn):</strong> Ustawowy wiek uprawniający do przejścia na emeryturę z Zakładu Ubezpieczeń Społecznych (ZUS).</li>
+          <li><strong>13 lat:</strong> Młody człowiek może już zawierać drobne umowy w sklepie.</li>
+          <li><strong>18 lat (pełnoletniość):</strong> Daje pełne prawa wyborcze oraz prawo do kursu na auto.</li>
+          <li><strong>60 i 65 lat (emerytura):</strong> Wiek emerytalny w Polsce dla kobiet i mężczyzn w ZUS.</li>
         </ul>
 
         <table class="w-full text-left border-collapse border border-slate-200 text-sm my-4">
           <thead class="bg-slate-50">
             <tr>
               <th class="border border-slate-200 p-2.5 font-semibold text-slate-900">Etap Życia</th>
-              <th class="border border-slate-200 p-2.5 font-semibold text-slate-900">Wiek w Latach</th>
-              <th class="border border-slate-200 p-2.5 font-semibold text-slate-900">Szacowana Liczba Dni</th>
+              <th class="border border-slate-200 p-2.5 font-semibold text-slate-900">Wiek</th>
+              <th class="border border-slate-200 p-2.5 font-semibold text-slate-900">Około dni</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td class="border border-slate-200 p-2.5">Osiągnięcie Pełnoletności</td>
+              <td class="border border-slate-200 p-2.5">Pełnoletniość</td>
               <td class="border border-slate-200 p-2.5">18 lat</td>
               <td class="border border-slate-200 p-2.5">Ok. 6 574 dni</td>
             </tr>
             <tr class="bg-slate-50/50">
-              <td class="border border-slate-200 p-2.5">Trzydzieste Urodziny</td>
+              <td class="border border-slate-200 p-2.5">Trzydziestka</td>
               <td class="border border-slate-200 p-2.5">30 lat</td>
               <td class="border border-slate-200 p-2.5">Ok. 10 957 dni</td>
             </tr>
             <tr>
-              <td class="border border-slate-200 p-2.5">Jubileusz Pięćdziesięciolecia</td>
+              <td class="border border-slate-200 p-2.5">Pięćdziesiątka</td>
               <td class="border border-slate-200 p-2.5">50 lat</td>
               <td class="border border-slate-200 p-2.5">Ok. 18 262 dni</td>
             </tr>
           </tbody>
         </table>
 
-        <p>Wypróbuj również nasze kalkulatory w języku angielskim: <a href="/age-calculator/" class="text-emerald-700 underline font-medium">Age Calculator</a>, <a href="/chronological-age-calculator/" class="text-emerald-700 underline font-medium">Chronological Age Calculator</a> oraz <a href="/date-difference-calculator/" class="text-emerald-700 underline font-medium">Date Difference Calculator</a>.</p>
+        <p>Sprawdź też inne narzędzia po angielsku: <a href="/age-calculator/" class="text-emerald-700 underline font-medium">Age Calculator</a>, <a href="/chronological-age-calculator/" class="text-emerald-700 underline font-medium">Chronological Age Calculator</a> oraz <a href="/date-difference-calculator/" class="text-emerald-700 underline font-medium">Date Difference Calculator</a>.</p>
 
-        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Wersje językowe dla innych krajów</h2>
+        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Wersje dla innych krajów</h2>
         <ul class="list-disc pl-6 space-y-1">
           <li>Niemiecki: <a href="/de/altersrechner/" class="text-emerald-700 underline">Altersrechner</a></li>
           <li>Hiszpański: <a href="/es/calculadora-de-edad/" class="text-emerald-700 underline">Calculadora de Edad</a></li>

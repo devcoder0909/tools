@@ -46,9 +46,9 @@ const articleJsonLd = {
       </header>
 
       <div class="prose prose-slate max-w-none space-y-8 text-slate-700 leading-relaxed text-base sm:text-lg">
-        <section class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-6 sm:p-8 shadow-card not-prose">
-          <h2 class="text-xl font-bold text-emerald-950 mb-3">The Short Answer</h2>
-          <p class="text-emerald-900 leading-relaxed text-sm sm:text-base">
+        <section class="bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl p-6 sm:p-8 not-prose">
+          <h2 class="text-xl font-bold text-slate-900 mb-3">The Short Answer</h2>
+          <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
             With our zero-upload privacy explained, you can see why your data stays safe. When you convert an image, reduce file size, or perform calculations on {siteConfig.brand}, <strong>zero file bytes are transmitted over the internet</strong>. All decompression, pixel rendering, format encoding, and mathematical calculations are executed by your device's CPU and GPU via standard JavaScript, Web Workers, and the HTML5 Canvas API.
           </p>
         </section>
@@ -102,7 +102,9 @@ const articleJsonLd = {
             width="720"
             height="360"
             class="max-w-full h-auto mx-auto rounded-xl"
-            loading="lazy"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
           />
           <figcaption class="mt-2.5 text-xs text-slate-500 font-medium">
             <strong>Architecture Diagram:</strong> Client-side RAM sandboxing with zero network byte transmissions.
@@ -115,7 +117,7 @@ const articleJsonLd = {
         <p>
           You do not need to take our word for it. You can independently confirm that zero bytes are transmitted by inspecting your browser's built-in developer network monitor:
         </p>
-        <div class="bg-slate-900 text-slate-100 rounded-2xl p-6 not-prose space-y-4 text-sm font-mono shadow-card">
+        <div class="bg-slate-900 text-slate-100 rounded-xl p-6 not-prose space-y-4 text-sm font-mono border border-slate-800">
           <div class="flex items-center space-x-2 text-emerald-400 font-bold border-b border-slate-800 pb-2">
             <span>&gt; Verification Protocol (15-Second Test)</span>
           </div>

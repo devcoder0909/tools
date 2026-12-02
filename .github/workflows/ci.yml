@@ -37,6 +37,9 @@ jobs:
       - name: Run SEO Lint Gates
         run: pnpm run seo:lint
 
+      - name: Validate IndexNow Sitemap Extraction
+        run: pnpm run indexnow -- --dry-run
+
       - name: Run Playwright E2E Tests
         run: |
           pnpm exec playwright install --with-deps chromium

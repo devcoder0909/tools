@@ -1,0 +1,260 @@
+---
+import WordleLayout from './WordleLayout.astro';
+import WordleGame from './WordleGame';
+import WordleHintsPanel from './WordleHintsPanel';
+import WordleSolver from './WordleSolver';
+import WordleArchive from './WordleArchive';
+import { getWordlePageBundle } from '../../wordle/pages-data';
+import { getWordlePath } from '../../wordle/routes';
+import type { RouteKey, WordleLang } from '../../wordle/types';
+
+export interface Props {
+  lang: WordleLang;
+  routeKey: RouteKey;
+}
+
+const { lang, routeKey } = Astro.props;
+const bundle = getWordlePageBundle(lang, routeKey);
+const { def, todayRecord, yesterdayRecord, dailyToken, archiveItems, canonicalUrl } = bundle;
+
+const serializedArchive = archiveItems.map((item) => ({
+  date: item.date,
+  puzzleNumber: item.puzzleNumber,
+  word: item.displayWord || item.word,
+  category: item.category,
+  definition: item.definition,
+  difficultyLabel: item.difficulty.label,
+  difficultyScore: item.difficulty.score,
+}));
+---
+
+<WordleLayout
+  lang={lang}
+  routeKey={routeKey}
+  title={def.title}
+  description={def.description}
+  h1={def.h1}
+  intro={def.intro}
+  breadcrumbs={bundle.breadcrumbs}
+  jsonLd={bundle.jsonLd}
+  type={def.type}
+  disclaimer={def.disclaimer}
+  languageLabel={def.languageLabel}
+  freshnessBadge={`UTC ${bundle.todayUtc} · #${todayRecord.puzzleNumber}`}
+>
+  {
+    (def.widgetMode === 'game-home' || def.widgetMode === 'game-today') && (
+      <section class="space-y-6">
+        <WordleGame
+          client:load
+          lang={lang}
+          buildDateUtc={bundle.todayUtc}
+          dailyPuzzleNumber={todayRecord.puzzleNumber}
+          dailyToken={dailyToken}
+          canonicalUrl={canonicalUrl}
+          initialHints={todayRecord.hints}
+          dailyDefinition={todayRecord.definition}
+          dailyExample={todayRecord.exampleSentence}
+          initialMode="daily"
+        />
+
+        {def.widgetMode === 'game-today' && (
+          <WordleHintsPanel
+            client:visible
+            lang={lang}
+            puzzleDate={todayRecord.date}
+            puzzleNumber={todayRecord.puzzleNumber}
+            hints={todayRecord.hints}
+            difficultyLabel={todayRecord.difficulty.label}
+            difficultyScore={todayRecord.difficulty.score}
+            difficultyReason={todayRecord.difficulty.reason}
+            defaultRevealedHints={1}
+          />
+        )}
+      </section>
+    )
+  }
+
+  {
+    def.widgetMode === 'hints' && (
+      <section class="space-y-4">
+        <WordleHintsPanel
+          client:load
+          lang={lang}
+          puzzleDate={todayRecord.date}
+          puzzleNumber={todayRecord.puzzleNumber}
+          hints={todayRecord.hints}
+          answerWord={todayRecord.displayWord || todayRecord.word}
+          answerDefinition={todayRecord.definition}
+          answerExample={todayRecord.exampleSentence}
+          difficultyLabel={todayRecord.difficulty.label}
+          difficultyScore={todayRecord.difficulty.score}
+          difficultyReason={todayRecord.difficulty.reason}
+          defaultRevealedHints={1}
+        />
+      </section>
+    )
+  }
+
+  {
+    def.widgetMode === 'answer' && (
+      <section class="space-y-4">
+        <WordleHintsPanel
+          client:load
+          lang={lang}
+          puzzleDate={todayRecord.date}
+          puzzleNumber={todayRecord.puzzleNumber}
+          hints={todayRecord.hints}
+          answerWord={todayRecord.displayWord || todayRecord.word}
+          answerDefinition={todayRecord.definition}
+          answerExample={todayRecord.exampleSentence}
+          difficultyLabel={todayRecord.difficulty.label}
+          difficultyScore={todayRecord.difficulty.score}
+          difficultyReason={todayRecord.difficulty.reason}
+          defaultRevealedHints={5}
+        />
+      </section>
+    )
+  }
+
+  {
+    def.widgetMode === 'yesterday' && (
+      <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Difficulty Methodology ({yesterdayRecord.date})
+          </p>
+          <p class="text-sm font-bold text-slate-900 mt-0.5">
+            {yesterdayRecord.difficulty.label} — {yesterdayRecord.difficulty.score.toFixed(1)}/5.0
+          </p>
+          <p class="text-xs text-slate-600 mt-1">{yesterdayRecord.difficulty.reason}</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a
+            href={getWordlePath('today', lang)}
+            class="px-4 py-2 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition-colors"
+          >
+            Play Today #{todayRecord.puzzleNumber}
+          </a>
+          <a
+            href={getWordlePath('archive', lang)}
+            class="px-4 py-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-700 text-xs font-semibold hover:bg-slate-100 transition-colors"
+          >
+            Browse Archive
+          </a>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    def.widgetMode === 'solver' && (
+      <section>
+        <WordleSolver client:load initialLang={lang} />
+      </section>
+    )
+  }
+
+  {
+    def.widgetMode === 'archive' && (
+      <section>
+        <WordleArchive client:load lang={lang} items={serializedArchive} />
+      </section>
+    )
+  }
+
+  {
+    (def.widgetMode === 'guide-play' || def.widgetMode === 'guide-strategy') && (
+      <section class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+        <div class="space-y-1">
+          <p class="text-sm font-bold text-slate-900">{def.breadcrumbCurrent}</p>
+          <p class="text-xs text-slate-700">{def.intro}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href={getWordlePath('home', lang)}
+            class="px-4 py-2 rounded-lg bg-emerald-700 text-white text-xs font-semibold hover:bg-emerald-800 transition-colors"
+          >
+            {lang === 'fr' ? 'Jouer maintenant' : lang === 'es' ? 'Jugar ahora' : 'Play Wordle Now'}
+          </a>
+          <a
+            href={getWordlePath('solver', lang)}
+            class="px-4 py-2 rounded-lg bg-white border border-emerald-300 text-emerald-800 text-xs font-semibold hover:bg-emerald-50 transition-colors"
+          >
+            {lang === 'fr' ? 'Ouvrir le Solveur' : lang === 'es' ? 'Abrir Solucionador' : 'Open Solver'}
+          </a>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    def.showDiagram && (
+      <figure class="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
+        <img
+          src="/images/tools/wordle-strategy-diagram.svg"
+          alt={def.diagramCaption || def.h1}
+          width="800"
+          height="450"
+          class="w-full h-auto rounded-lg border border-slate-100"
+        />
+        {def.diagramCaption && (
+          <figcaption class="text-xs text-slate-500 text-center">{def.diagramCaption}</figcaption>
+        )}
+      </figure>
+    )
+  }
+
+  <!-- Structured Editorial Content -->
+  <div class="space-y-6">
+    {
+      def.sections.map((section) => (
+        <section class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-3">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+            {section.heading}
+          </h2>
+          <div class="text-sm sm:text-[15px] text-slate-700 leading-relaxed space-y-3" set:html={section.html} />
+        </section>
+      ))
+    }
+  </div>
+
+  <!-- FAQ Section -->
+  {
+    def.faqs.length > 0 && (
+      <section class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-4">
+        <h2 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
+          {bundle.faqHeading}
+        </h2>
+        <div class="divide-y divide-slate-200">
+          {def.faqs.map((faq) => (
+            <div class="py-3 first:pt-0 last:pb-0 space-y-1.5">
+              <h3 class="text-sm sm:text-base font-bold text-slate-900">{faq.question}</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Related Wordle Links -->
+  <section class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-3">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
+      {bundle.relatedHeading}
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+      {
+        def.relatedLinks.map((item) => (
+          <a
+            href={item.href}
+            class="block p-3 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-emerald-50/60 hover:border-emerald-300 transition-colors"
+          >
+            <span class="block text-sm font-semibold text-slate-900">{item.label}</span>
+            <span class="block text-xs text-slate-600 mt-0.5">{item.note}</span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</WordleLayout>

@@ -3,6 +3,9 @@ name: Verify Cloudflare release
 on:
   push:
     branches: [main]
+  schedule:
+    # Refresh daily UTC puzzle pages & sitemaps shortly after 00:00 UTC
+    - cron: '5 0 * * *'
 
 jobs:
   deploy:
@@ -29,12 +32,26 @@ jobs:
       - name: Build Static Site
         run: pnpm run build
 
+      - name: Dry-Run Validate IndexNow Payload
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: pnpm run indexnow -- --dry-run
+
       # Cloudflare Workers Builds publishes main through its GitHub integration.
+      # For daily scheduled UTC rebuilds, trigger Cloudflare Deploy Hook when configured.
+      - name: Trigger Daily UTC Cloudflare Rebuild (Schedule Only)
+        if: github.event_name == 'schedule' && secrets.CLOUDFLARE_DEPLOY_HOOK != ''
+        env:
+          CF_DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          curl -fsS -X POST "$CF_DEPLOY_HOOK"
+          sleep 45
+
       - name: Verify published URLs after Cloudflare deployment
         run: |
-          for attempt in 1 2 3 4 5; do
+          for attempt in $(seq 1 12); do
             if pnpm run seo:verify-live; then exit 0; fi
-            if [ "$attempt" -lt 5 ]; then sleep 30; fi
+            if [ "$attempt" -lt 12 ]; then sleep 30; fi
           done
           exit 1
 

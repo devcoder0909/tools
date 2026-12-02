@@ -178,6 +178,7 @@
       a: Yes. The output is a standard universal JPEG file that natively opens in every version of Microsoft Office, Photoshop, Windows Photos, and email clients.
   related:
     - webp-to-png
+    - webp-to-pdf
     - jpg-to-webp
     - png-to-jpg
   indexable: true
@@ -528,6 +529,7 @@
     - q: Is there any loss in visual quality when converting JFIF to JPG?
       a: Renaming a copy preserves the image bytes. This converter exports a new JPEG from the decoded pixels, so compression can affect detail and file size.
   related:
+    - jfif-to-png
     - jpg-to-png
     - webp-to-jpg
     - png-to-jpg
@@ -569,6 +571,7 @@
     - q: Can I convert multiple SVG icons at once?
       a: Yes. Drag and drop multiple vector icons to batch rasterize them in parallel and download as a ZIP archive.
   related:
+    - svg-to-jpg
     - png-to-webp
     - png-to-jpg
     - jpg-to-png
@@ -610,6 +613,7 @@
     - q: Are my sensitive bitmap scans uploaded to a server?
       a: No. Conversion runs 100% locally in your client device memory. Your files never touch external servers.
   related:
+    - bmp-to-png
     - jpg-to-png
     - png-to-jpg
     - tiff-to-jpg
@@ -691,6 +695,7 @@
     - q: Can I extract frames from animated GIFs?
       a: Yes. Our engine extracts the primary frame and renders it into a crystal-clear, high-resolution PNG image.
   related:
+    - gif-to-jpg
     - png-to-webp
     - png-to-jpg
     - jpg-to-png
@@ -1096,9 +1101,9 @@
   kind: calculator
   slug: percentage-calculator
   name: Percentage Calculator
-  title: Percentage Calculator | Percent Change and Difference
-  subtitle: Find a percentage of a number, calculate what percent one number is of another, or compare an old and new value.
-  description: Free online percentage calculator to find percent change, percentage of a number, and difference. Accurate math formulas with 100% in-browser privacy.
+  title: Percentage Calculator – %, Change & Reverse Percent
+  subtitle: Find a percentage of a number, calculate percentage change, compare two values, or solve reverse percentages.
+  description: Free online percentage calculator for % of a number, percent increase, difference, and reverse percentage math with instant step-by-step formulas.
   engine: calc-percentage
   options: []
   presets: []
@@ -1148,9 +1153,9 @@
   kind: calculator
   slug: age-calculator
   name: Age Calculator
-  title: Age Calculator by Date of Birth & Year | Free Tool
-  subtitle: Enter your birthday and choose today or a past or future date to find your age in years, months and days.
-  description: Free online age calculator by date of birth and year. Calculate your exact age in years, months, and days or find your age on any past or future date.
+  title: Age Calculator – Exact Age by Birth Date & Year
+  subtitle: Enter your birthday and a target date to find chronological age in years, months, days, weekday born, and milestones.
+  description: Free online age calculator by date of birth or birth year. Find exact age in years, months, and days, weekday born, and upcoming day milestones.
   engine: calc-age
   options: []
   presets: []
@@ -1227,9 +1232,9 @@
   kind: calculator
   slug: discount-calculator
   name: Discount Calculator
-  title: Discount Calculator | Sale Price with Tax and Savings
-  subtitle: Enter the original price and discount to see the sale price, savings and total with optional sales tax.
-  description: Free online discount calculator to compute sale prices, dollar savings, and percentage off with sales tax. Fast in-browser tool with 100% private math.
+  title: Discount Calculator – Sale Price, Stacked % & Tax
+  subtitle: Enter the price, discount, and optional extra markdown or sales tax to calculate net savings and final checkout price.
+  description: Free online discount calculator for single or double stacked markdowns, total savings, reverse sticker price, and checkout total after tax.
   engine: calc-discount
   options: []
   presets: []
@@ -1240,18 +1245,22 @@
     - q: Can I include sales tax in my calculation?
       a: Yes. Enter your local sales tax percentage to calculate the total checkout amount including tax.
     - q: Is the discount calculated before or after tax?
-      a: In standard retail transactions, percentage discounts are applied to the subtotal before sales tax is levied.
+      a: In standard retail transactions, store percentage discounts and promo codes reduce the subtotal before sales tax is calculated at checkout.
+    - q: Do stacked discounts like 40% off plus an extra 20% equal 60% off?
+      a: No. Stacked retail discounts apply sequentially rather than adding together. Taking 40% off leaves 60% of the sticker price, and an extra 20% off that balance leaves 0.60 × 0.80 = 0.48 — a 52% total discount, not 60%.
+    - q: What percentage off is Buy One Get One 50% Off (BOGO 50%)?
+      a: Buying two equally priced items at BOGO 50% off yields a 25% effective discount per item (150% paid across two items). Buy One Get One Free equals 50% off per equal-price item.
     - q: How do I calculate a reverse discount?
       a: Divide the sale price by (1 − discount rate). For example, a $40 item that was 20% off originally cost $40 ÷ 0.80 = $50.
   related:
     - percentage-calculator
     - reverse-percentage-calculator
+    - percentage-increase-calculator
+    - sales-tax-calculator
     - tip-calculator
-    - restaurant-tip-calculator
-    - age-calculator
   indexable: true
   reviewed: true
-  last_reviewed: 2026-11-13T00:00:00.000Z
+  last_reviewed: 2026-11-30T00:00:00.000Z
   reviewer: ZixTool Finance Team
   lang: en
   seo:
@@ -1259,18 +1268,19 @@
     secondary_kws:
       - sale price calculator
       - percent off calculator
+      - stacked discount calculator
       - how to calculate discount
     intent: calculator
-    tier: 2
+    tier: 1
     sources: Competitor teardown & SERP keyword map
     last_reviewed: 2026-11-13T00:00:00.000Z
 - id: tip-calculator
   kind: calculator
   slug: tip-calculator
   name: Tip Calculator
-  title: Tip Calculator – Split Bill & Calculate Tips Online
-  subtitle: Calculate a restaurant tip before or after tax, then split the total to the cent.
-  description: Free online tip calculator to calculate 15%, 18%, 20% restaurant tips and split the bill per person before or after tax with exact-cent accuracy.
+  title: Tip Calculator – Calculate Tips & Split Bills Online
+  subtitle: Calculate restaurant tips before or after tax in USD, CAD, EUR, or GBP and split the check to the exact cent.
+  description: Free online tip calculator for 15%, 18%, and 20% restaurant tips. Calculate pre-tax or post-tax gratuity and split bills per person to the cent.
   engine: calc-tip
   options: []
   presets: []
@@ -1287,7 +1297,11 @@
     - q: How should groups handle unequal orders when splitting a bill?
       a: When guests order similarly priced meals, split equally. If one or two diners ordered expensive entrees or multiple cocktails, itemize those charges separately before dividing the shared tab.
     - q: What should you check on the receipt to avoid double-tipping?
-      a: For parties of 5 to 6 or more, look for an auto-gratuity or service charge line. If an 18% or 20% tip is already included in the total, do not add another full tip.
+      a: For parties of 5 to 6 or more (or checks in the UK and India), look for an auto-gratuity or service charge line. If an 18% auto-gratuity or 10%–12.5% service charge is already in the total, do not add another full tip.
+    - q: Should you tip before or after a coupon or gift card discount?
+      a: Always calculate your tip on the full pre-discount menu value. If a $100 meal drops to $70 with a $30 coupon or gift card, tip 20% on $100 ($20), not on $70.
+    - q: Do you tip on delivery fees on DoorDash or Uber Eats?
+      a: No. Tip drivers based on food cost, trip mileage, and weather (minimum $4–$5 for small short orders, or 15%–20% of the pre-fee food subtotal for larger orders) rather than paying a percentage on app service fees.
   related:
     - restaurant-tip-calculator
     - haircut-tip-calculator
@@ -1297,7 +1311,7 @@
     - gst-calculator
   indexable: true
   reviewed: true
-  last_reviewed: 2026-11-28T00:00:00.000Z
+  last_reviewed: 2026-11-30T00:00:00.000Z
   reviewer: ZixTool Team
   lang: en
   seo:
@@ -2099,7 +2113,7 @@
 - id: my-ip-address
   kind: developer
   slug: my-ip-address
-  name: My IP & Client Diagnostic
+  name: My IP Address Lookup & Client Diagnostic
   title: What Is My IP Address? Public IP Lookup
   subtitle: Check your browser network configuration, screen display, and user agent.
   description: Free online my IP address diagnostic tool. Check your public IP, screen resolution, WebGL GPU, timezone, and user agent with 100% in-browser privacy.
@@ -2321,7 +2335,7 @@
 - id: typing-test
   kind: media
   slug: typing-test
-  name: Typing Speed Test
+  name: "Typing Test: 60s WPM Speed Test"
   title: Typing Test Online for WPM and Accuracy
   subtitle: Test your keyboard typing speed, words per minute (WPM), and accuracy.
   description: Free online typing test. Measure your keyboard typing speed in words per minute (WPM) and accuracy percentage with instant real-time feedback in your browser.
@@ -2831,10 +2845,10 @@
     - q: What are the standard GST tax slabs?
       a: Standard Goods and Services Tax slabs commonly include 5% for essential goods, 12% for standard items, 18% for services and electronics, and 28% for luxury products.
   related:
+    - sales-tax-calculator
     - discount-calculator
     - percentage-calculator
-    - tip-calculator
-    - loan-calculator
+    - margin-calculator
   indexable: true
   reviewed: true
   last_reviewed: '2026-11-16T00:00:00.000Z'
@@ -3580,9 +3594,9 @@
   kind: converter
   slug: passport-photo-resizer
   name: Passport Photo Resizer
-  title: Passport Photo Resizer for Photo Dimensions
-  subtitle: Resize and compress photos and signatures for passport portals, exams, and ID cards online.
-  description: Free online passport photo resizer. Crop and resize photos to official 2x2 inch and 35x45 mm dimensions under 240KB with complete in-browser privacy.
+  title: Passport Photo Resizer – 2x2 in (600x600px) & <240KB
+  subtitle: Resize and compress passport photos and signatures to exact pixels and KB under 20KB, 50KB, or 240KB in one step.
+  description: Free online passport photo resizer. Crop, resize to 2x2 inch (600x600px) or 35x45mm, and compress strictly under 50KB or 240KB inside your browser.
   from: image
   to: jpg
   engine: target-size
@@ -3593,37 +3607,45 @@
   presets: []
   content: src/content/tools/passport-photo-resizer.mdx
   faq:
-    - q: How do I resize a photo to passport size?
-      a: Upload your portrait, select the 50KB target size preset, and ensure your face occupies 70% to 80% of the frame against a plain light background.
-    - q: What is the file size limit for government exam photos?
-      a: Most recruitment boards (such as SSC, UPSC, and state public service commissions) require candidate photos between 20KB and 50KB, and signatures between 10KB and 20KB.
-    - q: Can I compress photos for Aadhar card or PAN card?
-      a: Yes. Both identity card submission portals enforce ceilings under 50KB or 100KB, which our presets satisfy automatically.
+    - q: How do I resize a photo to passport size and stay under the KB limit?
+      a: Upload your portrait, select a pixel preset (such as 600×600 px for US DS-160 or 413×531 px for 35×45mm), and pick your target cap (20KB, 50KB, or 240KB). ZixTool resizes dimensions and compresses file weight in one browser step with zero watermarks.
+    - q: What is the difference between 35x45mm and 2x2 inch passport photos?
+      a: A 35×45mm photo (413×531 px at 300 DPI) is used across the UK, EU Schengen states, India, and Australia, while a 2×2 inch square photo (600×600 px) is required by the US State Department and Indian OCI applications.
+    - q: What is the file size limit for government exam photos and US DS-160?
+      a: US DS-160 visa photos must be at most 240KB at 600×600 px. Indian exam boards such as SSC and UPSC typically enforce 20KB–50KB for photos and 10KB–20KB for signatures.
+    - q: Can I compress my candidate signature to under 20KB without losing sharpness?
+      a: Yes. Crop the white paper tightly around dark black or blue ink strokes, upload to ZixTool, and choose the 20KB target ceiling. Stripping hidden EXIF metadata keeps crisp pen stroke contrast within 20KB.
+    - q: Can I compress photos for Aadhar card, PAN card, or smartphone portraits?
+      a: Yes. Stand against a plain light wall in even daylight, upload your portrait, pick the dimension and 50KB or 100KB target limit, and download a standard sRGB JPEG with your face proportions preserved.
+    - q: Are my biometric passport photos uploaded to an external server?
+      a: No. All cropping, pixel resampling, metadata stripping, and JPEG compression run 100% locally in your browser's memory with zero server uploads.
   related:
     - us-passport-photo-resizer
     - canada-visa-photo-resizer
-    - compress-image-to-20kb
+    - uk-passport-photo-resizer
+    - schengen-visa-photo-resizer
+    - india-passport-photo-resizer
     - compress-image-to-50kb
-    - photo-compressor
-    - image-compressor
   indexable: true
   reviewed: true
-  last_reviewed: '2026-11-16T00:00:00.000Z'
+  last_reviewed: '2026-11-30T00:00:00.000Z'
   reviewer: ZixTool Standards Review
   lang: en
   seo:
     primary_kw: passport photo resizer
     secondary_kws:
       - passport size photo compressor
+      - 2x2 photo resizer
+      - 600x600 passport photo converter
+      - 35x45mm photo converter
       - tnpsc photo compressor
       - bank exam photo compressor
       - aadhar card photo compressor
-      - driving licence photo compressor
       - photo size reducer for exam
     intent: tool
     tier: 1
     sources: Researched keywords export & Google SERP seed analysis
-    last_reviewed: '2026-11-16T00:00:00.000Z'
+    last_reviewed: '2026-11-30T00:00:00.000Z'
 - id: background-remover
   kind: media
   slug: background-remover
@@ -3712,6 +3734,13 @@
   description: Free online image to text converter powered by OCR. Extract text from photos, scans, and screenshots locally in your browser with zero server uploads.
   engine: browser-ocr
   content: src/content/tools/image-to-text.mdx
+  faq:
+    - q: Does the image to text converter upload screenshots or documents?
+      a: No. Tesseract WebAssembly OCR models execute completely inside your local browser memory so private receipts, IDs, and notes stay on your device.
+    - q: Which image formats work best for OCR extraction?
+      a: Sharp high-contrast PNG screenshots, JPG scans, and cropped camera photos deliver clean recognition accuracy across printed Latin, Spanish, and multilingual text.
+    - q: Can I edit extracted OCR text before copying?
+      a: Yes. Edit recognized words directly in the result text area before clicking Copy Text or saving the snippet cleanly.
   related:
     - qr-code-scanner
     - crop-image
@@ -3738,6 +3767,13 @@
   description: Free online qr code scanner to read QR codes from photos, webcams, and screenshots directly in your browser. Fast client-side tool with 100% privacy.
   engine: qr-image-decoder
   content: src/content/tools/qr-code-scanner.mdx
+  faq:
+    - q: Can I scan a QR code saved as a screenshot on my phone?
+      a: Yes. Upload any PNG, JPG, or WebP screenshot containing a QR code and the client decoder extracts the full text or web URL safely before you click it.
+    - q: Does ZixTool open scanned QR code links automatically?
+      a: No. You always preview the decoded destination first so malicious or shortened URLs never trigger an unexpected redirect.
+    - q: Are uploaded QR code images stored online?
+      a: Never. Pixel decoding via jsQR runs locally in browser RAM with zero server upload or request logging.
   related:
     - qr-code-generator
     - crop-image
@@ -3761,6 +3797,13 @@
   description: Free online pdf to text converter. Extract selectable text from PDF documents into plain TXT in your browser with instant download and zero server uploads.
   engine: pdf-to-text
   content: src/content/tools/pdf-to-text.mdx
+  faq:
+    - q: Can PDF to Text extract text from scanned image-only PDFs?
+      a: No. PDF to Text extracts embedded digital text layers directly. For photo-based scans, extract screenshots using our client-side Image to Text OCR converter.
+    - q: Does PDF extraction preserve multi-page reading order?
+      a: Yes. Pages decode sequentially in memory using PDF.js so sections stay organized inside one clean TXT export.
+    - q: Are confidential contracts sent to any cloud server?
+      a: No. Parsing executes locally in your browser without file uploads, accounts, or server retention.
   related:
     - image-to-text
     - split-pdf
@@ -3780,6 +3823,13 @@
   description: Free online video compressor to reduce video file size to a target MB limit in your browser. Fast client-side encoding with zero uploads and 100% privacy.
   engine: video-compressor
   content: src/content/tools/video-compressor.mdx
+  faq:
+    - q: How does target MB video compression work in the browser?
+      a: The compressor reads video duration and computes the exact bitrate needed to fit within your requested MB cap cleanly via MediaRecorder encoding.
+    - q: Which target size works well for Discord, Slack, or email limits?
+      a: Pick 8 MB to 9 MB for standard Discord uploads and 15 MB to 20 MB for email attachments while keeping crisp motion playback.
+    - q: Does compressing a video upload my footage?
+      a: No. Local frame capture and transcoding happen completely inside browser memory without server transfers.
   related:
     - screen-recorder
     - crop-image
@@ -3799,6 +3849,13 @@
   description: Free online pdf to word converter. Convert selectable PDF documents to editable Microsoft Word DOCX files in your browser with zero uploads and privacy.
   engine: pdf-to-word
   content: src/content/tools/pdf-to-word.mdx
+  faq:
+    - q: What kind of PDF converts cleanly to editable DOCX Word format?
+      a: Digital PDFs generated from text editors or spreadsheets convert directly into structured paragraphs inside an editable DOCX document.
+    - q: Will my DOCX conversion work inside Microsoft Word and Google Docs?
+      a: Yes. Output files follow OpenXML DOCX standards ready to open in Microsoft Word, LibreOffice Writer, and Google Docs.
+    - q: Are private PDFs uploaded to external conversion servers?
+      a: Never. PDF text extraction and OpenXML DOCX assembly occur purely locally inside your browser tab.
   related:
     - pdf-to-text
     - split-pdf
@@ -3818,6 +3875,13 @@
   description: Free GTA 6 pc specs calculator to test if your computer can run GTA 6. Check estimated minimum and recommended hardware, VRAM, and 60 FPS targets.
   engine: gta-6-pc-specs-calculator
   content: src/content/tools/gta-6-pc-specs-calculator.mdx
+  faq:
+    - q: Has Rockstar Games published final official GTA 6 PC requirements?
+      a: No. Official minimum and recommended desktop specs await confirmation alongside PC version scheduling, so this tool compares modern open-world VRAM and GPU tiers.
+    - q: How much VRAM is realistic for modern 1080p and 1440p open-world gaming?
+      a: Modern demanding titles require at least 8 GB VRAM for medium-high 1080p textures and 12 GB+ VRAM for crisp 1440p or 4K pipelines.
+    - q: Does this PC specs check scan my computer registry?
+      a: No. Select your GPU, CPU class, and RAM manually in your browser with zero software installation or hardware telemetry collection.
   related:
     - aspect-ratio-calculator
     - video-compressor
@@ -3842,6 +3906,13 @@
   description: Track the GTA 6 release date, console launch timeline, and PC release date estimates. Real-time days counter with verified Rockstar Games release details.
   engine: gta-6-release-countdown
   content: src/content/tools/gta-6-release-countdown.mdx
+  faq:
+    - q: Which consoles did Rockstar Games announce for GTA 6 first?
+      a: Rockstar Games officially announced Grand Theft Auto VI first for PlayStation 5 and Xbox Series X|S platforms.
+    - q: Why do console and PC release windows often differ for Rockstar titles?
+      a: Previous flagship releases arrived on consoles first before receiving tailored multi-GPU and ultrawide PC versions roughly 12 to 18 months later.
+    - q: Does the release tracker update automatically without reloading?
+      a: Yes. Live day-delta counters compute strictly from your device clock in your local browser.
   related:
     - gta-6-pc-specs-calculator
     - online-timer
@@ -3960,6 +4031,7 @@
   last_reviewed: '2026-11-27'
   lang: en
   related:
+    - salary-to-hourly-calculator
     - date-difference-calculator
     - online-stopwatch
     - online-calculator
@@ -3983,6 +4055,13 @@
   description: Free online final grade calculator to calculate the exact exam score needed to achieve your target class grade. Instant math with 100% in-browser privacy.
   engine: final-grade-calculator
   content: src/content/tools/final-grade-calculator.mdx
+  faq:
+    - q: How do I calculate what score I need on my final exam?
+      a: "Subtract your weighted current grade from your target overall grade, then divide by the weight of the final exam: Needed = (Target - Current × (1 - Weight)) / Weight."
+    - q: Can I use this calculator if my target grade requires over 100% on the final?
+      a: Yes. When the needed score exceeds 100%, the calculator flags that reaching that target requires extra credit or instructor curve adjustment.
+    - q: Are my class grades saved or sent anywhere?
+      a: Never. Every exam scenario calculates strictly inside browser memory with zero account login or tracking.
   related:
     - gpa-calculator
     - percentage-calculator
@@ -4235,18 +4314,22 @@
   name: Percentage Increase Calculator
   title: Percentage Increase Calculator | Percent Change Formula
   subtitle: Calculate percentage increase or growth between two numbers easily.
-  description: Free percentage increase calculator to calculate percent growth, markup, or price change from old to new values. Includes step-by-step math formulas.
+  description: Free percentage increase calculator for percent growth, markup, negative baselines, or salary change with step-by-step arithmetic and formulas.
   engine: calc-percent
   options: []
   presets: []
   content: src/content/tools/percentage-increase-calculator.mdx
   faq:
     - q: What is the percentage increase formula?
-      a: 'Subtract the starting value from the final value, divide the difference by the starting value, and multiply by 100. Formula: ((New - Old) / Old) × 100.'
+      a: 'Subtract the starting value from the final value, divide the difference by the absolute starting value, and multiply by 100. Formula: ((New - Old) / |Old|) × 100.'
     - q: How do I calculate a 20% increase on a number?
       a: Multiply the number by 1.20, or calculate 20% of the number and add it to the original amount. For example, a 20% increase on 50 is 50 × 1.20 = 60.
     - q: What is the difference between percentage increase and percentage change?
       a: Percentage increase specifically measures positive growth when the new value is larger than the old value. Percentage change is the broader term covering both increases and decreases.
+    - q: How do you calculate percentage increase from a negative number?
+      a: Divide the positive change (New - Old) by the absolute value of the starting number |Old| and multiply by 100. Improving from -$100 to +$50 is (+150 / 100) × 100 = +150% increase.
+    - q: What happens if the starting value is zero when calculating percentage increase?
+      a: Dividing by zero is mathematically undefined, so you cannot express a shift from 0 as a percentage increase. Report the absolute unit or dollar gain instead.
   related:
     - percentage-calculator
     - percentage-difference-calculator
@@ -4254,7 +4337,7 @@
     - discount-calculator
   indexable: true
   reviewed: true
-  last_reviewed: '2026-11-28T00:00:00.000Z'
+  last_reviewed: '2026-11-30T00:00:00.000Z'
   reviewer: ZixTool Editorial Team
   lang: en
   seo:
@@ -4346,7 +4429,7 @@
   slug: body-fat-percentage-calculator
   name: Body Fat Percentage Calculator
   title: Body Fat Percentage Calculator | US Army & Navy Method
-  subtitle: Calculate body fat percentage using circumference measurements.
+  subtitle: Calculate body fat %, lean mass, 2023+ U.S. Army one-site tape %, and BMI estimate.
   description: Free body fat percentage calculator using the official US Army and Navy circumference formula. Measure body fat category, lean mass, and ideal fat range.
   engine: body-fat-calculator
   options: []
@@ -4355,18 +4438,21 @@
   faq:
     - q: How does the US Navy body fat formula work?
       a: The US Navy method calculates body fat percentage from circumference measurements (neck, waist, and hips for women) combined with height, using standardized logarithmic equations.
+    - q: How does the 2023+ US Army one-site tape test calculate body fat percentage?
+      a: Under Army Directive 2023-11 (AR 600-9), men use -26.97 - (0.12 x weight lbs) + (1.99 x abdomen in) and women use -9.15 - (0.015 x weight lbs) + (1.27 x abdomen in).
     - q: What is an ideal body fat percentage for men and women?
       a: Fitness standards define normal body fat as 14% to 17% for athletic men (18% to 24% fitness/acceptable) and 21% to 24% for athletic women (25% to 31% fitness/acceptable).
     - q: Is circumference measuring more accurate than BMI?
       a: Yes. Circumference methods differentiate between muscle and fat tissue, whereas standard BMI only assesses total scale weight relative to height.
   related:
+    - army-body-fat-calculator
     - bmi-calculator
     - percentage-calculator
     - percentage-increase-calculator
-    - online-calculator
+    - age-calculator
   indexable: true
   reviewed: true
-  last_reviewed: '2026-11-28T00:00:00.000Z'
+  last_reviewed: '2026-11-29T00:00:00.000Z'
   reviewer: ZixTool Editorial Team
   lang: en
   seo:
@@ -4377,5 +4463,647 @@
       - calculate fat percentage body
       - how to calculate body fat percentage
       - us navy body fat calculator
+    intent: calculator
+    tier: 1
+- id: webp-to-pdf
+  kind: converter
+  slug: webp-to-pdf
+  name: WebP to PDF Converter
+  title: WebP to PDF Converter | Combine WebP Images Online
+  subtitle: Merge single or multiple Google WebP images into a clean A4 or US Letter PDF in browser.
+  description: Free online WebP to PDF converter. Combine one or more WebP images into a printable A4 or US Letter PDF document in your browser with zero uploads.
+  from: webp
+  to: pdf
+  engine: canvas+pdf
+  options:
+    - batch
+    - page-size
+  presets: []
+  content: src/content/tools/webp-to-pdf.mdx
+  faq:
+    - q: Can I combine multiple WebP images into a single PDF file?
+      a: Yes. Select or drop multiple WebP images and ZixTool arranges each image onto its own page inside one combined PDF document.
+    - q: Does converting WebP to PDF upload my receipts or screenshots?
+      a: No. Everything executes inside your browser using Canvas and pdf-lib memory, with zero server uploads.
+    - q: What page sizes can I choose for WebP to PDF conversion?
+      a: You can output standard A4, US Letter (8.5 x 11 inches), or Fit-to-Image margins in either portrait or landscape orientation.
+  related:
+    - webp-to-jpg
+    - webp-to-png
+    - jpg-to-pdf
+    - images-to-pdf
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Document Engineering Team
+  lang: en
+  seo:
+    primary_kw: webp to pdf
+    secondary_kws:
+      - convert webp to pdf
+      - webp to pdf converter free
+      - combine webp into pdf
+    intent: converter
+    tier: 1
+- id: svg-to-jpg
+  kind: converter
+  slug: svg-to-jpg
+  name: SVG to JPG Converter
+  title: SVG to JPG Converter | Export Vector Art to JPEG
+  subtitle: Rasterize Scalable Vector Graphics into crisp JPG images with clean white backdrop locally.
+  description: Free online SVG to JPG converter. Turn scalable SVG graphics and logos into crisp JPEG photos on a clean white background privately in your browser.
+  from: svg
+  to: jpg
+  engine: canvas
+  options:
+    - quality
+    - batch
+  presets: []
+  content: src/content/tools/svg-to-jpg.mdx
+  faq:
+    - q: What happens to transparent backgrounds when converting SVG to JPG?
+      a: Because JPEG does not support alpha transparency, ZixTool fills transparent vector canvas areas with clean solid white (#FFFFFF) automatically.
+    - q: Why convert SVG graphics to JPG format?
+      a: Email programs, social media uploads, and older PowerPoint templates block XML SVG files for security reasons. JPG works on every platform.
+    - q: Can I convert SVG files at high quality without blurry text?
+      a: Yes. Open Optimization & Resize and choose Crisp (92%) or higher to minimize JPEG artifacts along sharp typography edges.
+  related:
+    - svg-to-png
+    - jpg-to-png
+    - png-to-jpg
+    - jpg-to-webp
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: svg to jpg
+    secondary_kws:
+      - convert svg to jpg online
+      - svg to jpeg converter
+      - vector svg to jpg free
+    intent: converter
+    tier: 1
+- id: bmp-to-png
+  kind: converter
+  slug: bmp-to-png
+  name: BMP to PNG Converter
+  title: BMP to PNG Converter | Lossless Bitmap Compression
+  subtitle: Shrink massive uncompressed Windows Bitmap (.bmp) files into crisp lossless PNG graphics.
+  description: Free online BMP to PNG converter. Compress oversized Windows Bitmap images into lossless PNG graphics directly in your browser with zero uploads.
+  from: bmp
+  to: png
+  engine: canvas
+  options:
+    - batch
+  presets: []
+  content: src/content/tools/bmp-to-png.mdx
+  faq:
+    - q: Does converting BMP to PNG reduce image quality?
+      a: No. Both BMP and PNG store exact pixel data without lossy quantization. PNG DEFLATE compression shrinks size by 70% to 90% with identical visual fidelity.
+    - q: Why are Windows BMP images so huge?
+      a: Standard bitmaps store raw RGB bytes for every pixel without any compression, whereas PNG packs flat backgrounds and patterns losslessly.
+    - q: Can I convert multiple BMP scans in one batch?
+      a: Yes. Drop dozens of .bmp files into the converter above and download all compressed .png results as a single ZIP archive.
+  related:
+    - bmp-to-jpg
+    - png-to-jpg
+    - png-to-webp
+    - image-compressor
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: bmp to png
+    secondary_kws:
+      - convert bmp to png online
+      - bitmap to png lossless
+      - bmp to png converter free
+    intent: converter
+    tier: 1
+- id: gif-to-jpg
+  kind: converter
+  slug: gif-to-jpg
+  name: GIF to JPG Converter
+  title: GIF to JPG Converter | Extract Still Frame as JPEG
+  subtitle: Export clean 24-bit still JPEG thumbnails from .gif graphics locally inside your browser.
+  description: Free online GIF to JPG converter. Turn static or animated GIF images into crisp universal JPEG photos inside your browser with zero server uploads.
+  from: gif
+  to: jpg
+  engine: canvas
+  options:
+    - quality
+    - batch
+  presets: []
+  content: src/content/tools/gif-to-jpg.mdx
+  faq:
+    - q: Does GIF to JPG keep animation frames?
+      a: No. JPEG is a still photograph format, so converting an animated GIF exports the clean first poster frame as a standard JPG.
+    - q: What happens to transparent areas of a GIF?
+      a: Transparent canvas pixels fill cleanly with solid white. To preserve transparent stickers, use our GIF to PNG converter instead.
+    - q: Is converting GIF to JPG free without watermarks?
+      a: Yes. There are no file caps, server queues, or watermarks because processing stays in your device browser.
+  related:
+    - gif-to-png
+    - jpg-to-png
+    - resize-image
+    - compress-image-to-50kb
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: gif to jpg
+    secondary_kws:
+      - convert gif to jpg online
+      - gif to jpeg converter
+      - extract still frame from gif
+    intent: converter
+    tier: 1
+- id: jfif-to-png
+  kind: converter
+  slug: jfif-to-png
+  name: JFIF to PNG Converter
+  title: JFIF to PNG Converter | Lossless Format Conversion
+  subtitle: Convert .jfif downloads from Windows Chrome or Edge into lossless editable PNG images.
+  description: Free online JFIF to PNG converter. Convert Windows .jfif image downloads into crisp lossless PNG graphics inside your browser with zero uploads.
+  from: jfif
+  to: png
+  engine: canvas
+  options:
+    - batch
+  presets: []
+  content: src/content/tools/jfif-to-png.mdx
+  faq:
+    - q: Why convert JFIF to PNG instead of JFIF to JPG?
+      a: Converting to lossless PNG prevents extra JPEG generation artifacts if you plan to annotate screenshots, crop graphics, or edit inside design tools.
+    - q: Why did Windows download an image as .jfif?
+      a: Older Windows Registry MIME settings tell Chrome or Edge to save JPEG streams with a .jfif filename extension instead of .jpg or .png.
+    - q: Are my downloaded images sent to any server?
+      a: No. Files decode and export directly inside browser memory with zero external uploads.
+  related:
+    - jfif-to-jpg
+    - jpg-to-png
+    - png-to-webp
+    - crop-image
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: jfif to png
+    secondary_kws:
+      - convert jfif to png online
+      - jfif to png converter free
+      - fix jfif download windows
+    intent: converter
+    tier: 1
+- id: compress-image-to-10kb
+  kind: converter
+  slug: compress-image-to-10kb
+  name: Compress Image to 10KB
+  title: Compress Image to 10KB | Signatures & Thumbprints
+  subtitle: Shrink signatures, thumbprints, and ID thumbnails strictly under 10KB in browser memory.
+  description: Compress image to 10KB online free. Shrink scanned signatures, thumbprints, and form IDs strictly under 10KB locally with zero server uploads.
+  from: image
+  to: jpg
+  engine: target-size
+  targetBytes: 10240
+  options:
+    - quality
+    - strip-metadata
+    - batch
+  presets: []
+  content: src/content/tools/compress-image-to-10kb.mdx
+  faq:
+    - q: Can a smartphone signature photo fit under 10KB cleanly?
+      a: Yes. Crop tightly around your ink signature first, then let our binary-search quality and scale optimizer target 10KB automatically.
+    - q: Which portals require 10KB image uploads?
+      a: Many civil exam registrations, scholarship forms, and bank KYC portals cap handwritten signatures and thumb impressions between 10KB and 20KB.
+    - q: Are sensitive ID signatures uploaded to cloud servers?
+      a: No. All compression executes locally in your browser memory with zero network uploads.
+  related:
+    - compress-image-to-20kb
+    - compress-image-to-30kb
+    - compress-image-to-50kb
+    - crop-image
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: compress image to 10kb
+    secondary_kws:
+      - reduce signature size to 10kb
+      - compress jpg under 10kb
+      - 10kb photo compressor online
+    intent: converter
+    tier: 1
+- id: compress-image-to-30kb
+  kind: converter
+  slug: compress-image-to-30kb
+  name: Compress Image to 30KB
+  title: Compress Image to 30KB | Job & Exam Portal Photos
+  subtitle: Fit application headshots and portraits cleanly under a strict 30KB file size cap.
+  description: Compress image to 30KB online free. Shrink JPG or PNG application headshots strictly under 30KB inside your browser with zero server uploads.
+  from: image
+  to: jpg
+  engine: target-size
+  targetBytes: 30720
+  options:
+    - quality
+    - strip-metadata
+    - batch
+  presets: []
+  content: src/content/tools/compress-image-to-30kb.mdx
+  faq:
+    - q: How does ZixTool compress a photo under 30KB without blurring?
+      a: It runs a 10-step JPEG quality binary search to find the sharpest quality under 30KB before only downscaling resolution when mathematically necessary.
+    - q: Can I use this tool for PNG photos too?
+      a: Yes. Lossless PNG photos are converted to high-efficiency JPEG or WebP automatically so strict 30KB ceilings are met reliably.
+    - q: Are my application portraits stored online?
+      a: Never. Compression happens entirely on your own device RAM.
+  related:
+    - compress-image-to-20kb
+    - compress-image-to-50kb
+    - india-passport-photo-resizer
+    - passport-photo-resizer
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: compress image to 30kb
+    secondary_kws:
+      - reduce image size to 30kb
+      - compress photo under 30kb
+      - exam form image compressor 30kb
+    intent: converter
+    tier: 1
+- id: compress-image-to-150kb
+  kind: converter
+  slug: compress-image-to-150kb
+  name: Compress Image to 150KB
+  title: Compress Image to 150KB | Fast Web & Ecommerce Photos
+  subtitle: Optimize ecommerce product images, banners, and documents smoothly under 150KB.
+  description: Compress image to 150KB online free. Optimize Shopify product shots, banners, and graduate portal attachments cleanly under 150KB locally.
+  from: image
+  to: jpg
+  engine: target-size
+  targetBytes: 153600
+  options:
+    - quality
+    - strip-metadata
+    - batch
+  presets: []
+  content: src/content/tools/compress-image-to-150kb.mdx
+  faq:
+    - q: Can I output WebP images under 150KB for website SEO?
+      a: Yes. Switch the Format menu to WebP above to compress product shots and hero banners cleanly under 150KB with 25% sharper detail than JPEG.
+    - q: Will a 150KB limit visibly degrade web product photos?
+      a: Rarely. For standard 1200px wide product photography, 150KB keeps fabric grain and fine product labels sharp while improving Core Web Vitals speed.
+    - q: Can I batch compress multiple photos at once?
+      a: Yes. Drop multiple product images at once and download everything packaged in a single ZIP archive.
+  related:
+    - compress-image-to-100kb
+    - compress-image-to-200kb
+    - compress-image-to-300kb
+    - image-compressor
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: compress image to 150kb
+    secondary_kws:
+      - reduce image size to 150kb
+      - shopify image compressor 150kb
+      - compress jpg under 150kb
+    intent: converter
+    tier: 1
+- id: compress-image-to-300kb
+  kind: converter
+  slug: compress-image-to-300kb
+  name: Compress Image to 300KB
+  title: Compress Image to 300KB | High-Clarity Photo Budget
+  subtitle: Reduce large camera photos and scanned claim forms cleanly under a 300KB limit.
+  description: Compress image to 300KB online free. Shrink DSLR photos, real estate listings, and scanned claim forms smoothly under 300KB in your browser.
+  from: image
+  to: jpg
+  engine: target-size
+  targetBytes: 307200
+  options:
+    - quality
+    - strip-metadata
+    - batch
+  presets: []
+  content: src/content/tools/compress-image-to-300kb.mdx
+  faq:
+    - q: Why choose 300KB over smaller limits like 100KB?
+      a: A 300KB cap gives wide 1920px property listings, portfolio shots, and multi-detail document scans generous quality headroom above 80% JPEG fidelity.
+    - q: Does ZixTool keep original pixel dimensions at 300KB?
+      a: Whenever quality search alone brings the file under 300KB, ZixTool keeps 100% of your original pixel dimensions untouched.
+    - q: Are my uploaded rental or insurance scans private?
+      a: Yes. Everything runs inside browser memory without touching remote cloud servers.
+  related:
+    - compress-image-to-200kb
+    - compress-image-to-500kb
+    - photo-compressor
+    - jpg-to-pdf
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: compress image to 300kb
+    secondary_kws:
+      - compress photo under 300kb
+      - reduce jpeg to 300kb
+      - real estate photo compressor 300kb
+    intent: converter
+    tier: 1
+- id: uk-passport-photo-resizer
+  kind: converter
+  slug: uk-passport-photo-resizer
+  name: UK Passport Photo Resizer
+  title: UK Passport Photo Resizer | 600x750px GOV.UK Tool
+  subtitle: Resize and crop digital portraits to official HM Passport Office 600x750px dimensions.
+  description: Free UK passport photo resizer online. Crop and compress digital portraits to official 600x750 pixel HM Passport Office guidelines privately in browser.
+  from: image
+  to: jpg
+  engine: target-size
+  targetBytes: 245760
+  options:
+    - quality
+    - strip-metadata
+    - batch
+  presets: []
+  content: src/content/tools/uk-passport-photo-resizer.mdx
+  faq:
+    - q: What are the digital pixel requirements for a UK passport photo?
+      a: GOV.UK digital passport uploads must be at least 600 pixels wide by 750 pixels tall (4:5 ratio) in standard color JPEG format, weighing 50KB to 10MB.
+    - q: What background color does HM Passport Office require?
+      a: UK passport rules require a plain light grey or cream background with even lighting and no harsh shadows behind your head or shoulders.
+    - q: Are UK passport photos processed privately on my device?
+      a: Yes. All aspect cropping and JPEG encoding occur strictly in your local browser memory with zero remote uploads.
+  related:
+    - passport-photo-resizer
+    - schengen-visa-photo-resizer
+    - us-passport-photo-resizer
+    - compress-image-to-200kb
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: uk passport photo resizer
+    secondary_kws:
+      - gov uk passport photo size pixels
+      - 600x750 passport photo converter
+      - hmpo digital passport photo resizer
+    intent: converter
+    tier: 1
+- id: schengen-visa-photo-resizer
+  kind: converter
+  slug: schengen-visa-photo-resizer
+  name: Schengen Visa Photo Resizer
+  title: Schengen Visa Photo Resizer | 35x45mm & 413x531px
+  subtitle: Crop and compress visa portraits to official European Schengen 35x45mm consular specs.
+  description: Free Schengen visa photo resizer for EU, VFS Global, and consular portals. Crop to exact 35x45mm (413x531px) dimensions under 240KB privately online.
+  from: image
+  to: jpg
+  engine: target-size
+  targetBytes: 245760
+  options:
+    - quality
+    - strip-metadata
+    - batch
+  presets: []
+  content: src/content/tools/schengen-visa-photo-resizer.mdx
+  faq:
+    - q: What are standard Schengen visa photo dimensions in pixels?
+      a: Official European Schengen visa specifications require 35 x 45 mm, corresponding to 413 x 531 pixels at 300 DPI in standard sRGB JPEG format.
+    - q: What file size limit do VFS Global and TLScontact enforce?
+      a: Most Schengen visa upload portals require JPEG portraits under 200KB or 240KB. Adjust the KB target button above if your form specifies 100KB or 150KB.
+    - q: Can I use this tool for French, German, or Spanish visas?
+      a: Yes. All 29 Schengen member states share uniform ICAO 35x45mm biometric dimensions and neutral plain light background rules.
+  related:
+    - canada-visa-photo-resizer
+    - uk-passport-photo-resizer
+    - passport-photo-resizer
+    - compress-image-to-150kb
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: schengen visa photo resizer
+    secondary_kws:
+      - 35x45mm eu visa photo converter
+      - 413x531 pixel passport photo
+      - vfs visa photo resizer online
+    intent: converter
+    tier: 1
+- id: india-passport-photo-resizer
+  kind: converter
+  slug: india-passport-photo-resizer
+  name: India Passport Photo Resizer
+  title: India Passport Photo Resizer | 2x2 Inch & 200KB
+  subtitle: Crop and compress photos for Passport Seva, OCI cards, VFS Global, and Indian e-Visas.
+  description: Free India passport photo resizer online. Crop portraits to official 2x2 inch (600x600px) Passport Seva, OCI, and VFS specs under 200KB.
+  from: image
+  to: jpg
+  engine: target-size
+  targetBytes: 204800
+  options:
+    - quality
+    - strip-metadata
+    - batch
+  presets: []
+  content: src/content/tools/india-passport-photo-resizer.mdx
+  faq:
+    - q: What size is required for Indian Passport Seva and OCI photos?
+      a: Official Passport Seva, OCI, and VFS Indian embassy portals require 2 x 2 inches (51 x 51 mm / 600 x 600 px) in JPEG format under 200KB on a plain white background.
+    - q: Can I switch to 35x45mm for UPSC or SSC exams here?
+      a: Yes. Change the Photo Standard menu above to Schengen Visa (413x531px / 35x45mm) and select 30KB or 50KB for exam registrations.
+    - q: Does ZixTool store my personal ID photos?
+      a: No. Resizing and compression execute locally inside your browser RAM with zero server uploads.
+  related:
+    - passport-photo-resizer
+    - compress-image-to-30kb
+    - compress-image-to-50kb
+    - us-passport-photo-resizer
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: india passport photo resizer
+    secondary_kws:
+      - oci passport photo 2x2 resizer
+      - passport seva photo size converter
+      - indian visa photo 600x600 compressor
+    intent: converter
+    tier: 1
+- id: sales-tax-calculator
+  kind: calculator
+  slug: sales-tax-calculator
+  name: Sales Tax Calculator
+  title: Sales Tax Calculator | Forward & Reverse GST VAT
+  subtitle: Add state sales tax, Canadian GST/HST/PST, or reverse-extract tax from gross receipts.
+  description: Free sales tax calculator with forward and reverse tax modes for US states, Canada GST/HST/PST, and UK/EU VAT rates. Instant math in your browser.
+  engine: calc-tax
+  options: []
+  presets: []
+  content: src/content/tools/sales-tax-calculator.mdx
+  faq:
+    - q: How do I calculate total price with sales tax?
+      a: Multiply the pre-tax price by (1 + tax rate / 100). For an $80 purchase with 8.25% sales tax, total = $80 x 1.0825 = $86.60.
+    - q: How do I reverse sales tax from an inclusive total?
+      a: Switch to Reverse Tax mode or divide the gross total by (1 + tax rate / 100). A $113 bill with 13% HST had a $100 pre-tax price ($113 / 1.13).
+    - q: Can I use this for Canadian HST and European VAT?
+      a: Yes. Built-in presets cover US states, Ontario 13% HST, Alberta 5% GST, EU 19% VAT, and UK 20% VAT, plus any custom decimal rate.
+  related:
+    - discount-calculator
+    - tip-calculator
+    - reverse-percentage-calculator
+    - gst-calculator
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Editorial Team
+  lang: en
+  seo:
+    primary_kw: sales tax calculator
+    secondary_kws:
+      - reverse sales tax calculator
+      - tax included calculator
+      - canada hst gst calculator
+    intent: calculator
+    tier: 1
+- id: margin-calculator
+  kind: calculator
+  slug: margin-calculator
+  name: Profit Margin Calculator
+  title: Profit Margin Calculator | Margin vs Markup Online
+  subtitle: Compute gross margin %, markup %, net profit, or required price for a target margin.
+  description: Free profit margin calculator for retail and SaaS. Compute gross margin %, retail markup %, net unit profit, and target selling price locally.
+  engine: calc-margin
+  options: []
+  presets: []
+  content: src/content/tools/margin-calculator.mdx
+  faq:
+    - q: What is the difference between gross margin and markup?
+      a: Gross margin divides profit by selling price, whereas markup divides profit by cost. A $33.33 profit on a $100 cost product equals 33.33% markup and 25% gross margin.
+    - q: How do I price a product for a target 30% gross margin?
+      a: Divide unit cost by (1 - 0.30). For a $70 cost item, required selling price is $70 / 0.70 = $100.00.
+    - q: Can markup exceed 100%?
+      a: Yes. Doubling your cost price creates a 100% markup (50% gross margin), while gross margin can never exceed 100%.
+  related:
+    - percentage-calculator
+    - percentage-increase-calculator
+    - discount-calculator
+    - sales-tax-calculator
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Editorial Team
+  lang: en
+  seo:
+    primary_kw: profit margin calculator
+    secondary_kws:
+      - gross margin vs markup calculator
+      - retail pricing margin calculator
+      - markup to margin formula
+    intent: calculator
+    tier: 1
+- id: salary-to-hourly-calculator
+  kind: calculator
+  slug: salary-to-hourly-calculator
+  name: Salary to Hourly Calculator
+  title: Salary to Hourly Calculator | Paycheck Breakdown
+  subtitle: Convert annual salary into hourly, daily, weekly, biweekly, and monthly wages accurately.
+  description: Free salary to hourly calculator online. Convert annual pay into hourly, daily, weekly, biweekly, and monthly wages across USD, CAD, EUR, GBP.
+  engine: calc-salary
+  options: []
+  presets: []
+  content: src/content/tools/salary-to-hourly-calculator.mdx
+  faq:
+    - q: How do you convert an annual salary to an hourly rate?
+      a: Divide annual salary by (hours per week x paid weeks per year). For a standard 40-hour, 52-week US/Canadian year (2,080 hours), divide salary by 2,080.
+    - q: What is $75,000 a year per hour?
+      a: At 40 hours per week for 52 weeks (2,080 hours), $75,000 equals $36.06 per hour gross, or $2,884.62 biweekly.
+    - q: Can I adjust for a 37.5-hour week or unpaid vacation?
+      a: Yes. Adjust the Hours per Week (such as 37.5 or 35) and Paid Weeks per Year fields directly to match your contract.
+  related:
+    - time-card-calculator
+    - date-difference-calculator
+    - percentage-increase-calculator
+    - margin-calculator
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-29T00:00:00.000Z'
+  reviewer: ZixTool Editorial Team
+  lang: en
+  seo:
+    primary_kw: salary to hourly calculator
+    secondary_kws:
+      - convert annual salary to hourly wage
+      - hourly to salary calculator
+      - biweekly paycheck calculator
+    intent: calculator
+    tier: 1
+- id: army-body-fat-calculator
+  kind: calculator
+  slug: army-body-fat-calculator
+  name: Army Body Fat Calculator
+  title: Army Body Fat Calculator | 2023+ AR 600-9 Tape Test
+  subtitle: Calculate 2023+ U.S. Army Directive 2023-11 (AR 600-9) one-site abdominal body fat percentage and pass status.
+  description: Free army body fat calculator using the 2023+ U.S. Army Directive 2023-11 (AR 600-9) one-site tape test and Navy formula with age limits.
+  engine: body-fat-calculator
+  options: []
+  presets: []
+  content: src/content/tools/army-body-fat-calculator.mdx
+  faq:
+    - q: What is the 2023+ U.S. Army body fat formula under AR 600-9?
+      a: Under Army Directive 2023-11, men use -26.97 - (0.12 x weight in lbs) + (1.99 x navel abdomen in inches), and women use -9.15 - (0.015 x weight in lbs) + (1.27 x abdomen in inches).
+    - q: What are the maximum allowed body fat limits in the US Army?
+      a: Male maximums are 20% (ages 17-20), 22% (21-27), 24% (28-39), and 26% (40+). Female maximums are 30% (17-20), 32% (21-27), 34% (28-39), and 36% (40+).
+    - q: How does the Army round abdominal tape measurements and final percent?
+      a: Measure three times exhaled over the navel rounded down to 0.5 in, average them to the nearest 0.5 in, and round the final body fat percent to the nearest whole number.
+    - q: Does scoring 540+ on the ACFT exempt you from the Army tape test?
+      a: Yes. Soldiers scoring 540 or above on the ACFT with at least 80 points in every event are exempt from Army body fat circumference screening.
+    - q: What happens if I exceed AR 600-9 Table B-1 screening weight?
+      a: Only soldiers exceeding the Table B-1 height-weight screen (and without the 540 ACFT exemption) undergo the one-site umbilical tape test. Passing your age-group body fat limit keeps you compliant.
+    - q: Can soldiers request a DXA, BOD POD, or InBody 770 if they fail the tape test?
+      a: Yes. Under updated AR 600-9 and Army Directive 2023-11 guidance, soldiers who fail the tape test may request a supplemental DXA, BOD POD, or InBody 770 body composition scan through official command and medical channels.
+  related:
+    - body-fat-percentage-calculator
+    - bmi-calculator
+    - age-calculator
+    - percentage-calculator
+  indexable: true
+  reviewed: true
+  last_reviewed: '2026-11-30T00:00:00.000Z'
+  reviewer: ZixTool Editorial Team
+  lang: en
+  seo:
+    primary_kw: army body fat calculator
+    secondary_kws:
+      - army calculate body fat percentage
+      - us army body fat calculator ar 600-9
+      - army tape test calculator
     intent: calculator
     tier: 1

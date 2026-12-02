@@ -1,0 +1,65 @@
+---
+import CalculatorShell from '../../components/CalculatorShell';
+import { getAllTools, type ToolDefinition } from '../../registry';
+import { siteConfig } from '../../config/site';
+
+export const EMBEDDABLE_SLUGS = [
+  'tip-calculator',
+  'percentage-calculator',
+  'percentage-increase-calculator',
+  'reverse-percentage-calculator',
+  'age-calculator',
+  'discount-calculator',
+  'body-fat-percentage-calculator',
+  'army-body-fat-calculator',
+  'sales-tax-calculator',
+  'margin-calculator',
+  'salary-to-hourly-calculator',
+];
+
+export async function getStaticPaths() {
+  const bySlug = new Map(getAllTools().map((t) => [t.slug, t]));
+  return EMBEDDABLE_SLUGS
+    .map((slug) => bySlug.get(slug))
+    .filter((tool): tool is ToolDefinition => !!tool)
+    .map((tool) => ({
+      params: { slug: tool.slug },
+      props: { tool },
+    }));
+}
+
+export interface Props {
+  tool: ToolDefinition;
+}
+
+const { tool } = Astro.props;
+const canonicalUrl = `${siteConfig.url}/${tool.slug}/`;
+---
+
+<!doctype html>
+<html lang="en" class="antialiased">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <title>{tool.name} — Embed | ZixTool</title>
+  </head>
+  <body class="bg-white text-slate-900 font-sans p-3 sm:p-4">
+    <main class="max-w-3xl mx-auto">
+      <div class="flex items-center justify-between gap-2 mb-2 px-1">
+        <h1 class="text-lg font-extrabold text-slate-900 tracking-tight">{tool.name}</h1>
+        <span class="text-2xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">
+          100% Client-Side
+        </span>
+      </div>
+      <CalculatorShell client:load toolId={tool.id} toolName={tool.name} />
+      <p class="mt-3 text-right text-xs text-slate-500">
+        Powered by{' '}
+        <a href={canonicalUrl} target="_blank" rel="noopener" class="text-emerald-700 font-semibold hover:underline">
+          {tool.name} on ZixTool
+        </a>
+      </p>
+    </main>
+  </body>
+</html>

@@ -44,7 +44,7 @@ const jsonLd = {
 
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
       {searchGuides.map(guide => (
-        <article class="flex flex-col justify-between bg-white border border-slate-200/90 rounded-2xl p-6 shadow-xs hover:shadow-md hover:border-emerald-300 transition-all duration-200">
+        <article class="relative flex flex-col justify-between bg-white border border-slate-200 rounded-xl p-6 hover:border-emerald-700 transition-colors duration-150">
           <div>
             <div class="flex items-center justify-between gap-2 mb-3">
               <span class="text-xs font-medium text-slate-500">
@@ -57,7 +57,7 @@ const jsonLd = {
               )}
             </div>
             <h2 class="text-lg sm:text-xl font-bold text-slate-900 mb-2 leading-snug">
-              <a href={`/guides/${guide.slug}/`} class="hover:text-emerald-700 transition-colors">
+              <a href={`/guides/${guide.slug}/`} class="hover:text-emerald-700 transition-colors after:absolute after:inset-0 after:content-['']">
                 {guide.title}
               </a>
             </h2>
@@ -67,15 +67,14 @@ const jsonLd = {
           </div>
 
           <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-            <a
-              href={`/guides/${guide.slug}/`}
-              class="inline-flex items-center text-xs font-semibold text-emerald-700 hover:text-emerald-800 transition-colors"
+            <span
+              class="inline-flex items-center text-xs font-semibold text-emerald-700 transition-colors"
             >
               Read full guide
               <svg class="w-3.5 h-3.5 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
               </svg>
-            </a>
+            </span>
           </div>
         </article>
       ))}

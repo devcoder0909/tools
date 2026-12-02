@@ -8,6 +8,7 @@ if (args.some((arg) => ['--status', '--continuous', '--watch', '--url', '--inter
   process.exitCode = 1;
 } else {
   if (!args.includes('--dry-run')) process.argv.push('--submit');
-  await import('./indexnow');
+  const { runIndexNow } = await import('./indexnow');
+  await runIndexNow();
 }
 export {};

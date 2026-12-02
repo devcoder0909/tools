@@ -102,7 +102,9 @@ if (format.faq && format.faq.length > 0) {
           width="800"
           height="450"
           class="max-w-full h-auto mx-auto rounded-xl"
-          loading="lazy"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
         />
         <figcaption class="mt-2.5 text-xs text-slate-500 font-medium">
           PNG preserves transparency. JPEG uses lossy compression for photos.

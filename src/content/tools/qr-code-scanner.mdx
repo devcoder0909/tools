@@ -20,3 +20,19 @@ QR codes can hold a short note, contact details, a Wi-Fi configuration or a web 
 Try the original PNG or a clearer photo. Include the blank margin around the square and avoid cutting off any corner. For a screenshot with several codes, use the [image cropper](/crop-image/) to isolate the one you need. Glare, folds and a small code surrounded by a large background can make recognition harder.
 
 To test a printed label, create a sample with the [QR code generator](/qr-code-generator/), scan the exported image and compare the decoded value with the original. If the image contains ordinary printed words, use [Image to Text](/image-to-text/) to extract those instead.
+
+## Common QR Code Payload Formats
+
+Understanding what a decoded code starts with helps you spot unsafe links or automate saves:
+
+| QR Prefix / Pattern | Payload Type | Safe Action Next |
+| :--- | :--- | :--- |
+| **`https://` or `http://`** | Web Link | Inspect the full root domain carefully before opening a tab |
+| **`WIFI:T:WPA;S:...;P:...;;`** | Wi-Fi Login | Read SSID and passphrase in plain text before sharing locally |
+| **`BEGIN:VCARD`** | Contact Card | Copy phone number or email details safely without auto-adding |
+| **`mailto:` or `tel:`** | Email / Phone | Review recipient address or phone digits before tapping |
+| **Plain digits / strings** | Serial / Auth Key | Copy raw token for warehouse labels, invoices, or inventory |
+
+## Privacy & Safe Link Inspection Rules
+
+Scanning suspicious QR screenshots directly on phone cameras can open malicious phishing domains automatically. Reading screenshots first in ZixTool displays the decoded string cleanly without visiting the link, keeping your session offline and completely private. Need to resize a blurry photo first? Clean dimensions with our [Image Resizer](/resize-image/) or [Photo Editor](/photo-editor/).

@@ -27,10 +27,12 @@ const seo = resolvePageSeo(Astro.props, Astro.url);
   <script is:inline async crossorigin="anonymous" src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ads.publisherId}`}></script>
 )}
 
-<!-- Google Fonts (Plus Jakarta Sans) -->
+<!-- Google Fonts (Plus Jakarta Sans, non-blocking) -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+<link id="zix-font-css" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
 
 <!-- Canonical & Discovery -->
 <link rel="canonical" href={seo.canonical} />
@@ -51,11 +53,11 @@ const seo = resolvePageSeo(Astro.props, Astro.url);
 <meta property="og:title" content={seo.ogTitle} />
 <meta property="og:description" content={seo.ogDescription} />
 <meta property="og:site_name" content={siteConfig.brand} />
-<meta property="og:locale" content={seo.lang === 'de' ? 'de_DE' : seo.lang === 'es' ? 'es_ES' : seo.lang === 'fr' ? 'fr_FR' : seo.lang === 'pl' ? 'pl_PL' : seo.lang === 'it' ? 'it_IT' : 'en_US'} />
+<meta property="og:locale" content={seo.lang === 'de' ? 'de_DE' : seo.lang === 'es' ? 'es_ES' : seo.lang === 'fr' ? 'fr_FR' : seo.lang === 'pt' ? 'pt_PT' : seo.lang === 'nl' ? 'nl_NL' : seo.lang === 'pl' ? 'pl_PL' : seo.lang === 'it' ? 'it_IT' : 'en_US'} />
 <meta property="og:image" content={seo.ogImage} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content={`${seo.title} - ${siteConfig.brand}`} />
+<meta property="og:image:alt" content={seo.title.includes(siteConfig.brand) ? seo.title : `${seo.title} - ${siteConfig.brand}`} />
 
 <!-- Twitter -->
 <meta name="twitter:card" content={seo.twitterCard} />
@@ -63,7 +65,7 @@ const seo = resolvePageSeo(Astro.props, Astro.url);
 <meta name="twitter:title" content={seo.twitterTitle} />
 <meta name="twitter:description" content={seo.twitterDescription} />
 <meta name="twitter:image" content={seo.twitterImage} />
-<meta name="twitter:image:alt" content={`${seo.title} - ${siteConfig.brand}`} />
+<meta name="twitter:image:alt" content={seo.title.includes(siteConfig.brand) ? seo.title : `${seo.title} - ${siteConfig.brand}`} />
 
 <!-- Search Engine Ownership Verification (Clean Single Meta Tag) -->
 {siteConfig.searchConsoleMeta && (
@@ -82,11 +84,18 @@ const seo = resolvePageSeo(Astro.props, Astro.url);
   />
 )}
 
-<!-- Progressive Web App Service Worker -->
+<!-- Non-Blocking Font Upgrade & PWA Service Worker -->
 <script is:inline>
-  if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    });
-  }
+  (() => {
+    const f = document.getElementById('zix-font-css');
+    if (f) {
+      if (f.sheet) f.media = 'all';
+      else f.addEventListener('load', () => { f.media = 'all'; });
+    }
+    if ('serviceWorker' in navigator && window.location.protocol === 'https:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  })();
 </script>

@@ -1,0 +1,143 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import { siteConfig } from '../../config/site';
+import {
+  WORDLE_LANGUAGES,
+  WORDLE_ROUTE_MAP,
+  getLanguageNavItems,
+  getReciprocalAlternates,
+  getWordlePath,
+} from '../../wordle/routes';
+import type { RouteKey, WordleLang } from '../../wordle/types';
+
+export interface Props {
+  lang: WordleLang;
+  routeKey: RouteKey;
+  title: string;
+  description: string;
+  h1: string;
+  intro: string;
+  breadcrumbs: { name: string; href: string }[];
+  jsonLd?: Record<string, any> | Record<string, any>[];
+  type?: 'website' | 'article';
+  disclaimer: string;
+  languageLabel?: string;
+  freshnessBadge?: string;
+}
+
+const {
+  lang,
+  routeKey,
+  title,
+  description,
+  h1,
+  intro,
+  breadcrumbs,
+  jsonLd,
+  type = 'website',
+  disclaimer,
+  languageLabel = 'Language',
+  freshnessBadge,
+} = Astro.props;
+
+const canonical = `${siteConfig.url}${getWordlePath(routeKey, lang)}`;
+const alternates = getReciprocalAlternates(routeKey);
+const navItems = getLanguageNavItems(lang);
+const langOrder: WordleLang[] = ['en', 'fr', 'es', 'de', 'pt', 'it', 'nl'];
+---
+
+<Layout
+  title={title}
+  description={description}
+  canonical={canonical}
+  lang={lang}
+  type={type}
+  alternates={alternates}
+  jsonLd={jsonLd}
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <!-- Wordle Sub-Navigation & Reciprocal Language Switcher -->
+    <div class="mb-6 bg-white border border-slate-200 rounded-xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <nav aria-label="Wordle section navigation" class="flex flex-wrap items-center gap-1.5">
+          {navItems.map((item) => {
+            const active = item.key === routeKey;
+            return (
+              <a
+                href={item.href}
+                class={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors ${
+                  active
+                    ? 'bg-emerald-700 text-white'
+                    : 'bg-slate-50 text-slate-700 hover:bg-slate-100 border border-slate-200'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div class="flex flex-wrap items-center gap-1" aria-label={languageLabel}>
+          <span class="text-[11px] font-semibold text-slate-500 mr-1">{languageLabel}:</span>
+          {langOrder.map((targetLang) => {
+            const targetPath = getWordlePath(routeKey, targetLang);
+            const isExactEquiv = Boolean(WORDLE_ROUTE_MAP[routeKey]?.[targetLang]);
+            const isCurrent = targetLang === lang;
+            return (
+              <a
+                href={targetPath}
+                hreflang={isExactEquiv ? targetLang : undefined}
+                title={`${WORDLE_LANGUAGES[targetLang].nativeName} (${WORDLE_LANGUAGES[targetLang].shortCode})`}
+                data-wordle-lang-switch={targetLang}
+                class={`px-2 py-0.5 rounded text-[11px] font-mono font-bold transition-colors ${
+                  isCurrent
+                    ? 'bg-slate-900 text-white'
+                    : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200'
+                }`}
+              >
+                {WORDLE_LANGUAGES[targetLang].shortCode}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <p class="text-[11px] text-slate-500 border-t border-slate-100 pt-2 leading-relaxed">
+        {disclaimer}
+      </p>
+    </div>
+
+    <article class="space-y-6">
+      <header class="space-y-2">
+        {freshnessBadge && (
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
+            <span>{freshnessBadge}</span>
+          </div>
+        )}
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+          {h1}
+        </h1>
+      </header>
+
+      <p class="text-sm sm:text-base text-slate-700 leading-relaxed bg-white border border-slate-200 border-l-4 border-l-emerald-700 rounded-r-xl px-4 py-3">
+        {intro}
+      </p>
+
+      <slot />
+    </article>
+
+    <script is:inline>
+      document.addEventListener('click', (e) => {
+        const el = e.target && e.target.closest ? e.target.closest('[data-wordle-lang-switch]') : null;
+        if (el) {
+          const targetLang = el.getAttribute('data-wordle-lang-switch');
+          window.dispatchEvent(new CustomEvent('zixtool:wordle', { detail: { event: 'wordle_language_switched', targetLang } }));
+        }
+      });
+    </script>
+  </div>
+</Layout>

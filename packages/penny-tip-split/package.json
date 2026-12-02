@@ -1,0 +1,28 @@
+{
+  "name": "@zixtool/tip-splitter",
+  "version": "1.0.0",
+  "description": "Zero-dependency integer-cent gratuity and restaurant bill splitting engine with pre-tax/post-tax options, remainder-cent fairness, and reverse tip solver.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "tip-calculator",
+    "bill-split",
+    "gratuity",
+    "fintech",
+    "cents",
+    "rounding"
+  ],
+  "homepage": "https://zixtool.online/tip-calculator/",
+  "author": "ZixTool",
+  "license": "MIT"
+}

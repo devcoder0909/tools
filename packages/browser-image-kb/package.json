@@ -1,0 +1,28 @@
+{
+  "name": "@zixtool/image-kb",
+  "version": "1.0.0",
+  "description": "Zero-dependency binary-search solver to compress browser images under an exact target byte limit (e.g. 10KB, 20KB, 50KB, 150KB, 200KB) without server uploads.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "image-compression",
+    "compress-to-kb",
+    "browser-canvas",
+    "client-side",
+    "webp",
+    "jpeg"
+  ],
+  "homepage": "https://zixtool.online/compress-image-to-50kb/",
+  "author": "ZixTool",
+  "license": "MIT"
+}

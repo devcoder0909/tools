@@ -27,7 +27,7 @@ const popularTools = getAllTools().slice(0, 6);
       {popularTools.map((tool) => (
         <a
           href={`/${tool.slug}/`}
-          class="p-4 rounded-xl border border-slate-200/90 bg-white hover:border-emerald-500 hover:shadow-card transition-all group"
+          class="p-4 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors group"
         >
           <h2 class="font-bold text-slate-900 group-hover:text-emerald-700 text-sm mb-1 transition-colors">
             {tool.name}

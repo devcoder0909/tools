@@ -1,21 +1,22 @@
 ---
-title: "Discount Calculator | Sale Price with Tax and Savings"
-subtitle: "Calculate final sale prices, total money saved, and sales tax."
-description: "Use our free discount calculator to find the sale price, amount saved, and final total with sales tax. Calculate percent off savings easily and accurately."
-last_reviewed: "2026-11-28"
-reviewer: "ZixTool Finance Team"
+title: "Discount Calculator – Sale Price, Stacked % & Tax"
+subtitle: "Enter price, discount, optional stacked coupon, and sales tax for final register cost."
+description: "Free online discount calculator for single or double stacked markdowns, BOGO rates, reverse original prices, and checkout totals after sales tax."
+last_reviewed: "2026-11-30"
+reviewer: "ZixTool Editorial Team"
 reviewed: true
 ---
 
-## Free discount calculator: find sale prices and percent off
+Use our free **discount calculator** (and **percent off calculator**) to compute exact sale prices, dollar savings, double-stacked clearance coupons, and final register totals including sales tax in USD (`$`), CAD (`CA$`), EUR (`€`), or GBP (`£`). Switch tabs at the top anytime to audit **Find % Off** from a receipt or solve the **Reverse Original Price**.
 
-Use our free **discount calculator** to calculate the final sale price, total money saved, and checkout amount including sales tax. Whether shopping retail clearance sales, calculating Black Friday promotional markdowns, or computing reverse discounts to discover the original price before a coupon, this in-browser tool delivers instant calculations without ads or registration.
+> [!TIP]
+> **Stacked Coupons & Reverse % Off:** Enter both **Discount (%)** and **Extra Stacked Discount (%)** in the main view to calculate compound clearance markdowns automatically without adding percentages blindly, or check a store receipt using **Find % Off**.
 
 ## What is the sale price after two discounts?
 
-A $100 item at 20% off costs $80. For another 10% off, enter $80 as the new original price. The second discount saves $8 and the final price is $72 before tax. The combined saving is 28% because the second coupon applies to a smaller amount.
+A $\$100$ item with a $20\%$ store sale drops to $\$80$. Adding an extra $10\%$ promo code applies to the discounted $\$80$ amount, saving an extra $\$8$ for a **$72.00** final subtotal before tax. Enter `100` in **Original Price**, `20` in **Discount (%)**, and `10` in **Extra Stacked Discount (%)** above—ZixTool automatically computes the true **$28.0\%$ effective combined discount** instead of mistakenly adding $20\% + 10\% = 30\%$.
 
-For a single markdown, enter the original price and discount once. Add the tax rate only if you want the checkout total as well as the sale price.
+For a single markdown, leave **Extra Stacked Discount (%)** at `0` and add sales tax only if you want the final register total. Need to audit sales tax alone? Try our [Sales Tax Calculator](/sales-tax-calculator/) or [Profit Margin Calculator](/margin-calculator/).
 
 ## How to calculate the sale price with tax
 
@@ -33,7 +34,7 @@ Determining your out-of-pocket register total and net savings takes only moments
 
 ## The Mathematics of Retail Discounts: Formulas and Step-by-Step Math
 
-Understanding how discounts and promotional markdowns are computed prevents checkout surprises and helps evaluate retail claims:
+Understanding how this **discount calculator** models promotional markdowns prevents checkout surprises and helps evaluate retail claims:
 
 ### 1. Basic Percentage Discount Formula
 To calculate the total money saved on an item:
@@ -44,12 +45,14 @@ Subtracting savings from the original price yields the discounted subtotal:
 
 $$\text{Discounted Price} = \text{Original Price} - \text{Savings} = \text{Original Price} \times \left(1 - \frac{\text{Discount Percentage}}{100}\right)$$
 
-### 2. Factoring in Sales Tax
-In jurisdictions where sales tax is levied at the cash register (such as the United States and Canada), tax is calculated on the discounted sale price rather than the original sticker price:
+### 2. Factoring in Sales Tax (Store Discount vs. Rebate)
+In most jurisdictions where sales tax is added at the register (such as the United States and Canada), store-wide percentage discounts and promo codes apply **before sales tax**—meaning you only pay tax on the reduced sale subtotal:
 
 $$\text{Tax Amount} = \text{Discounted Price} \times \left(\frac{\text{Tax Rate Percentage}}{100}\right)$$
 
 $$\text{Final Out-of-Pocket Total} = \text{Discounted Price} + \text{Tax Amount}$$
+
+*(Note: Mail-in manufacturer rebates and third-party gift cards act like payment methods rather than seller markdowns, so states normally charge tax on the pre-rebate price.)*
 
 *Worked Example:* A winter coat retails for $\$150.00$ with a $30\%$ promotional discount in a city with an $8.5\%$ sales tax rate:
 - Monetary Savings: $\$150.00 \times 0.30 = \$45.00$
@@ -61,7 +64,7 @@ $$\text{Final Out-of-Pocket Total} = \text{Discounted Price} + \text{Tax Amount}
 
 ## Double Discounts: The Truth Behind Stacked Percent Off Promotions
 
-Retailers frequently advertise promotions such as *"Take 40% off clearance items, plus an extra 20% off at the register."* Many shoppers mistakenly add the two percentages together ($40\% + 20\% = 60\%$). In retail reality, stacked discounts are applied sequentially:
+Retailers frequently advertise promotions such as *"Take 40% off clearance items, plus an extra 20% off at the register."* Check stacked clearance codes in our **discount calculator** rather than adding the two percentages together ($40\% + 20\% = 60\%$). In retail reality, stacked discounts apply sequentially:
 
 $$\text{Effective Multiplier} = (1 - D_1) \times (1 - D_2)$$
 
@@ -73,6 +76,15 @@ An effective price multiplier of $0.48$ equates to a **$52\%$ total discount**, 
 - First Markdown ($40\%$ off): $\$100.00 - \$40.00 = \$60.00$
 - Second Markdown ($20\%$ off remaining $\$60$): $\$60.00 - \$12.00 = \$48.00$
 - Total Out-of-Pocket Savings: $\$52.00$ ($52\%$ net savings).
+
+| First Markdown | + Extra 10% Off | + Extra 15% Off | + Extra 20% Off | + Extra 30% Off |
+| :--- | :--- | :--- | :--- | :--- |
+| **10% off** | **19.0% total off** ($0.81\times$) | **23.5% total off** ($0.765\times$) | **28.0% total off** ($0.72\times$) | **37.0% total off** ($0.63\times$) |
+| **20% off** | **28.0% total off** ($0.72\times$) | **32.0% total off** ($0.68\times$) | **36.0% total off** ($0.64\times$) | **44.0% total off** ($0.56\times$) |
+| **25% off** | **32.5% total off** ($0.675\times$) | **36.3% total off** ($0.638\times$) | **40.0% total off** ($0.60\times$) | **47.5% total off** ($0.525\times$) |
+| **30% off** | **37.0% total off** ($0.63\times$) | **40.5% total off** ($0.595\times$) | **44.0% total off** ($0.56\times$) | **51.0% total off** ($0.49\times$) |
+| **40% off** | **46.0% total off** ($0.54\times$) | **49.0% total off** ($0.51\times$) | **52.0% total off** ($0.48\times$) | **58.0% total off** ($0.42\times$) |
+| **50% off** | **55.0% total off** ($0.45\times$) | **57.5% total off** ($0.425\times$) | **60.0% total off** ($0.40\times$) | **65.0% total off** ($0.35\times$) |
 
 ---
 
@@ -102,9 +114,9 @@ Retail stores frequently structure markdowns using promotional bundling. Here is
 
 ---
 
-## Reverse Discount Calculation: Finding the Original Sticker Price
+## Reverse Discount Calculation: Finding Original Price or % Off
 
-If you know the final sale price and the discount percentage that was applied, you can reverse the equation to find the original pre-sale sticker price:
+Switch the **discount calculator** to **Find % Off** when you know the original tag price (`$100`) and what you paid (`$72`) to confirm your exact percentage markdown (`28.00% off`). Switch to **Reverse Original Price** when you know the final sale price and the discount percentage that was applied:
 
 $$\text{Original Price} = \frac{\text{Sale Price}}{1 - \left(\frac{\text{Discount Percentage}}{100}\right)}$$
 
@@ -112,7 +124,7 @@ $$\text{Original Price} = \frac{\text{Sale Price}}{1 - \left(\frac{\text{Discoun
 
 $$\text{Original Price} = \frac{\$64.00}{1 - 0.60} = \frac{\$64.00}{0.40} = \$160.00$$
 
-This formula is indispensable for auditing store receipts, verifying price tracking histories, and calculating insurance replacement valuations.
+This formula is indispensable for auditing store receipts, verifying price tracking histories, and calculating insurance replacement valuations. Need to solve similar reverse tax questions? Open the [Reverse Percentage Calculator](/reverse-percentage-calculator/).
 
 ---
 

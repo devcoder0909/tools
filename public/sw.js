@@ -1,10 +1,12 @@
 // ZixTool - In-Browser Progressive Web App Service Worker
-const CACHE_NAME = 'zixtool-v1';
+const CACHE_NAME = 'zixtool-v2';
 const PRECACHE_ASSETS = [
   '/',
   '/tools/',
   '/calculators/',
   '/formats/',
+  '/cmdk.js',
+  '/search-index.json',
   '/manifest.webmanifest',
   '/favicon.svg'
 ];
@@ -35,8 +37,8 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
 
-  // Skip cross-origin or non-http requests
-  if (url.origin !== self.location.origin) return;
+  // Skip cross-origin, non-http, or dynamic /api/ requests
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
 
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {

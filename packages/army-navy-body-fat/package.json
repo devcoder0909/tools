@@ -1,0 +1,29 @@
+{
+  "name": "@zixtool/army-navy-body-fat",
+  "version": "1.0.0",
+  "description": "Zero-dependency body fat calculator implementing 2023+ U.S. Army Directive 2023-11 (AR 600-9) one-site tape test, Hodgdon U.S. Navy 495 density formula, and Deurenberg BMI estimate.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "body-fat",
+    "army-body-fat",
+    "ar-600-9",
+    "navy-method",
+    "fitness",
+    "bmi",
+    "calculator"
+  ],
+  "homepage": "https://zixtool.online/body-fat-percentage-calculator/",
+  "author": "ZixTool",
+  "license": "MIT"
+}

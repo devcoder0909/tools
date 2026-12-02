@@ -1,0 +1,402 @@
+/**
+ * Pure calculation utilities for interactive calculators.
+ * Keeps business logic testable and shared cleanly across UI shells.
+ */
+
+export interface ReversePercentOutput {
+  originalValue: number;
+  difference: number;
+  formula: string;
+}
+
+export function computeReversePercentage(
+  finalVal: number,
+  pct: number,
+  direction: 'decrease' | 'increase'
+): ReversePercentOutput | { error: string } {
+  if (!Number.isFinite(finalVal) || !Number.isFinite(pct) || pct < 0) {
+    return { error: 'Enter a valid final value and nonnegative percentage' };
+  }
+  const rate = pct / 100;
+  if (direction === 'decrease') {
+    if (rate >= 1) return { error: 'Discount must be less than 100% to recover original price' };
+    const orig = finalVal / (1 - rate);
+    return {
+      originalValue: orig,
+      difference: orig - finalVal,
+      formula: `${finalVal} ÷ (1 − ${rate}) = ${orig.toLocaleString(undefined, { maximumFractionDigits: 4 })}`,
+    };
+  }
+  const orig = finalVal / (1 + rate);
+  return {
+    originalValue: orig,
+    difference: finalVal - orig,
+    formula: `${finalVal} ÷ (1 + ${rate}) = ${orig.toLocaleString(undefined, { maximumFractionDigits: 4 })}`,
+  };
+}
+
+export interface DiscountOutput {
+  savings: string;
+  discountedPrice: string;
+  taxAmount: string;
+  finalPrice: string;
+  effectiveDiscountPct: string;
+}
+
+export function computeStackedDiscount(
+  origPrice: number,
+  firstPct: number,
+  extraPct: number,
+  taxPct: number
+): DiscountOutput | null {
+  if (
+    !Number.isFinite(origPrice) ||
+    !Number.isFinite(firstPct) ||
+    origPrice < 0 ||
+    firstPct < 0
+  ) {
+    return null;
+  }
+  const extra = Number.isFinite(extraPct) && extraPct > 0 ? Math.min(100, extraPct) : 0;
+  const tax = Number.isFinite(taxPct) && taxPct > 0 ? taxPct : 0;
+
+  const afterFirst = Math.max(0, origPrice * (1 - firstPct / 100));
+  const afterSecond = Math.max(0, afterFirst * (1 - extra / 100));
+  const totalSavings = Math.max(0, origPrice - afterSecond);
+  const taxAmount = (afterSecond * tax) / 100;
+  const finalPrice = afterSecond + taxAmount;
+  const effectivePct = origPrice > 0 ? (totalSavings / origPrice) * 100 : firstPct;
+
+  return {
+    savings: totalSavings.toFixed(2),
+    discountedPrice: afterSecond.toFixed(2),
+    taxAmount: taxAmount.toFixed(2),
+    finalPrice: finalPrice.toFixed(2),
+    effectiveDiscountPct: effectivePct.toFixed(1),
+  };
+}
+
+export interface SalesTaxOutput {
+  netAmount: number;
+  taxAmount: number;
+  grossAmount: number;
+}
+
+export function computeSalesTax(
+  amount: number,
+  ratePct: number,
+  mode: 'forward' | 'reverse'
+): SalesTaxOutput | null {
+  if (!Number.isFinite(amount) || !Number.isFinite(ratePct) || amount < 0 || ratePct < 0) return null;
+  const r = ratePct / 100;
+  if (mode === 'forward') {
+    const taxAmount = amount * r;
+    return { netAmount: amount, taxAmount, grossAmount: amount + taxAmount };
+  }
+  const netAmount = amount / (1 + r);
+  return { netAmount, taxAmount: amount - netAmount, grossAmount: amount };
+}
+
+export interface MarginOutput {
+  profit: number;
+  revenue: number;
+  grossMarginPct: number;
+  markupPct: number;
+}
+
+export function computeMarginOrMarkup(
+  cost: number,
+  secondVal: number,
+  mode: 'from-price' | 'from-margin'
+): MarginOutput | { error: string } {
+  if (!Number.isFinite(cost) || !Number.isFinite(secondVal) || cost < 0) {
+    return { error: 'Enter nonnegative values' };
+  }
+  if (mode === 'from-price') {
+    const revenue = secondVal;
+    const profit = revenue - cost;
+    const grossMarginPct = revenue > 0 ? (profit / revenue) * 100 : 0;
+    const markupPct = cost > 0 ? (profit / cost) * 100 : 0;
+    return { profit, revenue, grossMarginPct, markupPct };
+  }
+  if (secondVal >= 100) {
+    return { error: 'Target gross margin must be less than 100%' };
+  }
+  const revenue = cost / (1 - secondVal / 100);
+  const profit = revenue - cost;
+  const markupPct = cost > 0 ? (profit / cost) * 100 : 0;
+  return { profit, revenue, grossMarginPct: secondVal, markupPct };
+}
+
+export interface PayBreakdown {
+  annual: number;
+  monthly: number;
+  biweekly: number;
+  weekly: number;
+  daily: number;
+  hourly: number;
+}
+
+export function computeSalaryBreakdown(
+  inputAmount: number,
+  period: 'annual' | 'hourly',
+  hoursPerWeek: number,
+  weeksPerYear: number
+): PayBreakdown | null {
+  if (
+    !Number.isFinite(inputAmount) ||
+    !Number.isFinite(hoursPerWeek) ||
+    !Number.isFinite(weeksPerYear) ||
+    inputAmount < 0 ||
+    hoursPerWeek <= 0 ||
+    weeksPerYear <= 0
+  ) {
+    return null;
+  }
+  const totalHoursYear = hoursPerWeek * weeksPerYear;
+  const annual = period === 'annual' ? inputAmount : inputAmount * totalHoursYear;
+  return {
+    annual,
+    monthly: annual / 12,
+    biweekly: annual / 26,
+    weekly: annual / weeksPerYear,
+    daily: annual / (weeksPerYear * 5),
+    hourly: annual / totalHoursYear,
+  };
+}
+
+export interface AgeMilestone {
+  label: string;
+  dateIso: string;
+}
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+export function getNextAgeMilestone(birthDate: Date, asOfDate: Date): AgeMilestone {
+  const elapsedDays = Math.floor((asOfDate.getTime() - birthDate.getTime()) / 86400000);
+  const targets = [1000, 5000, 10000, 15000, 20000, 25000, 30000, 36500];
+  const nextDays = targets.find((d) => d > elapsedDays) ?? Math.ceil((elapsedDays + 1) / 5000) * 5000;
+  const milestoneDate = new Date(birthDate.getTime() + nextDays * 86400000);
+  return {
+    label: `${nextDays.toLocaleString()} days old`,
+    dateIso: milestoneDate.toISOString().split('T')[0],
+  };
+}
+
+export function getBornWeekday(birthDate: Date): string {
+  return WEEKDAYS[birthDate.getDay()] || '';
+}
+
+export interface ReverseTipOutput {
+  tipAmount: number;
+  tipPercent: number;
+}
+
+export function computeReverseTip(subtotal: number, totalPaid: number): ReverseTipOutput | { error: string } {
+  if (!Number.isFinite(subtotal) || !Number.isFinite(totalPaid) || subtotal <= 0 || totalPaid < 0) {
+    return { error: 'Enter a positive bill subtotal and total paid' };
+  }
+  const tipAmount = totalPaid - subtotal;
+  return {
+    tipAmount,
+    tipPercent: (tipAmount / subtotal) * 100,
+  };
+}
+
+export interface ReverseDiscountOutput {
+  originalPrice: number;
+  salePrice: number;
+  savings: number;
+  discountPct: number;
+}
+
+export function computeReverseDiscount(
+  mode: 'find-pct' | 'find-original',
+  val1: number,
+  val2: number
+): ReverseDiscountOutput | { error: string } {
+  if (!Number.isFinite(val1) || !Number.isFinite(val2) || val1 < 0 || val2 < 0) {
+    return { error: 'Enter valid nonnegative amounts' };
+  }
+  if (mode === 'find-pct') {
+    if (val1 <= 0) return { error: 'Original price must be greater than zero' };
+    const savings = val1 - val2;
+    return {
+      originalPrice: val1,
+      salePrice: val2,
+      savings,
+      discountPct: (savings / val1) * 100,
+    };
+  }
+  if (val2 >= 100) return { error: 'Discount percentage must be below 100%' };
+  const originalPrice = val1 / (1 - val2 / 100);
+  return {
+    originalPrice,
+    salePrice: val1,
+    savings: originalPrice - val1,
+    discountPct: val2,
+  };
+}
+
+export interface AgeDifferenceOutput {
+  years: number;
+  months: number;
+  days: number;
+  totalDays: number;
+  olderLabel: string;
+}
+
+export function computeAgeDifference(dob1Iso: string, dob2Iso: string): AgeDifferenceOutput | null {
+  if (!dob1Iso || !dob2Iso) return null;
+  const d1 = new Date(dob1Iso + 'T00:00:00');
+  const d2 = new Date(dob2Iso + 'T00:00:00');
+  if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return null;
+
+  const olderLabel =
+    d1.getTime() === d2.getTime()
+      ? 'Exact same birthday'
+      : d1 < d2
+      ? 'Person 1 is older'
+      : 'Person 2 is older';
+  const start = d1 <= d2 ? d1 : d2;
+  const end = d1 <= d2 ? d2 : d1;
+
+  let years = end.getFullYear() - start.getFullYear();
+  let months = end.getMonth() - start.getMonth();
+  let days = end.getDate() - start.getDate();
+
+  if (days < 0) {
+    months -= 1;
+    const prevMonth = new Date(end.getFullYear(), end.getMonth(), 0);
+    days += prevMonth.getDate();
+  }
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+
+  return {
+    years,
+    months,
+    days,
+    totalDays: Math.floor((end.getTime() - start.getTime()) / 86400000),
+    olderLabel,
+  };
+}
+
+export interface BodyFatSuiteInput {
+  gender: 'male' | 'female';
+  unit: 'imperial' | 'metric';
+  age: number;
+  height: number;
+  weight: number;
+  neck: number;
+  waist: number;
+  hip: number;
+}
+
+export interface BodyFatSuiteOutput {
+  navyPercent: number;
+  armyOneSitePercent: number;
+  armyRoundedPercent: number;
+  armyMaxLimit: number;
+  armyPasses: boolean;
+  bmi: number;
+  bmiBodyFatPercent: number;
+  fatMass: number;
+  leanMass: number;
+  targetFitnessPct: number;
+  targetFitnessWeight: number;
+  category: string;
+  badgeColor: string;
+  markerPct: number;
+}
+
+export function computeBodyFatSuite(input: BodyFatSuiteInput): BodyFatSuiteOutput {
+  const toCm = input.unit === 'imperial' ? 2.54 : 1;
+  const toIn = input.unit === 'imperial' ? 1 : 1 / 2.54;
+  const toLbs = input.unit === 'imperial' ? 1 : 1 / 0.45359237;
+  const toKg = input.unit === 'imperial' ? 0.45359237 : 1;
+
+  const hCm = Math.max(1, input.height * toCm);
+  const neckCm = Math.max(1, input.neck * toCm);
+  const waistCm = Math.max(1, input.waist * toCm);
+  const hipCm = Math.max(1, input.hip * toCm);
+  const weightLbs = Math.max(1, input.weight * toLbs);
+  const waistIn = Math.max(1, input.waist * toIn);
+  const weightKg = Math.max(1, input.weight * toKg);
+  const hM = hCm / 100;
+  const ageVal = Number.isFinite(input.age) && input.age > 0 ? input.age : 28;
+
+  let navy = 0;
+  if (input.gender === 'male') {
+    if (waistCm > neckCm) {
+      const density = 1.0324 - 0.19077 * Math.log10(waistCm - neckCm) + 0.15456 * Math.log10(hCm);
+      navy = density > 0 ? 495 / density - 450 : 0;
+    }
+  } else if (waistCm + hipCm > neckCm) {
+    const density = 1.29579 - 0.35004 * Math.log10(waistCm + hipCm - neckCm) + 0.22100 * Math.log10(hCm);
+    navy = density > 0 ? 495 / density - 450 : 0;
+  }
+  const navyPercent = Math.max(2, Math.min(65, navy));
+
+  // U.S. Army Directive 2023-11 (AR 600-9) One-Site Abdominal Tape Formula
+  const armyRaw =
+    input.gender === 'male'
+      ? -26.97 - 0.12 * weightLbs + 1.99 * waistIn
+      : -9.15 - 0.015 * weightLbs + 1.27 * waistIn;
+  const armyOneSitePercent = Math.max(2, Math.min(65, armyRaw));
+  const armyRoundedPercent = Math.round(armyOneSitePercent);
+
+  const armyMaxLimit =
+    input.gender === 'male'
+      ? ageVal <= 20 ? 20 : ageVal <= 27 ? 22 : ageVal <= 39 ? 24 : 26
+      : ageVal <= 20 ? 30 : ageVal <= 27 ? 32 : ageVal <= 39 ? 34 : 36;
+  const armyPasses = armyRoundedPercent <= armyMaxLimit;
+
+  const bmi = weightKg / (hM * hM);
+  const bmiRaw = 1.20 * bmi + 0.23 * ageVal - 10.8 * (input.gender === 'male' ? 1 : 0) - 5.4;
+  const bmiBodyFatPercent = Math.max(2, Math.min(65, bmiRaw));
+
+  const displayWeight = Math.max(0, input.weight);
+  const fatMass = (displayWeight * navyPercent) / 100;
+  const leanMass = Math.max(0, displayWeight - fatMass);
+  const targetFitnessPct = input.gender === 'male' ? 15 : 22;
+  const targetFitnessWeight = leanMass / (1 - targetFitnessPct / 100);
+
+  let category = 'Fitness';
+  let badgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-300';
+  if (input.gender === 'male') {
+    if (navyPercent < 6) { category = 'Essential Fat'; badgeColor = 'bg-amber-100 text-amber-800 border-amber-300'; }
+    else if (navyPercent < 14) { category = 'Athletes'; badgeColor = 'bg-blue-100 text-blue-800 border-blue-300'; }
+    else if (navyPercent < 18) { category = 'Fitness'; badgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-300'; }
+    else if (navyPercent < 25) { category = 'Acceptable / Average'; badgeColor = 'bg-slate-100 text-slate-800 border-slate-300'; }
+    else { category = 'Above Average / Obesity Risk'; badgeColor = 'bg-rose-100 text-rose-800 border-rose-300'; }
+  } else {
+    if (navyPercent < 14) { category = 'Essential Fat'; badgeColor = 'bg-amber-100 text-amber-800 border-amber-300'; }
+    else if (navyPercent < 21) { category = 'Athletes'; badgeColor = 'bg-blue-100 text-blue-800 border-blue-300'; }
+    else if (navyPercent < 25) { category = 'Fitness'; badgeColor = 'bg-emerald-100 text-emerald-800 border-emerald-300'; }
+    else if (navyPercent < 32) { category = 'Acceptable / Average'; badgeColor = 'bg-slate-100 text-slate-800 border-slate-300'; }
+    else { category = 'Above Average / Obesity Risk'; badgeColor = 'bg-rose-100 text-rose-800 border-rose-300'; }
+  }
+
+  // Normalize onto 2%-40% visual slider band
+  const markerPct = Math.max(2, Math.min(98, ((navyPercent - 2) / 38) * 100));
+
+  return {
+    navyPercent,
+    armyOneSitePercent,
+    armyRoundedPercent,
+    armyMaxLimit,
+    armyPasses,
+    bmi,
+    bmiBodyFatPercent,
+    fatMass,
+    leanMass,
+    targetFitnessPct,
+    targetFitnessWeight,
+    category,
+    badgeColor,
+    markerPct,
+  };
+}

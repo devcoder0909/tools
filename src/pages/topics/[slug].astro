@@ -7,15 +7,97 @@ import { siteConfig } from '../../config/site';
 export function getStaticPaths() { return topicHubs.map(hub => ({ params: { slug: hub.slug }, props: { hub } })); }
 const { hub } = Astro.props;
 const tools = hub.tools.map(getToolBySlug).filter(tool => tool && tool.indexable && tool.reviewed && tool.last_reviewed);
+const canonical = `${siteConfig.url}/topics/${hub.slug}/`;
+const hubH1 = hub.title.split(' | ')[0].trim();
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: hub.title,
+  description: hub.description,
+  url: canonical,
+  speakable: {
+    '@type': 'SpeakableSpecification',
+    cssSelector: ['h1', '.topic-direct-answer'],
+  },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: tools.map((tool, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: tool!.name,
+      url: `${siteConfig.url}/${tool!.slug}/`,
+    })),
+  },
+};
+const faqs = hub.faqs ?? [];
+const siblingHubs = topicHubs.filter(h => h.slug !== hub.slug);
+const jsonLd = faqs.length
+  ? [
+      collectionSchema,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map(f => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: { '@type': 'Answer', text: f.a },
+        })),
+      },
+    ]
+  : collectionSchema;
 ---
-<Layout title={hub.title} description={hub.description} canonical={`${siteConfig.url}/topics/${hub.slug}/`}>
+<Layout title={hub.title} description={hub.description} canonical={canonical} jsonLd={jsonLd}>
   <article class="max-w-4xl mx-auto px-4 sm:px-6 py-8 text-slate-700 leading-relaxed">
-    <Breadcrumbs items={[{name:'Home',href:'/'},{name:'All Tools',href:'/tools/'},{name:hub.title,href:`/topics/${hub.slug}/`}]} />
-    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-6 mb-4">{hub.title}</h1>
-    <p class="text-lg mb-8">{hub.intro}</p>
-    <h2 class="text-xl font-bold text-slate-900 mb-3">Choose a tool</h2>
-    <ul class="space-y-3 mb-10">{tools.map(tool => <li><a class="text-emerald-800 underline" href={`/${tool!.slug}/`}>{tool!.name}</a> — {tool!.description}</li>)}</ul>
+    <Breadcrumbs items={[{name:'Home',href:'/'},{name:'All Tools',href:'/tools/'},{name:hubH1,href:`/topics/${hub.slug}/`}]} />
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-6 mb-4">{hubH1}</h1>
+    <p class="topic-direct-answer text-lg leading-relaxed border-l-4 border-emerald-600 pl-4 mb-8">{hub.intro}</p>
+
+    <h2 class="text-xl font-bold text-slate-900 mb-3">Compare tools in this suite</h2>
+    <div class="overflow-x-auto mb-8 rounded-2xl border border-slate-200 bg-white shadow-card">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead class="bg-slate-50 border-b border-slate-200">
+          <tr>
+            <th class="p-3.5 font-bold text-slate-900">Utility</th>
+            <th class="p-3.5 font-bold text-slate-900">Best For &amp; Privacy Scope</th>
+            <th class="p-3.5 font-bold text-slate-900 whitespace-nowrap">Launch</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          {tools.map(tool => (
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="p-3.5 font-semibold text-slate-900 align-top whitespace-nowrap">
+                <a class="text-emerald-800 hover:text-emerald-700 underline underline-offset-2" href={`/${tool!.slug}/`}>{tool!.name}</a>
+              </td>
+              <td class="p-3.5 text-slate-600 text-xs sm:text-sm">{tool!.description} Runs offline in browser RAM with zero server tracking.</td>
+              <td class="p-3.5 align-top whitespace-nowrap">
+                <a class="inline-flex items-center px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition" href={`/${tool!.slug}/`}>Open &rarr;</a>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
     {hub.sections.map(section => <section class="mb-8"><h2 class="text-xl font-bold text-slate-900 mb-3">{section.title}</h2><p>{section.text}</p></section>)}
-    <p>For more troubleshooting, read the <a class="text-emerald-800 underline" href={`/guides/${hub.guide}/`}>related practical guide</a>, or <a class="text-emerald-800 underline" href="/tools/">browse all tools</a>.</p>
+    {faqs.length > 0 && (
+      <section class="mb-8 pt-6 border-t border-slate-200">
+        <h2 class="text-xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+        <div class="space-y-4">
+          {faqs.map(faq => (
+            <div class="p-4 rounded-xl bg-white border border-slate-200/90 shadow-2xs">
+              <h3 class="text-base font-bold text-slate-900 mb-1.5">{faq.q}</h3>
+              <p class="text-sm text-slate-700">{faq.a}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+    <nav aria-label="Related topic hubs" class="mb-8 p-4 rounded-2xl bg-slate-50 border border-slate-200/80">
+      <h2 class="text-base font-bold text-slate-900 mb-2">Explore related tool hubs</h2>
+      <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        {siblingHubs.map(other => <li><a class="text-emerald-800 underline" href={`/topics/${other.slug}/`}>{other.title.split(' | ')[0].trim()}</a></li>)}
+      </ul>
+    </nav>
+    <p>Read the <a class="text-emerald-800 underline" href={`/guides/${hub.guide}/`}>related practical guide</a>, explore <a class="text-emerald-800 underline" href="/calculators/">all calculators</a>, or <a class="text-emerald-800 underline" href="/tools/">browse all tools</a>.</p>
   </article>
 </Layout>

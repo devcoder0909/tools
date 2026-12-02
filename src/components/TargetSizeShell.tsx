@@ -7,6 +7,29 @@ interface TargetSizeShellProps {
   defaultTargetKb?: number;
 }
 
+interface DimensionPreset {
+  id: string;
+  label: string;
+  width: number;
+  height: number;
+  defaultKb: number;
+}
+
+const PHOTO_PRESETS: DimensionPreset[] = [
+  { id: 'none', label: 'Original Size', width: 0, height: 0, defaultKb: 200 },
+  { id: 'us-passport-photo-resizer', label: 'US Passport 2×2" (600×600px)', width: 600, height: 600, defaultKb: 240 },
+  { id: 'canada-visa-photo-resizer', label: 'Canada IRCC (420×540px)', width: 420, height: 540, defaultKb: 240 },
+  { id: 'schengen-visa-photo-resizer', label: 'Schengen Visa (413×531px)', width: 413, height: 531, defaultKb: 240 },
+  { id: 'uk-passport-photo-resizer', label: 'UK Passport (600×750px)', width: 600, height: 750, defaultKb: 240 },
+  { id: 'india-passport-photo-resizer', label: 'India Passport 2×2" (600×600px)', width: 600, height: 600, defaultKb: 200 },
+];
+
+function resolveInitialPreset(toolId: string): string {
+  if (PHOTO_PRESETS.some((p) => p.id === toolId)) return toolId;
+  if (toolId === 'passport-photo-resizer') return 'us-passport-photo-resizer';
+  return 'none';
+}
+
 interface TargetProcessedItem {
   id: string;
   file: File;
@@ -31,6 +54,7 @@ export default function TargetSizeShell({
   toolName: _toolName,
   defaultTargetKb = 200,
 }: TargetSizeShellProps) {
+  const [dimensionPresetId, setDimensionPresetId] = useState<string>(() => resolveInitialPreset(toolId));
   const [targetKb, setTargetKb] = useState<number>(defaultTargetKb);
   const [outputFormat, setOutputFormat] = useState<'jpg' | 'webp'>('jpg');
   const [items, setItems] = useState<TargetProcessedItem[]>([]);
@@ -39,6 +63,11 @@ export default function TargetSizeShell({
   const [pngNotice, setPngNotice] = useState<boolean>(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const activePreset = useMemo(
+    () => PHOTO_PRESETS.find((p) => p.id === dimensionPresetId) || PHOTO_PRESETS[0],
+    [dimensionPresetId]
+  );
+
   // Parse preset target from toolId if present
   useEffect(() => {
     const match = toolId.match(/compress-image-to-(\d+)(kb|mb)/i);
@@ -46,6 +75,12 @@ export default function TargetSizeShell({
       const val = parseInt(match[1], 10);
       const unit = match[2].toLowerCase();
       setTargetKb(unit === 'mb' ? val * 1024 : val);
+    } else if (toolId.endsWith('-photo-resizer')) {
+      const preset = PHOTO_PRESETS.find((p) => p.id === resolveInitialPreset(toolId));
+      if (preset && preset.id !== 'none') {
+        setDimensionPresetId(preset.id);
+        setTargetKb(preset.defaultKb);
+      }
     }
   }, [toolId]);
 
@@ -114,10 +149,13 @@ export default function TargetSizeShell({
 
       const origW = img.naturalWidth || img.width;
       const origH = img.naturalHeight || img.height;
+      const lockedPreset = activePreset.width > 0 && activePreset.height > 0;
+      const drawW = lockedPreset ? activePreset.width : origW;
+      const drawH = lockedPreset ? activePreset.height : origH;
 
       const canvas = document.createElement('canvas');
-      canvas.width = origW;
-      canvas.height = origH;
+      canvas.width = drawW;
+      canvas.height = drawH;
       const ctx = canvas.getContext('2d');
       if (!ctx) throw new Error('Canvas context not available');
 
@@ -126,9 +164,27 @@ export default function TargetSizeShell({
 
       if (ext === 'jpg') {
         ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, origW, origH);
+        ctx.fillRect(0, 0, drawW, drawH);
       }
-      ctx.drawImage(img, 0, 0);
+      if (lockedPreset) {
+        // Cover-crop with portrait upper-center anchor (0.35 vertical bias protects tops of heads)
+        const targetRatio = drawW / drawH;
+        const srcRatio = origW / origH;
+        let sx = 0;
+        let sy = 0;
+        let sw = origW;
+        let sh = origH;
+        if (srcRatio > targetRatio) {
+          sw = Math.round(origH * targetRatio);
+          sx = Math.round((origW - sw) * 0.5);
+        } else if (srcRatio < targetRatio) {
+          sh = Math.round(origW / targetRatio);
+          sy = Math.round((origH - sh) * 0.35);
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, drawW, drawH);
+      } else {
+        ctx.drawImage(img, 0, 0);
+      }
       URL.revokeObjectURL(objectUrl);
 
       // Phase 1: Quality Binary Search (10 iterations)
@@ -154,11 +210,11 @@ export default function TargetSizeShell({
         }
       }
 
-      let finalWidth = origW;
-      let finalHeight = origH;
+      let finalWidth = drawW;
+      let finalHeight = drawH;
 
-      // Phase 2: Dimension Downscaling if still over budget
-      if (!bestBlob || bestBlob.size > maxBytes) {
+      // Phase 2: Dimension Downscaling if still over budget (preserve official dimensions when locked)
+      if (!lockedPreset && (!bestBlob || bestBlob.size > maxBytes)) {
         let scale = 0.9;
         const minScale = 0.15;
 
@@ -289,9 +345,9 @@ export default function TargetSizeShell({
   const doneCount = useMemo(() => items.filter((i) => i.status === 'done').length, [items]);
 
   return (
-    <div class="target-size-shell bg-white border border-slate-200/90 rounded-2xl shadow-card p-5 sm:p-7 my-6 transition-all">
+    <div class="target-size-shell bg-white border border-slate-200 rounded-xl p-5 sm:p-7 my-6">
       {/* Target Size Controls Bar */}
-      <div class="mb-6 p-4 sm:p-5 bg-slate-50/80 rounded-xl border border-slate-200/80 flex flex-wrap items-center justify-between gap-4">
+      <div class="mb-6 p-4 sm:p-5 bg-slate-50 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center space-x-3 flex-wrap gap-2">
           <label class="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -302,12 +358,12 @@ export default function TargetSizeShell({
             <span>Target Size:</span>
           </label>
           <div class="flex items-center space-x-1 flex-wrap gap-1">
-            {[20, 50, 100, 200, 500, 1024].map((kb) => (
+            {[10, 20, 30, 50, 100, 150, 200, 300, 500, 1024].map((kb) => (
               <button
                 key={kb}
                 type="button"
                 onClick={() => setTargetKb(kb)}
-                class={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
+                class={`px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                   targetKb === kb
                     ? 'bg-emerald-600 text-white shadow-2xs'
                     : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
@@ -335,16 +391,37 @@ export default function TargetSizeShell({
           </div>
         </div>
 
-        <div class="flex items-center space-x-2">
-          <label class="text-xs font-bold text-slate-700 uppercase tracking-wider">Format:</label>
-          <select
-            value={outputFormat}
-            onChange={(e) => setOutputFormat((e.target as HTMLSelectElement).value as any)}
-            class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-2xs cursor-pointer"
-          >
-            <option value="jpg">JPG (Universal format)</option>
-            <option value="webp">WebP (High efficiency)</option>
-          </select>
+        <div class="flex items-center flex-wrap gap-3">
+          {toolId.endsWith('-photo-resizer') && (
+            <div class="flex items-center space-x-2">
+              <label class="text-xs font-bold text-slate-700 uppercase tracking-wider">Photo Standard:</label>
+              <select
+                value={dimensionPresetId}
+                onChange={(e) => {
+                  const id = (e.target as HTMLSelectElement).value;
+                  setDimensionPresetId(id);
+                  const found = PHOTO_PRESETS.find((p) => p.id === id);
+                  if (found && found.id !== 'none') setTargetKb(found.defaultKb);
+                }}
+                class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-2xs cursor-pointer"
+              >
+                {PHOTO_PRESETS.map((p) => (
+                  <option key={p.id} value={p.id}>{p.label}</option>
+                ))}
+              </select>
+            </div>
+          )}
+          <div class="flex items-center space-x-2">
+            <label class="text-xs font-bold text-slate-700 uppercase tracking-wider">Format:</label>
+            <select
+              value={outputFormat}
+              onChange={(e) => setOutputFormat((e.target as HTMLSelectElement).value as any)}
+              class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-2xs cursor-pointer"
+            >
+              <option value="jpg">JPG (Universal format)</option>
+              <option value="webp">WebP (High efficiency)</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -474,16 +551,27 @@ export default function TargetSizeShell({
                         <span class="font-mono">{formatSize(item.originalSize)}</span>
                         <span>→</span>
                         {item.status === 'done' && item.newSize ? (
-                          <span class="inline-flex items-center gap-1.5">
+                          <span class="inline-flex items-center gap-1.5 flex-wrap">
                             <span class="font-mono font-bold text-emerald-800">{formatSize(item.newSize)}</span>
                             {savedPct > 0 && (
-                              <span class="px-2 py-0.2 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                              <span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-emerald-50 border border-emerald-200 text-emerald-800">
                                 -{savedPct}%
                               </span>
                             )}
+                            {item.width && item.height && (
+                              <span
+                                class={`px-1.5 py-0.2 rounded border text-[10px] font-mono font-semibold ${
+                                  item.newSize <= targetKb * 1024
+                                    ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                                    : 'bg-amber-50 border-amber-200 text-amber-800'
+                                }`}
+                              >
+                                {item.width}&times;{item.height}px &middot; {item.newSize <= targetKb * 1024 ? `<= ${targetKb}KB OK` : `> ${targetKb}KB`} &middot; {outputFormat.toUpperCase()}
+                              </span>
+                            )}
                             {item.qualityUsed && (
-                              <span class="text-[10px] text-slate-400 font-mono">
-                                ({item.qualityUsed}% Q, {item.width}×{item.height}px)
+                              <span class="text-[10px] text-slate-500 font-mono">
+                                ({item.qualityUsed}% Q)
                               </span>
                             )}
                           </span>

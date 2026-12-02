@@ -360,7 +360,7 @@ export default function MediaShell({ toolId }: MediaShellProps) {
   }, [toolId, imageSrc, topText, bottomText]);
 
   return (
-    <div class="bg-white border border-slate-200/90 rounded-2xl p-5 sm:p-7 shadow-card mb-8 transition-all">
+    <div class="bg-white border border-slate-200 rounded-xl p-5 sm:p-7 mb-8">
       {/* 1. Text to Speech */}
       {toolId === 'text-to-speech' && (
         <div class="space-y-6 max-w-xl mx-auto">

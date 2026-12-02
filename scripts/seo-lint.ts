@@ -365,9 +365,9 @@ export function runSeoLint() {
     }
   }
 
-  // Every indexable route, including editorial guides, must be discoverable.
+  // Every indexable route, including editorial guides and Wordle pages, must be discoverable.
   const sitemapUrls = new Set<string>();
-  for (const shard of ['pages', 'tools', 'formats']) {
+  for (const shard of ['pages', 'tools', 'formats', 'wordle']) {
     const file = path.join(DIST_DIR, `sitemap-${shard}.xml`);
     if (!fs.existsSync(file)) {
       console.error(`[FAIL] Missing sitemap shard: ${file}`);

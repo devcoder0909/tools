@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Five-letter word puzzle feedback and solver deduction workflow diagram">
+  <rect width="800" height="450" rx="16" fill="#fafbfc" stroke="#e2e8f0" stroke-width="2" />
+  <text x="40" y="54" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#0f172a">5-Letter Word Deduction &amp; Feedback Architecture</text>
+  <text x="40" y="80" font-family="system-ui, sans-serif" font-size="14" fill="#475569">Color-coded tile evaluation and constraint elimination flow</text>
+
+  <!-- Row 1: Sample Guess CRANE -->
+  <g transform="translate(40, 118)">
+    <rect x="0" y="0" width="58" height="58" rx="8" fill="#64748b" />
+    <text x="29" y="38" text-anchor="middle" font-family="monospace" font-size="28" font-weight="800" fill="#ffffff">C</text>
+
+    <rect x="68" y="0" width="58" height="58" rx="8" fill="#d97706" />
+    <text x="97" y="38" text-anchor="middle" font-family="monospace" font-size="28" font-weight="800" fill="#ffffff">R</text>
+
+    <rect x="136" y="0" width="58" height="58" rx="8" fill="#047857" />
+    <text x="165" y="38" text-anchor="middle" font-family="monospace" font-size="28" font-weight="800" fill="#ffffff">A</text>
+
+    <rect x="204" y="0" width="58" height="58" rx="8" fill="#64748b" />
+    <text x="233" y="38" text-anchor="middle" font-family="monospace" font-size="28" font-weight="800" fill="#ffffff">N</text>
+
+    <rect x="272" y="0" width="58" height="58" rx="8" fill="#047857" />
+    <text x="301" y="38" text-anchor="middle" font-family="monospace" font-size="28" font-weight="800" fill="#ffffff">E</text>
+  </g>
+
+  <!-- Legend Box -->
+  <g transform="translate(415, 114)">
+    <rect x="0" y="0" width="345" height="144" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <rect x="18" y="20" width="22" height="22" rx="5" fill="#047857" />
+    <text x="52" y="36" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Green: Exact letter &amp; slot</text>
+
+    <rect x="18" y="60" width="22" height="22" rx="5" fill="#d97706" />
+    <text x="52" y="76" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Yellow: Present in another slot</text>
+
+    <rect x="18" y="100" width="22" height="22" rx="5" fill="#64748b" />
+    <text x="52" y="116" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0f172a">Gray: Letter absent from target</text>
+  </g>
+
+  <!-- Solved Row 2 -->
+  <g transform="translate(40, 200)">
+    <rect x="0" y="0" width="58" height="58" rx="8" fill="#047857" />
+    <text x="29" y="38" text-anchor="middle" font-family="monospace" font-size="28" font-weight="800" fill="#ffffff">G</text>
+
+    <rect x="68" y="0" width="58" height="58" rx="8" fill="#047857" />
+    <text x="97" y="38" text-anchor="middle" font-family="monospace" font-size="28" font-weight="800" fill="#ffffff">R</text>
+
+    <rect x="136" y="0" width="58" height="58" rx="8" fill="#047857" />
+    <text x="165" y="38" text-anchor="middle" font-family="monospace" font-size="28" font-weight="800" fill="#ffffff">A</text>
+
+    <rect x="204" y="0" width="58" height="58" rx="8" fill="#047857" />
+    <text x="233" y="38" text-anchor="middle" font-family="monospace" font-size="28" font-weight="800" fill="#ffffff">C</text>
+
+    <rect x="272" y="0" width="58" height="58" rx="8" fill="#047857" />
+    <text x="301" y="38" text-anchor="middle" font-family="monospace" font-size="28" font-weight="800" fill="#ffffff">E</text>
+  </g>
+
+  <!-- Bottom 3-step pipeline cards -->
+  <g transform="translate(40, 296)">
+    <rect x="0" y="0" width="225" height="110" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="16" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#047857">1. TEST HIGH-FREQ VOWELS</text>
+    <text x="16" y="56" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Eliminate common letters first</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="13" fill="#334155">(E, A, R, S, T, L, N, O).</text>
+
+    <rect x="248" y="0" width="225" height="110" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="264" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#047857">2. SHIFT YELLOW SLOTS</text>
+    <text x="264" y="56" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Relocate misplaced hits into</text>
+    <text x="264" y="76" font-family="system-ui, sans-serif" font-size="13" fill="#334155">open high-probability positions.</text>
+
+    <rect x="496" y="0" width="224" height="110" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="512" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#047857">3. GUARD AGAINST DOUBLES</text>
+    <text x="512" y="56" font-family="system-ui, sans-serif" font-size="13" fill="#334155">Use remaining gray clues to</text>
+    <text x="512" y="76" font-family="system-ui, sans-serif" font-size="13" fill="#334155">spot repeated target letters.</text>
+  </g>
+</svg>
