@@ -15,13 +15,13 @@ An HEIC photo can display perfectly on your iPhone or Mac screen while an online
 
 Simply renaming the file extension from `.heic` to `.jpg` does **not** convert the photo; operating systems and upload validators inspect the file's internal magic bytes (`ftypheic` in the file header) rather than relying solely on file extensions. Attempting to upload a renamed file will cause immediate validation failure.
 
-Keep your original HEIC master captures if you intend to edit dynamic range or depth effects later on Apple devices. A JPG export is ideal for broad compatibility, web publishing, printing, and sharing, but conversion maps the 10-bit or 16-bit color gamut into standard 8-bit dynamic range. Also note that efficient HEIC compression can produce a smaller file than a comparable JPEG at identical visual quality, so converting to JPG may result in a slightly larger file size. If the destination website enforces strict size limits, use our [jpg compressor](/jpg-compressor/) after conversion. If an upload portal still rejects your image, review our [image upload troubleshooting guide](/guides/image-upload-requirements/) to check required pixel dimensions and file size bounds.
+Keep your original HEIC master captures if you intend to edit dynamic range or depth effects later on Apple devices. A JPG export is ideal for broad compatibility, web publishing, printing, and sharing, but conversion maps the 10-bit or 16-bit color gamut into standard 8-bit dynamic range. Also note that efficient HEIC compression can produce a smaller file than a comparable JPEG at identical visual quality, so converting to JPG may result in a slightly larger file size. If the destination website enforces strict size limits, use our [image compressor](/image-compressor/) after conversion. If an upload portal still rejects your image, review our [image upload troubleshooting guide](/guides/image-upload-requirements/) to check required pixel dimensions and file size bounds.
 
 ## How to convert HEIC to JPG on iPhone, Mac or Windows
 
 On iPhone, select your photo from Photos or Files. On Mac or Windows, choose the downloaded .heic files in the browser. Convert them to JPG, then check the output name and open one saved copy before submitting a whole batch.
 
-If the upload form accepts JPEG but still rejects the copy, read its file size and pixel limits. Use the [JPG compressor](/jpg-compressor/) for a size limit or the [image resizer](/resize-image/) for a pixel limit. The [HEIC file guide](/formats/heic/) explains why iPhone photos often start in this format.
+If the upload form accepts JPEG but still rejects the copy, read its file size and pixel limits. Use the [Image Compressor](/image-compressor/) for a size limit or the [image resizer](/resize-image/) for a pixel limit. The [HEIC file guide](/formats/heic/) explains why iPhone photos often start in this format.
 
 ## How to Convert Apple HEIC to JPG in 3 Simple Steps
 
@@ -151,7 +151,7 @@ Microsoft does not bundle HEVC decoders with every Windows edition. When you att
 If you select a quality setting between 85% and 95%, the perceptual difference between the original HEIC capture and the resulting JPG is virtually indistinguishable to the human eye. Fine details, hair textures, and facial contours are fully preserved while ensuring universal compatibility across all devices.
 
 ### Why is my converted JPG file larger in megabytes than the original HEIC?
-HEIC uses advanced H.265 video compression algorithms that are roughly twice as efficient as the 1992 JPEG standard. To match the visual quality of an HEIC image, a JPEG file requires approximately 30% to 50% more data bytes. If you need the JPG file to meet a specific byte ceiling, use our [photo compressor](/photo-compressor/) to adjust its size.
+HEIC uses advanced H.265 video compression algorithms that are roughly twice as efficient as the 1992 JPEG standard. To match the visual quality of an HEIC image, a JPEG file requires approximately 30% to 50% more data bytes. If you need the JPG file to meet a specific byte ceiling, use our [image compressor](/image-compressor/) to adjust its size.
 
 ### Can I batch convert dozens of HEIC photos at once?
 Yes. You can select multiple images or drag an entire folder into ZixTool. Our engine decodes and converts photos in parallel using browser Web Workers, and you can download all converted JPGs together in a single ZIP file with one click.

@@ -36,7 +36,7 @@ describe('automated IndexNow submission', () => {
   it('collects and deduplicates valid sitemap URLs including optional wordle shard while rejecting off-origin URLs', () => {
     const validDir = createTempSitemaps({
       pages: ['https://zixtool.online/', 'https://zixtool.online/tip-calculator/'],
-      tools: ['https://zixtool.online/tip-calculator/', 'https://zixtool.online/army-body-fat-calculator/'],
+      tools: ['https://zixtool.online/tip-calculator/', 'https://zixtool.online/percentage-calculator/'],
       formats: ['https://zixtool.online/formats/heic/'],
       wordle: ['https://zixtool.online/wordle/', 'https://zixtool.online/wordle/fr/'],
     });
@@ -45,7 +45,7 @@ describe('automated IndexNow submission', () => {
       expect(urls).toEqual([
         'https://zixtool.online/',
         'https://zixtool.online/tip-calculator/',
-        'https://zixtool.online/army-body-fat-calculator/',
+        'https://zixtool.online/percentage-calculator/',
         'https://zixtool.online/formats/heic/',
         'https://zixtool.online/wordle/',
         'https://zixtool.online/wordle/fr/',

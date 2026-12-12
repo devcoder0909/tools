@@ -1,42 +1,49 @@
 import { describe, it, expect } from 'vitest';
 import { getAllTools, getToolBySlug, getAllFormats, getIndexableTools } from '../../src/registry';
 
-describe('Registry Loader', () => {
-  it('loads all tools from tools.yaml', () => {
+describe('Registry Loader (Focused High-Volume Core)', () => {
+  it('loads exactly the 20 flagship high-volume tools from tools.yaml', () => {
     const tools = getAllTools();
-    expect(tools.length).toBeGreaterThan(0);
+    expect(tools.length).toBe(20);
     expect(tools.some((t) => t.slug === 'heic-to-jpg')).toBe(true);
+    expect(tools.some((t) => t.slug === 'word-counter')).toBe(true);
+    expect(tools.some((t) => t.slug === 'gta-6-pc-specs-calculator')).toBe(false);
   });
 
-  it('correctly filters indexable reviewed tools', () => {
+  it('correctly filters indexable reviewed flagship tools and excludes retired bloat', () => {
     const indexable = getIndexableTools();
-    expect(indexable.length).toBeGreaterThan(0);
-    expect(indexable.every(tool => tool.indexable && tool.reviewed && !!tool.last_reviewed)).toBe(true);
-    expect(indexable.some(tool => tool.slug === 'pdf-to-jpg')).toBe(false);
-    expect(indexable.some(tool => tool.slug === 'heic-to-pdf')).toBe(false);
-    const heic = indexable.find((t) => t.slug === 'heic-to-jpg');
-    expect(heic).toBeDefined();
-    expect(heic?.reviewed).toBe(true);
-    expect(heic?.last_reviewed).toBeDefined();
+    expect(indexable.length).toBe(20);
+    expect(indexable.every((tool) => tool.indexable && tool.reviewed && !!tool.last_reviewed)).toBe(true);
 
-    const currency = indexable.find((t) => t.slug === 'currency-converter');
-    expect(currency).toBeDefined();
-    expect(currency?.indexable).toBe(true);
-
-    const ip = indexable.find((t) => t.slug === 'my-ip-address');
-    expect(ip).toBeDefined();
-    expect(ip?.indexable).toBe(true);
+    for (const slug of [
+      'heic-to-jpg',
+      'image-compressor',
+      'compress-image-to-50kb',
+      'merge-pdf',
+      'percentage-calculator',
+      'tip-calculator',
+      'bmi-calculator',
+      'loan-calculator',
+      'json-formatter',
+      'qr-code-generator',
+    ]) {
+      const found = indexable.find((t) => t.slug === slug);
+      expect(found, `Expected flagship tool ${slug}`).toBeDefined();
+      expect(found?.indexable).toBe(true);
+    }
   });
 
-  it('loads all format guides and hubs', () => {
+  it('loads core format hubs cleanly without diluted WebP/AVIF hubs', () => {
     const formats = getAllFormats();
     expect(formats.length).toBeGreaterThanOrEqual(9);
     const jpg = formats.find((f) => f.id === 'jpg');
     expect(jpg?.name).toBe('JPEG / JPG');
     expect(jpg?.hub).toBe(true);
+    expect(formats.find((f) => f.id === 'webp')?.indexable).toBe(false);
+    expect(formats.find((f) => f.id === 'avif')?.indexable).toBe(false);
   });
 
-  it('finds tool by slug', () => {
+  it('finds flagship tool by slug', () => {
     const tool = getToolBySlug('heic-to-jpg');
     expect(tool).toBeDefined();
     expect(tool?.kind).toBe('converter');

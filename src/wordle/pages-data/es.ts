@@ -343,7 +343,7 @@ export const ES_WORDLE_PAGES: Partial<Record<RouteKey, WordlePageDefinition>> = 
       { label: 'Respuesta de hoy', href: '/wordle/es/respuesta/', note: 'Solución actual bajo anti-spoiler' },
       { label: 'Solucionador 5 letras', href: '/wordle/es/solucionador/', note: 'Probar filtros de letras' },
       { label: 'Wordle Archive (EN)', href: '/wordle/archive/', note: 'Historial en inglés' },
-      { label: 'Contador de caracteres', href: '/character-counter/', note: 'Utilidad gratuita ZixTool' },
+      { label: 'Contador de palabras', href: '/word-counter/', note: 'Utilidad gratuita ZixTool' },
     ],
   },
 

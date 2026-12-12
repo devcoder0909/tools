@@ -1,6 +1,4 @@
 ---
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
 import Layout from '../../layouts/Layout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import FAQ from '../../components/FAQ.astro';
@@ -17,15 +15,7 @@ const { guide } = Astro.props;
 const canonical = `${siteConfig.url}/guides/${guide.slug}/`;
 const breadcrumbs = [{ name: 'Home', href: '/' }, { name: 'Guides', href: '/guides/' }, { name: guide.title, href: `/guides/${guide.slug}/` }];
 const tools = guide.tools.map(getToolBySlug).filter(tool => tool?.indexable && tool.reviewed);
-
-const guideDiagrams: Record<string, string> = {
-  'gta-6-map-size-comparison-and-scale-guide': '/images/guides/gta-6-map-size-comparison.svg',
-  'gta-6-characters-lucia-and-jason-guide': '/images/guides/gta-6-characters-lucia-jason.svg',
-  'gta-6-soundtrack-and-radio-stations-guide': '/images/guides/gta-6-soundtrack-radio-stations.svg',
-};
-const mapGuide = guide.slug === 'gta-6-interactive-map-and-coordinates-guide';
-const mapImage = '/images/guides/gta-6-leonida-map-guide.webp';
-const guideDiagram = mapGuide && existsSync(resolve('public', mapImage.slice(1))) ? mapImage : guideDiagrams[guide.slug];
+const guideDiagram: string | undefined = undefined;
 
 const articleSchema: Record<string, any> = {
   '@context': 'https://schema.org', '@type': 'Article', '@id': `${canonical}#article`,
@@ -62,23 +52,6 @@ if (guideFaqs.length > 0) {
     <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-6 mb-4">{guide.title}</h1>
     <p class="text-sm text-slate-500 mb-6">By <a class="underline" href="/about/">ZixTool</a> · Updated <time datetime={guide.updated}>{guide.updated}</time></p>
     <p class="guide-direct-answer text-lg leading-relaxed border-l-4 border-emerald-600 pl-5 mb-8">{guide.answer}</p>
-    {guideDiagram && (
-      <figure class="my-6 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-card text-center">
-        <img
-          src={guideDiagram}
-          alt={mapGuide ? 'Leonida map showing Vice City and the Leonida Keys' : guide.title}
-          width="1200"
-          height="675"
-          class="max-w-full h-auto mx-auto rounded-xl border border-slate-100"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-        <figcaption class="mt-2 text-xs text-slate-500 font-medium">
-          {guide.title}
-        </figcaption>
-      </figure>
-    )}
     <nav aria-label="Guide contents" class="border-y border-slate-200 py-5 mb-8">
       <p class="font-semibold text-slate-900 mb-2">In this guide</p>
       <ol class="list-decimal pl-5 space-y-2">

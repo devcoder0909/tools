@@ -69,30 +69,21 @@ test.describe('M0 Foundations Smoke Tests', () => {
     await expect(emptyState).toBeHidden();
   });
 
-  test('reading-time-calculator renders KPI cards and computes metrics', async ({ page }) => {
-    await page.goto('/reading-time-calculator/');
-    await expect(page).toHaveTitle(/Reading Time Calculator/);
-    const h1 = page.locator('h1');
-    await expect(h1).toHaveCount(1);
-    const shell = page.locator('.text-shell');
-    await expect(shell).toBeVisible();
-    await expect(shell.getByText('Reading (200 WPM)', { exact: true })).toBeVisible();
-    await expect(shell.getByText('Speaking (140 WPM)', { exact: true })).toBeVisible();
+  test('word-counter counts words and characters accurately in real time', async ({ page }) => {
+    await page.goto('/word-counter/');
+    await expect(page).toHaveTitle(/Word Counter/);
+    await expect(page.locator('h1')).toHaveCount(1);
+    const textarea = page.locator('textarea').first();
+    await expect(textarea).toBeVisible();
+    await textarea.fill('ZixTool flagship utilities run fast');
+    await expect(page.locator('main')).toContainText('5');
   });
 
-  test('dpi-calculator calculates screen PPI and print dimensions', async ({ page }) => {
-    await page.goto('/dpi-calculator/');
-    await expect(page).toHaveTitle(/DPI Calculator/);
+  test('bmi-calculator renders metric and imperial controls cleanly', async ({ page }) => {
+    await page.goto('/bmi-calculator/');
+    await expect(page).toHaveTitle(/BMI Calculator/);
     await expect(page.locator('h1')).toHaveCount(1);
-    const island = page.locator('astro-island');
-    await expect(island.getByText('163.18', { exact: true })).toBeVisible();
-    await expect(island.getByText('Pixels Per Inch')).toBeVisible();
-    
-    // Switch to Print mode
-    const printTab = island.getByRole('button', { name: 'Print Dimensions & Resolution' });
-    await expect(printTab).toBeVisible();
-    await printTab.click();
-    await expect(island.getByText('Maximum Physical Print Size at 300 DPI')).toBeVisible();
-    await expect(island.getByText('10.00" × 6.67"')).toBeVisible();
+    await expect(page.locator('astro-island')).toBeVisible();
+    await expect(page.locator('main')).toContainText(/Body Mass Index|BMI/i);
   });
 });

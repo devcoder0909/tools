@@ -344,7 +344,7 @@ export const FR_WORDLE_PAGES: Partial<Record<RouteKey, WordlePageDefinition>> = 
       { label: 'Réponse d’aujourd’hui', href: '/wordle/fr/reponse/', note: 'Définition de la grille du jour' },
       { label: 'Solveur Wordle FR', href: '/wordle/fr/solveur/', note: 'Rechercher parmi les mots français' },
       { label: 'Wordle Archive (EN)', href: '/wordle/archive/', note: 'Archives anglaises complètes' },
-      { label: 'Compteur de caractères', href: '/character-counter/', note: 'Outil texte ZixTool gratuit' },
+      { label: 'Compteur de mots', href: '/word-counter/', note: 'Outil texte ZixTool gratuit' },
     ],
   },
 

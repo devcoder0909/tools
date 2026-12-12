@@ -13,7 +13,7 @@ A JSON formatter makes nested objects and arrays easier to read. Formatting does
 
 For parsing errors, check double quotes around property names and strings, remove trailing commas, and match each opening brace or bracket with a closing one. JSON does not allow comments or JavaScript values such as `undefined`. A JavaScript object literal is therefore not always valid JSON.
 
-Before formatting identifiers, check whether large numbers should be strings. JavaScript number parsing can lose precision for integers beyond its safe range. Keep the original input when exact numeric representation matters. To work with tabular records after validation, use [JSON to CSV](/json-to-csv/); for the reverse direction, use [CSV to JSON](/csv-to-json/). If you are converting nested structures for spreadsheets, follow our [JSON to CSV data checklist](/guides/json-to-csv-data-checklist/) to avoid field loss.
+Before formatting identifiers, check whether large numbers should be strings. JavaScript number parsing can lose precision for integers beyond its safe range. Keep the original input when exact numeric representation matters. To work with tabular records after validation, use [Word Counter](/word-counter/); for the reverse direction, use [ZixTool Utilities](/tools/). If you are converting nested structures for spreadsheets, follow our [JSON to CSV data checklist](/tools/) to avoid field loss.
 
 ![RFC 8259 JSON Structure and AST Hierarchy](/images/tools/json-formatter-structure.svg)
 

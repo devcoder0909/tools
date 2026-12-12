@@ -1,3 +1,4 @@
+import { isRemovedGonePath } from './config/removed-urls';
 import { handleWordleApiRequest } from './wordle/worker-api';
 
 interface Env {
@@ -77,6 +78,24 @@ export default {
     const lastSegment = url.pathname.split('/').pop() || '';
     if (url.pathname !== '/' && !url.pathname.endsWith('/') && !lastSegment.includes('.')) {
       return Response.redirect(`https://zixtool.online${url.pathname}/${url.search}`, 301);
+    }
+
+    // 1c. Explicitly return 410 Gone for pruned thin/redundant tools, GTA guides, and EU clones
+    if (isRemovedGonePath(url.pathname)) {
+      return applyResponseHeaders(
+        url.pathname,
+        new Response(
+          '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>410 Gone | ZixTool</title></head><body><h1>410 Gone</h1><p>This utility has been permanently retired. Visit <a href="https://zixtool.online/tools/">ZixTool Flagship Utilities</a>.</p></body></html>',
+          {
+            status: 410,
+            headers: {
+              'Content-Type': 'text/html; charset=utf-8',
+              'X-Robots-Tag': 'noindex, nofollow',
+              'Cache-Control': 'public, max-age=86400',
+            },
+          }
+        )
+      );
     }
 
     // 2. Google Search Console & IndexNow Key verification responses

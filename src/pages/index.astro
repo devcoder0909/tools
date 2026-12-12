@@ -9,38 +9,39 @@ const converters = allTools.filter((t) => t.kind === 'converter');
 const pdfTools = allTools.filter((t) => t.kind === 'pdf');
 const calculators = allTools.filter((t) => t.kind === 'finance' || t.kind === 'calculator');
 const featuredCalculatorSlugs = [
-  'tip-calculator',
   'percentage-calculator',
-  'percentage-increase-calculator',
-  'discount-calculator',
+  'tip-calculator',
   'age-calculator',
-  'body-fat-percentage-calculator',
-  'army-body-fat-calculator',
-  'haircut-tip-calculator',
-  'salary-to-hourly-calculator',
+  'discount-calculator',
+  'bmi-calculator',
+  'loan-calculator',
 ];
 const featuredCalculators = featuredCalculatorSlugs.flatMap(slug => calculators.filter(tool => tool.slug === slug));
 const generatorsAndMedia = allTools.filter((t) => t.kind === 'generator' || t.kind === 'media' || t.kind === 'developer' || t.kind === 'text');
 const formatHubs = getFormatHubs().filter(format => format.indexable);
 
-// Flagship Tier 1 featured tools (Top 16 across Image, PDF, Finance & Dev utilities)
+// Flagship High-Volume Core Tools (zero clone dilution)
 const featuredSlugs = [
-  'background-remover',
-  'image-compressor',
-  'passport-photo-resizer',
-  'compress-image-to-50kb',
   'heic-to-jpg',
-  'split-pdf',
+  'image-compressor',
+  'compress-image-to-50kb',
+  'compress-image-to-100kb',
+  'compress-image-to-200kb',
+  'resize-image',
+  'jpg-to-pdf',
   'merge-pdf',
   'compress-pdf',
-  'jpg-compressor',
-  'photo-compressor',
-  'currency-converter',
-  'my-ip-address',
+  'background-remover',
+  'image-to-text',
+  'percentage-calculator',
+  'age-calculator',
+  'tip-calculator',
+  'discount-calculator',
+  'bmi-calculator',
   'loan-calculator',
-  'emi-calculator',
-  'uuid-generator',
-  'unit-converter',
+  'word-counter',
+  'json-formatter',
+  'qr-code-generator',
 ];
 const featuredTools = featuredSlugs
   .map((slug) => allTools.find((t) => t.slug === slug))
@@ -100,51 +101,38 @@ const organizationJsonLd = {
         Choose a tool for the file you have and the result you need. Convert photos, reduce image sizes, organize PDF pages, or calculate a payment cleanly inside your browser without uploading files.
       </p>
 
-      <!-- Quick-Intent Shortcuts (Bespoke SVG Iconography) -->
+      <!-- Quick-Intent Shortcuts (Flagship High-Volume Pillars) -->
       <div class="flex flex-wrap items-center justify-center gap-2 mt-6" aria-label="Most Requested Tools">
-          <a href="/compress-image-to-50kb/" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 hover:text-emerald-700 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 shadow-2xs hover:shadow-xs transition duration-200">
-            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
-            <span>Compress to 50KB</span>
-          </a>
-          <a href="/passport-photo-resizer/" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 hover:text-emerald-700 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 shadow-2xs hover:shadow-xs transition duration-200">
-            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" /></svg>
-            <span>Exam &amp; Passport Photo</span>
-          </a>
           <a href="/heic-to-jpg/" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 hover:text-emerald-700 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 shadow-2xs hover:shadow-xs transition duration-200">
             <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>
             <span>HEIC to JPG</span>
           </a>
-          <a href="/jpg-compressor/" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 hover:text-emerald-700 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 shadow-2xs hover:shadow-xs transition duration-200">
+          <a href="/image-compressor/" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 hover:text-emerald-700 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 shadow-2xs hover:shadow-xs transition duration-200">
             <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-            <span>JPG Compressor</span>
+            <span>Image Compressor</span>
           </a>
-          <a href="/split-pdf/" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 hover:text-emerald-700 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 shadow-2xs hover:shadow-xs transition duration-200">
-            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
-            <span>Split PDF</span>
+          <a href="/compress-image-to-50kb/" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 hover:text-emerald-700 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 shadow-2xs hover:shadow-xs transition duration-200">
+            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" /></svg>
+            <span>Compress to 50KB</span>
           </a>
           <a href="/merge-pdf/" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 hover:text-emerald-700 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 shadow-2xs hover:shadow-xs transition duration-200">
             <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" /></svg>
             <span>Merge PDF</span>
           </a>
-          <a href="/emi-calculator/" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 hover:text-emerald-700 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 shadow-2xs hover:shadow-xs transition duration-200">
-            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
-            <span>EMI Calculator</span>
+          <a href="/background-remover/" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 hover:text-emerald-700 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 shadow-2xs hover:shadow-xs transition duration-200">
+            <span>Background Remover</span>
           </a>
           <a href="/qr-code-generator/" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 hover:text-emerald-700 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 shadow-2xs hover:shadow-xs transition duration-200">
-            <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" /></svg>
             <span>QR Generator</span>
-          </a>
-          <a href="/tip-calculator/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition duration-200">
-            <span>Tip Calculator</span>
           </a>
           <a href="/percentage-calculator/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition duration-200">
             <span>Percentage Calculator</span>
           </a>
-          <a href="/percentage-increase-calculator/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition duration-200">
-            <span>% Increase</span>
+          <a href="/tip-calculator/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition duration-200">
+            <span>Tip Calculator</span>
           </a>
-          <a href="/army-body-fat-calculator/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold border border-emerald-200 transition duration-200">
-            <span>Army Body Fat</span>
+          <a href="/wordle/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition duration-200">
+            <span>Play Wordle Online</span>
           </a>
         </div>
       </section>
@@ -204,7 +192,7 @@ const organizationJsonLd = {
           <p class="text-sm text-slate-500">Most requested tools for everyday file conversions, exam photo preparation, and calculations.</p>
         </div>
         <a href="/tools/" class="hidden sm:inline-flex items-center gap-1 text-sm font-semibold text-emerald-600 hover:text-emerald-700 hover:underline">
-          <span>View all 70+ tools</span>
+          <span>View all {allTools.length} flagship tools</span>
           <span>&rarr;</span>
         </a>
       </div>
@@ -351,11 +339,11 @@ const organizationJsonLd = {
       </div>
 
       <div class="mt-5 p-4 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-700">
-        <span class="font-bold text-slate-900">Calculator Topic Hubs:</span>
-        <a href="/topics/tip-and-bill-splitting-calculators/" class="text-emerald-700 hover:underline font-medium">Tip &amp; Bill Splitting Hub</a>
-        <a href="/topics/percentage-and-margin-calculators/" class="text-emerald-700 hover:underline font-medium">Percentage &amp; Margin Hub</a>
-        <a href="/topics/age-and-date-calculators/" class="text-emerald-700 hover:underline font-medium">Age &amp; Date Hub</a>
-        <a href="/topics/body-fat-and-fitness-calculators/" class="text-emerald-700 hover:underline font-medium">Army &amp; Navy Body Fat Hub</a>
+        <span class="font-bold text-slate-900">Focused Category Hubs:</span>
+        <a href="/topics/image-compression-tools/" class="text-emerald-700 hover:underline font-medium">Image Compression Hub</a>
+        <a href="/calculators/" class="text-emerald-700 hover:underline font-medium">All Calculators</a>
+        <a href="/guides/" class="text-emerald-700 hover:underline font-medium">All Troubleshooting Guides</a>
+        <a href="/wordle/" class="text-emerald-700 hover:underline font-medium">Multilingual Wordle</a>
       </div>
     </section>
 
@@ -364,14 +352,14 @@ const organizationJsonLd = {
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
           <h2 id="task-guides" class="text-2xl font-bold text-slate-900 tracking-tight">
-            Practical Guides & Troubleshooting
+            Practical Guides &amp; Troubleshooting
           </h2>
           <p class="text-sm text-slate-500 mt-1">
-            Authoritative technical explanations, algorithmic breakdowns, and troubleshooting for digital formats and financial math.
+            Authoritative explanations and troubleshooting checklists supporting our flagship converters, PDF utilities, and calculators.
           </p>
         </div>
         <a href="/guides/" class="text-sm font-semibold text-emerald-600 hover:text-emerald-700 hover:underline inline-flex items-center gap-1">
-          Browse all 23 guides &rarr;
+          Browse all guides &rarr;
         </a>
       </div>
 
@@ -380,7 +368,7 @@ const organizationJsonLd = {
           <div>
             <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Image Formats</span>
             <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
-              HEIC vs JPG: Apple Formats & Local Conversion Guide
+              HEIC vs JPG: Apple Formats &amp; Local Conversion Guide
             </h3>
             <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
               Compare HEIC and JPEG compression, 10-bit HDR dynamic range, and learn how client-side WebAssembly converts photos without uploading.
@@ -395,10 +383,10 @@ const organizationJsonLd = {
           <div>
             <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Performance</span>
             <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
-              Lossy vs Lossless Image Compression: Formats & Web Speed
+              Lossy vs Lossless Image Compression: Formats &amp; Web Speed
             </h3>
             <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
-              Compare MozJPEG, WebP, and AVIF codecs. Understand chroma subsampling and finding the 75–85 quality sweet spot for Core Web Vitals.
+              Compare MozJPEG, WebP, and AVIF codecs. Understand quality tuning and hitting strict 50KB–200KB upload targets cleanly.
             </p>
           </div>
           <span class="text-xs font-semibold text-emerald-700 mt-4 inline-flex items-center">
@@ -406,14 +394,29 @@ const organizationJsonLd = {
           </span>
         </a>
 
-        <a href="/guides/pdf-security-and-redaction-guide/" class="p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors flex flex-col justify-between group">
+        <a href="/guides/image-upload-requirements/" class="p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors flex flex-col justify-between group">
           <div>
-            <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Document Privacy</span>
+            <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Upload Fixes</span>
             <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
-              PDF Security & Redaction Guide: Protect Sensitive Records
+              Image Upload Requirements: Photo &amp; KB Guide
             </h3>
             <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
-              Why black highlight rectangles leave underlying text exposed, and how client-side processing prevents data leaks under GDPR & HIPAA.
+              Fix rejected portal photos by separating byte limits, pixel dimensions, and accepted file extensions step by step.
+            </p>
+          </div>
+          <span class="text-xs font-semibold text-emerald-700 mt-4 inline-flex items-center">
+            Read guide &rarr;
+          </span>
+        </a>
+
+        <a href="/guides/pdf-file-size-limits/" class="p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors flex flex-col justify-between group">
+          <div>
+            <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">PDF Optimization</span>
+            <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
+              PDF File Size Limits: How to Fix Failed Uploads
+            </h3>
+            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
+              Learn why scanned PDFs grow large, how to prepare JPG scans before conversion, and how to compress PDF files safely.
             </p>
           </div>
           <span class="text-xs font-semibold text-emerald-700 mt-4 inline-flex items-center">
@@ -425,55 +428,10 @@ const organizationJsonLd = {
           <div>
             <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Everyday Math</span>
             <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
-              Restaurant Tipping & Bill Splitting Guide: Etiquette & Math
+              Restaurant Tipping &amp; Bill Splitting Guide: Etiquette &amp; Math
             </h3>
             <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
               Master pre-tax vs post-tax tipping rules, mental math shortcuts, auto-gratuity checks, and fair group check division.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-emerald-700 mt-4 inline-flex items-center">
-            Read guide &rarr;
-          </span>
-        </a>
-
-        <a href="/guides/percentage-math-in-business-and-finance/" class="p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors flex flex-col justify-between group">
-          <div>
-            <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Business & Finance</span>
-            <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
-              Percentage Math in Finance: Margin, Markup & Growth Math
-            </h3>
-            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
-              Avoid pricing deficits by understanding markup vs margin, compounding discount formulas, and reverse sales tax extraction.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-emerald-700 mt-4 inline-flex items-center">
-            Read guide &rarr;
-          </span>
-        </a>
-
-        <a href="/guides/date-and-age-calculation-math/" class="p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors flex flex-col justify-between group">
-          <div>
-            <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Calendar Science</span>
-            <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
-              Date and Age Calculation: Calendar Math & Leap Year Rules
-            </h3>
-            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
-              Learn the 400-year Gregorian cycle, calendar month borrowing algorithms, and JavaScript UTC timezone offset pitfalls.
-            </p>
-          </div>
-          <span class="text-xs font-semibold text-emerald-700 mt-4 inline-flex items-center">
-            Read guide &rarr;
-          </span>
-        </a>
-
-        <a href="/guides/best-ad-free-tip-and-percentage-calculators/" class="p-5 rounded-xl border border-slate-200 bg-white hover:border-emerald-700 transition-colors flex flex-col justify-between group">
-          <div>
-            <span class="text-2xs font-semibold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">Calculator Comparison</span>
-            <h3 class="font-bold text-slate-900 group-hover:text-emerald-700 transition-colors mt-3 mb-1.5 text-base leading-snug">
-              Best Ad-Free Tip Calculator & Percentage Comparison
-            </h3>
-            <p class="text-xs text-slate-600 leading-relaxed line-clamp-2">
-              Compare pre-tax toggles, Reverse Tip checks, penny-fair bill splits, and offline support across leading free web calculators.
             </p>
           </div>
           <span class="text-xs font-semibold text-emerald-700 mt-4 inline-flex items-center">

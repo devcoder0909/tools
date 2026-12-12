@@ -1,108 +1,46 @@
 ﻿export const topicHubs = [
   {
-    slug: 'image-compression-tools', title: 'Image Compression Tools and File Size Guide',
-    description: 'Compare image compression tools for common KB and MB limits, and learn how file size, image quality and dimensions affect uploads.',
-    intro: 'Choose an image compressor based on the upload limit you need to meet. A size limit describes the number of bytes in the file; it does not specify its width, height, or visual quality.',
+    slug: 'image-compression-tools',
+    title: 'Image Compression Tools and File Size Guide',
+    description:
+      'Compare image compression tools for 50KB, 100KB, and 200KB upload limits, and learn how compression quality and pixel dimensions affect web and form uploads.',
+    intro:
+      'Choose an image compressor based on the upload limit you need to meet. A size limit describes the number of bytes in the file; it does not specify its width, height, or visual quality.',
     sections: [
-      { title: 'Choose a target file size', text: 'When a form specifies a maximum, choose the closest target below that limit. The 20 KB and 50 KB tools suit particularly restrictive forms; 100 KB, 200 KB, 500 KB, and 1 MB targets give photographs more room for detail. A maximum is not the same as a required size: check whether the receiving service also specifies a minimum.' },
-      { title: 'Balance image quality and dimensions', text: 'Compression and resizing solve different problems. If a portal specifies both pixels and bytes, first adjust the dimensions, then compress the resulting image and check both requirements again. More aggressive compression can introduce visible artifacts, especially around text and fine edges. Keep the original so you can try again if the result is unacceptable.' },
-      { title: 'Check the finished file', text: 'Confirm the actual file format, file size, and pixel dimensions before uploading. JPEG is often suitable for photos, while images with transparency may need a format that preserves it. Destination websites set their own rules, so a successful download does not guarantee that a particular upload will be accepted.' },
+      {
+        title: 'Choose a target file size',
+        text: 'When a form specifies a maximum, choose the closest target below that limit. The 50 KB tool suits restrictive signature and portrait forms; 100 KB and 200 KB targets give photographs more room for crisp facial detail. A maximum is not the same as a required size: verify whether the receiving portal specifies a minimum too.',
+      },
+      {
+        title: 'Balance image quality and dimensions',
+        text: 'Compression and resizing solve different problems. If a portal specifies both pixels and bytes, first adjust pixel dimensions with Resize Image, then compress the resulting file cleanly and inspect both requirements.',
+      },
+      {
+        title: 'Check the finished file',
+        text: 'Confirm the output format, byte count, and pixel dimensions before uploading. JPEG suits continuous-tone photographs cleanly across web forms.',
+      },
     ],
-    tools: ['image-compressor','photo-compressor','jpg-compressor','compress-image-to-10kb','compress-image-to-20kb','compress-image-to-30kb','compress-image-to-50kb','compress-image-to-100kb','compress-image-to-150kb','compress-image-to-200kb','compress-image-to-300kb','compress-image-to-500kb','compress-image-to-1mb','resize-image'],
+    tools: [
+      'image-compressor',
+      'compress-image-to-50kb',
+      'compress-image-to-100kb',
+      'compress-image-to-200kb',
+      'resize-image',
+    ],
     guide: 'image-upload-requirements',
     faqs: [
-      { q: 'Which KB target should I pick for government or job portals?', a: 'Pick a preset slightly below the portal maximum so file system rounding never blocks your upload. Use 20 KB or 50 KB for signature scans and passport portals, or 100 KB to 200 KB for full photos.' },
-      { q: 'Does shrinking an image below 50 KB change pixel dimensions?', a: 'Our target-size engine adjusts JPEG/WebP quality first while keeping original pixel dimensions intact. It only scales down pixel dimensions cleanly if minimum quality still exceeds your KB cap.' },
-      { q: 'Are compressed photos uploaded to a cloud server?', a: 'No. Every JPEG, PNG, and WebP resize or binary-search byte compression pass runs directly inside your browser canvas memory.' },
-    ],
-  },
-  {
-    slug: 'json-csv-tools', title: 'JSON CSV Tools: Convert, Format & Inspect Data Online',
-    description: 'Free online json csv tools. Format and validate JSON, convert JSON to CSV tables, and parse CSV to JSON with 100% in-browser privacy and zero file uploads.',
-    intro: 'Explore free online json csv tools to format JSON, convert records into a table, or turn a CSV table into structured JSON data with zero server uploads.',
-    sections: [
-      { title: 'Format JSON for inspection', text: 'A JSON formatter makes nested objects and arrays easier to read by adding indentation. Formatting changes the presentation of valid data, not its meaning. If the input fails validation, inspect commas, quotation marks and brackets before trying again. Keep the source available so you can compare the result.' },
-      { title: 'Convert JSON to CSV', text: 'CSV is a row-and-column format. It works best when JSON contains an array of records with consistent fields. Nested objects, arrays, missing fields and mixed value types need special attention because a flat table may not represent them as expected. Inspect the exported headers and compare several records with the source before importing.' },
-      { title: 'Convert CSV to JSON safely', text: 'Check the header row, delimiter, quoted commas and line breaks in the original CSV. Spreadsheet applications may interpret identifiers, leading zeroes and dates differently from plain text. After conversion, compare the number of records and check representative values, including empty fields. Retain the original until the receiving application confirms the import.' },
-    ],
-    tools: ['json-formatter','json-to-csv','csv-to-json','diff-checker'],
-    guide: 'json-to-csv-data-checklist',
-    faqs: [
-      { q: 'How do ZixTool json csv tools keep API payloads private?', a: 'All parsing, indentation, syntax linting, and CSV escaping run completely inside client-side JavaScript. Production keys and database exports stay in your local browser tab.' },
-      { q: 'What happens to nested objects during JSON to CSV export?', a: 'Nested keys flatten into dot-notation column headers so array exports open cleanly inside Microsoft Excel, Google Sheets, and relational database import wizards.' },
-      { q: 'Can I compare two formatted JSON responses side by side?', a: 'Yes. Format both payloads first with JSON Formatter, then paste them into Diff Checker to spot modified fields or missing array items line by line.' },
-    ],
-  },
-  {
-    slug: 'percentage-and-margin-calculators',
-    title: 'Percentage and Margin Calculators | Online Tools',
-    description: 'Explore free percentage and margin calculators: percent increase, percent difference, reverse percent, stacked discounts, sales tax, and gross margin math.',
-    intro: 'Use our percentage and margin calculators for daily percent rates, compound growth, stacked store coupons, sales tax checks, and retail profit margins. Every math step runs locally inside your browser.',
-    sections: [
-      { title: 'Pick Percent Change vs. Percent Difference', text: 'These percentage and margin calculators handle growth over time with percentage increase and symmetric two-value comparisons with percentage difference. Switch to reverse percentage whenever you hold a taxed or discounted total and need the original price.' },
-      { title: 'Separate Gross Margin From Markup', text: 'Profit margin divides gain by final revenue, while markup divides gain by unit cost. Mixing up the two lowers store profits silently. Pair our gross margin calculator with the discount calculator to test clearance campaigns before launch.' },
-      { title: 'Check Sales Tax and Stacked Coupons', text: 'Store promotions multiply instead of adding straight across. A 30% sale plus an extra 20% code drops a $100 price to $56, giving 44% total savings. Pairing these percentage and margin calculators with our sales tax calculator keeps register totals clear across US states, Canada, and Europe.' },
-    ],
-    tools: ['percentage-calculator', 'percentage-increase-calculator', 'percentage-difference-calculator', 'reverse-percentage-calculator', 'discount-calculator', 'margin-calculator', 'sales-tax-calculator'],
-    guide: 'percentage-math-in-business-and-finance',
-    faqs: [
-      { q: 'How do I choose between percentage increase and percentage difference?', a: 'Use percentage increase when tracking growth from an old starting baseline to a new figure. Pick percentage difference when comparing two peer values without a chronological starting point.' },
-      { q: 'Why does reversing +10% tax not equal subtracting 10%?', a: 'Adding 10% multiplies the base by 1.10, so extracting the pre-tax subtotal requires dividing by 1.10 cleanly rather than multiplying by 0.90. Our reverse percentage calculator handles both tax and discount reversals.' },
-      { q: 'Why do stacked coupons like 30% + 20% equal 44% instead of 50%?', a: 'Stores take the second promo code off the reduced sale balance, not full retail price: (1 - 0.30) x (1 - 0.20) = 0.56 paid, leaving 44% combined savings.' },
-    ],
-  },
-  {
-    slug: 'tip-and-bill-splitting-calculators',
-    title: 'Tip and Bill Splitting Calculators | ZixTool Guide',
-    description: 'Compare ad-free tip and bill splitting calculators for restaurants, salons, Canadian taxes, pre-tax tipping, reverse receipt percentage checks, and splits.',
-    intro: 'Use our tip and bill splitting calculators for restaurant gratuities, barber tips, or group dinner splits in seconds without display ads blocking your screen. All rounding and currency presets run strictly on your device.',
-    sections: [
-      { title: 'Isolate Pre-Tax Subtotals Cleanly', text: 'Paper receipts often calculate suggested tips on top of local sales tax. Our tip and bill splitting calculators include a pre-tax toggle so your 18% or 20% gratuity applies fairly to food and drinks only.' },
-      { title: 'Split Odd Totals Fairly Down to the Cent', text: 'Dividing $100 evenly by three guests leaves an extra penny behind. Our splitter assigns rounded cents clearly between guests and offers quick round-up controls for Venmo or cash.' },
-      { title: 'Handle Barbers, Assistants, and Canadian Taxes', text: 'These tip and bill splitting calculators also cover barbershops with optional $3 to $10 shampoo assistant cash tips alongside the main stylist cut. Dining across provinces? Pick the Canadian tip calculator pre-set in CA dollars.' },
-    ],
-    tools: ['tip-calculator', 'restaurant-tip-calculator', 'haircut-tip-calculator', 'canadian-tip-calculator', 'discount-calculator', 'sales-tax-calculator'],
-    guide: 'best-ad-free-tip-and-percentage-calculators',
-    faqs: [
-      { q: 'Should restaurant tips be calculated before or after sales tax?', a: 'Etiquette guides recommend calculating 15% to 20% on the pre-tax food and drink subtotal rather than government sales tax. Enter your local tax rate in our splitter and keep pre-tax selected.' },
-      { q: 'How do your calculators check what percentage I already paid on a receipt?', a: 'Switch to Reverse Tip mode inside any of our dining tools, enter the subtotal and total paid, and read the exact tip dollar amount and percentage rate immediately.' },
-      { q: 'How do you handle a salon visit with both a stylist and shampoo assistant?', a: 'Open our Haircut Tip Calculator and tap +$3, +$5, or +$10 under Shampoo / Assistant Cash Tip so your wash cash and stylist percentage sum clearly.' },
-    ],
-  },
-  {
-    slug: 'age-and-date-calculators',
-    title: 'Age and Date Calculators | Chronological & Birth Year',
-    description: 'Free age and date calculators for exact chronological age, birth year age lookups, calendar day gaps, weekly time cards, and annual salary conversions.',
-    intro: 'Check exact birthdays, cutoff ages, calendar day gaps, weekly shift hours, and salary pay rates with our age and date calculators privately offline with zero sign-ups.',
-    sections: [
-      { title: 'Check Exact Age, Age Gaps, and Birth Years', text: 'These age and date calculators count completed years, months, and days down to weekday born and 10,000-day milestones. Switch tabs to compare two birthdays directly or estimate current age from a known birth year.' },
-      { title: 'Measure Clinical Ages and Business Day Gaps', text: 'Specialists running standardized school or therapy testing need exact year-month-day records from our chronological age calculator. Project planners can count working days and US federal holidays inside date difference tools.' },
-      { title: 'Convert Time Cards Into Exact Paychecks', text: 'Combine our age and date calculators with our time card calculator to sum weekly shifts cleanly, then convert annual offers into hourly and biweekly pay with the salary to hourly calculator.' },
-    ],
-    tools: ['age-calculator', 'chronological-age-calculator', 'date-difference-calculator', 'time-card-calculator', 'salary-to-hourly-calculator'],
-    guide: 'date-and-age-calculation-math',
-    faqs: [
-      { q: 'Do your age and date calculators account for leap years accurately?', a: 'Yes. Borrowed day math uses exact month day counts (28, 29, 30, or 31 days) and adds leap days across February 29 intervals automatically.' },
-      { q: 'Can I calculate age if I only know someone’s birth year?', a: 'Yes. Open Age Calculator and enter the birth year alone to see both pre-birthday and post-birthday ages plus generation cohort details.' },
-      { q: 'How do workdays differ from calendar days in project scheduling?', a: 'Date Difference Calculator excludes Saturday and Sunday weekends automatically and lets you toggle observed U.S. federal holidays for exact business day planning.' },
-    ],
-  },
-  {
-    slug: 'body-fat-and-fitness-calculators',
-    title: 'Body Fat and Fitness Calculators | Army & Navy Guide',
-    description: 'Compare body fat and fitness calculators covering 2023+ U.S. Army AR 600-9 body fat limits, Hodgdon U.S. Navy tape circumference math, lean mass, and BMI.',
-    intro: 'Check US Army tape rules, US Navy body fat math, lean body mass, and BMI cleanly in your browser. All health figures stay private on your phone or computer.',
-    sections: [
-      { title: 'Use the Updated 2023+ U.S. Army One-Site Rule', text: 'In 2023, Army Directive 2023-11 dropped neck measurements for routine AR 600-9 checks. Both men and women now pair body weight with one relaxed waist reading across the belly button.' },
-      { title: 'Track Multi-Site U.S. Navy Physique Progress', text: 'Home athletes tracking fat loss alongside gym work rely on the Hodgdon Navy tape test. Neck, waist, hip, and height measures show fat loss that basic scales miss.' },
-      { title: 'Monitor Rate of Progress Over Weeks', text: 'Pair tape checks with our BMI calculator for full weight context. Then track weekly percent shifts cleanly inside the percentage increase calculator.' },
-    ],
-    tools: ['body-fat-percentage-calculator', 'army-body-fat-calculator', 'bmi-calculator', 'percentage-calculator', 'percentage-increase-calculator'],
-    guide: 'percentage-math-in-business-and-finance',
-    faqs: [
-      { q: 'Did the U.S. Army drop the neck measurement in AR 600-9?', a: 'Yes. Under Army Directive 2023-11, standard Army tape tests measure navel-level abdominal circumference and body weight only, without neck or hip readings.' },
-      { q: 'Why do body fat and fitness calculators separate metric and inch equations?', a: 'Hodgdon Navy log equations calibrate constants specifically to centimeters (495 / density - 450) or inches. Converting cleanly prevents systematic +6% to +26% tape errors.' },
-      { q: 'How often should I track waist and body fat measurements?', a: 'Measure weekly under identical morning hydration conditions rather than daily so water fluctuations never obscure real fat-loss progress.' },
+      {
+        q: 'Which KB target should I pick for government or job portals?',
+        a: 'Pick a preset slightly below the portal maximum so file-system rounding never blocks your upload. Use 50 KB for signature or small ID forms, and 100 KB to 200 KB for full portrait photos.',
+      },
+      {
+        q: 'Does shrinking an image below 50 KB change pixel dimensions?',
+        a: 'Our target-size engine adjusts JPEG/WebP quality first while keeping original pixel dimensions intact, scaling dimensions only when minimum quality still exceeds your KB cap.',
+      },
+      {
+        q: 'Are compressed photos uploaded to a cloud server?',
+        a: 'No. Every JPEG, PNG, and WebP resize or binary-search byte compression pass runs directly inside your browser canvas memory.',
+      },
     ],
   },
 ];

@@ -108,9 +108,25 @@ describe('search architecture', () => {
     expect(robots).toContain('Content-Signal:');
     expect(robots).toContain('Sitemap: https://zixtool.online/sitemap-index.xml');
     const catalog = JSON.parse(fs.readFileSync(path.resolve('public/.well-known/ai-catalog.json'), 'utf8'));
+    expect(catalog.specVersion).toBe('1.0');
     expect(catalog.discovery?.llms_txt).toBe('https://zixtool.online/llms.txt');
-    expect(catalog.featured_calculators?.length).toBeGreaterThanOrEqual(8);
+    expect(catalog.entries?.length).toBeGreaterThanOrEqual(8);
     expect(catalog.topic_hubs?.length).toBeGreaterThanOrEqual(6);
+  });
+  it('returns HTTP 410 Gone with noindex for retired clones, GTA guides, and EU translations', async () => {
+    const fetch = vi.fn();
+    for (const removedPath of [
+      '/gta-6-pc-specs-calculator/',
+      '/currency-converter/',
+      '/de/trinkgeld-rechner/',
+      '/guides/gta-6-cheat-codes-and-phone-numbers-guide/',
+      '/formats/webp/',
+    ]) {
+      const res = await worker.fetch(new Request(`https://zixtool.online${removedPath}`), { ASSETS: { fetch } });
+      expect(res.status).toBe(410);
+      expect(res.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
+    }
+    expect(fetch).not.toHaveBeenCalled();
   });
   it('routes /api/wordle/ endpoints server-side without trailing-slash redirect and caches wordle-dict assets', async () => {
     const fetchSpy = vi.fn();

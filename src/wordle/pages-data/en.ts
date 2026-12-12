@@ -68,7 +68,7 @@ export const EN_WORDLE_PAGES: Partial<Record<RouteKey, WordlePageDefinition>> = 
         heading: 'Explore Companion Wordle Tools Across ZixTool',
         html: `
           <p>Stuck on row four with competing consonant endings such as <code>_ATCH</code> or <code>_IGHT</code>? Switch between our spoiler-free <a href="/wordle/hint/" class="text-emerald-700 font-semibold underline">progressive hint steps</a>, verify the completed solution on the <a href="/wordle/answer/" class="text-emerald-700 font-semibold underline">daily answer page</a>, or narrow remaining dictionary candidates mathematically with the <a href="/wordle/solver/" class="text-emerald-700 font-semibold underline">interactive Wordle solver</a>.</p>
-          <p>Teachers, editors, and word-game enthusiasts can also review word frequencies using our browser-based <a href="/word-counter/" class="text-emerald-700 font-semibold underline">Word Counter</a> or <a href="/character-counter/" class="text-emerald-700 font-semibold underline">Character Counter</a> utilities.</p>
+          <p>Teachers, editors, and word-game enthusiasts can also review word frequencies using our browser-based <a href="/word-counter/" class="text-emerald-700 font-semibold underline">Word Counter</a> utility.</p>
         `,
       },
     ],
@@ -285,7 +285,7 @@ export const EN_WORDLE_PAGES: Partial<Record<RouteKey, WordlePageDefinition>> = 
       { label: 'Yesterday’s Answer', href: '/wordle/yesterday/', note: 'Recap puzzle #{{YESTERDAY_NUM}} ({{YESTERDAY_DATE}})' },
       { label: 'Wordle Archive', href: '/wordle/archive/', note: 'Search past solutions by date & difficulty' },
       { label: 'Play Unlimited Mode', href: '/wordle/', note: 'Practice fresh 5-letter rounds back to back' },
-      { label: 'Character Counter', href: '/character-counter/', note: 'Inspect text lengths and frequencies' },
+      { label: 'Word Counter', href: '/word-counter/', note: 'Inspect text lengths and frequencies' },
     ],
   },
 

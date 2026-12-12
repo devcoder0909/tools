@@ -51,7 +51,7 @@
     | **Web Browser Support** | Safari only | Universal (100%) | All modern browsers (97%+) |
     | **Upload Portal Safety** | Frequently rejected | Accepted everywhere | Often blocked by legacy portals |
 
-    Convert your Apple photos cleanly with our [HEIC to JPG](/heic-to-jpg/) or [HEIC to PNG](/heic-to-png/) converters, or meet portal size caps using [compress image to 200KB](/compress-image-to-200kb/).
+    Convert your Apple photos cleanly with our [HEIC to JPG](/heic-to-jpg/) converter, or meet strict portal size caps using [compress image to 200KB](/compress-image-to-200kb/).
   faq:
     - q: Why won't my iPhone photos open on Windows?
       a: Windows requires two separate codec extensions from the Microsoft Store to preview HEIC files. Converting your photos to JPG avoids the need to install or pay for extensions.
@@ -154,8 +154,8 @@
   compression: "Lossy or lossless"
   transparency: true
   animation: true
-  hub: true
-  indexable: true
+  hub: false
+  indexable: false
   last_reviewed: "2026-11-25"
   reviewer: "ZixTool Team"
   title: "What Is a WebP File? Open It or Convert to JPG or PNG"
@@ -163,7 +163,7 @@
   content: |
     ## Should I convert WebP to JPG or PNG?
 
-    For a photo upload that accepts JPEG, use [WebP to JPG](/webp-to-jpg/). For a logo with a transparent background, choose [WebP to PNG](/webp-to-png/) to retain transparency. For an animated WebP, keep the original when motion matters. Exporting a still image gives you a single frame.
+    For a photo upload that accepts JPEG, use our [Image Compressor](/image-compressor/) or [Resize Image](/resize-image/) to adjust dimensions cleanly. For an animated WebP, keep the original when motion matters. Exporting a still image gives you a single frame.
 
     ## How do I open a .webp file?
 
@@ -199,7 +199,7 @@
     | **Word, PowerPoint & Email** | Partial on older versions | 100% universal | 100% universal |
     | **Typical Savings vs JPG** | 25% – 34% smaller | Baseline | Usually 4× – 8× larger for photos |
 
-    Ready to switch formats? Convert [WebP to JPG](/webp-to-jpg/), [WebP to PNG](/webp-to-png/), [WebP to PDF](/webp-to-pdf/), or optimize existing site photos using [PNG to WebP](/png-to-webp/) and [JPG to WebP](/jpg-to-webp/).
+    Ready to optimize photos cleanly for portals? Open our [Image Compressor](/image-compressor/) or [JPG to PDF Converter](/jpg-to-pdf/).
   faq:
     - q: Does every browser support WebP today?
       a: Yes. All modern browsers including Chrome, Safari, Firefox, and Edge have full native support for WebP images.
@@ -216,8 +216,8 @@
   compression: "Lossy or lossless"
   transparency: true
   animation: true
-  hub: true
-  indexable: true
+  hub: false
+  indexable: false
   last_reviewed: "2026-11-13"
   reviewer: "ZixTool Team"
   title: "AVIF File: What It Is & How to Convert | ZixTool"
@@ -252,7 +252,7 @@
     | **Size Savings vs JPG** | ~45% – 50% smaller | ~25% – 34% smaller | Baseline |
     | **Office & Portal Acceptance** | Rarely accepted on upload forms | Limited | Universal |
 
-    Need maximum compatibility for forms, email, or printing? Convert [AVIF to JPG](/avif-to-jpg/) or [AVIF to PNG](/avif-to-png/) locally with zero cloud uploads.
+    Need universal compatibility for portals, email, or printing? Open our [Image Compressor](/image-compressor/) or [HEIC to JPG Converter](/heic-to-jpg/) locally with zero cloud uploads.
   faq:
     - q: Is AVIF better than WebP?
       a: For complex photographic content, AVIF generally produces smaller file sizes and cleaner gradients than WebP, especially at lower bitrates.

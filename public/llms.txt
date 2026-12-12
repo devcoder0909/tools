@@ -1,128 +1,49 @@
 # ZixTool
 
-> Free, 100% private in-browser utility tools, image converters, PDF tools, and calculators. All processing runs entirely inside client device memory (RAM) using HTML5, WebAssembly, and JavaScript APIs. Zero files or data are ever uploaded to any server.
+> Focused, high-speed in-browser utility suite covering flagship image & PDF tools, everyday calculators, and a native 7-language Wordle platform. Zero server uploads for file tools and calculators.
 
 Website: https://zixtool.online
 Canonical Domain: zixtool.online
 Zero-Upload Architecture: https://zixtool.online/privacy-explained/
 
-## PDF & Document Tools
+## Flagship Image & PDF Utilities
 
-- [Merge PDF](https://zixtool.online/merge-pdf/): Combine multiple PDF documents into one file directly in browser memory with zero file size limits.
-- [Split PDF](https://zixtool.online/split-pdf/): Extract specific pages or custom page ranges from any PDF document without uploading.
-- [Compress PDF](https://zixtool.online/compress-pdf/): Optimize and reduce PDF document byte size locally in browser memory.
-- [JPG to PDF](https://zixtool.online/jpg-to-pdf/): Combine multiple JPG/JPEG photos into a standardized PDF document with custom margins and page sizes.
-- [PNG to PDF](https://zixtool.online/png-to-pdf/): Combine PNG images and screenshots into a single multi-page PDF document.
-- [HEIC to PDF](https://zixtool.online/heic-to-pdf/): Convert iPhone HEIC camera photos and receipts into clean PDF documents.
+- [HEIC to JPG](https://zixtool.online/heic-to-jpg/): Convert Apple iPhone HEIC and HEIF photos to universal JPG format using in-browser libheif WebAssembly with zero uploads.
+- [Image Compressor](https://zixtool.online/image-compressor/): Smart browser-based photo compressor reducing JPG, PNG, and WebP sizes cleanly.
+- [Compress Image to 50KB](https://zixtool.online/compress-image-to-50kb/): Iterative binary-search image compression targeting under 50KB for portal and passport uploads.
+- [Compress Image to 100KB](https://zixtool.online/compress-image-to-100kb/): Binary-search photo optimization targeting under 100KB for document forms.
+- [Compress Image to 200KB](https://zixtool.online/compress-image-to-200kb/): Balanced photo compression targeting under 200KB for web portals and applications.
+- [Resize Image](https://zixtool.online/resize-image/): Scale exact pixel dimensions with optional aspect ratio lock inside browser RAM.
+- [JPG to PDF](https://zixtool.online/jpg-to-pdf/): Combine JPG photos and scans into a multi-page PDF document cleanly offline.
+- [Merge PDF](https://zixtool.online/merge-pdf/): Combine multiple PDF files into one document in custom reading order with pdf-lib in browser RAM.
+- [Compress PDF](https://zixtool.online/compress-pdf/): Optimize PDF object streams locally to shrink document overhead cleanly.
+- [Background Remover](https://zixtool.online/background-remover/): Create transparent PNG cutouts directly inside browser canvas memory.
+- [Image to Text (OCR)](https://zixtool.online/image-to-text/): Extract editable text locally from screenshots and photos using Tesseract WebAssembly.
 
-## Image Converters & Size Compressors
+## High-Volume Calculators & Developer Tools
 
-- [HEIC to JPG](https://zixtool.online/heic-to-jpg/): Convert Apple iPhone HEIC and HEIF photos to universal JPG format with zero uploads.
-- [HEIC to PNG](https://zixtool.online/heic-to-png/): Convert iPhone photos to lossless PNG format while preserving alpha transparency cutouts.
-- [WebP to JPG](https://zixtool.online/webp-to-jpg/): Convert modern WebP web images to universal JPG format for desktop publishing and compatibility.
-- [WebP to PNG](https://zixtool.online/webp-to-png/): Convert WebP images to uncompressed PNG while retaining full alpha transparency.
-- [PNG to JPG](https://zixtool.online/png-to-jpg/): Convert heavy PNG images and screenshots to lightweight JPG format with quality control.
-- [JPG to PNG](https://zixtool.online/jpg-to-png/): Convert lossy JPG photos into lossless PNG format to stop further editing generation loss.
-- [PNG to WebP](https://zixtool.online/png-to-webp/): Convert PNG images to modern WebP format to reduce byte sizes by 25% to 45% for faster web page load.
-- [JPG to WebP](https://zixtool.online/jpg-to-webp/): Convert JPG photos to lightweight WebP files for Google Core Web Vitals optimization.
-- [AVIF to JPG](https://zixtool.online/avif-to-jpg/): Convert next-gen AVIF images to universally supported JPG format.
-- [AVIF to PNG](https://zixtool.online/avif-to-png/): Convert AVIF pictures to crisp PNG images with transparent backgrounds.
-- [JFIF to JPG](https://zixtool.online/jfif-to-jpg/): Fix Windows Chrome image downloads saved as .jfif into standard .jpg format.
-- [SVG to PNG](https://zixtool.online/svg-to-png/): Render and convert vector SVG graphics into high-resolution transparent PNG images.
-- [BMP to JPG](https://zixtool.online/bmp-to-jpg/): Convert uncompressed Windows BMP files to highly compressed JPG photos (up to 95% size reduction).
-- [TIFF to JPG](https://zixtool.online/tiff-to-jpg/): Convert multi-megabyte flatbed scanner TIFF images to web-ready JPG pictures.
-- [GIF to PNG](https://zixtool.online/gif-to-png/): Extract sharp still frames from GIF images and upgrade color depth from 256 to 16.7 million colors.
-- [Compress Image to 20KB](https://zixtool.online/compress-image-to-20kb/): Iterative binary search image compression targeting exactly 20KB for government forms.
-- [Compress Image to 50KB](https://zixtool.online/compress-image-to-50kb/): Compress photos to under 50KB for job application portals.
-- [Compress Image to 100KB](https://zixtool.online/compress-image-to-100kb/): Compress images to under 100KB for exam submissions and document uploads.
-- [Compress Image to 200KB](https://zixtool.online/compress-image-to-200kb/): Standard compression budget for web publishing and email.
-- [Compress Image to 500KB](https://zixtool.online/compress-image-to-500kb/): High-resolution compression for portfolio and gallery images.
-- [Compress Image to 1MB](https://zixtool.online/compress-image-to-1mb/): Optimize multi-megapixel camera photos to under 1MB.
-- [Resize Image](https://zixtool.online/resize-image/): Scale image pixel dimensions with aspect ratio lock directly in your browser.
-- [Photo Editor](https://zixtool.online/photo-editor/): Adjust brightness, contrast, saturation, sepia, and grayscale in browser.
-- [Meme Generator](https://zixtool.online/meme-generator/): Create custom memes with Impact font and text overlays without watermarks.
+- [Percentage Calculator](https://zixtool.online/percentage-calculator/): 5-mode percentage calculator for share of total, percent change, symmetric difference, and reverse original value.
+- [Age Calculator](https://zixtool.online/age-calculator/): Calculate exact chronological age in years, months, days, and birth-year lookups with leap-year precision.
+- [Tip Calculator](https://zixtool.online/tip-calculator/): Pre-tax vs post-tax gratuity, Reverse Tip receipt check, and penny-fair group bill splitting.
+- [Discount Calculator](https://zixtool.online/discount-calculator/): Calculate retail markdowns, stacked coupons, reverse pre-sale prices, and optional sales tax.
+- [BMI Calculator](https://zixtool.online/bmi-calculator/): Calculate Body Mass Index across metric (kg/cm) and imperial (lb/ft-in) units locally.
+- [Loan Calculator](https://zixtool.online/loan-calculator/): Model monthly loan installments, total interest expense, and full payoff totals in browser.
+- [Word Counter](https://zixtool.online/word-counter/): Measure word count, character limits, sentence structure, and reading time in real time.
+- [JSON Formatter & Validator](https://zixtool.online/json-formatter/): Prettify, minify, and validate JSON payloads offline in your browser.
+- [QR Code Generator](https://zixtool.online/qr-code-generator/): Create customizable vector and PNG QR codes cleanly without server tracking.
 
-## Financial & Mathematical Calculators
+## Focused Format Guides & Pillar Troubleshooting
 
-- [EMI Calculator](https://zixtool.online/emi-calculator/): Calculate monthly loan EMI payments for home, car, or personal loans with a 24-month amortization schedule.
-- [SIP Calculator](https://zixtool.online/sip-calculator/): Project Systematic Investment Plan compound returns and total wealth accumulation over time.
-- [BMI Calculator](https://zixtool.online/bmi-calculator/): Calculate Body Mass Index using Metric (kg/cm) and Imperial (lbs/ft-in) units with WHO weight categories.
-- [Currency Converter](https://zixtool.online/currency-converter/): Convert international exchange rates between USD, EUR, GBP, INR, JPY, CAD, and AUD offline.
-- [Scientific Calculator](https://zixtool.online/scientific-calculator/): In-browser scientific calculator supporting trigonometry, logarithms, powers, and parenthetical expressions.
-- [Percentage Calculator](https://zixtool.online/percentage-calculator/): 5-mode percentage calculator for % of a number, % increase/decrease, percentage difference, and reverse percentages.
-- [Percentage Increase Calculator](https://zixtool.online/percentage-increase-calculator/): Compute exact percentage growth, multipliers, and comparative deltas between two figures.
-- [Reverse Percentage Calculator](https://zixtool.online/reverse-percentage-calculator/): Solve original pre-discount or pre-tax price from a final value and percentage rate.
-- [Age Calculator](https://zixtool.online/age-calculator/): Calculate exact chronological age in years, months, days, hours, birth year, and age gap with leap-year precision.
-- [Date Difference Calculator](https://zixtool.online/date-difference-calculator/): Compute total days, weeks, and calendar intervals between two dates.
-- [Discount Calculator](https://zixtool.online/discount-calculator/): Calculate retail sale discounts, stacked coupons, reverse % off, and checkout sales tax.
-- [Tip Calculator](https://zixtool.online/tip-calculator/): Calculate restaurant gratuity pre-tax or post-tax, reverse tip %, and split bills evenly across USD, CAD, EUR, GBP, and PLN.
-- [Body Fat Percentage Calculator](https://zixtool.online/body-fat-percentage-calculator/): Calculate body fat %, lean body mass, and fat mass using U.S. Navy, 2023+ U.S. Army AR 600-9 one-site, and BMI methods.
-- [Army Body Fat Calculator](https://zixtool.online/army-body-fat-calculator/): Official 2023+ U.S. Army Directive 2023-11 (AR 600-9) one-site abdominal circumference body fat calculator and age-group limit check.
-- [Sales Tax Calculator](https://zixtool.online/sales-tax-calculator/): Forward and reverse sales tax / GST / HST / VAT calculator for US states, Canada, and Europe.
-- [Profit Margin Calculator](https://zixtool.online/margin-calculator/): Compute gross margin %, retail markup %, unit profit, and target selling price.
-- [Salary to Hourly Calculator](https://zixtool.online/salary-to-hourly-calculator/): Convert annual salary into hourly, daily, weekly, biweekly, and monthly gross pay across USD, CAD, EUR, and GBP.
-- [DPI Calculator](https://zixtool.online/dpi-calculator/): Calculate display pixel density (PPI), dot pitch, physical display size, and photo print dimensions in inches and centimeters.
-- [Aspect Ratio Calculator](https://zixtool.online/aspect-ratio-calculator/): Calculate missing photo, video, and monitor resolutions for 16:9, 4:3, 21:9, and custom dimensions.
-
-## Gaming & Hardware Tools
-
-- [GTA 6 PC Specs Calculator](https://zixtool.online/gta-6-pc-specs-calculator/): Hardware bottleneck calculator evaluating GPU VRAM, CPU frame times, and SSD storage requirements for Grand Theft Auto VI.
-- [GTA 6 Release Countdown](https://zixtool.online/gta-6-release-countdown/): Live countdown timer, regional midnight timezone unlock schedule, and platform release tracker.
-
-## Generators & Creative Utilities
-
-- [QR Code Generator](https://zixtool.online/qr-code-generator/): Create customizable vector QR codes for URLs, WiFi networks, and text with custom colors and instant PNG download.
-- [Password Generator](https://zixtool.online/password-generator/): Generate cryptographically strong random passwords locally using the browser SubtleCrypto CSPRNG engine.
-- [Barcode Generator](https://zixtool.online/barcode-generator/): Generate scannable Code128 optical barcodes for inventory and retail items.
-- [Random Number Generator](https://zixtool.online/random-number-generator/): Generate uniform random numbers and unique number sets across customizable ranges.
-- [Fancy Text Generator](https://zixtool.online/fancy-text-generator/): Convert plain text into aesthetic Unicode fonts (cursive, gothic, bold, bubble, monospace) with one-click copy.
-
-## Media & Audio Utilities
-
-- [Text to Speech](https://zixtool.online/text-to-speech/): Listen to written text using natural speech synthesis voices with customizable pitch and speech rate.
-- [Screen Recorder](https://zixtool.online/screen-recorder/): Capture full desktop screen, application windows, or browser tabs with microphone audio and zero watermarks.
-- [Online Timer & Stopwatch](https://zixtool.online/online-timer/): Accurate countdown timer with Pomodoro presets, audio alarm, and millisecond stopwatch with split laps.
-- [Typing Speed Test](https://zixtool.online/typing-test/): Test keyboard typing speed in Words Per Minute (WPM) and accuracy percentage with real-time feedback.
-
-## Developer & Text Utilities
-
-- [JWT Decoder](https://zixtool.online/jwt-decoder/): Decode JSON Web Tokens (header and payload claims) offline with expiration humanizer and zero network transmission.
-- [Unit Converter](https://zixtool.online/unit-converter/): Convert length, mass/weight, temperature (Celsius/Fahrenheit/Kelvin), and digital byte storage units.
-- [My IP Address & Diagnostics](https://zixtool.online/my-ip-address/): Display client diagnostics including screen resolution, color depth, timezone, language, and user-agent.
-- [Word Counter](https://zixtool.online/word-counter/): Calculate word count, character count, sentence count, and reading time in real time.
-- [Reading Time Calculator](https://zixtool.online/reading-time-calculator/): Calculate estimated reading and speaking time in minutes, words per minute, and Flesch Reading Ease scores.
-- [Case Converter](https://zixtool.online/case-converter/): Convert text between UPPERCASE, lowercase, Title Case, camelCase, PascalCase, and kebab-case.
-- [JSON Formatter & Validator](https://zixtool.online/json-formatter/): Prettify, minify, and validate JSON data structures with syntax error alerts.
-
-## Strategic SEO & Gaming Technical Guides
-
-- [GTA 6 Interactive Map & Coordinates Guide](https://zixtool.online/guides/gta-6-interactive-map-and-coordinates-guide/): Cartographic guide to Vice City coordinates, Grassrivers wetlands, Leonida Keys archipelago, and military bases.
-- [GTA 6 Global Release Times & Timezones](https://zixtool.online/guides/gta-6-global-release-times-and-timezone-guide/): Global midnight unlock matrix, New Zealand region switch mechanics, and console pre-load timing.
-- [GTA 6 Characters Lucia & Jason Guide](https://zixtool.online/guides/gta-6-characters-lucia-and-jason-guide/): Dual protagonist combat mechanics, Bonnie and Clyde criminal partnership, and Voice Actor identity analysis.
-- [GTA 6 Soundtrack & Radio Stations Guide](https://zixtool.online/guides/gta-6-soundtrack-and-radio-stations-guide/): Confirmed radio stations, synthwave tracks, hip-hop channels, and in-game music streaming integration.
-- [GTA 6 PC System Requirements & Hardware](https://zixtool.online/guides/gta-6-pc-system-requirements-and-hardware-guide/): Comprehensive hardware benchmark analysis covering CPU frame times, VRAM allocation, and NVMe DirectStorage.
-- [GTA 6 PS5 Pro vs Base PS5 60 FPS Performance](https://zixtool.online/guides/gta-6-ps5-pro-and-pc-60-fps-performance-guide/): Frame rate target analysis, PSSR machine learning upscaling, and ray-traced global illumination.
-- [GTA 6 Map Size Comparison & Scale](https://zixtool.online/guides/gta-6-map-size-comparison-and-scale-guide/): Spatial scale analysis measuring Leonida's 125 km² area against GTA 5, RDR2, and real-world South Florida.
-- [GTA 6 Download & Pre-Load Guide](https://zixtool.online/guides/gta-6-official-download-and-pre-load-guide/): Official digital pre-order verification, PlayStation Network/Xbox store safety, and anti-malware verification.
-
-- [Format Hub Index](https://zixtool.online/formats/): Technical guides covering HEIC, WebP, AVIF, PNG, JPG, GIF, BMP, TIFF, SVG, and PDF internals.
-
-## Technical Specifications & Format Hubs
-
-- [HEIC Format Guide](https://zixtool.online/formats/heic/): Technical specifications, Apple compression architecture, and compatibility matrix.
-- [WebP Format Guide](https://zixtool.online/formats/webp/): VP8 intra-frame block coding, alpha channel support, and browser adoption benchmarks.
-- [AVIF Format Guide](https://zixtool.online/formats/avif/): AV1 image compression, HDR support, and next-generation web delivery.
-- [PNG Format Guide](https://zixtool.online/formats/png/): Lossless Deflate compression, 8-bit/16-bit alpha channels, and raster graphics standards.
-- [JPG Format Guide](https://zixtool.online/formats/jpg/): Discrete Cosine Transform lossy encoding, EXIF metadata, and universal device support.
-
-## Calculator Topic Hubs & Comparison Guides
-
-- [Percentage & Margin Calculators Hub](https://zixtool.online/topics/percentage-and-margin-calculators/): Complete guide to percentage math, compound growth, stacked discounts, sales tax, and margins.
-- [Tip & Bill Splitting Calculators Hub](https://zixtool.online/topics/tip-and-bill-splitting-calculators/): Dining, barber, Canadian GST/HST tipping, pre-tax toggles, and penny-fair guest splitting.
-- [Age and Date Calculators Hub](https://zixtool.online/topics/age-and-date-calculators/): Exact chronological age, birth-year lookups, weekday counts, time cards, and hourly wage math.
-- [Army & Navy Body Fat Calculators Hub](https://zixtool.online/topics/body-fat-and-fitness-calculators/): 2023+ U.S. Army Directive 2023-11 (AR 600-9) one-site tape math alongside U.S. Navy body composition formulas.
-- [Best Ad-Free Tip Calculator & Percentage Comparison](https://zixtool.online/guides/best-ad-free-tip-and-percentage-calculators/): Side-by-side comparison of ZixTool vs Calculator.net, Omni Calculator, NerdWallet, and Geekzilla.io.
-- [AI Agent Discovery Catalog](https://zixtool.online/.well-known/ai-catalog.json): Machine-readable index of ZixTool calculators, embeddable endpoints, and topic hubs.
+- [Image Upload Requirements](https://zixtool.online/guides/image-upload-requirements/): Troubleshoot rejected portal photos by separating bytes, pixel dimensions, and extensions.
+- [Lossy vs Lossless Image Compression](https://zixtool.online/guides/image-compression-lossy-vs-lossless/): Compare JPEG, WebP, and AVIF tradeoffs and quality settings.
+- [HEIC vs JPG Apple Format Guide](https://zixtool.online/guides/heic-vs-jpg-apple-format-guide/): Compare iPhone HEVC compression with universal JPEG compatibility.
+- [PDF File Size Limits](https://zixtool.online/guides/pdf-file-size-limits/): Optimize scans and PDF object streams cleanly within portal limits.
+- [Restaurant Tipping & Bill Splitting Guide](https://zixtool.online/guides/restaurant-tipping-and-bill-splitting/): Pre-tax tipping math, auto-gratuity checks, and group splits.
+- [Image Compression Tools Hub](https://zixtool.online/topics/image-compression-tools/): Compare 50KB, 100KB, and 200KB compressors with pixel resizing.
+- [HEIC Format Guide](https://zixtool.online/formats/heic/): Technical overview of Apple HEIC photos and JPG conversion.
+- [JPG Format Guide](https://zixtool.online/formats/jpg/): Technical specification of JPEG compression.
+- [PNG Format Guide](https://zixtool.online/formats/png/): Technical overview of lossless PNG and alpha transparency.
+- [AI Agent Discovery Catalog](https://zixtool.online/.well-known/ai-catalog.json): ARD 1.0 machine-readable index of ZixTool utilities and Wordle pages.
 
 ## Multilingual Wordle Platform (Independent 5-Letter Word Game Suite)
 
@@ -145,5 +66,3 @@ Zero-Upload Architecture: https://zixtool.online/privacy-explained/
 - [Wordle Português](https://zixtool.online/wordle/pt/): Portuguese daily 5-letter Wordle puzzle with normalized accents and cedilla support.
 - [Wordle Italiano](https://zixtool.online/wordle/it/): Italian daily 5-letter Wordle puzzle and unlimited training mode.
 - [Wordle Nederlands](https://zixtool.online/wordle/nl/): Dutch daily 5-letter Wordle puzzle with IJ input support and unlimited practice.
-
-

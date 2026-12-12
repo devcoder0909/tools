@@ -12,8 +12,8 @@ test.describe('SaaS Workspace & Command Palette', () => {
     await expect(dialog).toBeVisible();
 
     const input = page.getByLabel('Filter tools and calculators');
-    await input.fill('army body fat');
-    await expect(dialog.getByRole('option', { name: /Army Body Fat Calculator/i })).toBeVisible();
+    await input.fill('tip calculator');
+    await expect(dialog.getByRole('option', { name: /Tip Calculator/i })).toBeVisible();
 
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
