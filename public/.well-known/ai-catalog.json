@@ -74,6 +74,16 @@
       ]
     },
     {
+      "identifier": "urn:air:zixtool:converters:jfif-to-jpg",
+      "displayName": "JFIF to JPG Converter",
+      "type": "text/html",
+      "url": "https://zixtool.online/jfif-to-jpg/",
+      "representativeQueries": [
+        "jfif to jpg converter",
+        "convert chrome .jfif download to jpg"
+      ]
+    },
+    {
       "identifier": "urn:air:zixtool:calculators:tip",
       "displayName": "ZixTool Tip Calculator",
       "type": "text/html",

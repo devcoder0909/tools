@@ -204,17 +204,17 @@ For a file that cannot become small enough while retaining required detail, ask 
   },
   {
     slug: 'restaurant-tipping-and-bill-splitting',
-    title: 'Restaurant Tipping & Bill Splitting Guide: Etiquette & Math',
-    description: 'Master restaurant tipping etiquette, pre-tax gratuity math, and fair bill splitting for groups. Learn standard tip percentages and avoid double-tipping.',
-    focusKeyword: 'restaurant tipping',
+    title: 'How to Calculate Tip — 15%, 18%, 20% & Split Guide',
+    description: 'Learn how to calculate tip fast using the 10% trick, pre-tax vs post-tax rules, and fair bill splitting—plus use our free instant tip calculator.',
+    focusKeyword: 'how to calculate tip',
     answer: 'Calculate tips on the pre-tax food subtotal using standard percentages (15% standard, 18% good, 20% exceptional). For groups, check for auto-gratuity before adding a tip, and split total cost evenly unless alcohol or orders vary substantially.',
     updated: '2026-11-21',
     tools: ['tip-calculator', 'percentage-calculator', 'discount-calculator'],
     sections: [
       {
         id: 'pre-tax-standard',
-        title: 'Always calculate gratuity on the pre-tax food subtotal',
-        body: `When dining out, calculating gratuity on the correct baseline figure prevents overpaying while treating service staff fairly. Standard etiquette rules established by hospitality associations and etiquette authorities advise tipping on the **pre-tax subtotal** of food and beverage services. Sales tax is an obligatory municipal or state levy assessed by the government, not hospitality work performed by your server.
+        title: 'How to calculate tip accurately on the pre-tax subtotal',
+        body: `Knowing **how to calculate tip** starts with choosing the right receipt figure so you treat service staff fairly without overpaying on sales tax. Standard etiquette rules established by hospitality associations and etiquette authorities advise tipping on the **pre-tax subtotal** of food and beverage services. Sales tax is an obligatory municipal or state levy assessed by the government, not hospitality work performed by your server.
 
 Modern touchscreen point-of-sale terminals (such as Toast, Square, and Clover) frequently default their preset tip options ($18\%$, $20\%$, $25\%$) against the post-tax grand total. In metropolitan dining destinations where municipal sales taxes, hospitality fees, and liquor surcharges combine to exceed $10\%$, tipping on the post-tax sum increases your effective tip rate by an extra $2\%$ to $3\%$.
 

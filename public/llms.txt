@@ -9,6 +9,7 @@ Zero-Upload Architecture: https://zixtool.online/privacy-explained/
 ## Flagship Image & PDF Utilities
 
 - [HEIC to JPG](https://zixtool.online/heic-to-jpg/): Convert Apple iPhone HEIC and HEIF photos to universal JPG format using in-browser libheif WebAssembly with zero uploads.
+- [JFIF to JPG](https://zixtool.online/jfif-to-jpg/): Convert Chrome and Windows .jfif downloads into standard .jpg photos locally in your browser.
 - [Image Compressor](https://zixtool.online/image-compressor/): Smart browser-based photo compressor reducing JPG, PNG, and WebP sizes cleanly.
 - [Compress Image to 50KB](https://zixtool.online/compress-image-to-50kb/): Iterative binary-search image compression targeting under 50KB for portal and passport uploads.
 - [Compress Image to 100KB](https://zixtool.online/compress-image-to-100kb/): Binary-search photo optimization targeting under 100KB for document forms.

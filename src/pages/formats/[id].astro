@@ -94,6 +94,18 @@ if (format.faq && format.faq.length > 0) {
         </p>
       </div>
 
+      {(format.id === 'heic') && (
+        <div class="my-6 p-4 sm:p-5 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+          <div>
+            <p class="text-sm font-bold text-emerald-950">Need to open or upload a <code>.heic</code> photo right now?</p>
+            <p class="text-xs text-emerald-900/90 mt-0.5">Convert iPhone <code>.heic</code> files to universal <code>.jpg</code> directly in your browser with zero uploads.</p>
+          </div>
+          <a href="/heic-to-jpg/" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold whitespace-nowrap shadow-xs transition">
+            Convert .HEIC to .JPG Free &rarr;
+          </a>
+        </div>
+      )}
+
       {(format.id === 'jpg' || format.id === 'png') && (
       <figure class="my-6 p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs text-center">
         <img

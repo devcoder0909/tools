@@ -2,9 +2,9 @@
   kind: converter
   slug: heic-to-jpg
   name: HEIC to JPG Converter
-  title: HEIC to JPG Converter for iPhone, Mac and Windows
-  subtitle: Open iPhone photos anywhere. Drop HEIC files, get JPGs, nothing uploaded.
-  description: Free online heic to jpg converter. Convert iPhone Apple photos to high-quality JPG images in your browser with zero server uploads and 100% privacy.
+  title: "HEIC to JPG Converter — Free iPhone .heic to .jpg"
+  subtitle: Open iPhone .heic photos anywhere. Drop HEIC files, get clean JPGs locally—nothing uploaded.
+  description: "Convert iPhone HEIC to JPG (.heic to .jpg) free in your browser. Batch convert unlimited Apple photos with zero server uploads & crisp original colors."
   from: heic
   to: jpg
   engine: heic-decode+canvas
@@ -40,18 +40,20 @@
     - q: How do I open HEIC on Mac or Android?
       a: Apple macOS opens HEIC natively in Preview and Finder. Recent Android versions (Android 9+) support HEIC viewing in Google Photos, though third-party messaging apps frequently require JPG.
   related:
-    - heic-to-png
-    - heic-to-pdf
-    - jpg-to-png
+    - jfif-to-jpg
+    - jpg-to-pdf
+    - image-compressor
     - compress-image-to-200kb
   indexable: true
   reviewed: true
-  last_reviewed: 2026-11-16T00:00:00.000Z
+  last_reviewed: 2026-12-12T00:00:00.000Z
   reviewer: ZixTool Image Engineering Team
   lang: en
   seo:
     primary_kw: heic to jpg
     secondary_kws:
+      - heic
+      - .heic
       - convert heic to jpg
       - heic to jpeg
       - iphone photo to jpg
@@ -60,12 +62,57 @@
       - batch heic to jpg converter
       - open heic on pc free
       - convert apple heic photos to jpeg
-      - heic to jpg without losing quality
-      - bulk heic to jpg offline
     intent: tool
     tier: 1
-    sources: Competitor audit (TinyPNG, FreeConvert) & Google SERP seed analysis
-    last_reviewed: 2026-11-16T00:00:00.000Z
+    sources: Google Search Console live queries & SERP seed analysis
+    last_reviewed: 2026-12-12T00:00:00.000Z
+
+- id: jfif-to-jpg
+  kind: converter
+  slug: jfif-to-jpg
+  name: JFIF to JPG
+  title: "JFIF to JPG Converter — Fix .jfif Photos Free"
+  subtitle: Convert Chrome & Windows .jfif downloads into standard universal JPG images directly in your browser.
+  description: "Free JFIF to JPG converter for Chrome & Windows .jfif downloads. Convert JFIF to crisp universal JPG files directly in your browser with zero uploads."
+  from: jfif
+  to: jpg
+  engine: canvas
+  options:
+    - quality
+    - batch
+  presets: []
+  content: src/content/tools/jfif-to-jpg.mdx
+  faq:
+    - q: Why did Google Chrome or Windows save my image as a .jfif file?
+      a: On Windows 10 and Windows 11, a default MIME registry setting causes Chrome and Edge to save JPEG downloads with a .jfif extension instead of .jpg even though both use JPEG compression.
+    - q: Can I upload converted JPG files to websites that reject .jfif?
+      a: Yes. Exporting to standard .jpg gives you a clean, specification-compliant JPEG image accepted by upload forms, social networks, WordPress, and document portals.
+    - q: Does converting JFIF to JPG upload my photos anywhere?
+      a: No. Conversion executes completely in local browser memory with HTML5 Canvas—zero photos are uploaded or stored on any server.
+    - q: Is there any loss in visual quality when converting JFIF to JPG?
+      a: Keep our default 85%–92% quality setting for visually identical results, or batch convert multiple .jfif files to .jpg in one click.
+  related:
+    - heic-to-jpg
+    - jpg-to-pdf
+    - image-compressor
+    - compress-image-to-100kb
+  indexable: true
+  reviewed: true
+  last_reviewed: 2026-12-12T00:00:00.000Z
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: jfif to jpg
+    secondary_kws:
+      - convert jfif to jpg
+      - jfif to jpg converter free
+      - change .jfif to .jpg
+      - save jfif as jpg windows
+      - change jfif to jpeg
+    intent: tool
+    tier: 1
+    sources: Google Search Console live query report
+    last_reviewed: 2026-12-12T00:00:00.000Z
 
 - id: jpg-to-pdf
   kind: pdf
@@ -292,9 +339,9 @@
   kind: calculator
   slug: percentage-calculator
   name: Percentage Calculator
-  title: Percentage Calculator – %, Change & Reverse Percent
-  subtitle: Find a percentage of a number, calculate percentage change, compare two values, or solve reverse percentages.
-  description: Free online percentage calculator for % of a number, percent increase, difference, and reverse percentage math with instant step-by-step formulas.
+  title: "Percentage Calculator — Free %, Change & Reverse %"
+  subtitle: Find X% of Y, percent increase or decrease, percentage difference, and reverse percentages instantly.
+  description: "Free percentage calculator for X% of Y, % increase or decrease, percentage difference & reverse percentages. Instant browser results with formulas shown."
   engine: calc-percentage
   options: []
   presets: []
@@ -313,15 +360,13 @@
     - q: Does this calculator send my numbers to a server?
       a: No. All percentage calculations execute in real time using local client-side JavaScript. Your inputs remain 100% private.
   related:
-    - percentage-increase-calculator
-    - percentage-difference-calculator
-    - body-fat-percentage-calculator
-    - reverse-percentage-calculator
     - discount-calculator
     - tip-calculator
+    - loan-calculator
+    - age-calculator
   indexable: true
   reviewed: true
-  last_reviewed: 2026-11-16T00:00:00.000Z
+  last_reviewed: 2026-12-12T00:00:00.000Z
   reviewer: ZixTool Mathematics Team
   lang: en
   seo:
@@ -338,21 +383,25 @@
       - sales tax and tip percentage calculator
     intent: calculator
     tier: 1
-    sources: Competitor teardown (UnitConverters) & SERP keyword map
-    last_reviewed: '2026-11-16T00:00:00.000Z'
+    sources: Google Search Console live queries & Competitor teardown
+    last_reviewed: '2026-12-12T00:00:00.000Z'
 
 - id: age-calculator
   kind: calculator
   slug: age-calculator
   name: Age Calculator
-  title: Age Calculator – Exact Age by Birth Date & Year
-  subtitle: Enter your birthday and a target date to find chronological age in years, months, days, weekday born, and milestones.
-  description: Free online age calculator by date of birth or birth year. Find exact age in years, months, and days, weekday born, and upcoming day milestones.
+  title: "Age Calculator by Date of Birth — Free & Any Year"
+  subtitle: Find exact age by date of birth or check age in any birth year—years, months, days, weekday born, and milestones.
+  description: "Free age calculator by date of birth or birth year. Find exact age in years, months & days, weekday born, next birthday countdown & age in any target year."
   engine: calc-age
   options: []
   presets: []
   content: src/content/tools/age-calculator.mdx
   faq:
+    - q: How do I calculate my age by date of birth free?
+      a: Enter your Date of Birth and Target Date ("Age as of Date") at the top. Our free age calculator immediately computes your exact completed years, months, days, total weeks, hours, and weekday born in your browser.
+    - q: How do I calculate age on a specific year or birth year?
+      a: Switch to the Age in Any Year tab (or scroll to Age by Birth Year), enter the 4-digit birth year and target year, and see the exact age before and after the person's birthday in that year.
     - q: How does this tool calculate exact chronological age?
       a: It compares your birthdate with the target date, adjusting for specific month lengths (28-31 days) and Gregorian leap years.
     - q: Can I calculate my age on a past or future date?
@@ -362,13 +411,12 @@
     - q: Is my birthdate stored or tracked?
       a: No. Calculations are performed locally in browser memory without server tracking or cookies.
   related:
-    - date-difference-calculator
-    - chronological-age-calculator
     - percentage-calculator
     - discount-calculator
+    - bmi-calculator
   indexable: true
   reviewed: true
-  last_reviewed: 2026-11-28T00:00:00.000Z
+  last_reviewed: 2026-12-12T00:00:00.000Z
   reviewer: ZixTool Editorial Team
   lang: en
   seo:
@@ -381,16 +429,16 @@
       - chronological age calculator
     intent: calculator
     tier: 1
-    sources: Competitor teardown & SERP keyword map
-    last_reviewed: 2026-11-13T00:00:00.000Z
+    sources: Google Search Console live queries & SERP keyword map
+    last_reviewed: 2026-12-12T00:00:00.000Z
 
 - id: discount-calculator
   kind: calculator
   slug: discount-calculator
   name: Discount Calculator
-  title: Discount Calculator – Sale Price, Stacked % & Tax
-  subtitle: Enter the price, discount, and optional extra markdown or sales tax to calculate net savings and final checkout price.
-  description: Free online discount calculator for single or double stacked markdowns, total savings, reverse sticker price, and checkout total after tax.
+  title: "Discount Calculator — Free % Off, Sale Price & Tax"
+  subtitle: Calculate single or stacked % off deals, dollar savings, reverse sticker price, and register total after sales tax.
+  description: "Free discount calculator for % off deals, double stacked coupons, BOGO rates & checkout totals with sales tax. Find final sale price and savings in seconds."
   engine: calc-discount
   options: []
   presets: []
@@ -410,13 +458,11 @@
       a: Divide the sale price by (1 − discount rate). For example, a $40 item that was 20% off originally cost $40 ÷ 0.80 = $50.
   related:
     - percentage-calculator
-    - reverse-percentage-calculator
-    - percentage-increase-calculator
-    - sales-tax-calculator
     - tip-calculator
+    - loan-calculator
   indexable: true
   reviewed: true
-  last_reviewed: 2026-11-30T00:00:00.000Z
+  last_reviewed: 2026-12-12T00:00:00.000Z
   reviewer: ZixTool Finance Team
   lang: en
   seo:
@@ -428,21 +474,23 @@
       - how to calculate discount
     intent: calculator
     tier: 1
-    sources: Competitor teardown & SERP keyword map
-    last_reviewed: 2026-11-13T00:00:00.000Z
+    sources: Google Search Console live queries & Competitor teardown
+    last_reviewed: 2026-12-12T00:00:00.000Z
 
 - id: tip-calculator
   kind: calculator
   slug: tip-calculator
   name: Tip Calculator
-  title: Tip Calculator – Calculate Tips & Split Bills Online
-  subtitle: Calculate restaurant tips before or after tax in USD, CAD, EUR, or GBP and split the check to the exact cent.
-  description: Free online tip calculator for 15%, 18%, and 20% restaurant tips. Calculate pre-tax or post-tax gratuity and split bills per person to the cent.
+  title: "Tip Calculator — Free 15%, 18%, 20% & Bill Split"
+  subtitle: Calculate 15%, 18%, 20% or custom restaurant tips before or after tax and split bills evenly to the exact cent.
+  description: "Free tip calculator for 15%, 18%, 20% & custom tips. Split bills to the exact cent, tip pre-tax or post-tax, round totals & see how to calculate tip fast."
   engine: calc-tip
   options: []
   presets: []
   content: src/content/tools/tip-calculator.mdx
   faq:
+    - q: How do you calculate a tip?
+      a: Multiply your pre-tax subtotal by the tip rate (e.g., Subtotal × 0.15 for 15% or Subtotal × 0.20 for 20%). Or take 10% by moving the decimal one digit left—double it for 20%, or add half for 15%. Our free tip calculator handles 15%, 18%, 20%, pre-tax/post-tax, and fair group splits automatically.
     - q: What is the customary tip percentage at restaurants?
       a: In the United States and Canada, 15% is standard for acceptable service, 18% for good service, and 20% or more for exceptional dining service.
     - q: How can I split a restaurant bill to the cent?
@@ -450,25 +498,21 @@
     - q: Should you tip on the pre-tax or post-tax amount?
       a: Etiquette guides traditionally recommend tipping on the food and beverage subtotal prior to sales tax.
     - q: How do you calculate an 18% tip quickly in your head?
-      a: Find 10% (move decimal one place left), double it to get 20%, and subtract a small amount. Our calculator computes it to the exact cent.
+      a: Find 10% (move decimal one place left), double it to get 20%, and subtract one-tenth of that amount. Our calculator computes exact 18% cents automatically.
     - q: How should groups handle unequal orders when splitting a bill?
       a: When guests order similarly priced meals, split equally. If one or two diners ordered expensive entrees or multiple cocktails, itemize those charges separately before dividing the shared tab.
     - q: What should you check on the receipt to avoid double-tipping?
       a: For parties of 5 to 6 or more (or checks in the UK and India), look for an auto-gratuity or service charge line. If an 18% auto-gratuity or 10%–12.5% service charge is already in the total, do not add another full tip.
     - q: Should you tip before or after a coupon or gift card discount?
       a: Always calculate your tip on the full pre-discount menu value. If a $100 meal drops to $70 with a $30 coupon or gift card, tip 20% on $100 ($20), not on $70.
-    - q: Do you tip on delivery fees on DoorDash or Uber Eats?
-      a: No. Tip drivers based on food cost, trip mileage, and weather (minimum $4–$5 for small short orders, or 15%–20% of the pre-fee food subtotal for larger orders) rather than paying a percentage on app service fees.
   related:
-    - restaurant-tip-calculator
-    - haircut-tip-calculator
-    - canadian-tip-calculator
-    - discount-calculator
     - percentage-calculator
-    - gst-calculator
+    - discount-calculator
+    - loan-calculator
+    - bmi-calculator
   indexable: true
   reviewed: true
-  last_reviewed: 2026-11-30T00:00:00.000Z
+  last_reviewed: 2026-12-12T00:00:00.000Z
   reviewer: ZixTool Team
   lang: en
   seo:

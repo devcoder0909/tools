@@ -40,7 +40,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
   const todayIso = new Date().toISOString().split('T')[0];
   const [birthDate, setBirthDate] = useState<string>('1998-05-15');
   const [targetDate, setTargetDate] = useState<string>(todayIso);
-  const [ageMode, setAgeMode] = useState<'dob' | 'difference'>('dob');
+  const [ageMode, setAgeMode] = useState<'dob' | 'year' | 'difference'>('dob');
   const [ageSecondDob, setAgeSecondDob] = useState<string>('1995-08-22');
 
   // Date Difference Calculator State
@@ -1005,6 +1005,15 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
               </button>
               <button
                 type="button"
+                onClick={() => setAgeMode('year')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer ${
+                  ageMode === 'year' ? 'bg-white text-emerald-800 shadow-xs ring-1 ring-slate-950/[0.06]' : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Age in Any Year
+              </button>
+              <button
+                type="button"
                 onClick={() => setAgeMode('difference')}
                 class={`px-3.5 py-1.5 text-xs font-semibold rounded-lg transition cursor-pointer ${
                   ageMode === 'difference' ? 'bg-white text-emerald-800 shadow-xs ring-1 ring-slate-950/[0.06]' : 'text-slate-600 hover:text-slate-900'
@@ -1013,10 +1022,18 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                 Age Difference Between Two People
               </button>
             </div>
-            <a href="#age-by-year" class="text-xs sm:text-sm font-semibold text-emerald-800 hover:text-emerald-700 underline underline-offset-2">Only know the birth year?</a>
+            <button
+              type="button"
+              onClick={() => setAgeMode('year')}
+              class="text-xs sm:text-sm font-semibold text-emerald-800 hover:text-emerald-700 underline underline-offset-2 cursor-pointer"
+            >
+              Only know the birth year?
+            </button>
           </div>
 
-          {ageMode === 'dob' ? (
+          {ageMode === 'year' ? (
+            <BirthYearCalculator />
+          ) : ageMode === 'dob' ? (
             <>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -1119,7 +1136,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
         </div>
       )}
 
-      {(toolId === 'age-calculator' || toolId === 'chronological-age-calculator') && <BirthYearCalculator />}
+      {(toolId === 'age-calculator' || toolId === 'chronological-age-calculator') && ageMode !== 'year' && <BirthYearCalculator />}
 
       {/* Date Difference Calculator */}
       {toolId === 'date-difference-calculator' && (
@@ -1798,6 +1815,10 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
           )}
             </>
           )}
+          <div class="rounded-xl bg-slate-50 border border-slate-200/80 px-4 py-2.5 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
+            <span><strong class="text-slate-800">How to calculate tip fast:</strong> 10% = move decimal 1 digit left &middot; 15% = 10% + half &middot; 20% = 2&times; 10%</span>
+            <a href="/guides/restaurant-tipping-and-bill-splitting/" class="font-semibold text-emerald-800 hover:underline">Full tipping rules &rarr;</a>
+          </div>
         </div>
       )}
 

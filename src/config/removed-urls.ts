@@ -9,7 +9,6 @@ export const REMOVED_TOOL_SLUGS = [
   'avif-to-png',
   'png-to-jpg',
   'jpg-to-png',
-  'jfif-to-jpg',
   'svg-to-png',
   'bmp-to-jpg',
   'tiff-to-jpg',

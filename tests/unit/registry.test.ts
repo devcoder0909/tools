@@ -2,17 +2,18 @@ import { describe, it, expect } from 'vitest';
 import { getAllTools, getToolBySlug, getAllFormats, getIndexableTools } from '../../src/registry';
 
 describe('Registry Loader (Focused High-Volume Core)', () => {
-  it('loads exactly the 20 flagship high-volume tools from tools.yaml', () => {
+  it('loads exactly the 21 flagship high-volume tools from tools.yaml', () => {
     const tools = getAllTools();
-    expect(tools.length).toBe(20);
+    expect(tools.length).toBe(21);
     expect(tools.some((t) => t.slug === 'heic-to-jpg')).toBe(true);
+    expect(tools.some((t) => t.slug === 'jfif-to-jpg')).toBe(true);
     expect(tools.some((t) => t.slug === 'word-counter')).toBe(true);
     expect(tools.some((t) => t.slug === 'gta-6-pc-specs-calculator')).toBe(false);
   });
 
   it('correctly filters indexable reviewed flagship tools and excludes retired bloat', () => {
     const indexable = getIndexableTools();
-    expect(indexable.length).toBe(20);
+    expect(indexable.length).toBe(21);
     expect(indexable.every((tool) => tool.indexable && tool.reviewed && !!tool.last_reviewed)).toBe(true);
 
     for (const slug of [
