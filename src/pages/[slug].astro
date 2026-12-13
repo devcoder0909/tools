@@ -3,8 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ToolShell from '../components/ToolShell';
 import CalculatorShell from '../components/CalculatorShell';
-import TimeCardCalculator from '../components/TimeCardCalculator';
-import FinalGradeCalculator from '../components/FinalGradeCalculator';
 import TextShell from '../components/TextShell';
 import TargetSizeShell from '../components/TargetSizeShell';
 import GeneratorShell from '../components/GeneratorShell';
@@ -12,14 +10,6 @@ import PdfShell from '../components/PdfShell';
 import FinanceShell from '../components/FinanceShell';
 import MediaShell from '../components/MediaShell';
 import ImageToText from '../components/ImageToText';
-import QRScanner from '../components/QRScanner';
-import PdfExport from '../components/PdfExport';
-import VideoCompressor from '../components/VideoCompressor';
-import Gta6SpecsCalculator from '../components/Gta6SpecsCalculator';
-import Gta6Countdown from '../components/Gta6Countdown';
-import UsWorkingDays from '../components/UsWorkingDays.astro';
-import WhatsAppMediaSaver from '../components/WhatsAppMediaSaver';
-import DeveloperShell from '../components/DeveloperShell';
 import BackgroundRemoverShell from '../components/BackgroundRemoverShell';
 import AdSlot from '../components/AdSlot.astro';
 import PromoSlot from '../components/PromoSlot.astro';
@@ -132,23 +122,14 @@ const faqJsonLd = tool.faq && tool.faq.length > 0 ? {
 
 const workflowDiagrams: Record<string, string> = {
   'background-remover': '/images/tools/background-remover-workflow.svg',
-  'dpi-calculator': '/images/tools/dpi-calculator-workflow.svg',
-  'png-to-jpg': '/images/tools/png-to-jpg-workflow.svg',
-  'jpg-to-png': '/images/tools/jpg-to-png-workflow.svg',
-  'webp-to-jpg': '/images/tools/webp-to-jpg-workflow.svg',
   'heic-to-jpg': '/images/tools/heic-to-jpg-workflow.svg',
+  'jfif-to-jpg': '/images/tools/jfif-to-jpg-workflow.svg',
   'merge-pdf': '/images/tools/merge-pdf-workflow.svg',
   'compress-pdf': '/images/tools/compress-pdf-workflow.svg',
-  'split-pdf': '/images/tools/split-pdf-workflow.svg',
-  'rotate-pdf': '/images/tools/rotate-pdf-workflow.svg',
-  'emi-calculator': '/images/tools/emi-calculator-infographic.svg',
-  'compound-interest-calculator': '/images/tools/compound-interest-growth.svg',
-  'sip-calculator': '/images/tools/sip-compounding-wealth.svg',
+  'jpg-to-pdf': '/images/tools/jpg-to-pdf-workflow.svg',
   'percentage-calculator': '/images/tools/percentage-calculator-formulas.svg',
   'json-formatter': '/images/tools/json-formatter-structure.svg',
-  'base64-encoder': '/images/tools/base64-encoding-matrix.svg',
   'qr-code-generator': '/images/tools/qr-code-anatomy-infographic.svg',
-  'password-generator': '/images/tools/password-entropy-infographic.svg',
 };
 
 const diagramUrl = toolMedia?.diagramUrl || workflowDiagrams[tool.slug];
@@ -202,15 +183,10 @@ const alternates = getAlternatesForTool(tool.slug);
 const EMBEDDABLE_SLUGS = new Set([
   'tip-calculator',
   'percentage-calculator',
-  'percentage-increase-calculator',
-  'reverse-percentage-calculator',
   'age-calculator',
   'discount-calculator',
-  'body-fat-percentage-calculator',
-  'army-body-fat-calculator',
-  'sales-tax-calculator',
-  'margin-calculator',
-  'salary-to-hourly-calculator',
+  'bmi-calculator',
+  'loan-calculator',
 ]);
 const isEmbeddable = EMBEDDABLE_SLUGS.has(tool.slug);
 const embedSnippet = isEmbeddable
@@ -228,12 +204,6 @@ const embedSnippet = isEmbeddable
   alternates={alternates}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
-    {tool.slug === 'pdf-to-jpg' && <p class="mb-6 p-4 border border-amber-300 rounded-xl bg-amber-50 text-amber-950">
-      This tool is not ready for PDF page conversion. The current output is a placeholder image, not a rendering of your document. Please keep your original PDF.
-    </p>}
-    {tool.slug === 'heic-to-pdf' && <p class="mb-6 p-4 border border-amber-300 rounded-xl bg-amber-50 text-amber-950">
-      HEIC-to-PDF conversion is not ready. The current download is not a valid PDF. Keep the original image and use a supported JPG or PNG source with the image-to-PDF tools.
-    </p>}
     <!-- 1. Breadcrumbs -->
     <Breadcrumbs items={breadcrumbs} />
 
@@ -254,41 +224,23 @@ const embedSnippet = isEmbeddable
     </div>
 
     <!-- 3. The working tool above the fold -->
-    {tool.id === 'final-grade-calculator' ? (
-      <FinalGradeCalculator client:load />
-    ) : tool.id === 'time-card-calculator' ? (
-      <TimeCardCalculator client:load />
-    ) : tool.id === 'gta-6-pc-specs-calculator' ? (
-      <Gta6SpecsCalculator client:load />
-    ) : tool.id === 'gta-6-release-countdown' ? (
-      <Gta6Countdown client:load />
-    ) : ['pdf-to-text', 'pdf-to-word'].includes(tool.id) ? (
-      <PdfExport client:load word={tool.id === 'pdf-to-word'} />
-    ) : tool.id === 'video-compressor' ? (
-      <VideoCompressor client:load />
-    ) : tool.id === 'qr-code-scanner' ? (
-      <QRScanner client:load />
-    ) : tool.id === 'image-to-text' ? (
+    {tool.id === 'image-to-text' ? (
       <ImageToText client:load />
-    ) : tool.id === 'whatsapp-dp-status-downloader' ? (
-      <WhatsAppMediaSaver client:load />
     ) : tool.id === 'background-remover' ? (
       <BackgroundRemoverShell client:load toolId={tool.id} toolName={tool.name} />
-    ) : tool.kind === 'generator' || ['qr-code-generator', 'password-generator', 'barcode-generator', 'random-number-generator', 'fancy-text-generator'].includes(tool.id) ? (
+    ) : tool.kind === 'generator' ? (
       <GeneratorShell client:load toolId={tool.id} toolName={tool.name} />
-    ) : tool.kind === 'pdf' || ['merge-pdf', 'jpg-to-pdf', 'png-to-pdf', 'webp-to-pdf', 'images-to-pdf', 'split-pdf', 'compress-pdf', 'pdf-to-png', 'pdf-to-jpg', 'rotate-pdf'].includes(tool.id) ? (
+    ) : tool.kind === 'pdf' ? (
       <PdfShell client:load toolId={tool.id} toolName={tool.name} />
-    ) : tool.kind === 'finance' || ['emi-calculator', 'sip-calculator', 'bmi-calculator', 'currency-converter', 'loan-calculator', 'mortgage-calculator', 'gst-calculator', 'compound-interest-calculator'].includes(tool.id) ? (
+    ) : tool.kind === 'finance' ? (
       <FinanceShell client:load toolId={tool.id} toolName={tool.name} />
-    ) : tool.kind === 'media' || ['text-to-speech', 'screen-recorder', 'online-timer', 'typing-test', 'image-resizer', 'photo-editor', 'meme-generator', 'online-stopwatch', 'pomodoro-timer', 'crop-image'].includes(tool.id) ? (
+    ) : tool.kind === 'media' ? (
       <MediaShell client:load toolId={tool.id} toolName={tool.name} />
-    ) : tool.kind === 'developer' || ['jwt-decoder', 'unit-converter', 'my-ip-address', 'celsius-to-fahrenheit', 'color-picker', 'base64-encoder', 'url-encoder-decoder', 'uuid-generator', 'hash-generator', 'json-to-csv', 'csv-to-json'].includes(tool.id) ? (
-      <DeveloperShell client:load toolId={tool.id} toolName={tool.name} />
-    ) : tool.kind === 'calculator' || ['scientific-calculator', 'online-calculator', 'gpa-calculator', 'aspect-ratio-calculator', 'percentage-calculator', 'age-calculator', 'date-difference-calculator', 'discount-calculator', 'tip-calculator', 'dpi-calculator'].includes(tool.id) ? (
+    ) : tool.kind === 'calculator' ? (
       <CalculatorShell client:load toolId={tool.id} toolName={tool.name} />
-    ) : tool.kind === 'text' || ['word-counter', 'case-converter', 'json-formatter', 'character-counter', 'lorem-ipsum-generator', 'diff-checker', 'markdown-to-html', 'reading-time-calculator'].includes(tool.id) ? (
+    ) : tool.kind === 'text' ? (
       <TextShell client:load toolId={tool.id} toolName={tool.name} />
-    ) : tool.engine === 'target-size' || tool.slug.startsWith('compress-image-to-') || tool.slug === 'image-compressor' || tool.slug.endsWith('-photo-resizer') ? (
+    ) : tool.engine === 'target-size' ? (
       <TargetSizeShell client:load toolId={tool.id} toolName={tool.name} defaultTargetKb={parsedTargetKb} />
     ) : (
       <ToolShell
@@ -385,7 +337,6 @@ const embedSnippet = isEmbeddable
 
     <!-- Editorial Content Section (Semantic Article for Full Intent Fulfillment) -->
     <article class="editorial-content my-8 space-y-8">
-      {tool.slug === 'date-difference-calculator' && <UsWorkingDays />}
       {example && <section id="how-to" class="my-8 max-w-3xl">
         <h2 class="text-xl font-bold text-slate-900 mb-2">{example.heading}</h2>
         <p class="leading-relaxed text-slate-700">{example.text}</p>
