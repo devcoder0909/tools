@@ -4,13 +4,10 @@ export interface NavItem {
 }
 
 export const mainNav: NavItem[] = [
-  { label: 'All Tools', href: '/tools/' },
   { label: 'Wordle', href: '/wordle/' },
   { label: 'Image Tools', href: '/tools/#converters' },
   { label: 'PDF Tools', href: '/tools/#pdf' },
   { label: 'Calculators', href: '/calculators/' },
-  { label: 'Guides', href: '/guides/' },
-  { label: 'About', href: '/about/' },
 ];
 
 export const footerLinks: NavItem[] = [

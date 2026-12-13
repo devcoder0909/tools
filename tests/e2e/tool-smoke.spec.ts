@@ -7,6 +7,12 @@ test.describe('M0 Foundations Smoke Tests', () => {
     const h1 = page.locator('h1');
     await expect(h1).toBeVisible();
     await expect(h1).toContainText('Free Online File Converters');
+
+    const navLabels = await page.locator('nav[aria-label="Main Navigation"] a').allInnerTexts();
+    expect(navLabels.map((s) => s.trim())).toEqual(['Wordle', 'Image Tools', 'PDF Tools', 'Calculators']);
+    await expect(page.locator('#mobile-menu')).not.toContainText('Guides');
+    await expect(page.locator('#mobile-menu')).not.toContainText('About');
+    await expect(page.locator('#mobile-menu')).not.toContainText('70+');
   });
 
   test('heic-to-jpg tool page renders tool shell and how-to steps', async ({ page }) => {
