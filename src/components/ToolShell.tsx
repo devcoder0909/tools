@@ -99,19 +99,42 @@ export default function ToolShell({
     return () => window.removeEventListener('paste', handlePaste);
   }, [items, autoConvert, selectedFormat, quality, scalePreset, targetSizeLimitKb, stripMetadata]);
 
-  const createThumbUrl = (file: File): string => {
+  const isHeicFile = (file: File): boolean =>
+    /\.(heic|heif)$/i.test(file.name) ||
+    file.type === 'image/heic' ||
+    file.type === 'image/heif';
+
+  const isSupportedImageFile = (file: File): boolean =>
+    file.size > 0 &&
+    (file.type.startsWith('image/') ||
+      /\.(jpe?g|jfif|png|webp|gif|bmp|svg|heic|heif)$/i.test(file.name));
+
+  const createThumbUrl = (file: File): string | undefined => {
+    if (!isSupportedImageFile(file) || isHeicFile(file)) return undefined;
     return URL.createObjectURL(file);
   };
 
   const handleFiles = (incomingFiles: File[]) => {
-    const newItems: ProcessedItem[] = incomingFiles.map((file, idx) => ({
-      id: `${Date.now()}-${idx}-${file.name}`,
-      file,
-      originalSize: file.size,
-      status: 'idle' as const,
-      progress: 0,
-      thumbUrl: file.type.startsWith('image/') ? createThumbUrl(file) : undefined,
-    }));
+    const newItems: ProcessedItem[] = incomingFiles.map((file, idx) => {
+      if (!isSupportedImageFile(file)) {
+        return {
+          id: `${Date.now()}-${idx}-${file.name}`,
+          file,
+          originalSize: file.size,
+          status: 'error' as const,
+          progress: 0,
+          errorMessage: file.size === 0 ? 'File is empty (0 bytes).' : 'Unsupported file type. Select JPG, JFIF, HEIC, PNG, WebP, or GIF.',
+        };
+      }
+      return {
+        id: `${Date.now()}-${idx}-${file.name}`,
+        file,
+        originalSize: file.size,
+        status: 'idle' as const,
+        progress: 0,
+        thumbUrl: createThumbUrl(file),
+      };
+    });
     setItems((prev) => {
       const merged = [...prev, ...newItems];
       if (autoConvert) {
@@ -146,26 +169,43 @@ export default function ToolShell({
     return `${(bytes / Math.pow(k, i)).toFixed(1)} ${sizes[i]}`;
   };
 
-  // Canvas processing engine with resizing, optimization, and target-size binary search
+  // Canvas processing engine with lazy HEIC decoding, JFIF support, optimization, and target-size binary search
   const processItem = async (item: ProcessedItem): Promise<ProcessedItem> => {
+    let decodeUrl = '';
     try {
       const ext = selectedFormat.toLowerCase();
       const outputMime =
         ext === 'png' ? 'image/png' : ext === 'webp' ? 'image/webp' : 'image/jpeg';
 
+      let sourceBlob: Blob = item.file;
+      if (isHeicFile(item.file)) {
+        // Lazy-load browser-side libheif decoder only when HEIC/HEIF input is supplied
+        const heicMod = await import('heic2any');
+        const converter = (heicMod.default || heicMod) as (opts: {
+          blob: Blob;
+          toType?: string;
+          quality?: number;
+        }) => Promise<Blob | Blob[]>;
+        const decoded = await converter({
+          blob: item.file,
+          toType: ext === 'png' ? 'image/png' : 'image/jpeg',
+          quality: Math.min(0.98, Math.max(0.15, quality / 100)),
+        });
+        sourceBlob = Array.isArray(decoded) ? decoded[0] : decoded;
+      }
+
       const img = new Image();
-      const objectUrl = URL.createObjectURL(item.file);
+      decodeUrl = URL.createObjectURL(sourceBlob);
 
       await new Promise((resolve, reject) => {
         img.onload = () => resolve(true);
         img.onerror = () => reject(new Error('Failed to decode image in browser.'));
-        img.src = objectUrl;
+        img.src = decodeUrl;
       });
 
       const origW = img.naturalWidth || img.width;
       const origH = img.naturalHeight || img.height;
 
-      // Apply scale
       const targetW = Math.max(1, Math.round(origW * scalePreset));
       const targetH = Math.max(1, Math.round(origH * scalePreset));
 
@@ -178,24 +218,20 @@ export default function ToolShell({
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
 
-      // If output is JPG, transparent pixels need white background
       if (ext === 'jpg' || ext === 'jpeg') {
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, targetW, targetH);
       }
       ctx.drawImage(img, 0, 0, targetW, targetH);
-      URL.revokeObjectURL(objectUrl);
 
       let finalBlob: Blob;
 
-      // If target size constraint is set (e.g. 200KB, 100KB, 50KB, 20KB)
       if (targetSizeLimitKb > 0 && ext !== 'png') {
         const maxBytes = targetSizeLimitKb * 1024;
         let low = 0.05;
         let high = 0.95;
         let bestBlob: Blob | null = null;
 
-        // Binary search up to 6 iterations
         for (let iter = 0; iter < 6; iter++) {
           const midQ = (low + high) / 2;
           const testBlob: Blob | null = await new Promise((res) => {
@@ -205,14 +241,13 @@ export default function ToolShell({
           if (testBlob) {
             if (testBlob.size <= maxBytes) {
               bestBlob = testBlob;
-              low = midQ; // try higher quality
+              low = midQ;
             } else {
-              high = midQ; // reduce quality
+              high = midQ;
             }
           }
         }
 
-        // If still over budget, downscale dimensions
         if (!bestBlob || bestBlob.size > maxBytes) {
           let scaleFactor = 0.85;
           while (scaleFactor >= 0.25) {
@@ -247,7 +282,6 @@ export default function ToolShell({
           canvas.toBlob((b) => (b ? res(b) : rej(new Error('Export failed'))), outputMime, 0.5);
         }));
       } else {
-        // Standard quality export
         const qVal = ext === 'png' ? undefined : quality / 100;
         finalBlob = await new Promise((resolve, reject) => {
           canvas.toBlob(
@@ -261,11 +295,13 @@ export default function ToolShell({
       const baseName = item.file.name.substring(0, item.file.name.lastIndexOf('.')) || item.file.name;
       const outFileName = `${baseName}.${ext}`;
       const downloadUrl = URL.createObjectURL(finalBlob);
+      const nextThumbUrl = item.thumbUrl || URL.createObjectURL(finalBlob);
 
       return {
         ...item,
         status: 'done',
         progress: 100,
+        thumbUrl: nextThumbUrl,
         resultBlob: finalBlob,
         resultUrl: downloadUrl,
         resultFileName: outFileName,
@@ -278,8 +314,10 @@ export default function ToolShell({
         ...item,
         status: 'error',
         progress: 0,
-        errorMessage: err.message || 'Error processing image',
+        errorMessage: err?.message || 'Error processing image',
       };
+    } finally {
+      if (decodeUrl) URL.revokeObjectURL(decodeUrl);
     }
   };
 
@@ -554,6 +592,13 @@ export default function ToolShell({
           ref={fileInputRef}
           type="file"
           multiple
+          accept={
+            toolId === 'heic-to-jpg'
+              ? '.heic,.heif,image/heic,image/heif,image/*'
+              : toolId === 'jfif-to-jpg'
+              ? '.jfif,.jpg,.jpeg,image/jpeg,image/*'
+              : 'image/*,.heic,.heif,.jfif'
+          }
           class="hidden"
           onChange={(e) => {
             const target = e.target as HTMLInputElement;
@@ -589,13 +634,13 @@ export default function ToolShell({
           {/* Supported Format Pills */}
           <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-2xs font-semibold text-slate-500">
             <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">JPG</span>
+            <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">JFIF</span>
             <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">PNG</span>
             <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">WebP</span>
             <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">HEIC</span>
+            <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">HEIF</span>
             <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">GIF</span>
             <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">BMP</span>
-            <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">TIFF</span>
-            <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">SVG</span>
           </div>
 
           <p class="text-2xs text-slate-400 pt-0.5">

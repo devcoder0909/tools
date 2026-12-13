@@ -65,6 +65,7 @@ export const REMOVED_TOOL_SLUGS = [
   'photo-compressor',
   'jpg-compressor',
   'passport-photo-resizer',
+  'whatsapp-dp-downloader',
   'whatsapp-dp-status-downloader',
   'qr-code-scanner',
   'pdf-to-text',

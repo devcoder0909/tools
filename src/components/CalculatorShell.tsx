@@ -1,12 +1,13 @@
 import { useState, useMemo, useEffect } from 'preact/hooks';
 import {
   computeReversePercentage,
+  computeWholeFromPartAndPercent,
+  computeMarksPercentage,
   computeStackedDiscount,
   computeReverseTip,
   computeReverseDiscount,
+  computeExactAge,
   computeAgeDifference,
-  getBornWeekday,
-  getNextAgeMilestone,
 } from '../utils/calculator-math';
 import BirthYearCalculator from './BirthYearCalculator';
 import { CopyResultButton, WorkspaceChrome } from './CalculatorWorkspaceBar';
@@ -18,10 +19,17 @@ interface CalculatorShellProps {
 
 export default function CalculatorShell({ toolId, toolName: _toolName }: CalculatorShellProps) {
   // Percentage Calculator State
-  const [percMode, setPercMode] = useState<'calc' | 'isWhat' | 'change' | 'difference' | 'reverse'>('calc');
+  const [percMode, setPercMode] = useState<'calc' | 'isWhat' | 'wholeOf' | 'change' | 'difference' | 'reverse' | 'marks'>('calc');
   const [pVal1, setPVal1] = useState<string>('15');
   const [pVal2, setPVal2] = useState<string>('250');
   const [revDirection, setRevDirection] = useState<'decrease' | 'increase'>('decrease');
+  const [marksSubjects, setMarksSubjects] = useState([
+    { id: 's1', name: 'Subject 1', obtained: '85', max: '100' },
+    { id: 's2', name: 'Subject 2', obtained: '92', max: '100' },
+    { id: 's3', name: 'Subject 3', obtained: '78', max: '100' },
+    { id: 's4', name: 'Subject 4', obtained: '88', max: '100' },
+    { id: 's5', name: 'Subject 5', obtained: '90', max: '100' },
+  ]);
 
   // Age Calculator State
   const todayIso = new Date().toISOString().split('T')[0];
@@ -72,6 +80,20 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
 
   // Percentage Calculations
   const percentageResult = useMemo(() => {
+    if (percMode === 'marks') {
+      const parsedRows = marksSubjects.map((r) => ({
+        obtained: parseFloat(r.obtained),
+        max: parseFloat(r.max),
+      }));
+      const out = computeMarksPercentage(parsedRows);
+      if ('error' in out) return { main: out.error, formula: '' };
+      return {
+        main: `${out.percentage.toFixed(2)}%`,
+        subLabel: `Total Marks Scored: ${out.totalObtained} out of ${out.totalMax}`,
+        formula: out.formula,
+      };
+    }
+
     const v1 = parseFloat(pVal1);
     const v2 = parseFloat(pVal2);
     if (isNaN(v1) || isNaN(v2)) return null;
@@ -88,6 +110,14 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
       return {
         main: `${res.toLocaleString(undefined, { maximumFractionDigits: 4 })}%`,
         formula: `(${v1} ÷ ${v2}) × 100 = ${res.toLocaleString(undefined, { maximumFractionDigits: 4 })}%`,
+      };
+    } else if (percMode === 'wholeOf') {
+      const out = computeWholeFromPartAndPercent(v1, v2);
+      if ('error' in out) return { main: out.error, formula: '' };
+      return {
+        main: out.whole.toLocaleString(undefined, { maximumFractionDigits: 4 }),
+        subLabel: `${v1} is ${v2}% of ${out.whole.toLocaleString(undefined, { maximumFractionDigits: 4 })}`,
+        formula: out.formula,
       };
     } else if (percMode === 'difference') {
       if (v1 < 0 || v2 < 0) return { main: 'Enter two nonnegative measurements', formula: '' };
@@ -118,59 +148,10 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
         formula: `((${v2} − ${v1}) ÷ ${v1 < 0 ? `|${v1}|` : v1}) × 100 = ${res.toLocaleString(undefined, { maximumFractionDigits: 4 })}%`,
       };
     }
-  }, [percMode, pVal1, pVal2, revDirection]);
+  }, [percMode, pVal1, pVal2, revDirection, marksSubjects]);
 
-  // Age Calculations
-  const ageResult = useMemo(() => {
-    if (!birthDate || !targetDate) return null;
-    const start = new Date(birthDate + 'T00:00:00');
-    const end = new Date(targetDate + 'T00:00:00');
-    if (isNaN(start.getTime()) || isNaN(end.getTime()) || end < start) {
-      return { error: 'Target date must be on or after birth date' };
-    }
-
-    let years = end.getFullYear() - start.getFullYear();
-    let months = end.getMonth() - start.getMonth();
-    let days = end.getDate() - start.getDate();
-
-    if (days < 0) {
-      months -= 1;
-      const prevMonth = new Date(end.getFullYear(), end.getMonth(), 0);
-      days += prevMonth.getDate();
-    }
-    if (months < 0) {
-      years -= 1;
-      months += 12;
-    }
-
-    const totalDays = Math.floor((end.getTime() - start.getTime()) / 86400000);
-    const totalMonths = years * 12 + months;
-    const totalWeeks = Math.floor(totalDays / 7);
-    const totalHours = totalDays * 24;
-    const totalMinutes = totalHours * 60;
-    const bornWeekday = getBornWeekday(start);
-    const nextMilestone = getNextAgeMilestone(start, end);
-
-    const thisYearBirthday = new Date(end.getFullYear(), start.getMonth(), start.getDate());
-    if (thisYearBirthday < end) {
-      thisYearBirthday.setFullYear(end.getFullYear() + 1);
-    }
-    const daysToBirthday = Math.ceil((thisYearBirthday.getTime() - end.getTime()) / 86400000);
-
-    return {
-      years,
-      months,
-      days,
-      totalMonths,
-      totalDays,
-      totalWeeks,
-      totalHours,
-      totalMinutes,
-      daysToBirthday,
-      bornWeekday,
-      nextMilestone,
-    };
-  }, [birthDate, targetDate]);
+  // Age Calculations (Strict UTC + Leap Year boundary handling)
+  const ageResult = useMemo(() => computeExactAge(birthDate, targetDate), [birthDate, targetDate]);
 
   // Discount Calculations
   const discountResult = useMemo(
@@ -288,7 +269,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
     const p = new URLSearchParams(window.location.search);
     const numOk = (v: string | null) => v !== null && /^-?\d+(?:\.\d+)?$/.test(v.trim());
     const dateOk = (v: string | null) => v !== null && /^\d{4}-\d{2}-\d{2}$/.test(v.trim());
-    const currencies = ['$', 'CA$', '€', '£', 'zł'];
+    const currencies = ['$', 'CA$', 'A$', '€', '£', '₹', 'zł'];
 
     if (toolId === 'tip-calculator') {
       if (numOk(p.get('bill'))) setBillAmount(p.get('bill')!);
@@ -299,7 +280,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
       if (p.get('cur') && currencies.includes(p.get('cur')!)) setTipCurrency(p.get('cur')!);
     } else if (toolId === 'percentage-calculator') {
       const m = p.get('m');
-      if (m && ['calc', 'isWhat', 'change', 'difference', 'reverse'].includes(m)) {
+      if (m && ['calc', 'isWhat', 'wholeOf', 'change', 'difference', 'reverse', 'marks'].includes(m)) {
         setPercMode(m as typeof percMode);
       }
       if (numOk(p.get('p1'))) setPVal1(p.get('p1')!);
@@ -315,7 +296,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
       if (numOk(p.get('disc'))) setDiscountPercent(p.get('disc')!);
       if (numOk(p.get('extra'))) setExtraDiscountPercent(p.get('extra')!);
       if (numOk(p.get('tax'))) setSalesTaxPercent(p.get('tax')!);
-      if (p.get('cur') && ['$', 'CA$', '€', '£'].includes(p.get('cur')!)) setDiscCurrency(p.get('cur')!);
+      if (p.get('cur') && ['$', 'CA$', 'A$', '€', '£', '₹'].includes(p.get('cur')!)) setDiscCurrency(p.get('cur')!);
     }
   }, [toolId]);
 
@@ -381,12 +362,22 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
             </button>
             <button
               type="button"
+              aria-pressed={percMode === 'wholeOf'}
+              onClick={() => setPercMode('wholeOf')}
+              class={`px-4 py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
+                percMode === 'wholeOf' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              X is Y% of what?
+            </button>
+            <button
+              type="button"
               onClick={() => setPercMode('change')}
               class={`px-4 py-2 text-xs font-semibold rounded-xl transition-all cursor-pointer ${
                 percMode === 'change' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
-              % Change from X to Y
+              % Increase / Decrease
             </button>
             <button
               type="button"
@@ -407,6 +398,16 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
               }`}
             >
               Reverse %
+            </button>
+            <button
+              type="button"
+              aria-pressed={percMode === 'marks'}
+              onClick={() => setPercMode('marks')}
+              class={`px-4 py-2 text-xs font-semibold rounded-xl cursor-pointer ${
+                percMode === 'marks' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+              }`}
+            >
+              Marks / Exam %
             </button>
           </div>
 
@@ -586,6 +587,109 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                   </div>
                 </div>
               </>
+            )}
+
+            {percMode === 'wholeOf' && (
+              <>
+                <div class="space-y-1.5">
+                  <label for="whole-part" class="block text-xs font-bold text-slate-700">Part Number (X)</label>
+                  <input
+                    id="whole-part"
+                    type="number"
+                    value={pVal1}
+                    onInput={(e) => setPVal1((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 font-mono text-base sm:text-lg font-bold"
+                    placeholder="e.g. 30"
+                  />
+                </div>
+                <div class="space-y-1.5">
+                  <label for="whole-pct" class="block text-xs font-bold text-slate-700">Equals Percentage (Y%)</label>
+                  <input
+                    id="whole-pct"
+                    type="number"
+                    value={pVal2}
+                    onInput={(e) => setPVal2((e.target as HTMLInputElement).value)}
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 font-mono text-base sm:text-lg font-bold"
+                    placeholder="e.g. 15"
+                  />
+                </div>
+              </>
+            )}
+
+            {percMode === 'marks' && (
+              <div class="sm:col-span-2 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-bold text-slate-700">Subject Marks Breakdown</span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setMarksSubjects((prev) => [
+                        ...prev,
+                        { id: `s-${Date.now()}`, name: `Subject ${prev.length + 1}`, obtained: '80', max: '100' },
+                      ])
+                    }
+                    class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 text-xs font-semibold cursor-pointer"
+                  >
+                    + Add Subject
+                  </button>
+                </div>
+                <div class="space-y-2">
+                  {marksSubjects.map((row, idx) => (
+                    <div key={row.id} class="grid grid-cols-12 gap-2 items-center">
+                      <input
+                        type="text"
+                        aria-label={`Subject ${idx + 1} name`}
+                        value={row.name}
+                        onInput={(e) =>
+                          setMarksSubjects((prev) =>
+                            prev.map((r) => (r.id === row.id ? { ...r, name: (e.target as HTMLInputElement).value } : r))
+                          )
+                        }
+                        class="col-span-5 px-3 py-2 rounded-lg border border-slate-300 text-xs font-medium"
+                        placeholder={`Subject ${idx + 1}`}
+                      />
+                      <input
+                        type="number"
+                        min="0"
+                        aria-label={`${row.name} obtained marks`}
+                        value={row.obtained}
+                        onInput={(e) =>
+                          setMarksSubjects((prev) =>
+                            prev.map((r) => (r.id === row.id ? { ...r, obtained: (e.target as HTMLInputElement).value } : r))
+                          )
+                        }
+                        class="col-span-3 px-3 py-2 rounded-lg border border-slate-300 font-mono text-xs font-bold"
+                        placeholder="Scored"
+                      />
+                      <input
+                        type="number"
+                        min="1"
+                        aria-label={`${row.name} maximum marks`}
+                        value={row.max}
+                        onInput={(e) =>
+                          setMarksSubjects((prev) =>
+                            prev.map((r) => (r.id === row.id ? { ...r, max: (e.target as HTMLInputElement).value } : r))
+                          )
+                        }
+                        class="col-span-3 px-3 py-2 rounded-lg border border-slate-300 font-mono text-xs"
+                        placeholder="Out of"
+                      />
+                      <div class="col-span-1 text-right">
+                        {marksSubjects.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => setMarksSubjects((prev) => prev.filter((r) => r.id !== row.id))}
+                            class="px-2 py-1 text-xs text-slate-400 hover:text-rose-600 cursor-pointer"
+                            aria-label={`Remove ${row.name}`}
+                          >
+                            &times;
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             )}
 
             {percMode === 'reverse' && (
@@ -803,6 +907,11 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                     <span>Next Milestone: <strong>{ageResult.nextMilestone.label}</strong></span>
                     <span class="font-mono font-semibold">{ageResult.nextMilestone.dateIso}</span>
                   </div>
+                  {ageResult.leapYearNote && (
+                    <p class="text-xs text-emerald-900 bg-white/80 px-3.5 py-2 rounded-lg border border-emerald-200/60">
+                      {ageResult.leapYearNote}
+                    </p>
+                  )}
                 </div>
               )}
             </>
@@ -887,8 +996,10 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
             >
               <option value="$">$ USD</option>
               <option value="CA$">CA$ CAD</option>
-              <option value="€">€ EUR</option>
+              <option value="A$">A$ AUD</option>
               <option value="£">£ GBP</option>
+              <option value="€">€ EUR</option>
+              <option value="₹">₹ INR</option>
             </select>
           </div>
 
@@ -1085,8 +1196,10 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
               >
                 <option value="$">$ USD</option>
                 <option value="CA$">CA$ CAD</option>
-                <option value="€">€ EUR</option>
+                <option value="A$">A$ AUD</option>
                 <option value="£">£ GBP</option>
+                <option value="€">€ EUR</option>
+                <option value="₹">₹ INR</option>
                 <option value="zł">zł PLN</option>
               </select>
             </div>
@@ -1235,40 +1348,39 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
               <div class="p-4 bg-slate-50 border border-slate-200/80 rounded-xl space-y-3 text-xs">
                 <div class="flex flex-wrap items-center justify-between gap-3">
                   <div class="flex items-center gap-2">
-                    <label class="font-semibold text-slate-700">Optional Sales Tax (%):</label>
+                    <label for="tip-tax-input" class="font-semibold text-slate-700">Optional Sales Tax (%):</label>
                     <input
+                      id="tip-tax-input"
                       type="number"
                       min="0"
                       step="0.1"
                       value={tipTaxPercent}
                       onInput={(e) => setTipTaxPercent((e.target as HTMLInputElement).value)}
-                      class="w-16 px-2 py-1 rounded border border-slate-300 focus:border-emerald-500 font-mono"
+                      class="w-16 px-2 py-1 rounded border border-slate-300 focus:border-emerald-500 font-mono bg-white"
                       placeholder="0"
                     />
                   </div>
-                  {parseFloat(tipTaxPercent) > 0 && (
-                    <div class="flex items-center gap-2">
-                      <span class="text-slate-600">Calculate tip on:</span>
-                      <button
-                        type="button"
-                        onClick={() => setTipPreTax(true)}
-                        class={`px-2.5 py-1 rounded font-medium transition cursor-pointer ${
-                          tipPreTax ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
-                        }`}
-                      >
-                        Pre-tax Subtotal (Recommended)
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setTipPreTax(false)}
-                        class={`px-2.5 py-1 rounded font-medium transition cursor-pointer ${
-                          !tipPreTax ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
-                        }`}
-                      >
-                        Post-tax Total
-                      </button>
-                    </div>
-                  )}
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-slate-600">Tip basis:</span>
+                    <button
+                      type="button"
+                      onClick={() => setTipPreTax(true)}
+                      class={`px-2.5 py-1 rounded font-medium transition cursor-pointer ${
+                        tipPreTax ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                      }`}
+                    >
+                      Pre-tax Subtotal (Recommended)
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setTipPreTax(false)}
+                      class={`px-2.5 py-1 rounded font-medium transition cursor-pointer ${
+                        !tipPreTax ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                      }`}
+                    >
+                      Post-tax Total
+                    </button>
+                  </div>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/60">

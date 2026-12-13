@@ -18,7 +18,7 @@ test('percentage difference compares either order and handles zero', async ({ pa
     await second.fill(b);
     await expect(calculator.getByText(answer, { exact: true })).toBeVisible();
   }
-  await page.getByRole('button', { name: '% Change from X to Y' }).click();
+  await page.getByRole('button', { name: '% Increase / Decrease' }).click();
   await page.getByLabel('Initial Value (From)').fill('80');
   await page.getByLabel('Final Value (To)').fill('92');
   await expect(calculator.getByText('15% increase', { exact: true })).toBeVisible();

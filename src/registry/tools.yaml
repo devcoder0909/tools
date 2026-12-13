@@ -340,7 +340,7 @@
   slug: percentage-calculator
   name: Percentage Calculator
   title: "Percentage Calculator — Free %, Change & Reverse %"
-  subtitle: Find X% of Y, percent increase or decrease, percentage difference, and reverse percentages instantly.
+  subtitle: Calculate X% of Y, % increase or decrease, X is Y% of what number, reverse %, and exam marks percentage instantly.
   description: "Free percentage calculator for X% of Y, % increase or decrease, percentage difference & reverse percentages. Instant browser results with formulas shown."
   engine: calc-percentage
   options: []
@@ -349,14 +349,14 @@
   faq:
     - q: How do I calculate the percentage of a number?
       a: Multiply the base number by the percentage rate divided by 100. For example, to find 20% of 150, compute (20 ÷ 100) × 150 = 30.
+    - q: How do I find what number X is Y% of?
+      a: Switch to the X is Y% of what? tab and compute X ÷ (Y ÷ 100). For example, if 30 is 15% of a total, 30 ÷ 0.15 = 200.
+    - q: How do I calculate exam or marks percentage across subjects?
+      a: Switch to the Marks / Exam % tab, enter marks scored and maximum marks for each subject, and the tool divides total obtained marks by total maximum marks multiplied by 100.
     - q: What is the percentage change formula?
       a: Subtract the initial value from the final value, divide by the absolute initial value, and multiply by 100 (((New − Old) ÷ |Old|) × 100).
-    - q: How do I calculate a retail discount or sales markdown?
-      a: Multiply original price by (1 - discount% ÷ 100). For example, a $120 jacket at 15% off costs $120 × 0.85 = $102, saving $18.
     - q: How do I find what percentage one number is of another?
       a: Divide the part by the total whole and multiply by 100 ((Part ÷ Whole) × 100). For example, 45 out of 180 is (45 ÷ 180) × 100 = 25%.
-    - q: Can percentage change be negative?
-      a: Yes. A negative result indicates a percentage decrease (e.g. price drop or weight loss), while positive indicates growth.
     - q: Does this calculator send my numbers to a server?
       a: No. All percentage calculations execute in real time using local client-side JavaScript. Your inputs remain 100% private.
   related:
@@ -366,25 +366,25 @@
     - age-calculator
   indexable: true
   reviewed: true
-  last_reviewed: 2026-12-12T00:00:00.000Z
+  last_reviewed: 2026-12-13T00:00:00.000Z
   reviewer: ZixTool Mathematics Team
   lang: en
   seo:
     primary_kw: percentage calculator
     secondary_kws:
       - percent of a number
-      - percentage increase
-      - percentage decrease
+      - percentage increase calculator
+      - percentage decrease calculator
       - percent change
-      - percentage of a number calculator
-      - calculate discount percentage
-      - what percent of x is y
+      - marks percentage calculator
+      - exam percentage calculator
+      - reverse percentage calculator
+      - x is y percent of what number
       - percentage difference calculator online
-      - sales tax and tip percentage calculator
     intent: calculator
     tier: 1
-    sources: Google Search Console live queries & Competitor teardown
-    last_reviewed: '2026-12-12T00:00:00.000Z'
+    sources: Google Search Console live queries & zixtool_page_by_page_seo_implementation.xlsx
+    last_reviewed: '2026-12-13T00:00:00.000Z'
 
 - id: age-calculator
   kind: calculator

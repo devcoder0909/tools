@@ -49,21 +49,6 @@ const formatJsonLd: any[] = [
     },
   },
 ];
-
-if (format.faq && format.faq.length > 0) {
-  formatJsonLd.push({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: format.faq.map((item) => ({
-      '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: item.a,
-      },
-    })),
-  });
-}
 ---
 
 <Layout

@@ -118,6 +118,7 @@ describe('search architecture', () => {
     for (const removedPath of [
       '/gta-6-pc-specs-calculator/',
       '/currency-converter/',
+      '/whatsapp-dp-downloader/',
       '/de/trinkgeld-rechner/',
       '/guides/gta-6-cheat-codes-and-phone-numbers-guide/',
       '/formats/webp/',

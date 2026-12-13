@@ -8,6 +8,9 @@ import {
   computeReverseTip,
   computeReverseDiscount,
   computeAgeDifference,
+  computeExactAge,
+  computeWholeFromPartAndPercent,
+  computeMarksPercentage,
   computeBodyFatSuite,
   getBornWeekday,
   getNextAgeMilestone,
@@ -149,5 +152,45 @@ describe('calculator math utilities', () => {
     expect(female.armyOneSitePercent).toBeCloseTo(24.31, 1);
     expect(female.armyMaxLimit).toBe(32);
     expect(female.armyPasses).toBe(true);
+  });
+
+  it('computes exact UTC chronological age across DST and Feb 29 leap years', () => {
+    const dstSpan = computeExactAge('2025-03-01', '2025-04-01');
+    expect(dstSpan && !('error' in dstSpan)).toBe(true);
+    if (dstSpan && !('error' in dstSpan)) {
+      expect(dstSpan.years).toBe(0);
+      expect(dstSpan.months).toBe(1);
+      expect(dstSpan.days).toBe(0);
+      expect(dstSpan.totalDays).toBe(31);
+    }
+
+    const leapBday = computeExactAge('2000-02-29', '2025-02-28');
+    expect(leapBday && !('error' in leapBday)).toBe(true);
+    if (leapBday && !('error' in leapBday)) {
+      expect(leapBday.years).toBe(24);
+      expect(leapBday.bornWeekday).toBe('Tuesday');
+      expect(leapBday.daysToBirthday).toBe(1);
+      expect(leapBday.leapYearNote).toBeDefined();
+    }
+  });
+
+  it('solves X is Y% of what number and multi-subject marks percentage', () => {
+    const whole = computeWholeFromPartAndPercent(30, 15);
+    expect('error' in whole).toBe(false);
+    if (!('error' in whole)) {
+      expect(whole.whole).toBeCloseTo(200, 6);
+    }
+
+    const marks = computeMarksPercentage([
+      { obtained: 85, max: 100 },
+      { obtained: 92, max: 100 },
+      { obtained: 73, max: 100 },
+    ]);
+    expect('error' in marks).toBe(false);
+    if (!('error' in marks)) {
+      expect(marks.totalObtained).toBe(250);
+      expect(marks.totalMax).toBe(300);
+      expect(marks.percentage).toBeCloseTo(83.3333, 3);
+    }
   });
 });

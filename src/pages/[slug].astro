@@ -107,19 +107,6 @@ const webAppJsonLd = {
   ],
 };
 
-const faqJsonLd = tool.faq && tool.faq.length > 0 ? {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: tool.faq.map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.a,
-    },
-  })),
-} : null;
-
 const workflowDiagrams: Record<string, string> = {
   'background-remover': '/images/tools/background-remover-workflow.svg',
   'heic-to-jpg': '/images/tools/heic-to-jpg-workflow.svg',
@@ -148,7 +135,6 @@ const webPageSchema = {
 };
 
 const schemas: any[] = isIndexable ? [webAppJsonLd, webPageSchema] : [];
-if (faqJsonLd && isIndexable) schemas.push(faqJsonLd);
 
 if (diagramUrl && isIndexable) {
   schemas.push({

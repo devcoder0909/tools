@@ -142,25 +142,25 @@ ZixTool protects your privacy with a strict **zero-server architecture**:
 ## Frequently Asked Questions (FAQ)
 
 ### How does this HEIC to JPG converter work without uploading files?
-ZixTool uses a compiled WebAssembly (WASM) build of the open-source libheif decoder. When you drop an HEIC file into your browser, the WASM engine parses the ISOBMFF container boxes, decodes the HEVC intra-frame data into raw RGBA pixel buffers in local RAM, and uses the browser's HTML5 Canvas API to export standard JPEG files directly to your device storage.
+When you add an `.heic` or `.heif` photo, ZixTool lazily loads a browser-side `libheif` decoder (`heic2any`) inside local memory, decodes the image frames without uploading bytes to a server, and exports standard **JPG**, **PNG**, or **WebP** images via HTML5 Canvas before releasing temporary blob memory.
 
 ### Why does Windows prompt for an HEVC Video Extension to open HEIC files?
-Microsoft does not bundle HEVC decoders with every Windows edition. When you attempt to open an HEIC photo in the default Windows Photos app, Windows may prompt you to install an HEVC codec extension from the Microsoft Store. ZixTool converts your HEIC images to standard JPEG format in your browser so they open natively in any viewer.
+Microsoft does not bundle HEVC decoders with every Windows edition. When you attempt to open an HEIC photo in the default Windows Photos app, Windows may prompt you to install an HEVC codec extension from the Microsoft Store. ZixTool converts your HEIC images to standard JPEG or PNG format in your browser so they open natively in any viewer.
 
 ### Will converting HEIC to JPG decrease image quality?
-If you select a quality setting between 85% and 95%, the perceptual difference between the original HEIC capture and the resulting JPG is virtually indistinguishable to the human eye. Fine details, hair textures, and facial contours are fully preserved while ensuring universal compatibility across all devices.
+If you select a quality setting between 85% and 95%, the perceptual difference between the original HEIC capture and the resulting JPG is virtually indistinguishable to the human eye. Fine details, hair textures, and facial contours are preserved while ensuring universal compatibility across all devices, or you can switch the **Convert to** toggle above to **PNG** for lossless pixel export.
 
 ### Why is my converted JPG file larger in megabytes than the original HEIC?
-HEIC uses advanced H.265 video compression algorithms that are roughly twice as efficient as the 1992 JPEG standard. To match the visual quality of an HEIC image, a JPEG file requires approximately 30% to 50% more data bytes. If you need the JPG file to meet a specific byte ceiling, use our [image compressor](/image-compressor/) to adjust its size.
+HEIC uses H.265 compression algorithms that are roughly twice as efficient as the 1992 JPEG standard. To match the visual quality of an HEIC image, a JPEG file requires approximately 30% to 50% more data bytes. If you need the JPG file to meet a specific byte ceiling, use our [image compressor](/image-compressor/) or check Chrome `.jfif` downloads on our [JFIF to JPG converter](/jfif-to-jpg/).
 
 ### Can I batch convert dozens of HEIC photos at once?
-Yes. You can select multiple images or drag an entire folder into ZixTool. Our engine decodes and converts photos in parallel using browser Web Workers, and you can download all converted JPGs together in a single ZIP file with one click.
+Yes. Drop or select multiple `.heic` / `.heif` files at once, preview each output, click **Convert All Files**, and download individual photos or a single ZIP archive—and use **Clear All** to release object URLs cleanly when finished.
 
 ### Does converting HEIC to JPG preserve Live Photo video motion?
 No. An Apple Live Photo is a compound asset consisting of a still HEIC image and a paired 3-second QuickTime `.mov` video clip. Converting to JPG exports only the high-resolution still photograph.
 
-### Can I convert HEIC photos directly on my iPhone?
-Yes. Open Safari on your iPhone, access ZixTool, tap the upload box, select photos from your library, and tap Convert. You can download the resulting JPG files directly to your iPhone's Files app or Photos library.
+### Can I convert HEIC photos directly on my iPhone, Mac, or Windows PC?
+Yes. Open ZixTool in Safari on iPhone or Mac, or Chrome/Edge/Firefox on Windows and Android, select `.heic` photos from Photos or Files, choose **JPG** or **PNG**, and save the converted copies locally.
 
-### Can I use this HEIC converter while offline?
-Yes. Once the page is loaded in your browser, all WebAssembly decoders and scripts are stored in browser cache. You can disconnect from Wi-Fi or turn on Airplane Mode and continue converting HEIC photos offline without an active internet connection.
+### What if an uploaded file fails or shows an error?
+Files that are empty (`0` bytes), corrupted, or non-image formats are flagged immediately in the queue so you can remove or clear them without affecting the rest of your batch.

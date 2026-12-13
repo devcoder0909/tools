@@ -184,7 +184,166 @@ export function getNextAgeMilestone(birthDate: Date, asOfDate: Date): AgeMilesto
 }
 
 export function getBornWeekday(birthDate: Date): string {
-  return WEEKDAYS[birthDate.getDay()] || '';
+  return WEEKDAYS[birthDate.getUTCDay()] || '';
+}
+
+export function parseIsoUtcDate(iso: string): { year: number; month: number; day: number; utcMs: number } | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec((iso || '').trim());
+  if (!m) return null;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  if (
+    dt.getUTCFullYear() !== year ||
+    dt.getUTCMonth() !== month - 1 ||
+    dt.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return { year, month, day, utcMs: dt.getTime() };
+}
+
+export function isLeapYear(year: number): boolean {
+  return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+export interface ExactAgeOutput {
+  years: number;
+  months: number;
+  days: number;
+  totalMonths: number;
+  totalDays: number;
+  totalWeeks: number;
+  totalHours: number;
+  totalMinutes: number;
+  daysToBirthday: number;
+  bornWeekday: string;
+  nextMilestone: AgeMilestone;
+  leapYearNote?: string;
+}
+
+export function computeExactAge(birthIso: string, targetIso: string): ExactAgeOutput | { error: string } | null {
+  if (!birthIso || !targetIso) return null;
+  const start = parseIsoUtcDate(birthIso);
+  const end = parseIsoUtcDate(targetIso);
+  if (!start || !end) return { error: 'Enter valid calendar dates (YYYY-MM-DD)' };
+  if (end.utcMs < start.utcMs) return { error: 'Target date must be on or after birth date' };
+
+  let years = end.year - start.year;
+  let months = end.month - start.month;
+  let days = end.day - start.day;
+
+  if (days < 0) {
+    months -= 1;
+    // Days in the calendar month immediately preceding end.month (in UTC)
+    const prevMonthDays = new Date(Date.UTC(end.year, end.month - 1, 0)).getUTCDate();
+    days += prevMonthDays;
+  }
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+
+  const totalDays = Math.round((end.utcMs - start.utcMs) / 86400000);
+  const totalMonths = years * 12 + months;
+  const totalWeeks = Math.floor(totalDays / 7);
+  const totalHours = totalDays * 24;
+  const totalMinutes = totalHours * 60;
+
+  const startDate = new Date(start.utcMs);
+  const endDate = new Date(end.utcMs);
+  const bornWeekday = WEEKDAYS[startDate.getUTCDay()] || '';
+  const nextMilestone = getNextAgeMilestone(startDate, endDate);
+
+  // Leap-year safe next birthday calculation in UTC
+  const birthdayInYear = (y: number): number => {
+    if (start.month === 2 && start.day === 29 && !isLeapYear(y)) {
+      return Date.UTC(y, 2, 1); // March 1 in non-leap years
+    }
+    return Date.UTC(y, start.month - 1, start.day);
+  };
+
+  let nextBdayMs = birthdayInYear(end.year);
+  if (nextBdayMs < end.utcMs) {
+    nextBdayMs = birthdayInYear(end.year + 1);
+  }
+  const daysToBirthday = Math.round((nextBdayMs - end.utcMs) / 86400000);
+  const leapYearNote =
+    start.month === 2 && start.day === 29
+      ? 'Feb 29 leap-day birthday: common non-leap years count March 1 as the legal milestone rollover (some regions celebrate Feb 28).'
+      : undefined;
+
+  return {
+    years,
+    months,
+    days,
+    totalMonths,
+    totalDays,
+    totalWeeks,
+    totalHours,
+    totalMinutes,
+    daysToBirthday,
+    bornWeekday,
+    nextMilestone,
+    leapYearNote,
+  };
+}
+
+export interface WholeFromPartOutput {
+  whole: number;
+  formula: string;
+}
+
+export function computeWholeFromPartAndPercent(
+  part: number,
+  percent: number
+): WholeFromPartOutput | { error: string } {
+  if (!Number.isFinite(part) || !Number.isFinite(percent)) {
+    return { error: 'Enter valid numeric values' };
+  }
+  if (percent === 0) {
+    return { error: 'Percentage cannot be 0% when finding the base whole' };
+  }
+  const whole = (part * 100) / percent;
+  return {
+    whole,
+    formula: `${part} ÷ (${percent} ÷ 100) = ${whole.toLocaleString(undefined, { maximumFractionDigits: 4 })}`,
+  };
+}
+
+export interface SubjectMark {
+  obtained: number;
+  max: number;
+}
+
+export interface MarksPercentageOutput {
+  totalObtained: number;
+  totalMax: number;
+  percentage: number;
+  formula: string;
+}
+
+export function computeMarksPercentage(
+  subjects: SubjectMark[]
+): MarksPercentageOutput | { error: string } {
+  if (!subjects.length) return { error: 'Add at least one subject row' };
+  let totalObtained = 0;
+  let totalMax = 0;
+  for (const row of subjects) {
+    if (!Number.isFinite(row.obtained) || !Number.isFinite(row.max) || row.obtained < 0 || row.max <= 0) {
+      return { error: 'Obtained marks must be nonnegative and maximum marks must exceed zero' };
+    }
+    totalObtained += row.obtained;
+    totalMax += row.max;
+  }
+  const percentage = (totalObtained / totalMax) * 100;
+  return {
+    totalObtained,
+    totalMax,
+    percentage,
+    formula: `(${totalObtained} ÷ ${totalMax}) × 100 = ${percentage.toFixed(2)}%`,
+  };
 }
 
 export interface ReverseTipOutput {
@@ -247,28 +406,27 @@ export interface AgeDifferenceOutput {
 }
 
 export function computeAgeDifference(dob1Iso: string, dob2Iso: string): AgeDifferenceOutput | null {
-  if (!dob1Iso || !dob2Iso) return null;
-  const d1 = new Date(dob1Iso + 'T00:00:00');
-  const d2 = new Date(dob2Iso + 'T00:00:00');
-  if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return null;
+  const p1 = parseIsoUtcDate(dob1Iso);
+  const p2 = parseIsoUtcDate(dob2Iso);
+  if (!p1 || !p2) return null;
 
   const olderLabel =
-    d1.getTime() === d2.getTime()
+    p1.utcMs === p2.utcMs
       ? 'Exact same birthday'
-      : d1 < d2
+      : p1.utcMs < p2.utcMs
       ? 'Person 1 is older'
       : 'Person 2 is older';
-  const start = d1 <= d2 ? d1 : d2;
-  const end = d1 <= d2 ? d2 : d1;
+  const start = p1.utcMs <= p2.utcMs ? p1 : p2;
+  const end = p1.utcMs <= p2.utcMs ? p2 : p1;
 
-  let years = end.getFullYear() - start.getFullYear();
-  let months = end.getMonth() - start.getMonth();
-  let days = end.getDate() - start.getDate();
+  let years = end.year - start.year;
+  let months = end.month - start.month;
+  let days = end.day - start.day;
 
   if (days < 0) {
     months -= 1;
-    const prevMonth = new Date(end.getFullYear(), end.getMonth(), 0);
-    days += prevMonth.getDate();
+    const prevMonthDays = new Date(Date.UTC(end.year, end.month - 1, 0)).getUTCDate();
+    days += prevMonthDays;
   }
   if (months < 0) {
     years -= 1;
@@ -279,7 +437,7 @@ export function computeAgeDifference(dob1Iso: string, dob2Iso: string): AgeDiffe
     years,
     months,
     days,
-    totalDays: Math.floor((end.getTime() - start.getTime()) / 86400000),
+    totalDays: Math.round((end.utcMs - start.utcMs) / 86400000),
     olderLabel,
   };
 }
