@@ -128,6 +128,12 @@ describe('search architecture', () => {
       expect(res.headers.get('X-Robots-Tag')).toBe('noindex, nofollow');
     }
     expect(fetch).not.toHaveBeenCalled();
+
+    const avifRes = await worker.fetch(
+      new Request('https://zixtool.online/avif-to-jpg/'),
+      { ASSETS: { fetch: vi.fn().mockResolvedValue(new Response('AVIF', { status: 200 })) } }
+    );
+    expect(avifRes.status).toBe(200);
   });
   it('routes /api/wordle/ endpoints server-side without trailing-slash redirect and caches wordle-dict assets', async () => {
     const fetchSpy = vi.fn();

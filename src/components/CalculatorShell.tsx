@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from 'preact/hooks';
+import { useState, useMemo, useEffect, useRef } from 'preact/hooks';
 import {
   computeReversePercentage,
   computeWholeFromPartAndPercent,
@@ -8,6 +8,9 @@ import {
   computeReverseDiscount,
   computeExactAge,
   computeAgeDifference,
+  computeProratedRent,
+  computeTipTaxComparison,
+  type ProrationMethod,
 } from '../utils/calculator-math';
 import BirthYearCalculator from './BirthYearCalculator';
 import { CopyResultButton, WorkspaceChrome } from './CalculatorWorkspaceBar';
@@ -59,6 +62,65 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
   const [tipPreTax, setTipPreTax] = useState<boolean>(true);
   const [tipRounding, setTipRounding] = useState<'none' | 'round-total' | 'round-person'>('none');
   const [tipCopied, setTipCopied] = useState<boolean>(false);
+
+  // Prorated Rent Calculator State
+  const [rentAmount, setRentAmount] = useState<string>('2400');
+  const [rentCurrency, setRentCurrency] = useState<'USD' | 'CAD'>('USD');
+  const [rentMoveDate, setRentMoveDate] = useState<string>('2026-03-14');
+  const [rentMoveType, setRentMoveType] = useState<'move-in' | 'move-out'>('move-in');
+  const [rentMethod, setRentMethod] = useState<ProrationMethod>('actual');
+  const [rentCustomDays, setRentCustomDays] = useState<string>('');
+  const [rentSummaryCopied, setRentSummaryCopied] = useState<boolean>(false);
+
+  // Tip Calculator Before vs After Tax State
+  const [preTipInputMode, setPreTipInputMode] = useState<'subtotal' | 'total'>('subtotal');
+  const [preTipAmount, setPreTipAmount] = useState<string>('100');
+  const [preTipTaxRate, setPreTipTaxRate] = useState<string>('8.875');
+  const [preTipRate, setPreTipRate] = useState<string>('18');
+  const [preTipSplit, setPreTipSplit] = useState<string>('2');
+  const [preTipBasis, setPreTipBasis] = useState<'pre' | 'post'>('pre');
+
+  const rentResult = useMemo(() => {
+    const base = computeProratedRent({
+      monthlyRent: parseFloat(rentAmount),
+      moveDateIso: rentMoveDate,
+      moveType: rentMoveType,
+      method: rentMethod,
+    });
+    if ('error' in base) return base;
+    const overrideDays = parseInt(rentCustomDays, 10);
+    if (rentCustomDays.trim() !== '' && Number.isFinite(overrideDays) && overrideDays >= 0) {
+      const clampedDays = Math.min(365, overrideDays);
+      const due = Math.round((base.dailyRate * clampedDays + Number.EPSILON) * 100) / 100;
+      return {
+        ...base,
+        proratedDays: clampedDays,
+        amountDue: due,
+        formula: `${base.dailyRate.toFixed(2)}/day × ${clampedDays} days = ${due.toFixed(2)}`,
+      };
+    }
+    return base;
+  }, [rentAmount, rentMoveDate, rentMoveType, rentMethod, rentCustomDays]);
+
+  const tipTaxCmpResult = useMemo(
+    () =>
+      computeTipTaxComparison({
+        inputMode: preTipInputMode,
+        amount: parseFloat(preTipAmount),
+        taxPercent: parseFloat(preTipTaxRate || '0'),
+        tipPercent: parseFloat(preTipRate || '0'),
+        splitCount: parseInt(preTipSplit, 10) || 1,
+      }),
+    [preTipInputMode, preTipAmount, preTipTaxRate, preTipRate, preTipSplit]
+  );
+
+  const fmtUsdCad = (value: number, cur: 'USD' | 'CAD' = 'USD') =>
+    new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: cur,
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(value);
 
   const ageDiffResult = useMemo(
     () => computeAgeDifference(birthDate, ageSecondDob),
@@ -256,12 +318,15 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
   };
 
   const [shareCopied, setShareCopied] = useState<boolean>(false);
+  const urlHydratedRef = useRef<boolean>(false);
 
   const isShareableTool = [
     'tip-calculator',
     'percentage-calculator',
     'age-calculator',
     'discount-calculator',
+    'prorated-rent-calculator',
+    'tip-calculator-before-tax',
   ].includes(toolId);
 
   useEffect(() => {
@@ -297,11 +362,24 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
       if (numOk(p.get('extra'))) setExtraDiscountPercent(p.get('extra')!);
       if (numOk(p.get('tax'))) setSalesTaxPercent(p.get('tax')!);
       if (p.get('cur') && ['$', 'CA$', 'A$', '€', '£', '₹'].includes(p.get('cur')!)) setDiscCurrency(p.get('cur')!);
+    } else if (toolId === 'prorated-rent-calculator') {
+      if (numOk(p.get('rent'))) setRentAmount(p.get('rent')!);
+      if (dateOk(p.get('date'))) setRentMoveDate(p.get('date')!);
+      if (p.get('type') === 'move-out') setRentMoveType('move-out');
+      if (p.get('method') === '30-day' || p.get('method') === '365-day') setRentMethod(p.get('method') as ProrationMethod);
+      if (p.get('cur') === 'CAD') setRentCurrency('CAD');
+      if (numOk(p.get('days'))) setRentCustomDays(p.get('days')!);
+    } else if (toolId === 'tip-calculator-before-tax') {
+      if (p.get('mode') === 'total') setPreTipInputMode('total');
+      if (numOk(p.get('bill'))) setPreTipAmount(p.get('bill')!);
+      if (numOk(p.get('tax'))) setPreTipTaxRate(p.get('tax')!);
+      if (numOk(p.get('rate'))) setPreTipRate(p.get('rate')!);
+      if (numOk(p.get('split'))) setPreTipSplit(p.get('split')!);
+      if (p.get('basis') === 'post') setPreTipBasis('post');
     }
   }, [toolId]);
 
-  const handleCopyShareLink = () => {
-    if (typeof window === 'undefined') return;
+  const buildShareParams = () => {
     const params = new URLSearchParams();
     if (toolId === 'tip-calculator') {
       params.set('bill', billAmount);
@@ -324,7 +402,53 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
       if (parseFloat(extraDiscountPercent) > 0) params.set('extra', extraDiscountPercent);
       if (parseFloat(salesTaxPercent) > 0) params.set('tax', salesTaxPercent);
       params.set('cur', discCurrency);
+    } else if (toolId === 'prorated-rent-calculator') {
+      params.set('rent', rentAmount);
+      params.set('date', rentMoveDate);
+      params.set('type', rentMoveType);
+      params.set('method', rentMethod);
+      params.set('cur', rentCurrency);
+      if (!('error' in rentResult)) params.set('days', String(rentResult.proratedDays));
+    } else if (toolId === 'tip-calculator-before-tax') {
+      params.set('mode', preTipInputMode);
+      params.set('bill', preTipAmount);
+      params.set('tax', preTipTaxRate);
+      params.set('rate', preTipRate);
+      params.set('split', preTipSplit);
+      params.set('basis', preTipBasis);
     }
+    return params;
+  };
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (toolId !== 'prorated-rent-calculator' && toolId !== 'tip-calculator-before-tax') return;
+    if (!urlHydratedRef.current) {
+      urlHydratedRef.current = true;
+      return;
+    }
+    const params = buildShareParams();
+    const qs = params.toString();
+    if (qs) window.history.replaceState({}, '', `${window.location.pathname}?${qs}`);
+  }, [
+    toolId,
+    rentAmount,
+    rentMoveDate,
+    rentMoveType,
+    rentMethod,
+    rentCurrency,
+    rentCustomDays,
+    preTipInputMode,
+    preTipAmount,
+    preTipTaxRate,
+    preTipRate,
+    preTipSplit,
+    preTipBasis,
+  ]);
+
+  const handleCopyShareLink = () => {
+    if (typeof window === 'undefined') return;
+    const params = buildShareParams();
     const shareUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
     window.history.replaceState({}, '', `${window.location.pathname}?${params.toString()}`);
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -1530,6 +1654,362 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
         </div>
       )}
 
+      {/* Prorated Rent Calculator */}
+      {toolId === 'prorated-rent-calculator' && (
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setRentMoveType('move-in');
+                  setRentCustomDays('');
+                }}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-xl transition cursor-pointer ${
+                  rentMoveType === 'move-in' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Move-In Proration
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setRentMoveType('move-out');
+                  setRentCustomDays('');
+                }}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-xl transition cursor-pointer ${
+                  rentMoveType === 'move-out' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Move-Out Proration
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="rent-currency-select" class="text-2xs font-bold text-slate-500 uppercase">Currency:</label>
+              <select
+                id="rent-currency-select"
+                value={rentCurrency}
+                onChange={(e) => setRentCurrency((e.target as HTMLSelectElement).value as 'USD' | 'CAD')}
+                class="text-xs font-semibold px-2.5 py-1 rounded-lg border border-slate-200 bg-white text-slate-800 cursor-pointer"
+              >
+                <option value="USD">$ USD</option>
+                <option value="CAD">CA$ CAD</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="rent-monthly-input" class="block text-xs font-semibold text-slate-700 mb-1">
+                Monthly Rent ({rentCurrency === 'CAD' ? 'CA$' : '$'})
+              </label>
+              <input
+                id="rent-monthly-input"
+                type="number"
+                min="0"
+                step="10"
+                value={rentAmount}
+                onInput={(e) => setRentAmount((e.target as HTMLInputElement).value)}
+                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-lg"
+                placeholder="2400"
+              />
+            </div>
+            <div>
+              <label for="rent-move-date" class="block text-xs font-semibold text-slate-700 mb-1">
+                {rentMoveType === 'move-in' ? 'Move-In Date' : 'Move-Out Date'}
+              </label>
+              <input
+                id="rent-move-date"
+                type="date"
+                value={rentMoveDate}
+                onChange={(e) => {
+                  setRentMoveDate((e.target as HTMLInputElement).value);
+                  setRentCustomDays('');
+                }}
+                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-medium"
+              />
+            </div>
+            <div>
+              <label for="rent-days-override" class="block text-xs font-semibold text-slate-700 mb-1">
+                Occupied Days Override (Optional)
+              </label>
+              <input
+                id="rent-days-override"
+                type="number"
+                min="0"
+                max="365"
+                value={rentCustomDays}
+                onInput={(e) => setRentCustomDays((e.target as HTMLInputElement).value)}
+                placeholder={'error' in rentResult ? 'Auto' : String(rentResult.proratedDays)}
+                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-lg"
+              />
+            </div>
+          </div>
+
+          <div class="p-4 bg-slate-50 border border-slate-200/80 rounded-xl space-y-2 text-xs">
+            <span class="block font-semibold text-slate-700">Billing Cycle Proration Method:</span>
+            <div class="flex flex-wrap gap-2">
+              {[
+                { id: 'actual', label: 'Exact Days in Month (Standard Lease)' },
+                { id: '30-day', label: '30-Day Standard Month' },
+                { id: '365-day', label: '365-Day Annualized' },
+              ].map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => setRentMethod(m.id as ProrationMethod)}
+                  class={`px-3 py-1.5 rounded-lg font-medium border transition cursor-pointer ${
+                    rentMethod === m.id
+                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-2xs'
+                      : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {'error' in rentResult ? (
+            <p role="status" class="text-sm text-rose-700 font-medium">{rentResult.error}</p>
+          ) : (
+            <div class="p-5 sm:p-6 bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl space-y-4">
+              <div class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <span class="text-xs uppercase font-bold tracking-wider text-emerald-800">
+                    Total Prorated Rent Due ({rentResult.monthLabel})
+                  </span>
+                  <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 tabular-nums mt-1 font-mono">
+                    {fmtUsdCad(rentResult.amountDue, rentCurrency)}
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100/80 text-emerald-900 text-xs font-semibold">
+                  100% Private — Files never leave your browser.
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-4 border-t border-slate-200 text-sm">
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="text-2xs text-slate-500 uppercase font-bold">Daily Rate</div>
+                  <div class="font-bold font-mono text-slate-900 mt-0.5">{fmtUsdCad(rentResult.dailyRate, rentCurrency)} / day</div>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="text-2xs text-slate-500 uppercase font-bold">Total Prorated Days</div>
+                  <div class="font-bold font-mono text-slate-900 mt-0.5">{rentResult.proratedDays} of {rentResult.daysInMonth} days</div>
+                </div>
+                <div class="bg-white p-3 rounded-lg border border-slate-200">
+                  <div class="text-2xs text-slate-500 uppercase font-bold">Formula Used</div>
+                  <div class="font-mono text-xs text-slate-700 mt-1">{rentResult.formula}</div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-lg border border-slate-200 p-4 text-xs text-slate-700 space-y-2">
+                <div class="flex items-center justify-between font-bold text-slate-900">
+                  <span>Itemized Summary for Landlord / Tenant</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const summaryText = [
+                        `Prorated Rent Breakdown (${rentResult.monthLabel})`,
+                        `- Base Monthly Rent: ${fmtUsdCad(parseFloat(rentAmount) || 0, rentCurrency)} (${rentCurrency})`,
+                        `- ${rentMoveType === 'move-in' ? 'Move-In Date' : 'Move-Out Date'}: ${rentMoveDate}`,
+                        `- Method: ${rentMethod} (${rentResult.daysInMonth} days in month)`,
+                        `- Daily Rate: ${fmtUsdCad(rentResult.dailyRate, rentCurrency)}/day`,
+                        `- Total Prorated Days: ${rentResult.proratedDays}`,
+                        `- Total Amount Due: ${fmtUsdCad(rentResult.amountDue, rentCurrency)}`,
+                      ].join('\n');
+                      if (typeof navigator !== 'undefined' && navigator.clipboard) {
+                        navigator.clipboard.writeText(summaryText);
+                      }
+                      setRentSummaryCopied(true);
+                      setTimeout(() => setRentSummaryCopied(false), 2200);
+                    }}
+                    class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition cursor-pointer"
+                  >
+                    {rentSummaryCopied ? 'Copied Summary!' : 'Copy Summary for Landlord/Tenant'}
+                  </button>
+                </div>
+                <p class="font-mono text-slate-600">
+                  {fmtUsdCad(parseFloat(rentAmount) || 0, rentCurrency)}/mo &middot; {rentMoveType === 'move-in' ? 'Move-In' : 'Move-Out'} {rentMoveDate} &middot; {rentResult.proratedDays} days @ {fmtUsdCad(rentResult.dailyRate, rentCurrency)}/day = <strong class="text-slate-900">{fmtUsdCad(rentResult.amountDue, rentCurrency)}</strong>
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Tip Calculator (Before vs After Sales Tax) */}
+      {toolId === 'tip-calculator-before-tax' && (
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setPreTipInputMode('subtotal')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-xl transition cursor-pointer ${
+                  preTipInputMode === 'subtotal' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Enter Pre-Tax Subtotal ($)
+              </button>
+              <button
+                type="button"
+                onClick={() => setPreTipInputMode('total')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-xl transition cursor-pointer ${
+                  preTipInputMode === 'total' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Enter Receipt Total ($)
+              </button>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+              100% Private — Files never leave your browser.
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div>
+              <label for="pretip-amount-input" class="block text-xs font-semibold text-slate-700 mb-1">
+                {preTipInputMode === 'subtotal' ? 'Pre-Tax Subtotal ($)' : 'Total Receipt Amount ($)'}
+              </label>
+              <input
+                id="pretip-amount-input"
+                type="number"
+                min="0"
+                step="0.01"
+                value={preTipAmount}
+                onInput={(e) => setPreTipAmount((e.target as HTMLInputElement).value)}
+                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 font-mono text-lg"
+                placeholder="100.00"
+              />
+            </div>
+            <div>
+              <label for="pretip-tax-input" class="block text-xs font-semibold text-slate-700 mb-1">Sales Tax Rate (%)</label>
+              <input
+                id="pretip-tax-input"
+                type="number"
+                min="0"
+                step="0.01"
+                value={preTipTaxRate}
+                onInput={(e) => setPreTipTaxRate((e.target as HTMLInputElement).value)}
+                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 font-mono text-lg"
+                placeholder="8.875"
+              />
+            </div>
+            <div>
+              <label for="pretip-rate-input" class="block text-xs font-semibold text-slate-700 mb-1">Tip Percentage (%)</label>
+              <div class="flex space-x-1 mb-1.5">
+                {['15', '18', '20', '25'].map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => setPreTipRate(r)}
+                    class={`flex-1 py-1 text-xs font-medium rounded transition cursor-pointer ${
+                      preTipRate === r ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
+                  >
+                    {r}%
+                  </button>
+                ))}
+              </div>
+              <input
+                id="pretip-rate-input"
+                type="number"
+                min="0"
+                step="0.5"
+                value={preTipRate}
+                onInput={(e) => setPreTipRate((e.target as HTMLInputElement).value)}
+                class="w-full px-3 py-1.5 rounded-lg border border-slate-300 font-mono text-base"
+              />
+            </div>
+            <div>
+              <label for="pretip-split-select" class="block text-xs font-semibold text-slate-700 mb-1">Split Between (1–20)</label>
+              <select
+                id="pretip-split-select"
+                value={preTipSplit}
+                onChange={(e) => setPreTipSplit((e.target as HTMLSelectElement).value)}
+                class="w-full px-3 py-2.5 rounded-lg border border-slate-300 bg-white font-mono text-base font-bold cursor-pointer"
+              >
+                {Array.from({ length: 20 }, (_, i) => String(i + 1)).map((n) => (
+                  <option key={n} value={n}>{n} {n === '1' ? 'Person' : 'People'}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-xs">
+            <span class="font-semibold text-slate-700">Active Comparison Focus:</span>
+            <button
+              type="button"
+              onClick={() => setPreTipBasis('pre')}
+              class={`px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${
+                preTipBasis === 'pre' ? 'bg-emerald-600 text-white shadow-2xs' : 'bg-white border border-slate-200 text-slate-700'
+              }`}
+            >
+              Tip on Pre-Tax Subtotal (Etiquette Standard)
+            </button>
+            <button
+              type="button"
+              onClick={() => setPreTipBasis('post')}
+              class={`px-3 py-1.5 rounded-lg font-semibold transition cursor-pointer ${
+                preTipBasis === 'post' ? 'bg-slate-900 text-white shadow-2xs' : 'bg-white border border-slate-200 text-slate-700'
+              }`}
+            >
+              Tip on Post-Tax Total
+            </button>
+          </div>
+
+          {'error' in tipTaxCmpResult ? (
+            <p role="status" class="text-sm text-rose-700 font-medium">{tipTaxCmpResult.error}</p>
+          ) : (
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class={`p-5 rounded-xl border-2 transition ${preTipBasis === 'pre' ? 'bg-emerald-50/60 border-emerald-500' : 'bg-white border-slate-200'}`}>
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-800">Pre-Tax Subtotal (Recommended)</span>
+                    <span class="text-2xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
+                      Saves {fmtUsdCad(tipTaxCmpResult.savingsAmount)}
+                    </span>
+                  </div>
+                  <div class="text-3xl font-extrabold font-mono text-slate-900 mt-1">
+                    {fmtUsdCad(tipTaxCmpResult.preTaxTip)} <span class="text-sm font-semibold text-slate-600">tip</span>
+                  </div>
+                  <div class="text-xs text-slate-700 mt-2 space-y-1 font-mono">
+                    <div>Final Total: <strong>{fmtUsdCad(tipTaxCmpResult.preTaxGrandTotal)}</strong></div>
+                    <div>Per-Person ({preTipSplit}): <strong>{fmtUsdCad(tipTaxCmpResult.preTaxPerPerson)}</strong></div>
+                  </div>
+                </div>
+
+                <div class={`p-5 rounded-xl border-2 transition ${preTipBasis === 'post' ? 'bg-slate-100 border-slate-700' : 'bg-white border-slate-200'}`}>
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Post-Tax Total</span>
+                    <span class="text-2xs font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-800">
+                      {tipTaxCmpResult.effectivePreTaxRatePct.toFixed(2)}% on food
+                    </span>
+                  </div>
+                  <div class="text-3xl font-extrabold font-mono text-slate-900 mt-1">
+                    {fmtUsdCad(tipTaxCmpResult.postTaxTip)} <span class="text-sm font-semibold text-slate-600">tip</span>
+                  </div>
+                  <div class="text-xs text-slate-700 mt-2 space-y-1 font-mono">
+                    <div>Final Total: <strong>{fmtUsdCad(tipTaxCmpResult.postTaxGrandTotal)}</strong></div>
+                    <div>Per-Person ({preTipSplit}): <strong>{fmtUsdCad(tipTaxCmpResult.postTaxPerPerson)}</strong></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span>
+                  Extracted Pre-Tax Subtotal: <strong class="font-mono">{fmtUsdCad(tipTaxCmpResult.subtotal)}</strong> &middot; Tax ({preTipTaxRate}%): <strong class="font-mono">{fmtUsdCad(tipTaxCmpResult.taxAmount)}</strong>
+                </span>
+                <span class="font-semibold text-emerald-800">
+                  Tipping pre-tax saves {fmtUsdCad(tipTaxCmpResult.savingsAmount)} on this check
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
       {isShareableTool && (
         <div class="mt-6 pt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
           <span class="inline-flex items-center gap-2">
@@ -1548,7 +2028,15 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
             </svg>
-            <span>{shareCopied ? 'Copied Share Link!' : 'Copy Share Link'}</span>
+            <span>
+              {shareCopied
+                ? toolId === 'prorated-rent-calculator' || toolId === 'tip-calculator-before-tax'
+                  ? 'Copied Shareable Link!'
+                  : 'Copied Link!'
+                : toolId === 'prorated-rent-calculator' || toolId === 'tip-calculator-before-tax'
+                ? 'Copy Shareable Breakdown Link'
+                : 'Copy Share Link'}
+            </span>
           </button>
         </div>
       )}

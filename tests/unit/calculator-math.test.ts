@@ -12,6 +12,8 @@ import {
   computeWholeFromPartAndPercent,
   computeMarksPercentage,
   computeBodyFatSuite,
+  computeProratedRent,
+  computeTipTaxComparison,
   getBornWeekday,
   getNextAgeMilestone,
 } from '../../src/utils/calculator-math';
@@ -191,6 +193,95 @@ describe('calculator math utilities', () => {
       expect(marks.totalObtained).toBe(250);
       expect(marks.totalMax).toBe(300);
       expect(marks.percentage).toBeCloseTo(83.3333, 3);
+    }
+  });
+
+  it('computes prorated rent across leap-year February, 30-day, 365-day, and zero rent', () => {
+    const leap = computeProratedRent({
+      monthlyRent: 2900,
+      moveDateIso: '2024-02-15',
+      moveType: 'move-in',
+      method: 'actual',
+    });
+    expect('error' in leap).toBe(false);
+    if (!('error' in leap)) {
+      expect(leap.daysInMonth).toBe(29);
+      expect(leap.proratedDays).toBe(15);
+      expect(leap.dailyRate).toBeCloseTo(100, 6);
+      expect(leap.amountDue).toBeCloseTo(1500, 2);
+    }
+
+    const nonLeapMoveOut = computeProratedRent({
+      monthlyRent: 2800,
+      moveDateIso: '2026-02-10',
+      moveType: 'move-out',
+      method: 'actual',
+    });
+    expect('error' in nonLeapMoveOut).toBe(false);
+    if (!('error' in nonLeapMoveOut)) {
+      expect(nonLeapMoveOut.daysInMonth).toBe(28);
+      expect(nonLeapMoveOut.proratedDays).toBe(10);
+      expect(nonLeapMoveOut.amountDue).toBeCloseTo(1000, 2);
+    }
+
+    const thirtyDay = computeProratedRent({
+      monthlyRent: 2400,
+      moveDateIso: '2026-03-14',
+      moveType: 'move-in',
+      method: '30-day',
+    });
+    expect('error' in thirtyDay).toBe(false);
+    if (!('error' in thirtyDay)) {
+      expect(thirtyDay.proratedDays).toBe(18);
+      expect(thirtyDay.dailyRate).toBeCloseTo(80, 6);
+      expect(thirtyDay.amountDue).toBeCloseTo(1440, 2);
+    }
+
+    const annual = computeProratedRent({
+      monthlyRent: 0,
+      moveDateIso: '2026-03-15',
+      moveType: 'move-in',
+      method: '365-day',
+    });
+    expect('error' in annual).toBe(false);
+    if (!('error' in annual)) {
+      expect(annual.amountDue).toBe(0);
+    }
+  });
+
+  it('computes pre-tax vs post-tax tip comparison and receipt total back-calculation', () => {
+    const cmp = computeTipTaxComparison({
+      inputMode: 'subtotal',
+      amount: 100,
+      taxPercent: 10,
+      tipPercent: 20,
+      splitCount: 2,
+    });
+    expect('error' in cmp).toBe(false);
+    if (!('error' in cmp)) {
+      expect(cmp.subtotal).toBe(100);
+      expect(cmp.taxAmount).toBe(10);
+      expect(cmp.postTaxBill).toBe(110);
+      expect(cmp.preTaxTip).toBe(20);
+      expect(cmp.postTaxTip).toBe(22);
+      expect(cmp.savingsAmount).toBe(2);
+      expect(cmp.preTaxGrandTotal).toBe(130);
+      expect(cmp.preTaxPerPerson).toBe(65);
+    }
+
+    const fromTotal = computeTipTaxComparison({
+      inputMode: 'total',
+      amount: 110,
+      taxPercent: 10,
+      tipPercent: 15,
+      splitCount: 1,
+    });
+    expect('error' in fromTotal).toBe(false);
+    if (!('error' in fromTotal)) {
+      expect(fromTotal.subtotal).toBe(100);
+      expect(fromTotal.preTaxTip).toBe(15);
+      expect(fromTotal.postTaxTip).toBe(16.5);
+      expect(fromTotal.savingsAmount).toBe(1.5);
     }
   });
 });

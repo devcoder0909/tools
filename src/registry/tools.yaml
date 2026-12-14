@@ -41,6 +41,8 @@
       a: Apple macOS opens HEIC natively in Preview and Finder. Recent Android versions (Android 9+) support HEIC viewing in Google Photos, though third-party messaging apps frequently require JPG.
   related:
     - jfif-to-jpg
+    - avif-to-jpg
+    - us-passport-photo-maker
     - jpg-to-pdf
     - image-compressor
     - compress-image-to-200kb
@@ -93,6 +95,8 @@
       a: Keep our default 85%–92% quality setting for visually identical results, or batch convert multiple .jfif files to .jpg in one click.
   related:
     - heic-to-jpg
+    - avif-to-jpg
+    - us-passport-photo-maker
     - jpg-to-pdf
     - image-compressor
     - compress-image-to-100kb
@@ -180,11 +184,11 @@
     - q: Is it safe to compress sensitive ID cards and passports here?
       a: Yes. ZixTool runs 100% inside your local browser memory using HTML5 Canvas. Your ID documents and personal photos are never uploaded to any remote server.
   related:
-    - compress-image-to-20kb
-    - photo-compressor
-    - jpg-compressor
-    - passport-photo-resizer
+    - us-passport-photo-maker
+    - compress-image-to-100kb
+    - compress-image-to-200kb
     - image-compressor
+    - resize-image
   indexable: true
   reviewed: true
   last_reviewed: 2026-11-13T00:00:00.000Z
@@ -270,10 +274,10 @@
     - q: Can I compress iPhone HEIC photos to 200KB?
       a: Yes. Our engine accepts raw Apple HEIC photos, converts them, and optimizes them to under 200KB in standard JPG format.
   related:
-    - us-passport-photo-resizer
-    - canada-visa-photo-resizer
+    - us-passport-photo-maker
     - compress-image-to-100kb
-    - compress-image-to-500kb
+    - compress-image-to-50kb
+    - avif-to-jpg
     - resize-image
   indexable: true
   reviewed: true
@@ -313,11 +317,11 @@
     - q: Are my photos uploaded to a remote server?
       a: No. All image scaling and canvas rendering executes directly inside your browser memory using HTML5 Canvas.
   related:
-    - aspect-ratio-calculator
+    - us-passport-photo-maker
     - compress-image-to-200kb
-    - photo-editor
-    - meme-generator
-    - crop-image
+    - background-remover
+    - avif-to-jpg
+    - heic-to-jpg
   indexable: true
   reviewed: true
   last_reviewed: 2026-11-13T00:00:00.000Z
@@ -362,6 +366,8 @@
   related:
     - discount-calculator
     - tip-calculator
+    - tip-calculator-before-tax
+    - prorated-rent-calculator
     - loan-calculator
     - age-calculator
   indexable: true
@@ -412,6 +418,7 @@
       a: No. Calculations are performed locally in browser memory without server tracking or cookies.
   related:
     - percentage-calculator
+    - prorated-rent-calculator
     - discount-calculator
     - bmi-calculator
   indexable: true
@@ -458,7 +465,9 @@
       a: Divide the sale price by (1 − discount rate). For example, a $40 item that was 20% off originally cost $40 ÷ 0.80 = $50.
   related:
     - percentage-calculator
+    - tip-calculator-before-tax
     - tip-calculator
+    - prorated-rent-calculator
     - loan-calculator
   indexable: true
   reviewed: true
@@ -506,8 +515,10 @@
     - q: Should you tip before or after a coupon or gift card discount?
       a: Always calculate your tip on the full pre-discount menu value. If a $100 meal drops to $70 with a $30 coupon or gift card, tip 20% on $100 ($20), not on $70.
   related:
+    - tip-calculator-before-tax
     - percentage-calculator
     - discount-calculator
+    - prorated-rent-calculator
     - loan-calculator
     - bmi-calculator
   indexable: true
@@ -930,11 +941,11 @@
     - q: Does this tool support transparent PNG downloads?
       a: Yes. When Transparent mode is selected, your image is exported as an uncompressed 32-bit PNG file preserving full alpha transparency cutouts.
   related:
+    - us-passport-photo-maker
     - image-compressor
-    - passport-photo-resizer
-    - png-to-jpg
-    - photo-editor
     - resize-image
+    - avif-to-jpg
+    - heic-to-jpg
   indexable: true
   reviewed: true
   last_reviewed: '2026-11-17T00:00:00.000Z'
@@ -987,3 +998,189 @@
       - screenshot to text
       - photo to text online
     intent: tool
+
+- id: avif-to-jpg
+  kind: converter
+  slug: avif-to-jpg
+  name: AVIF to JPG Converter
+  title: "AVIF to JPG Converter — Free Batch .avif to .jpg"
+  subtitle: Convert .avif photos into universal JPG (92% default) or lossless PNG locally in your browser with zero uploads.
+  description: "Free avif to jpg converter to turn AVIF photos into JPG (70%–100%) or PNG in your browser. Batch export ZIP with 100% private local processing."
+  from: image
+  to: jpg
+  engine: canvas
+  options:
+    - quality
+    - batch
+  presets: []
+  content: src/content/tools/avif-to-jpg.mdx
+  faq:
+    - q: How do I convert an AVIF file to JPG without uploading it?
+      a: Drop your .avif files into ZixTool's AVIF to JPG Converter. Your browser decodes each AVIF frame locally using HTML5 Canvas and exports crisp JPG or PNG files with zero server uploads.
+    - q: Can I convert AVIF to PNG with transparent backgrounds?
+      a: Yes. Switch the output toggle at the top from JPG to PNG to preserve full alpha transparency cleanly, while JPG exports flatten transparent regions onto pure white.
+    - q: What JPG quality setting is recommended for AVIF conversion?
+      a: Keeping the slider at the default 92% preserves fine sharpness across portraits and web photos, while adjusting between 70% and 100% lets you balance file size against fidelity.
+    - q: Can I batch convert multiple AVIF files at once?
+      a: Yes. Select or drop multiple .avif files, convert them all in parallel inside browser RAM, and download them individually or together as a single ZIP archive.
+  related:
+    - heic-to-jpg
+    - jfif-to-jpg
+    - us-passport-photo-maker
+    - compress-image-to-100kb
+    - resize-image
+    - image-compressor
+  indexable: true
+  reviewed: true
+  last_reviewed: 2026-12-14T00:00:00.000Z
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: avif to jpg
+    secondary_kws:
+      - convert avif to jpg
+      - avif to jpg converter
+      - avif to png
+      - batch avif converter
+      - .avif to .jpg
+    intent: tool
+    tier: 1
+    sources: Chrome Web Media specs & ZixTool converter backlog
+    last_reviewed: 2026-12-14T00:00:00.000Z
+
+- id: us-passport-photo-maker
+  kind: media
+  slug: us-passport-photo-maker
+  name: US Passport Photo Maker
+  title: "US Passport Photo Maker — 2x2 Inch & 4x6 Sheet"
+  subtitle: Crop 1:1 portraits with US 2×2" head/eye guides and export 600×600px single JPG or 6-up 4×6" (1800×1200px) print sheet locally.
+  description: "Free us passport photo maker to crop 2x2 inch (600x600px) IDs and 6-up 4x6 print sheets in your browser with head/eye guides and zero uploads."
+  from: image
+  to: jpg
+  engine: canvas
+  options:
+    - crop
+  presets: []
+  content: src/content/tools/us-passport-photo-maker.mdx
+  faq:
+    - q: What pixel size is required for a US 2x2 inch passport photo online?
+      a: At standard 300 DPI print and digital upload density, a 2×2 inch U.S. passport or DS-160 visa photo equals 600×600 pixels in baseline JPEG format.
+    - q: How many 2x2 photos fit on a 4x6 print sheet?
+      a: Our 4×6 Print Sheet option tiles 6 identical 600×600px copies in a 3×2 grid onto an 1800×1200px JPG canvas with faint dashed cut lines for inexpensive pharmacy printing.
+    - q: Are the green oval and eye-line guides included in my downloaded photo?
+      a: No. Alignment guides render strictly as a preview overlay inside your browser and are completely excluded from both the 600×600px single download and the 1800×1200px print sheet.
+    - q: Does US Passport Photo Maker send my ID photo to a server?
+      a: No. Cropping, zooming, and 300 DPI Canvas rendering run 100% inside your device memory—your portrait never leaves your browser.
+  related:
+    - compress-image-to-200kb
+    - compress-image-to-50kb
+    - background-remover
+    - resize-image
+    - heic-to-jpg
+    - avif-to-jpg
+  indexable: true
+  reviewed: true
+  last_reviewed: 2026-12-14T00:00:00.000Z
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: us passport photo maker
+    secondary_kws:
+      - 2x2 passport photo maker
+      - us passport photo 4x6 print sheet
+      - 600x600 passport photo cropper
+      - ds-160 photo maker free
+      - 2x2 inch photo converter
+    intent: tool
+    tier: 1
+    sources: U.S. Department of State photo composition specifications
+    last_reviewed: 2026-12-14T00:00:00.000Z
+
+- id: prorated-rent-calculator
+  kind: calculator
+  slug: prorated-rent-calculator
+  name: Prorated Rent Calculator
+  title: "Prorated Rent Calculator — Daily Rent for US & CA"
+  subtitle: Calculate daily rate, exact prorated days, and total move-in or move-out rent due in USD or CAD across 3 lease methods.
+  description: "Free prorated rent calculator for move-in or move-out dates in USD or CAD using exact month days, 30-day, or 365-day methods with shareable summaries."
+  engine: calc-prorated-rent
+  options: []
+  presets: []
+  content: src/content/tools/prorated-rent-calculator.mdx
+  faq:
+    - q: How is prorated rent calculated for a mid-month move-in?
+      a: Under the most common U.S. and Canadian residential lease method, divide monthly rent by the exact calendar days in that month (28, 29, 30, or 31) and multiply by the number of days occupied including move-in day.
+    - q: Does the calculator handle leap-year February (29 days) vs. 28 days?
+      a: Yes. Our UTC calendar logic automatically detects leap years like February 2024 (29 days) versus non-leap years like February 2026 (28 days) so daily rates stay exact.
+    - q: When should I choose 30-Day Standard Month vs. Exact Days in Month?
+      a: Most state and provincial housing guidelines default to Exact Days in Month, whereas some corporate landlords and software systems specify a fixed 30-day banker's month or 365-day annualized formula in the signed lease.
+    - q: Can I share the breakdown with my landlord or roommate?
+      a: Yes. Click Copy Summary for Landlord/Tenant for plain text or Copy Shareable Breakdown Link to generate a pre-filled permalink URL.
+  related:
+    - loan-calculator
+    - percentage-calculator
+    - discount-calculator
+    - age-calculator
+    - tip-calculator-before-tax
+    - tip-calculator
+  indexable: true
+  reviewed: true
+  last_reviewed: 2026-12-14T00:00:00.000Z
+  reviewer: ZixTool Finance Team
+  lang: en
+  seo:
+    primary_kw: prorated rent calculator
+    secondary_kws:
+      - prorated rent calculator canada
+      - calculate prorated rent move in
+      - daily rent calculator
+      - prorate rent 30 day vs actual days
+      - move out prorated rent calculator
+    intent: calculator
+    tier: 1
+    sources: North American residential lease proration conventions
+    last_reviewed: 2026-12-14T00:00:00.000Z
+
+- id: tip-calculator-before-tax
+  kind: calculator
+  slug: tip-calculator-before-tax
+  name: Tip Calculator Before Tax (vs. After Sales Tax)
+  title: "Tip Calculator Before Tax — Pre vs Post-Tax Tips"
+  subtitle: Compare pre-tax etiquette tipping vs. post-tax tipping side by side, extract subtotal from card totals, and see exact dollar savings.
+  description: "Free tip calculator before tax to compare pre-tax subtotal vs. post-tax receipt tips. Enter subtotal or grand total + tax % to see exact dollar savings."
+  engine: calc-tip-tax-compare
+  options: []
+  presets: []
+  content: src/content/tools/tip-calculator-before-tax.mdx
+  faq:
+    - q: Should you calculate tip before tax or after sales tax?
+      a: Dining etiquette in the United States and Canada recommends calculating your gratuity percentage on the pre-tax food and beverage subtotal rather than paying a tip on government sales tax.
+    - q: How do I find the pre-tax subtotal if my receipt only shows the grand total?
+      a: Select Enter Receipt Total ($) at the top and input your combined bill plus local sales tax percentage. The tool divides Total by (1 + Tax Rate) to isolate the pre-tax subtotal cleanly.
+    - q: How much does tipping before tax save?
+      a: On a $100 subtotal with 8.875% sales tax at an 18% tip rate, tipping pre-tax leaves $18.00 instead of $19.60—saving $1.60 cleanly while avoiding an effective 19.60% rate on food.
+    - q: Can I split the bill across a large group?
+      a: Yes. Choose between 1 and 20 people and copy a pre-filled shareable breakdown link containing your bill, tax rate, tip percentage, and split count.
+  related:
+    - tip-calculator
+    - percentage-calculator
+    - discount-calculator
+    - prorated-rent-calculator
+    - age-calculator
+  indexable: true
+  reviewed: true
+  last_reviewed: 2026-12-14T00:00:00.000Z
+  reviewer: ZixTool Team
+  lang: en
+  seo:
+    primary_kw: tip calculator before tax
+    secondary_kws:
+      - tip before or after tax calculator
+      - calculate tip without tax
+      - pre tax tip calculator
+      - tip calculator with tax exclusion
+      - post tax vs pre tax tip comparison
+    intent: calculator
+    tier: 1
+    sources: U.S. & Canadian hospitality etiquette standards
+    last_reviewed: 2026-12-14T00:00:00.000Z

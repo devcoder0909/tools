@@ -43,14 +43,18 @@ export default function ToolShell({
   const [autoConvert, setAutoConvert] = useState(false);
   const [showAdvanced, setShowAdvanced] = useState(false);
 
+  const isAvifTool = toolId === 'avif-to-jpg';
+
   // Target Format (allows user to switch on the fly like CloudConvert)
   const [selectedFormat, setSelectedFormat] = useState<string>(
     toFormat && toFormat !== 'all' ? toFormat.toLowerCase() : 'jpg'
   );
 
   // Image Optimization Options
-  const [qualityPreset, setQualityPreset] = useState<'max' | 'balanced' | 'high' | 'custom'>('balanced');
-  const [quality, setQuality] = useState(82);
+  const [qualityPreset, setQualityPreset] = useState<'max' | 'balanced' | 'high' | 'custom'>(
+    isAvifTool ? 'high' : 'balanced'
+  );
+  const [quality, setQuality] = useState(isAvifTool ? 92 : 82);
   const [scalePreset, setScalePreset] = useState<number>(1); // 1 = 100%, 0.75, 0.5, 0.25
   const [targetSizeLimitKb, setTargetSizeLimitKb] = useState<number>(0); // 0 = none, or 20, 50, 100, 200, 500
   const [stripMetadata, setStripMetadata] = useState(true);
@@ -104,10 +108,17 @@ export default function ToolShell({
     file.type === 'image/heic' ||
     file.type === 'image/heif';
 
-  const isSupportedImageFile = (file: File): boolean =>
-    file.size > 0 &&
-    (file.type.startsWith('image/') ||
-      /\.(jpe?g|jfif|png|webp|gif|bmp|svg|heic|heif)$/i.test(file.name));
+  const isAvifFile = (file: File): boolean =>
+    /\.avif$/i.test(file.name) || file.type === 'image/avif';
+
+  const isSupportedImageFile = (file: File): boolean => {
+    if (file.size === 0) return false;
+    if (isAvifTool) return isAvifFile(file);
+    return (
+      file.type.startsWith('image/') ||
+      /\.(jpe?g|jfif|png|webp|avif|gif|bmp|svg|heic|heif)$/i.test(file.name)
+    );
+  };
 
   const createThumbUrl = (file: File): string | undefined => {
     if (!isSupportedImageFile(file) || isHeicFile(file)) return undefined;
@@ -123,7 +134,12 @@ export default function ToolShell({
           originalSize: file.size,
           status: 'error' as const,
           progress: 0,
-          errorMessage: file.size === 0 ? 'File is empty (0 bytes).' : 'Unsupported file type. Select JPG, JFIF, HEIC, PNG, WebP, or GIF.',
+          errorMessage:
+            file.size === 0
+              ? 'File is empty (0 bytes).'
+              : isAvifTool
+              ? 'Unsupported file type. Select .avif files.'
+              : 'Unsupported file type. Select JPG, JFIF, HEIC, AVIF, PNG, WebP, or GIF.',
         };
       }
       return {
@@ -387,23 +403,44 @@ export default function ToolShell({
 
       {/* Top Format & Quick Action Bar */}
       <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-200/80">
-        <div class="flex items-center gap-2.5 flex-wrap">
-          <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Convert to:</span>
-          <div class="inline-flex rounded-lg p-0.5 bg-slate-100 border border-slate-200">
-            {['jpg', 'png', 'webp'].map((fmt) => (
-              <button
-                key={fmt}
-                type="button"
-                onClick={() => setSelectedFormat(fmt)}
-                class={`px-3 py-1 text-xs font-bold rounded-lg uppercase transition-all cursor-pointer ${selectedFormat === fmt
-                  ? 'bg-white text-emerald-800 shadow-xs ring-1 ring-slate-950/[0.06]'
-                  : 'text-slate-600 hover:text-slate-900'
-                  }`}
-              >
-                {fmt}
-              </button>
-            ))}
+        <div class="flex items-center gap-3 flex-wrap">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Convert to:</span>
+            <div class="inline-flex rounded-lg p-0.5 bg-slate-100 border border-slate-200">
+              {(isAvifTool ? ['jpg', 'png'] : ['jpg', 'png', 'webp']).map((fmt) => (
+                <button
+                  key={fmt}
+                  type="button"
+                  onClick={() => setSelectedFormat(fmt)}
+                  class={`px-3 py-1 text-xs font-bold rounded-lg uppercase transition-all cursor-pointer ${selectedFormat === fmt
+                    ? 'bg-white text-emerald-800 shadow-xs ring-1 ring-slate-950/[0.06]'
+                    : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                >
+                  {fmt}
+                </button>
+              ))}
+            </div>
           </div>
+
+          {isAvifTool && selectedFormat === 'jpg' && (
+            <div class="flex items-center gap-2 text-xs">
+              <label for="avif-inline-quality" class="font-semibold text-slate-700">JPG Quality:</label>
+              <input
+                id="avif-inline-quality"
+                type="range"
+                min="70"
+                max="100"
+                value={quality}
+                onInput={(e) => {
+                  setQuality(Number((e.target as HTMLInputElement).value));
+                  setQualityPreset('custom');
+                }}
+                class="w-24 sm:w-28 accent-emerald-600 cursor-pointer"
+              />
+              <span class="font-mono font-bold text-slate-900 w-9">{quality}%</span>
+            </div>
+          )}
         </div>
 
         {/* Optimize & Settings Toggle Button */}
@@ -481,8 +518,8 @@ export default function ToolShell({
                 <input
                   type="range"
                   aria-label="Image output quality percentage"
-                  min="15"
-                  max="98"
+                  min={isAvifTool ? '70' : '15'}
+                  max={isAvifTool ? '100' : '98'}
                   value={quality}
                   onInput={(e) => {
                     setQuality(Number((e.target as HTMLInputElement).value));
@@ -597,9 +634,11 @@ export default function ToolShell({
           accept={
             toolId === 'heic-to-jpg'
               ? '.heic,.heif,image/heic,image/heif,image/*'
+              : toolId === 'avif-to-jpg'
+              ? '.avif,image/avif'
               : toolId === 'jfif-to-jpg'
               ? '.jfif,.jpg,.jpeg,image/jpeg,image/*'
-              : 'image/*,.heic,.heif,.jfif'
+              : 'image/*,.heic,.heif,.jfif,.avif'
           }
           class="hidden"
           onChange={(e) => {
@@ -635,6 +674,7 @@ export default function ToolShell({
 
           {/* Supported Format Pills */}
           <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1 text-2xs font-semibold text-slate-500">
+            <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">AVIF</span>
             <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">JPG</span>
             <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">JFIF</span>
             <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">PNG</span>
@@ -645,8 +685,8 @@ export default function ToolShell({
             <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200">BMP</span>
           </div>
 
-          <p class="text-2xs text-slate-400 pt-0.5">
-            Private client-side processing
+          <p class="text-2xs font-semibold text-emerald-700 pt-0.5">
+            100% Private — Files never leave your browser.
           </p>
         </div>
       </div>

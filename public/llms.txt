@@ -9,6 +9,8 @@ Zero-Upload Architecture: https://zixtool.online/privacy-explained/
 ## Flagship Image & PDF Utilities
 
 - [HEIC to JPG](https://zixtool.online/heic-to-jpg/): Convert Apple iPhone HEIC and HEIF photos to universal JPG format using in-browser libheif WebAssembly with zero uploads.
+- [AVIF to JPG](https://zixtool.online/avif-to-jpg/): Batch convert .avif images to universal JPG or lossless PNG directly inside your browser with zero uploads.
+- [US Passport Photo Maker](https://zixtool.online/us-passport-photo-maker/): Crop 2×2 inch (600×600px) US passport photos and export 6-up 4×6 print sheets locally on HTML5 Canvas.
 - [JFIF to JPG](https://zixtool.online/jfif-to-jpg/): Convert Chrome and Windows .jfif downloads into standard .jpg photos locally in your browser.
 - [Image Compressor](https://zixtool.online/image-compressor/): Smart browser-based photo compressor reducing JPG, PNG, and WebP sizes cleanly.
 - [Compress Image to 50KB](https://zixtool.online/compress-image-to-50kb/): Iterative binary-search image compression targeting under 50KB for portal and passport uploads.
@@ -26,6 +28,8 @@ Zero-Upload Architecture: https://zixtool.online/privacy-explained/
 - [Percentage Calculator](https://zixtool.online/percentage-calculator/): 7-mode percentage calculator for share of total, X is Y% of what number, percent change, symmetric difference, reverse original value, and exam marks %.
 - [Age Calculator](https://zixtool.online/age-calculator/): Calculate exact chronological age in years, months, days, and birth-year lookups with leap-year precision.
 - [Tip Calculator](https://zixtool.online/tip-calculator/): Pre-tax vs post-tax gratuity, Reverse Tip receipt check, and penny-fair group bill splitting.
+- [Tip Calculator Before vs. After Sales Tax](https://zixtool.online/tip-calculator-before-tax/): Side-by-side comparison of pre-tax etiquette tipping vs. post-tax tipping with receipt subtotal extraction.
+- [Prorated Rent Calculator](https://zixtool.online/prorated-rent-calculator/): Calculate US & Canada daily prorated rent for move-in or move-out dates with landlord/tenant summary copy.
 - [Discount Calculator](https://zixtool.online/discount-calculator/): Calculate retail markdowns, stacked coupons, reverse pre-sale prices, and optional sales tax.
 - [BMI Calculator](https://zixtool.online/bmi-calculator/): Calculate Body Mass Index across metric (kg/cm) and imperial (lb/ft-in) units locally.
 - [Loan Calculator](https://zixtool.online/loan-calculator/): Model monthly loan installments, total interest expense, and full payoff totals in browser.

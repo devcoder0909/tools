@@ -1,0 +1,30 @@
+---
+title: "Prorated Rent Calculator — Daily Rent for US & CA"
+description: "Free prorated rent calculator for move-in or move-out dates in USD or CAD using exact month days, 30-day, or 365-day methods with shareable summaries."
+last_reviewed: "2026-12-14"
+reviewed: true
+---
+
+## How to calculate prorated rent for a partial month
+
+Enter your **Monthly Rent** in USD (`$`) or Canadian Dollars (`CA$`), choose **Move-In Proration** or **Move-Out Proration**, and pick your exact move date. By default, the calculator counts inclusive calendar occupancy (`Days in Month − Move-In Day + 1` for move-ins, or `1 through Move-Out Day` for move-outs) and divides monthly rent by the actual calendar days in that month (`28`, `29` in leap years, `30`, or `31`).
+
+Switch between the three lease methods (**Exact Days in Month**, **30-Day Standard Month**, or **365-Day Annualized**) to match your state, provincial, or property-management lease agreement, then copy the formatted text breakdown for your landlord/tenant or copy a pre-filled shareable URL.
+
+## Three standard prorated rent formulas compared (USA & Canada)
+
+| Method | Daily Rate Formula | $2,400 Rent on March 14 Move-In (18 days occupied) | When It Is Used |
+| :--- | :--- | :--- | :--- |
+| **Exact Days in Month** | `Rent ÷ Days in Month` | `($2,400 ÷ 31) × 18` = **`$1,393.55`** | Most US state & Canadian residential leases |
+| **30-Day Standard Month** | `Rent ÷ 30` | `($2,400 ÷ 30) × 18` = **`$1,440.00`** | Standardized software & flat banker-month clauses |
+| **365-Day Annualized** | `(Rent × 12) ÷ 365` | `(($2,400 × 12) ÷ 365) × 18` = **`$1,420.27`** | Year-round commercial & multi-family portfolios |
+
+## Leap-year February & exact calendar boundaries
+
+February proration often creates disputes when leases move across leap years. Using UTC calendar math, our tool automatically sets **February 2024 to 29 days** and **February 2026 to 28 days** under the **Exact Days in Month** method, avoiding local timezone DST rounding errors. For example, moving in on February 15 in a 28-day February charges `14` occupied days (`Feb 15–28`), whereas moving in on February 15 in a 29-day leap-year February charges `15` occupied days (`Feb 15–29`).
+
+## Common mistakes & limitations
+
+- **Counting move-in days off by one:** When keys are handed over at the start of the 14th of a 31-day month, the tenant occupies the unit on the 14th *and* the 15th–31st (`31 − 14 + 1 = 18` days, not `31 − 14 = 17` days). If your landlord grants complimentary early key pickup and excludes move-in day, enter `17` in the **Occupied Days Override** box.
+- **30-day rounding in 31-day months:** On 31-day months, a `30-day` divisor yields a higher daily rate than `Actual Days`; always verify which divisor your signed residential tenancy agreement specifies.
+- **Utilities, pet rent & deposits:** Proration typically applies to base monthly rent (and sometimes recurring parking/pet fees), not refundable security deposits. Check related everyday financial math in [Loan Calculator](/loan-calculator/), [Discount Calculator](/discount-calculator/), [Percentage Calculator](/percentage-calculator/), and [Tip Calculator](/tip-calculator/).

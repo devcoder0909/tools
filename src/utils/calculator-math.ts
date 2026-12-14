@@ -558,3 +558,153 @@ export function computeBodyFatSuite(input: BodyFatSuiteInput): BodyFatSuiteOutpu
     markerPct,
   };
 }
+
+export type ProrationMethod = 'actual' | '30-day' | '365-day';
+
+export interface ProratedRentInput {
+  monthlyRent: number;
+  moveDateIso: string;
+  moveType: 'move-in' | 'move-out';
+  method: ProrationMethod;
+}
+
+export interface ProratedRentOutput {
+  daysInMonth: number;
+  proratedDays: number;
+  dailyRate: number;
+  amountDue: number;
+  monthLabel: string;
+  formula: string;
+}
+
+/**
+ * Computes prorated residential rent using pure UTC calendar boundaries so
+ * leap-year February dates (28 vs. 29 days) and 30/31-day months never drift.
+ */
+export function computeProratedRent(
+  input: ProratedRentInput
+): ProratedRentOutput | { error: string } {
+  const { monthlyRent, moveDateIso, moveType, method } = input;
+  if (!Number.isFinite(monthlyRent) || monthlyRent < 0) {
+    return { error: 'Monthly rent cannot be negative' };
+  }
+  const parsed = parseIsoUtcDate(moveDateIso);
+  if (!parsed) {
+    return { error: 'Enter a valid move date (YYYY-MM-DD)' };
+  }
+
+  const daysInMonth = new Date(Date.UTC(parsed.year, parsed.month, 0)).getUTCDate();
+  const proratedDays =
+    moveType === 'move-in' ? daysInMonth - parsed.day + 1 : parsed.day;
+
+  const dailyRate =
+    method === '30-day'
+      ? monthlyRent / 30
+      : method === '365-day'
+      ? (monthlyRent * 12) / 365
+      : monthlyRent / daysInMonth;
+
+  const amountDueCents = Math.round((dailyRate * proratedDays + Number.EPSILON) * 100);
+  const amountDue = amountDueCents / 100;
+  const monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December',
+  ];
+  const monthLabel = `${monthNames[parsed.month - 1]} ${parsed.year}`;
+
+  const rateExpr =
+    method === '30-day'
+      ? `${monthlyRent.toFixed(2)} ÷ 30`
+      : method === '365-day'
+      ? `(${monthlyRent.toFixed(2)} × 12) ÷ 365`
+      : `${monthlyRent.toFixed(2)} ÷ ${daysInMonth}`;
+
+  return {
+    daysInMonth,
+    proratedDays,
+    dailyRate,
+    amountDue,
+    monthLabel,
+    formula: `(${rateExpr}) × ${proratedDays} days = ${amountDue.toFixed(2)}`,
+  };
+}
+
+export interface TipTaxComparisonInput {
+  inputMode: 'subtotal' | 'total';
+  amount: number;
+  taxPercent: number;
+  tipPercent: number;
+  splitCount: number;
+}
+
+export interface TipTaxComparisonOutput {
+  subtotal: number;
+  taxAmount: number;
+  postTaxBill: number;
+  preTaxTip: number;
+  preTaxGrandTotal: number;
+  preTaxPerPerson: number;
+  postTaxTip: number;
+  postTaxGrandTotal: number;
+  postTaxPerPerson: number;
+  savingsAmount: number;
+  effectivePreTaxRatePct: number;
+}
+
+/**
+ * Compares pre-tax etiquette tipping against post-tax tipping to the exact cent,
+ * supporting either pre-tax subtotal entry or credit-card receipt total extraction.
+ */
+export function computeTipTaxComparison(
+  input: TipTaxComparisonInput
+): TipTaxComparisonOutput | { error: string } {
+  const { inputMode, amount, taxPercent, tipPercent, splitCount } = input;
+  if (
+    !Number.isFinite(amount) ||
+    !Number.isFinite(taxPercent) ||
+    !Number.isFinite(tipPercent) ||
+    amount < 0 ||
+    taxPercent < 0 ||
+    tipPercent < 0
+  ) {
+    return { error: 'Bill, tax %, and tip % must be zero or positive numbers' };
+  }
+  const guests = Math.max(1, Math.min(20, Math.round(splitCount || 1)));
+  const taxRatio = taxPercent / 100;
+  const tipRatio = tipPercent / 100;
+
+  let subtotalCents: number;
+  let postTaxBillCents: number;
+  if (inputMode === 'subtotal') {
+    subtotalCents = Math.round((amount + Number.EPSILON) * 100);
+    postTaxBillCents = Math.round(subtotalCents * (1 + taxRatio) + Number.EPSILON);
+  } else {
+    postTaxBillCents = Math.round((amount + Number.EPSILON) * 100);
+    subtotalCents = Math.round(postTaxBillCents / (1 + taxRatio) + Number.EPSILON);
+  }
+  const taxCents = postTaxBillCents - subtotalCents;
+
+  const preTaxTipCents = Math.round(subtotalCents * tipRatio + Number.EPSILON);
+  const preTaxGrandCents = postTaxBillCents + preTaxTipCents;
+
+  const postTaxTipCents = Math.round(postTaxBillCents * tipRatio + Number.EPSILON);
+  const postTaxGrandCents = postTaxBillCents + postTaxTipCents;
+
+  const savingsCents = postTaxTipCents - preTaxTipCents;
+  const effectivePreTaxRatePct =
+    subtotalCents > 0 ? (postTaxTipCents / subtotalCents) * 100 : tipPercent;
+
+  return {
+    subtotal: subtotalCents / 100,
+    taxAmount: taxCents / 100,
+    postTaxBill: postTaxBillCents / 100,
+    preTaxTip: preTaxTipCents / 100,
+    preTaxGrandTotal: preTaxGrandCents / 100,
+    preTaxPerPerson: Math.round(preTaxGrandCents / guests) / 100,
+    postTaxTip: postTaxTipCents / 100,
+    postTaxGrandTotal: postTaxGrandCents / 100,
+    postTaxPerPerson: Math.round(postTaxGrandCents / guests) / 100,
+    savingsAmount: savingsCents / 100,
+    effectivePreTaxRatePct,
+  };
+}

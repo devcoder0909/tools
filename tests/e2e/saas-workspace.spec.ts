@@ -13,7 +13,7 @@ test.describe('SaaS Workspace & Command Palette', () => {
 
     const input = page.getByLabel('Filter tools and calculators');
     await input.fill('tip calculator');
-    await expect(dialog.getByRole('option', { name: /Tip Calculator/i })).toBeVisible();
+    await expect(dialog.getByRole('option', { name: /Tip Calculator/i }).first()).toBeVisible();
 
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();

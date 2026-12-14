@@ -11,6 +11,7 @@ import FinanceShell from '../components/FinanceShell';
 import MediaShell from '../components/MediaShell';
 import ImageToText from '../components/ImageToText';
 import BackgroundRemoverShell from '../components/BackgroundRemoverShell';
+import PassportPhotoShell from '../components/PassportPhotoShell';
 import AdSlot from '../components/AdSlot.astro';
 import PromoSlot from '../components/PromoSlot.astro';
 import FAQ from '../components/FAQ.astro';
@@ -71,7 +72,7 @@ const keywordsString = allKeywords.join(', ');
 
 const webAppJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
+  '@type': ['WebApplication', 'SoftwareApplication'],
   '@id': `${siteConfig.url}/${tool.slug}/#application`,
   name: tool.name,
   url: `${siteConfig.url}/${tool.slug}/`,
@@ -209,6 +210,8 @@ const embedSnippet = isEmbeddable
     <!-- 3. The working tool above the fold -->
     {tool.id === 'image-to-text' ? (
       <ImageToText client:load />
+    ) : tool.id === 'us-passport-photo-maker' ? (
+      <PassportPhotoShell client:load toolId={tool.id} toolName={tool.name} />
     ) : tool.id === 'background-remover' ? (
       <BackgroundRemoverShell client:load toolId={tool.id} toolName={tool.name} />
     ) : tool.kind === 'generator' ? (

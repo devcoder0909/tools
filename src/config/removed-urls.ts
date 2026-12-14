@@ -5,7 +5,6 @@ export const REMOVED_TOOL_SLUGS = [
   'webp-to-png',
   'png-to-webp',
   'jpg-to-webp',
-  'avif-to-jpg',
   'avif-to-png',
   'png-to-jpg',
   'jpg-to-png',

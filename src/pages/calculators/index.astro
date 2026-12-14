@@ -84,6 +84,8 @@ const jsonLd = [
           { slug: 'discount-calculator', task: 'Find final sale price after discounts', detail: 'Compute stacked promo coupons, savings, and optional sales tax.' },
           { slug: 'bmi-calculator', task: 'Calculate Body Mass Index (BMI)', detail: 'Check metric and imperial BMI ranges and healthy weight intervals.' },
           { slug: 'loan-calculator', task: 'Calculate monthly loan payments', detail: 'Estimate monthly installment, total interest, and amortization.' },
+          { slug: 'prorated-rent-calculator', task: 'Calculate prorated move-in or move-out rent', detail: 'Compute USD/CAD daily rates across actual month days, 30-day, or 365-day methods.' },
+          { slug: 'tip-calculator-before-tax', task: 'Compare tip before vs. after sales tax', detail: 'See exact dollar savings when tipping pre-tax and back-solve subtotals from receipts.' },
         ].map(({ slug, task, detail }) => (
           <a href={`/${slug}/`} class="rounded-xl border border-slate-200 p-4 hover:border-emerald-600 focus-visible:outline-emerald-600">
             <strong class="block text-emerald-800">{task}</strong>

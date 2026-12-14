@@ -1,6 +1,12 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Flagship Calculators & Embeds', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (route) =>
+      route.fulfill({ status: 200, contentType: 'text/css', body: '' }),
+    );
+  });
+
   test('Discount Calculator supports stacked extra coupons and Reverse Original Price', async ({ page }) => {
     await page.goto('/discount-calculator/', { waitUntil: 'networkidle' });
     const shell = page.locator('.calculator-shell');

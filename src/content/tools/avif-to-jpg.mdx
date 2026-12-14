@@ -1,0 +1,32 @@
+---
+title: "AVIF to JPG Converter — Free Batch .avif to .jpg"
+description: "Free avif to jpg converter to turn AVIF photos into JPG (70%–100%) or PNG in your browser. Batch export ZIP with 100% private local processing."
+last_reviewed: "2026-12-14"
+reviewed: true
+---
+
+## How to convert AVIF to JPG or PNG in your browser
+
+Upload or drag `.avif` photos into the dropzone above. Keep **JPG** selected (with the quality slider set to `92%` by default, adjustable from `70%` to `100%`) for maximum compatibility across older portals, email attachments, and Windows/macOS viewers, or toggle **PNG** when you need lossless pixels and transparency. Click **Convert** on any card or **Convert All**, then download individual files or save a combined ZIP archive.
+
+All decoding and re-encoding runs inside HTML5 Canvas memory on your own device. Photos never leave your browser, so sensitive documents, product shots, and personal images stay completely private.
+
+## AVIF vs. JPG vs. PNG comparison
+
+| Attribute | AVIF (`.avif`) | JPG (`.jpg` / `.jpeg`) | PNG (`.png`) |
+| :--- | :--- | :--- | :--- |
+| **Underlying Codec** | AV1 intra-frame image coding | DCT-based JPEG (ISO/IEC 10918) | Lossless DEFLATE raster |
+| **Portal & Legacy Support** | Growing, often rejected by older upload forms | Universal acceptance across browsers, OS, & forms | Universal acceptance for graphics & scans |
+| **Alpha Transparency** | Supported | Flattened onto `#ffffff` white background | Full 8-bit alpha channel preserved |
+| **Default Browser Target** | Source input format | 92% quality (70%–100% slider) | Lossless bitmap output |
+
+## Technical notes on browser-based AVIF decoding
+
+Modern Chromium, Firefox, and Safari releases decode `.avif` containers natively using OS/browser hardware and software AV1 decoders without requiring third-party WebAssembly downloads. During export to `.jpg`, our Canvas renderer paints an opaque pure-white (`#ffffff`) backing layer before drawing the decoded frame so transparent AVIF cutouts never export with unexpected black backgrounds.
+
+## Common mistakes & limitations
+
+- **Renamed extensions:** Files ending in `.avif` that actually contain HTML or corrupt zero-byte payloads will be rejected immediately before drawing. If a file fails to decode, confirm your browser version supports AVIF playback natively.
+- **Transparency expectations:** Selecting `.jpg` intentionally flattens semi-transparent shadows and cutouts against solid white. Choose **PNG** when keeping alpha transparency matters.
+- **Expect larger JPG files:** Because AV1 achieves significantly tighter bitrates than legacy JPEG, converting a small `.avif` graphic to a 92% `.jpg` routinely increases byte size in exchange for universal compatibility. If a portal enforces a strict kilobyte limit afterward, run the output through [Compress Image to 100KB](/compress-image-to-100kb/) or [Compress Image to 200KB](/compress-image-to-200kb/).
+- **Switching related photo tasks:** For Apple iOS `.heic` photos use [HEIC to JPG](/heic-to-jpg/), for Chrome Windows downloads use [JFIF to JPG](/jfif-to-jpg/), or resize a US travel portrait with [US Passport Photo Maker](/us-passport-photo-maker/).

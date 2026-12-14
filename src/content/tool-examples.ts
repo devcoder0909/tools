@@ -20,4 +20,8 @@ export const toolExamples: Record<string, { heading: string; text: string }> = {
   'image-compressor': { heading: 'Choosing an image size target', text: 'Start with the destination’s maximum byte count. Keep a copy of the source and compare the smallest useful detail after each compression attempt.' },
   'background-remover': { heading: 'Checking a cutout', text: 'Place the exported image against both light and dark backgrounds. Inspect hair, fine edges and gaps between objects before using the cutout.' },
   'image-to-text': { heading: 'Extracting printed text cleanly', text: 'Crop tightly around clear printed paragraphs before running browser OCR, then edit any punctuation or numbers before copying.' },
+  'avif-to-jpg': { heading: 'Opening AVIF images anywhere', text: 'Convert an .avif web download to JPG at 92% quality or lossless PNG locally so older upload forms and image editors accept it cleanly.' },
+  'us-passport-photo-maker': { heading: 'Preparing a 2×2 inch passport photo', text: 'Center your face inside the head-height oval and eye-line band, then export either a 600×600px single JPG for DS-160 uploads or a 6-up 4×6 print sheet.' },
+  'prorated-rent-calculator': { heading: 'Calculating a mid-month lease start', text: 'For a $2,400 monthly lease moving in on March 14 (18 occupied days in a 31-day month), dividing $2,400 by 31 yields $77.42 per day, or $1,393.55 due.' },
+  'tip-calculator-before-tax': { heading: 'Comparing pre-tax vs. post-tax tipping', text: 'On a $100 food subtotal with 8.875% tax ($108.88 total), leaving an 18% pre-tax tip is $18.00 instead of $19.60—saving $1.60.' },
 };
