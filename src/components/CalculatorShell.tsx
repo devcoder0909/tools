@@ -415,8 +415,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
             {percMode === 'calc' && (
               <>
                 <div class="space-y-1.5">
-                  <label class="block text-xs font-bold text-slate-700">Percentage (%)</label>
+                  <label for="perc-pct-input" class="block text-xs font-bold text-slate-700">Percentage (%)</label>
                   <input
+                    id="perc-pct-input"
                     type="number"
                     value={pVal1}
                     onInput={(e) => setPVal1((e.target as HTMLInputElement).value)}
@@ -441,8 +442,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                   </div>
                 </div>
                 <div class="space-y-1.5">
-                  <label class="block text-xs font-bold text-slate-700">Of Number (Base Value)</label>
+                  <label for="perc-base-input" class="block text-xs font-bold text-slate-700">Of Number (Base Value)</label>
                   <input
+                    id="perc-base-input"
                     type="number"
                     value={pVal2}
                     onInput={(e) => setPVal2((e.target as HTMLInputElement).value)}
@@ -472,8 +474,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
             {percMode === 'isWhat' && (
               <>
                 <div class="space-y-1.5">
-                  <label class="block text-xs font-bold text-slate-700">Number X (Numerator)</label>
+                  <label for="perc-iswhat-num" class="block text-xs font-bold text-slate-700">Number X (Numerator)</label>
                   <input
+                    id="perc-iswhat-num"
                     type="number"
                     value={pVal1}
                     onInput={(e) => setPVal1((e.target as HTMLInputElement).value)}
@@ -498,8 +501,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                   </div>
                 </div>
                 <div class="space-y-1.5">
-                  <label class="block text-xs font-bold text-slate-700">Is what % of Number Y (Denominator)</label>
+                  <label for="perc-iswhat-den" class="block text-xs font-bold text-slate-700">Is what % of Number Y (Denominator)</label>
                   <input
+                    id="perc-iswhat-den"
                     type="number"
                     value={pVal2}
                     onInput={(e) => setPVal2((e.target as HTMLInputElement).value)}
@@ -849,8 +853,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
             <>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Date of Birth</label>
+                  <label for="age-dob-input" class="block text-xs font-semibold text-slate-700 mb-1">Date of Birth</label>
                   <input
+                    id="age-dob-input"
                     type="date"
                     value={birthDate}
                     onChange={(e) => setBirthDate((e.target as HTMLInputElement).value)}
@@ -858,8 +863,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                   />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Age as of Date</label>
+                  <label for="age-target-input" class="block text-xs font-semibold text-slate-700 mb-1">Age as of Date</label>
                   <input
+                    id="age-target-input"
                     type="date"
                     value={targetDate}
                     onChange={(e) => setTargetDate((e.target as HTMLInputElement).value)}
@@ -919,8 +925,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
             <>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Person 1 Date of Birth</label>
+                  <label for="age-diff-dob1" class="block text-xs font-semibold text-slate-700 mb-1">Person 1 Date of Birth</label>
                   <input
+                    id="age-diff-dob1"
                     type="date"
                     value={birthDate}
                     onChange={(e) => setBirthDate((e.target as HTMLInputElement).value)}
@@ -928,8 +935,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                   />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Person 2 Date of Birth</label>
+                  <label for="age-diff-dob2" class="block text-xs font-semibold text-slate-700 mb-1">Person 2 Date of Birth</label>
                   <input
+                    id="age-diff-dob2"
                     type="date"
                     value={ageSecondDob}
                     onChange={(e) => setAgeSecondDob((e.target as HTMLInputElement).value)}
@@ -1007,8 +1015,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
             <>
               <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Original Price ({discCurrency})</label>
+                  <label for="disc-orig-price" class="block text-xs font-semibold text-slate-700 mb-1">Original Price ({discCurrency})</label>
                   <input
+                    id="disc-orig-price"
                     type="number"
                     value={origPrice}
                     onInput={(e) => setOrigPrice((e.target as HTMLInputElement).value)}
@@ -1017,8 +1026,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                   />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Discount (%)</label>
+                  <label for="disc-pct-input" class="block text-xs font-semibold text-slate-700 mb-1">Discount (%)</label>
                   <input
+                    id="disc-pct-input"
                     type="number"
                     value={discountPercent}
                     onInput={(e) => setDiscountPercent((e.target as HTMLInputElement).value)}
@@ -1043,8 +1053,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                   </div>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Extra Stacked Discount (%)</label>
+                  <label for="disc-extra-pct" class="block text-xs font-semibold text-slate-700 mb-1">Extra Stacked Discount (%)</label>
                   <input
+                    id="disc-extra-pct"
                     type="number"
                     min="0"
                     max="100"
@@ -1056,8 +1067,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                   <span class="text-2xs text-slate-500 mt-1 block">Optional extra coupon / clearance off</span>
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Sales Tax (%) [Optional]</label>
+                  <label for="disc-tax-pct" class="block text-xs font-semibold text-slate-700 mb-1">Sales Tax (%) [Optional]</label>
                   <input
+                    id="disc-tax-pct"
                     type="number"
                     value={salesTaxPercent}
                     onInput={(e) => setSalesTaxPercent((e.target as HTMLInputElement).value)}
@@ -1106,10 +1118,11 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
             <>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">
+                  <label for="disc-alt-val1" class="block text-xs font-semibold text-slate-700 mb-1">
                     {discMode === 'find-pct' ? `Original Sticker Price (${discCurrency})` : `Discounted Sale Price (${discCurrency})`}
                   </label>
                   <input
+                    id="disc-alt-val1"
                     type="number"
                     min="0"
                     step="0.01"
@@ -1119,10 +1132,11 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                   />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">
+                  <label for="disc-alt-val2" class="block text-xs font-semibold text-slate-700 mb-1">
                     {discMode === 'find-pct' ? `Sale Price Paid (${discCurrency})` : 'Discount Rate (%)'}
                   </label>
                   <input
+                    id="disc-alt-val2"
                     type="number"
                     min="0"
                     step="0.01"
@@ -1209,8 +1223,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
             <div class="space-y-5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Bill Subtotal ({tipCurrency})</label>
+                  <label for="tip-rev-bill" class="block text-xs font-semibold text-slate-700 mb-1">Bill Subtotal ({tipCurrency})</label>
                   <input
+                    id="tip-rev-bill"
                     type="number"
                     min="0"
                     step="0.01"
@@ -1220,8 +1235,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                   />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Total Amount Paid ({tipCurrency})</label>
+                  <label for="tip-rev-total" class="block text-xs font-semibold text-slate-700 mb-1">Total Amount Paid ({tipCurrency})</label>
                   <input
+                    id="tip-rev-total"
                     type="number"
                     min="0"
                     step="0.01"
@@ -1273,8 +1289,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Bill Subtotal ({tipCurrency})</label>
+                  <label for="tip-bill-subtotal" class="block text-xs font-semibold text-slate-700 mb-1">Bill Subtotal ({tipCurrency})</label>
                   <input
+                    id="tip-bill-subtotal"
                     type="number"
                     min="0"
                     step="0.01"
@@ -1285,7 +1302,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                   />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Tip Percentage (%)</label>
+                  <label for="tip-rate-input" class="block text-xs font-semibold text-slate-700 mb-1">Tip Percentage (%)</label>
                   <div class="flex space-x-1 mb-2">
                     {['10', '15', '18', '20', '25'].map((rate) => (
                       <button
@@ -1301,6 +1318,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                     ))}
                   </div>
                   <input
+                    id="tip-rate-input"
                     type="number"
                     min="0"
                     step="0.5"
@@ -1310,7 +1328,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                   />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1">Split Between (Guests)</label>
+                  <label for="tip-split-input" class="block text-xs font-semibold text-slate-700 mb-1">Split Between (Guests)</label>
                   <div class="flex items-center space-x-1.5">
                     <button
                       type="button"
@@ -1324,6 +1342,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                       -
                     </button>
                     <input
+                      id="tip-split-input"
                       type="number"
                       min="1"
                       value={splitCount}

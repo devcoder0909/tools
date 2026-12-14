@@ -23,7 +23,7 @@ Zero-Upload Architecture: https://zixtool.online/privacy-explained/
 
 ## High-Volume Calculators & Developer Tools
 
-- [Percentage Calculator](https://zixtool.online/percentage-calculator/): 5-mode percentage calculator for share of total, percent change, symmetric difference, and reverse original value.
+- [Percentage Calculator](https://zixtool.online/percentage-calculator/): 7-mode percentage calculator for share of total, X is Y% of what number, percent change, symmetric difference, reverse original value, and exam marks %.
 - [Age Calculator](https://zixtool.online/age-calculator/): Calculate exact chronological age in years, months, days, and birth-year lookups with leap-year precision.
 - [Tip Calculator](https://zixtool.online/tip-calculator/): Pre-tax vs post-tax gratuity, Reverse Tip receipt check, and penny-fair group bill splitting.
 - [Discount Calculator](https://zixtool.online/discount-calculator/): Calculate retail markdowns, stacked coupons, reverse pre-sale prices, and optional sales tax.

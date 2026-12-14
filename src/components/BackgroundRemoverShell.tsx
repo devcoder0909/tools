@@ -226,6 +226,7 @@ export default function BackgroundRemoverShell({ toolName: _toolName = 'Backgrou
                   {bgMode === 'custom' && (
                     <input
                       type="color"
+                      aria-label="Custom background replacement color"
                       value={customColor}
                       onInput={(e: any) => {
                         const val = e.target.value;
@@ -249,10 +250,11 @@ export default function BackgroundRemoverShell({ toolName: _toolName = 'Backgrou
             {/* Tolerance / Sensitivity Slider */}
             <div>
               <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1">
-                <span>Color Detection Sensitivity (Tolerance)</span>
+                <label for="bg-tolerance-range">Color Detection Sensitivity (Tolerance)</label>
                 <span class="font-mono text-emerald-700">{tolerance}%</span>
               </div>
               <input
+                id="bg-tolerance-range"
                 type="range"
                 min="5"
                 max="80"

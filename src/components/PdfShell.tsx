@@ -197,6 +197,7 @@ export default function PdfShell({ toolId }: PdfShellProps) {
         <input
           ref={fileInputRef}
           type="file"
+          aria-label={isJpgToPdf ? 'Upload image files for PDF conversion' : 'Upload PDF documents'}
           multiple={isMerge || isJpgToPdf}
           accept={isJpgToPdf ? 'image/jpeg,image/png,image/webp' : 'application/pdf'}
           onChange={(e) => {

@@ -375,6 +375,7 @@ export default function TargetSizeShell({
             <div class="flex items-center ml-1">
               <input
                 type="number"
+                aria-label="Custom target size in KB"
                 min="5"
                 max="10240"
                 value={targetKb}
@@ -449,6 +450,7 @@ export default function TargetSizeShell({
         <input
           ref={fileInputRef}
           type="file"
+          aria-label={`Upload images for ${_toolName}`}
           multiple
           accept="image/*,.heic,.heif,.webp"
           class="hidden"

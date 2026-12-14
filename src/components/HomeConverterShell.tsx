@@ -270,8 +270,9 @@ export default function HomeConverterShell() {
         <div class="mb-6 p-4 sm:p-5 bg-slate-50/80 border border-slate-200/90 rounded-2xl space-y-4 animate-[fadeIn_0.2s_ease-out]">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
             <div>
-              <label class="block font-bold text-slate-700 mb-1.5">Quality ({quality}%)</label>
+              <label for="home-quality-range" class="block font-bold text-slate-700 mb-1.5">Quality ({quality}%)</label>
               <input
+                id="home-quality-range"
                 type="range"
                 min="20"
                 max="98"
@@ -344,6 +345,7 @@ export default function HomeConverterShell() {
         <input
           ref={fileInputRef}
           type="file"
+          aria-label="Upload image files to convert"
           multiple
           accept="image/*,.heic,.heif,.webp,.avif,.jfif,.bmp,.tiff"
           class="hidden"

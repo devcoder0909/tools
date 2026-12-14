@@ -480,6 +480,7 @@ export default function ToolShell({
               <div class="flex items-center gap-2 pt-1">
                 <input
                   type="range"
+                  aria-label="Image output quality percentage"
                   min="15"
                   max="98"
                   value={quality}
@@ -591,6 +592,7 @@ export default function ToolShell({
         <input
           ref={fileInputRef}
           type="file"
+          aria-label={`Upload files for ${_toolName}`}
           multiple
           accept={
             toolId === 'heic-to-jpg'

@@ -4,7 +4,6 @@ import * as cheerio from 'cheerio';
 import { getAllTools } from '../src/registry';
 import { siteConfig } from '../src/config/site';
 import { runYoastAudit, type SeoAuditInput, type SeoAuditReport } from '../src/utils/seo-engine';
-import { localizedPages } from '../src/config/localized-pages';
 import { searchGuides } from '../src/content/guides';
 import { getAllWordlePageListings } from '../src/wordle/pages-data';
 
@@ -112,10 +111,7 @@ export function runFullYoastAudit() {
     const toolDef = toolMap.get(slug);
     let focusKeyword = toolDef?.seo?.primary_kw || toolDef?.name?.toLowerCase();
 
-    const localizedPage = localizedPages.find(p => `${p.lang}/${p.slug}` === slug);
-    if (localizedPage) {
-      focusKeyword = localizedPage.focusKeyword;
-    } else if (slug.startsWith('guides/')) {
+    if (slug.startsWith('guides/')) {
       const guideSlug = slug.replace('guides/', '');
       const guideDef = searchGuides.find(g => g.slug === guideSlug);
       focusKeyword = guideDef?.focusKeyword || guideSlug.replace(/-/g, ' ');

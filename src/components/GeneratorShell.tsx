@@ -75,8 +75,9 @@ export default function GeneratorShell({ toolId }: GeneratorShellProps) {
             <div class="space-y-4">
               {qrType === 'url' && (
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Target Website URL</label>
+                  <label for="qr-url-input" class="block text-xs font-semibold text-slate-700 mb-1.5">Target Website URL</label>
                   <input
+                    id="qr-url-input"
                     type="url"
                     value={qrText}
                     onInput={(e) => setQrText((e.target as HTMLInputElement).value)}
@@ -88,8 +89,9 @@ export default function GeneratorShell({ toolId }: GeneratorShellProps) {
 
               {qrType === 'text' && (
                 <div>
-                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Plain Text Message</label>
+                  <label for="qr-text-input" class="block text-xs font-semibold text-slate-700 mb-1.5">Plain Text Message</label>
                   <textarea
+                    id="qr-text-input"
                     rows={4}
                     value={qrText}
                     onInput={(e) => setQrText((e.target as HTMLTextAreaElement).value)}
@@ -102,8 +104,9 @@ export default function GeneratorShell({ toolId }: GeneratorShellProps) {
               {qrType === 'wifi' && (
                 <div class="space-y-3">
                   <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Network Name (SSID)</label>
+                    <label for="qr-wifi-ssid" class="block text-xs font-semibold text-slate-700 mb-1.5">Network Name (SSID)</label>
                     <input
+                      id="qr-wifi-ssid"
                       type="text"
                       value={wifiSsid}
                       onInput={(e) => setWifiSsid((e.target as HTMLInputElement).value)}
@@ -112,8 +115,9 @@ export default function GeneratorShell({ toolId }: GeneratorShellProps) {
                     />
                   </div>
                   <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
+                    <label for="qr-wifi-pass" class="block text-xs font-semibold text-slate-700 mb-1.5">Password</label>
                     <input
+                      id="qr-wifi-pass"
                       type="text"
                       value={wifiPassword}
                       onInput={(e) => setWifiPassword((e.target as HTMLInputElement).value)}
@@ -122,8 +126,9 @@ export default function GeneratorShell({ toolId }: GeneratorShellProps) {
                     />
                   </div>
                   <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Encryption Mode</label>
+                    <label for="qr-wifi-auth" class="block text-xs font-semibold text-slate-700 mb-1.5">Encryption Mode</label>
                     <select
+                      id="qr-wifi-auth"
                       value={wifiAuth}
                       onChange={(e) => setWifiAuth((e.target as HTMLSelectElement).value)}
                       class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-lg bg-white text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
@@ -139,8 +144,9 @@ export default function GeneratorShell({ toolId }: GeneratorShellProps) {
               {qrType === 'email' && (
                 <div class="space-y-3">
                   <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Recipient Email</label>
+                    <label for="qr-email-to" class="block text-xs font-semibold text-slate-700 mb-1.5">Recipient Email</label>
                     <input
+                      id="qr-email-to"
                       type="email"
                       value={emailTo}
                       onInput={(e) => setEmailTo((e.target as HTMLInputElement).value)}
@@ -149,8 +155,9 @@ export default function GeneratorShell({ toolId }: GeneratorShellProps) {
                     />
                   </div>
                   <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">Subject</label>
+                    <label for="qr-email-sub" class="block text-xs font-semibold text-slate-700 mb-1.5">Subject</label>
                     <input
+                      id="qr-email-sub"
                       type="text"
                       value={emailSubject}
                       onInput={(e) => setEmailSubject((e.target as HTMLInputElement).value)}
@@ -163,8 +170,9 @@ export default function GeneratorShell({ toolId }: GeneratorShellProps) {
 
               <div class="grid grid-cols-3 gap-3 pt-2">
                 <div>
-                  <label class="block text-xs font-medium text-slate-700 mb-1">QR Color</label>
+                  <label for="qr-color-dark" class="block text-xs font-medium text-slate-700 mb-1">QR Color</label>
                   <input
+                    id="qr-color-dark"
                     type="color"
                     value={qrColorDark}
                     onInput={(e) => setQrColorDark((e.target as HTMLInputElement).value)}
@@ -172,8 +180,9 @@ export default function GeneratorShell({ toolId }: GeneratorShellProps) {
                   />
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-slate-700 mb-1">Background</label>
+                  <label for="qr-color-light" class="block text-xs font-medium text-slate-700 mb-1">Background</label>
                   <input
+                    id="qr-color-light"
                     type="color"
                     value={qrColorLight}
                     onInput={(e) => setQrColorLight((e.target as HTMLInputElement).value)}
@@ -181,8 +190,9 @@ export default function GeneratorShell({ toolId }: GeneratorShellProps) {
                   />
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-slate-700 mb-1">Size</label>
+                  <label for="qr-size-select" class="block text-xs font-medium text-slate-700 mb-1">Size</label>
                   <select
+                    id="qr-size-select"
                     value={qrSize}
                     onChange={(e) => setQrSize(Number((e.target as HTMLSelectElement).value))}
                     class="w-full h-9 px-2 text-xs border border-slate-200 rounded-lg bg-white text-slate-800"

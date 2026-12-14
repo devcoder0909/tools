@@ -20,7 +20,6 @@ import { renderToolMarkdown, type ArticleHeading } from '../utils/markdown';
 import { getAllTools, getRelatedTools, formatDisplayDate, formatIsoDate, type ToolDefinition } from '../registry';
 import { siteConfig } from '../config/site';
 import { getToolMedia } from '../config/tool-media';
-import { getAlternatesForTool } from '../config/i18n-alternates';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -165,7 +164,6 @@ if (tool.targetBytes) {
     parsedTargetKb = m[2].toLowerCase() === 'mb' ? v * 1024 : v;
   }
 }
-const alternates = getAlternatesForTool(tool.slug);
 const EMBEDDABLE_SLUGS = new Set([
   'tip-calculator',
   'percentage-calculator',
@@ -187,7 +185,6 @@ const embedSnippet = isEmbeddable
   jsonLd={schemas}
   noindex={!isIndexable}
   ogImage={ogImageProp}
-  alternates={alternates}
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8">
     <!-- 1. Breadcrumbs -->
@@ -276,28 +273,6 @@ const embedSnippet = isEmbeddable
           </script>
         </div>
       </details>
-    )}
-
-    {alternates && alternates.length > 0 && (
-      <aside class="my-6 p-4 bg-slate-50 border border-slate-200 rounded-xl" aria-label="International versions">
-        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
-          Language / Region
-        </p>
-        <div class="flex flex-wrap gap-2 text-xs">
-          {alternates.map((alt) => (
-            <a
-              href={alt.href}
-              class={`px-2.5 py-1 rounded-md border transition-colors ${
-                alt.lang === 'en' || alt.lang === 'x-default'
-                  ? 'bg-emerald-600 text-white border-emerald-600 font-semibold'
-                  : 'bg-white text-slate-700 border-slate-200 hover:border-emerald-500'
-              }`}
-            >
-              {alt.lang === 'x-default' ? 'Global (EN)' : alt.lang.toUpperCase()}
-            </a>
-          ))}
-        </div>
-      </aside>
     )}
 
     <!-- Content Hub Navigation Tabs -->

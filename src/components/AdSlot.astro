@@ -10,7 +10,7 @@ const { slotPosition, className = '' } = Astro.props;
 const isEnabled = ads.enabled && !!ads.publisherId && !!ads.slots[slotPosition];
 ---
 
-{isEnabled ? (
+{isEnabled && (
   <div
     class={`ad-slot-wrapper my-8 flex flex-col items-center justify-center ${className}`}
     data-ad-position={slotPosition}
@@ -27,6 +27,4 @@ const isEnabled = ads.enabled && !!ads.publisherId && !!ads.slots[slotPosition];
       <!-- AdSense manual unit loaded post-idle -->
     </div>
   </div>
-) : (
-  <div class="ad-slot-disabled hidden" aria-hidden="true" />
 )}
