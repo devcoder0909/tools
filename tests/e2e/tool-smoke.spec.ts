@@ -43,6 +43,9 @@ test.describe('M0 Foundations Smoke Tests', () => {
 
   test('interactive search filters tools, shows live count, and clears cleanly', async ({ page }) => {
     await page.goto('/tools/');
+    await expect(page.locator('main')).not.toContainText('Audio, Video & Screen Recorders');
+    await expect(page.locator('main a[href^="/guides/"]')).toHaveCount(0);
+    await expect(page.locator('main a[href="/about/"]')).toHaveCount(0);
     const searchInput = page.locator('#tool-search-input');
     await expect(searchInput).toBeVisible();
 

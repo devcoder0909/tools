@@ -4,39 +4,52 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getIndexableTools } from '../../registry';
 import { siteConfig } from '../../config/site';
 
-import { searchGuides } from '../../content/guides';
-
 const tools = getIndexableTools();
 const pdfTools = tools.filter((t) => t.kind === 'pdf');
-const imageConverters = tools.filter((t) => t.kind === 'converter');
+const imageTools = tools.filter((t) => t.kind === 'converter' || t.kind === 'media');
 const calculators = tools.filter((t) => t.kind === 'finance' || t.kind === 'calculator');
-const generators = tools.filter((t) => t.kind === 'generator');
-const mediaTools = tools.filter((t) => t.kind === 'media');
-const developerTools = tools.filter((t) => t.kind === 'developer' || t.kind === 'text');
+const utilityTools = tools.filter((t) => t.kind === 'developer' || t.kind === 'text' || t.kind === 'generator');
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
   { name: 'All Tools', href: '/tools/' },
 ];
+
+const directoryJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `All Free Online Tools & File Converters | ${siteConfig.brand}`,
+  url: `${siteConfig.url}/tools/`,
+  description: `Explore ZixTool's ${tools.length} free online tools: convert HEIC or JFIF to JPG, compress images to 50KB/100KB/200KB, merge PDFs, and run fast calculators.`,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: tools.length,
+    itemListElement: tools.map((t, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: t.name,
+      url: `${siteConfig.url}/${t.slug}/`,
+    })),
+  },
+};
 ---
 
 <Layout
   title={`Flagship Free Online Tools & File Converters | ${siteConfig.brand}`}
   description={`Explore ZixTool's ${tools.length} free online tools: convert HEIC or JFIF to JPG, compress images to 50KB/100KB/200KB, merge PDFs, and run fast calculators.`}
   canonical={`${siteConfig.url}/tools/`}
+  jsonLd={[directoryJsonLd]}
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
     <Breadcrumbs items={breadcrumbs} />
 
-    <div class="mb-10 text-center sm:text-left">
+    <div class="mb-8 text-center sm:text-left">
       <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">
         All Free Online Tools &amp; File Converters
       </h1>
       <p class="text-base text-slate-600 max-w-3xl leading-relaxed">
-        Choose from {tools.length} tools by task. Start with the file type you have, the result you need, or a calculation such as a percentage change.
+        Choose from {tools.length} fast, client-side tools by task. Start with the file type you have, the target size you need, or an everyday calculation.
       </p>
-
-
     </div>
 
     <!-- Real-time Interactive Tool Search -->
@@ -45,13 +58,14 @@ const breadcrumbs = [
         <input
           type="search"
           id="tool-search-input"
-          aria-label="Search tools and guides" enterkeyhint="search"
+          aria-label="Search free tools"
+          enterkeyhint="search"
           inputmode="search"
           autocomplete="off"
           autocorrect="off"
           autocapitalize="off"
           spellcheck="false"
-          placeholder="Search tools and guides"
+          placeholder={`Search ${tools.length} tools (e.g. pdf, tip, heic)...`}
           class="w-full pl-11 pr-12 py-3.5 border border-slate-200/90 rounded-2xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 shadow-xs bg-white text-slate-900 transition"
         />
         <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -60,7 +74,7 @@ const breadcrumbs = [
         <button
           type="button"
           id="tool-search-clear"
-          class="hidden absolute right-1 top-1 min-h-11 min-w-11 pl-3.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 focus:outline-none transition cursor-pointer"
+          class="hidden absolute right-1 top-1 min-h-11 min-w-11 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 focus:outline-none transition cursor-pointer"
           aria-label="Clear search input"
         >
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -78,34 +92,22 @@ const breadcrumbs = [
         <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
       </div>
       <p class="text-base font-bold text-slate-900 mb-1" id="empty-query-text">No results for your search</p>
-      <p class="text-xs text-slate-500 max-w-md mx-auto mb-4">Try searching by file format (e.g. PDF, JPG, WebP), task (e.g. compress, split, convert), or calculate.</p>
+      <p class="text-xs text-slate-500 max-w-md mx-auto mb-4">Try searching by file format (e.g. HEIC, JPG, PDF) or calculator (e.g. tip, age, percentage, discount).</p>
       <button type="button" id="reset-search-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition active:scale-[0.98] cursor-pointer">Reset Search</button>
     </div>
 
-    <section id="guide-matches" style="display:none" class="mb-8">
-      <h2 class="mb-3 text-xl font-bold">Matching guides</h2>
-      <div class="grid gap-2 sm:grid-cols-2">
-        {searchGuides.map(guide => (
-          <a href={`/guides/${guide.slug}/`} data-topics={guide.sections.map(section => section.title).join(' ')} class="guide-search-card rounded-xl border border-slate-200 px-4 py-3 hover:border-emerald-600">
-            <strong>{guide.title}</strong>
-            <span class="block text-sm text-slate-600">{guide.description}</span>
-          </a>
-        ))}
-      </div>
-    </section>
     <!-- Quick Navigation Anchor Links -->
     <div id="directory-categories" class="flex flex-wrap gap-2 mb-10 pb-4 border-b border-slate-200">
       <a href="#pdf" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">PDF Tools ({pdfTools.length})</a>
-      <a href="#converters" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">Image Converters ({imageConverters.length})</a>
-      <a href="#calculators" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">Calculators &amp; Finance ({calculators.length})</a>
-      <a href="#generators" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">Generators ({generators.length})</a>
-      <a href="#media" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">Media &amp; Recorders ({mediaTools.length})</a>
-      <a href="#developer" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">Developer &amp; Text ({developerTools.length})</a>
+      <a href="#converters" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">Image Tools ({imageTools.length})</a>
+      <a href="#calculators" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">Calculators ({calculators.length})</a>
+      <a href="#developer" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">Text, QR &amp; Dev ({utilityTools.length})</a>
+      <a href="#wordle" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">Wordle Suite (3)</a>
     </div>
 
     <!-- PDF Tools -->
-    <section id="pdf" class="mb-14 scroll-mt-6">
-      <div class="flex items-center justify-between mb-4 border-b border-slate-200 pb-2">
+    <section id="pdf" class="mb-14 scroll-mt-20">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-slate-200 pb-2">
         <h2 class="text-2xl font-bold text-slate-900">
           PDF &amp; Document Tools
         </h2>
@@ -113,238 +115,141 @@ const breadcrumbs = [
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         {pdfTools.map((tool) => (
-          <a
-            href={`/${tool.slug}/`}
-            class="tool-card t-card"
-          >
+          <a href={`/${tool.slug}/`} class="tool-card t-card">
             <div>
               <span class="t-badge">PDF</span>
-              <h3 class="t-title">
-                {tool.name}
-              </h3>
-              <p class="t-desc">
-                {tool.description}
-              </p>
+              <h3 class="t-title">{tool.name}</h3>
+              <p class="t-desc">{tool.description}</p>
             </div>
-            <div class="t-cta">
-              Launch tool &rarr;
-            </div>
+            <div class="t-cta">Launch tool &rarr;</div>
           </a>
         ))}
       </div>
     </section>
 
-    <!-- Image Converters -->
-    <section id="converters" class="mb-14 scroll-mt-6">
-      <div class="flex items-center justify-between mb-4 border-b border-slate-200 pb-2">
+    <!-- Image Converters, Resizers & Compressors -->
+    <section id="converters" class="mb-14 scroll-mt-20">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-slate-200 pb-2">
         <h2 class="text-2xl font-bold text-slate-900">
-          Image Converters &amp; Size Compressors
+          Image Converters, Resize &amp; Compression
         </h2>
-        <span class="text-xs font-semibold text-slate-500">Canvas &amp; WebAssembly Optimization</span>
+        <span class="text-xs font-semibold text-slate-500">Canvas, WebAssembly &amp; Local OCR</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {imageConverters.map((tool) => (
-          <a
-            href={`/${tool.slug}/`}
-            class="tool-card t-card"
-          >
+        {imageTools.map((tool) => (
+          <a href={`/${tool.slug}/`} class="tool-card t-card">
             <div>
-              <span class="t-badge">Image</span>
-              <h3 class="t-title">
-                {tool.name}
-              </h3>
-              <p class="t-desc">
-                {tool.description}
-              </p>
+              <span class="t-badge">{tool.kind === 'media' ? 'Image Editor' : tool.engine === 'browser-ocr' ? 'OCR' : 'Image'}</span>
+              <h3 class="t-title">{tool.name}</h3>
+              <p class="t-desc">{tool.description}</p>
             </div>
-            <div class="t-cta">
-              Launch tool &rarr;
-            </div>
+            <div class="t-cta">Launch tool &rarr;</div>
           </a>
         ))}
       </div>
     </section>
 
     <!-- Calculators & Financial Tools -->
-    <section id="calculators" class="mb-14 scroll-mt-6">
-      <div class="flex items-center justify-between mb-4 border-b border-slate-200 pb-2">
+    <section id="calculators" class="mb-14 scroll-mt-20">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-slate-200 pb-2">
         <h2 class="text-2xl font-bold text-slate-900">
           Calculators &amp; Financial Utilities
         </h2>
-        <span class="text-xs font-semibold text-slate-500">IEEE 754 Floating-Point Accuracy</span>
+        <span class="text-xs font-semibold text-slate-500">Instant In-Browser Math</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         {calculators.map((calc) => (
-          <a
-            href={`/${calc.slug}/`}
-            class="tool-card t-card"
-          >
+          <a href={`/${calc.slug}/`} class="tool-card t-card">
             <div>
               <span class="t-badge">Calculator</span>
-              <h3 class="t-title">
-                {calc.name}
-              </h3>
-              <p class="t-desc">
-                {calc.description}
-              </p>
+              <h3 class="t-title">{calc.name}</h3>
+              <p class="t-desc">{calc.description}</p>
             </div>
-            <div class="t-cta">
-              Launch calculator &rarr;
-            </div>
+            <div class="t-cta">Launch calculator &rarr;</div>
           </a>
         ))}
       </div>
     </section>
 
-    <!-- Generators & Creators -->
-    <section id="generators" class="mb-14 scroll-mt-6">
-      <div class="flex items-center justify-between mb-4 border-b border-slate-200 pb-2">
+    <!-- Text, QR & Developer Utilities -->
+    <section id="developer" class="mb-14 scroll-mt-20">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-slate-200 pb-2">
         <h2 class="text-2xl font-bold text-slate-900">
-          Generators &amp; Creative Utilities
+          Text, QR &amp; Developer Utilities
         </h2>
-        <span class="text-xs font-semibold text-slate-500">Cryptographic Security &amp; Vector Output</span>
+        <span class="text-xs font-semibold text-slate-500">Private Client-Side Processing</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {generators.map((tool) => (
-          <a
-            href={`/${tool.slug}/`}
-            class="tool-card t-card"
-          >
+        {utilityTools.map((tool) => (
+          <a href={`/${tool.slug}/`} class="tool-card t-card">
             <div>
-              <span class="t-badge">Generator</span>
-              <h3 class="t-title">
-                {tool.name}
-              </h3>
-              <p class="t-desc">
-                {tool.description}
-              </p>
+              <span class="t-badge">{tool.kind === 'generator' ? 'Generator' : 'Developer'}</span>
+              <h3 class="t-title">{tool.name}</h3>
+              <p class="t-desc">{tool.description}</p>
             </div>
-            <div class="t-cta">
-              Generate &rarr;
-            </div>
+            <div class="t-cta">Launch utility &rarr;</div>
           </a>
         ))}
       </div>
     </section>
 
-    <!-- Media & Recorders -->
-    <section id="media" class="mb-14 scroll-mt-6">
-      <div class="flex items-center justify-between mb-4 border-b border-slate-200 pb-2">
+    <!-- Multilingual Wordle Suite -->
+    <section id="wordle" class="mb-14 scroll-mt-20">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4 border-b border-slate-200 pb-2">
         <h2 class="text-2xl font-bold text-slate-900">
-          Audio, Video &amp; Screen Recorders
+          Multilingual Wordle Platform
         </h2>
-        <span class="text-xs font-semibold text-slate-500">Native HTML5 Web Media APIs</span>
+        <span class="text-xs font-semibold text-slate-500">7 Languages &middot; Daily Puzzles &amp; Solver</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {mediaTools.map((tool) => (
-          <a
-            href={`/${tool.slug}/`}
-            class="tool-card t-card"
-          >
-            <div>
-              <span class="t-badge">Media</span>
-              <h3 class="t-title">
-                {tool.name}
-              </h3>
-              <p class="t-desc">
-                {tool.description}
-              </p>
-            </div>
-            <div class="t-cta">
-              Launch tool &rarr;
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <!-- Developer & Text Utilities -->
-    <section id="developer" class="mb-14 scroll-mt-6">
-      <div class="flex items-center justify-between mb-4 border-b border-slate-200 pb-2">
-        <h2 class="text-2xl font-bold text-slate-900">
-          Developer Utilities &amp; Text Transformers
-        </h2>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {developerTools.map((tool) => (
-          <a
-            href={`/${tool.slug}/`}
-            class="tool-card t-card"
-          >
-            <div>
-              <span class="t-badge">Developer</span>
-              <h3 class="t-title">
-                {tool.name}
-              </h3>
-              <p class="t-desc">
-                {tool.description}
-              </p>
-            </div>
-            <div class="t-cta">
-              Launch utility &rarr;
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <style>
-      .t-card{padding:1rem;border-radius:1rem;border:1px solid #e2e8f0;background:#fff;display:flex;flex-direction:column;justify-content:space-between;transition:all .2s}
-      @media (min-width:640px){.t-card{padding:1.25rem}}
-      .t-card:hover{border-color:#10b981;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-      .t-badge{font-size:10px;line-height:14px;font-weight:600;text-transform:uppercase;padding:.125rem .5rem;border-radius:.375rem;background:#f1f5f9;color:#334155;margin-bottom:.5rem;display:inline-block;transition:colors .2s}
-      .t-card:hover .t-badge{background:#ecfdf5;color:#047857}
-      .t-title{font-weight:700;color:#0f172a;margin-bottom:.25rem;font-size:.875rem;line-height:1.25rem;transition:color .2s}
-      @media (min-width:640px){.t-title{font-size:1rem;line-height:1.5rem}}
-      .t-card:hover .t-title{color:#059669}
-      .t-desc{font-size:.75rem;line-height:1.625;color:#64748b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-      .t-cta{margin-top:.75rem;font-size:.75rem;font-weight:500;color:#059669;display:flex;align-items:center;gap:.25rem;transition:transform .2s}
-      .t-card:hover .t-cta{transform:translateX(.25rem)}
-    </style>
-
-    <!-- Focused Flagship Categories -->
-    <section id="more" class="mb-14 scroll-mt-6">
-      <div class="flex items-center justify-between mb-4 border-b border-slate-200 pb-2">
-        <h2 class="text-2xl font-bold text-slate-900">
-          Multilingual Wordle &amp; Flagship Guides
-        </h2>
-        <span class="text-xs font-semibold text-slate-500">Focused High-Intent Resources</span>
-      </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        <a href="/wordle/" class="tool-card p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white hover:border-emerald-500 hover:shadow-xs transition duration-200 group flex flex-col justify-between">
+        <a href="/wordle/" class="tool-card t-card">
           <div>
-            <span class="text-2xs font-semibold uppercase px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-800 mb-2 inline-block">Word Game</span>
-            <h3 class="font-bold text-slate-900 group-hover:text-emerald-600 mb-1 text-sm sm:text-base transition-colors">Wordle Online Free</h3>
-            <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">Play daily UTC and Unlimited 5-letter puzzles across 7 languages with hints and solver.</p>
+            <span class="t-badge">Word Game</span>
+            <h3 class="t-title">Wordle Online Free</h3>
+            <p class="t-desc">Play daily UTC and Unlimited 5-letter puzzles across 7 languages with streaks and dark mode.</p>
           </div>
-          <div class="mt-3 text-xs font-medium text-emerald-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Play &rarr;</div>
+          <div class="t-cta">Play Wordle &rarr;</div>
         </a>
-        <a href="/guides/image-upload-requirements/" class="tool-card p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white hover:border-emerald-500 hover:shadow-xs transition duration-200 group flex flex-col justify-between">
+        <a href="/wordle/hint/" class="tool-card t-card">
           <div>
-            <span class="text-2xs font-semibold uppercase px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 mb-2 inline-block">Guide</span>
-            <h3 class="font-bold text-slate-900 group-hover:text-emerald-600 mb-1 text-sm sm:text-base transition-colors">Image Upload Requirements</h3>
-            <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">Fix portal rejections caused by KB caps, pixel size, or HEIC/PNG format errors.</p>
+            <span class="t-badge">Daily Clues</span>
+            <h3 class="t-title">Today&rsquo;s Wordle Hints</h3>
+            <p class="t-desc">Reveal 5 progressive spoiler-free clues step by step before viewing today&rsquo;s answer.</p>
           </div>
-          <div class="mt-3 text-xs font-medium text-emerald-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Read &rarr;</div>
+          <div class="t-cta">View hints &rarr;</div>
         </a>
-        <a href="/guides/pdf-file-size-limits/" class="tool-card p-4 sm:p-5 rounded-2xl border border-slate-200 bg-white hover:border-emerald-500 hover:shadow-xs transition duration-200 group flex flex-col justify-between">
+        <a href="/wordle/solver/" class="tool-card t-card">
           <div>
-            <span class="text-2xs font-semibold uppercase px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 mb-2 inline-block">Guide</span>
-            <h3 class="font-bold text-slate-900 group-hover:text-emerald-600 mb-1 text-sm sm:text-base transition-colors">PDF File Size Limits</h3>
-            <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">Learn how to prepare scans, compress PDF streams cleanly, and verify legibility.</p>
+            <span class="t-badge">Word Finder</span>
+            <h3 class="t-title">Wordle Solver</h3>
+            <p class="t-desc">Filter valid 5-letter candidates instantly using green, yellow, and gray constraints.</p>
           </div>
-          <div class="mt-3 text-xs font-medium text-emerald-600 flex items-center gap-1 group-hover:translate-x-1 transition-transform">Read &rarr;</div>
+          <div class="t-cta">Open solver &rarr;</div>
         </a>
       </div>
     </section>
 
     <section class="space-y-3 my-8 text-slate-700">
       <h2 class="text-xl font-bold text-slate-900">Which flagship tool fits your task?</h2>
-      <p>If an upload portal rejects your photo, resize dimensions first with <a class="underline" href="/resize-image/">Resize Image</a> or pick an exact byte target in our <a class="underline" href="/topics/image-compression-tools/">image compression tools hub</a>.</p>
-      <p>To combine application pages cleanly, use <a class="underline" href="/merge-pdf/">Merge PDF</a>, reduce PDF overhead via <a class="underline" href="/compress-pdf/">Compress PDF</a>, or inspect API JSON structures inside our <a class="underline" href="/json-formatter/">JSON Formatter</a>.</p>
-      <p>For daily numbers, open our <a class="underline" href="/calculators/">Calculators Hub</a> or jump into <a class="underline" href="/wordle/">ZixTool Wordle Online</a>.</p>
+      <p>If an upload portal rejects your photo size or aspect ratio, convert <a class="underline" href="/heic-to-jpg/">HEIC to JPG</a> or <a class="underline" href="/jfif-to-jpg/">JFIF to JPG</a> first, adjust dimensions in <a class="underline" href="/resize-image/">Resize Image</a>, or hit an exact byte ceiling via our <a class="underline" href="/topics/image-compression-tools/">image compression tools hub</a>.</p>
+      <p>To combine application pages cleanly, use <a class="underline" href="/merge-pdf/">Merge PDF</a>, reduce document overhead via <a class="underline" href="/compress-pdf/">Compress PDF</a>, or validate structured payloads inside our <a class="underline" href="/json-formatter/">JSON Formatter</a>.</p>
+      <p>For daily numbers, switch to our <a class="underline" href="/calculators/">Calculators Hub</a> (<a class="underline" href="/tip-calculator/">Tip</a>, <a class="underline" href="/age-calculator/">Age</a>, <a class="underline" href="/percentage-calculator/">Percentage</a>, <a class="underline" href="/discount-calculator/">Discount</a>) or play <a class="underline" href="/wordle/">ZixTool Wordle Online</a>.</p>
     </section>
   </div>
+
+  <style>
+    .t-card{padding:1rem;border-radius:1rem;border:1px solid #e2e8f0;background:#fff;display:flex;flex-direction:column;justify-content:space-between;transition:all .2s}
+    @media (min-width:640px){.t-card{padding:1.25rem}}
+    .t-card:hover{border-color:#10b981;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+    .t-badge{font-size:10px;line-height:14px;font-weight:600;text-transform:uppercase;padding:.125rem .5rem;border-radius:.375rem;background:#f1f5f9;color:#334155;margin-bottom:.5rem;display:inline-block;transition:colors .2s}
+    .t-card:hover .t-badge{background:#ecfdf5;color:#047857}
+    .t-title{font-weight:700;color:#0f172a;margin-bottom:.25rem;font-size:.875rem;line-height:1.25rem;transition:color .2s}
+    @media (min-width:640px){.t-title{font-size:1rem;line-height:1.5rem}}
+    .t-card:hover .t-title{color:#059669}
+    .t-desc{font-size:.75rem;line-height:1.625;color:#64748b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .t-cta{margin-top:.75rem;font-size:.75rem;font-weight:500;color:#059669;display:flex;align-items:center;gap:.25rem;transition:transform .2s}
+    .t-card:hover .t-cta{transform:translateX(.25rem)}
+  </style>
 
   <script is:inline>
     (() => {
@@ -355,9 +260,11 @@ const breadcrumbs = [
       const emptyState = document.getElementById('empty-search-state');
       const emptyQueryText = document.getElementById('empty-query-text');
       const resetBtn = document.getElementById('reset-search-btn');
+      const categoriesNav = document.getElementById('directory-categories');
       const normalize = value => value.toLowerCase().replace(/([a-z])([0-9])/g, '$1 $2').replace(/([0-9])([a-z])/g, '$1 $2').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-      const cards = Array.from(document.querySelectorAll('.tool-card, .guide-search-card'), card => ({
-        card, text: normalize([card.pathname, card.textContent, card.dataset.topics].join(' ')), guide: card.classList.contains('guide-search-card'),
+      const cards = Array.from(document.querySelectorAll('.tool-card'), card => ({
+        card,
+        text: normalize([card.pathname, card.textContent].join(' ')),
       }));
       const sections = Array.from(document.querySelectorAll('section[id]'));
 
@@ -368,7 +275,7 @@ const breadcrumbs = [
         if (q) url.searchParams.set('q', q);
         else url.searchParams.delete('q');
         if (url.href !== location.href) history.replaceState(null, '', url);
-        document.getElementById('directory-categories').style.display = q ? 'none' : '';
+        if (categoriesNav) categoriesNav.style.display = q ? 'none' : '';
 
         if (clearBtn) {
           if (q) {
@@ -381,8 +288,8 @@ const breadcrumbs = [
         }
 
         let visibleCount = 0;
-        cards.forEach(({card, text, guide}) => {
-          if ((!q && !guide) || (tokens.length && tokens.every(token => text.includes(token)))) {
+        cards.forEach(({ card, text }) => {
+          if (!q || (tokens.length && tokens.every(token => text.includes(token)))) {
             card.style.display = '';
             visibleCount++;
           } else {
@@ -390,14 +297,9 @@ const breadcrumbs = [
           }
         });
 
-        // Hide or show category sections based on visible cards inside them
         sections.forEach((sec) => {
-          const visibleCards = sec.querySelectorAll(':is(.tool-card,.guide-search-card):not([style*="display: none"])');
-          if ((!q && sec.id === 'guide-matches') || (q && visibleCards.length === 0)) {
-            sec.style.display = 'none';
-          } else {
-            sec.style.display = '';
-          }
+          const visibleCards = sec.querySelectorAll('.tool-card:not([style*="display: none"])');
+          sec.style.display = q && visibleCards.length === 0 ? 'none' : '';
         });
 
         if (feedback) {
@@ -441,7 +343,6 @@ const breadcrumbs = [
           });
         }
 
-        // Check URL params on load
         const params = new URLSearchParams(window.location.search);
         const qParam = params.get('q');
         const focusParam = params.get('focus');
@@ -456,7 +357,6 @@ const breadcrumbs = [
         }
       }
 
-      // Slash shortcut focuses the directory search input directly
       window.addEventListener('keydown', (e) => {
         if (e.key === '/' && document.activeElement !== searchInput) {
           if (!['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName || '')) {

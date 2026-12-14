@@ -467,7 +467,7 @@ export const EN_WORDLE_PAGES: Partial<Record<RouteKey, WordlePageDefinition>> = 
       { label: "Today's Answer", href: '/wordle/answer/', note: 'Reveal today’s solution & meaning' },
       { label: 'Wordle Solver', href: '/wordle/solver/', note: 'Check remaining words for any pattern' },
       { label: 'Wordle Strategies', href: '/wordle/strategies/', note: 'Analyze starter words & traps' },
-      { label: 'ZixTool Text Tools', href: '/tools/#text', note: 'Explore more browser text utilities' },
+      { label: 'ZixTool Text Tools', href: '/tools/#developer', note: 'Explore more browser text utilities' },
     ],
   },
 
