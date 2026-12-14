@@ -10,6 +10,13 @@ const SINGLE_PX = 600;
 const SHEET_W = 1800;
 const SHEET_H = 1200;
 
+const COMPLIANCE_CHECKS = [
+  { id: 'bg', label: 'Plain white/off-white background' },
+  { id: 'expression', label: 'Neutral expression, both eyes open' },
+  { id: 'no-accessories', label: 'No glasses, hats, or shadows' },
+  { id: 'recent', label: 'Taken within last 6 months' },
+] as const;
+
 export default function PassportPhotoShell({ toolName: _toolName = 'US Passport Photo Maker' }: PassportPhotoShellProps) {
   const [imageEl, setImageEl] = useState<HTMLImageElement | null>(null);
   const [objectUrl, setObjectUrl] = useState<string | null>(null);
@@ -20,6 +27,15 @@ export default function PassportPhotoShell({ toolName: _toolName = 'US Passport 
   const [offset, setOffset] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
   const [showGuides, setShowGuides] = useState<boolean>(true);
   const [downloadStatus, setDownloadStatus] = useState<string | null>(null);
+  const [checklist, setChecklist] = useState<Record<string, boolean>>({
+    bg: true,
+    expression: true,
+    'no-accessories': true,
+    recent: true,
+  });
+
+  const checkedCount = COMPLIANCE_CHECKS.filter((c) => checklist[c.id]).length;
+  const allChecked = checkedCount === COMPLIANCE_CHECKS.length;
 
   const dragRef = useRef<{ active: boolean; startX: number; startY: number; origX: number; origY: number }>({
     active: false,
@@ -433,6 +449,55 @@ export default function PassportPhotoShell({ toolName: _toolName = 'US Passport 
           {errorMsg}
         </p>
       )}
+
+      {/* Interactive US Dept of State Compliance Pre-Flight Checklist */}
+      <div class="mt-6 pt-5 border-t border-slate-200/80" aria-label="Passport Photo Compliance Pre-Flight Checklist">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-700">
+            Compliance Pre-Flight Checklist
+          </span>
+          <span
+            role="status"
+            class={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+              allChecked
+                ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                : 'bg-amber-50 border-amber-200 text-amber-800'
+            }`}
+          >
+            <span
+              class={`w-2 h-2 rounded-full ${allChecked ? 'bg-emerald-600' : 'bg-amber-500'}`}
+              aria-hidden="true"
+            ></span>
+            <span>
+              {allChecked
+                ? 'Ready for Print / DS-160 Upload'
+                : `Review Checklist (${checkedCount}/${COMPLIANCE_CHECKS.length} verified)`}
+            </span>
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+          {COMPLIANCE_CHECKS.map((item) => (
+            <label
+              key={item.id}
+              class="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 bg-slate-50/70 hover:bg-slate-50 text-slate-700 font-medium cursor-pointer select-none"
+            >
+              <input
+                type="checkbox"
+                checked={!!checklist[item.id]}
+                onChange={(e) =>
+                  setChecklist((prev) => ({
+                    ...prev,
+                    [item.id]: (e.target as HTMLInputElement).checked,
+                  }))
+                }
+                class="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+              />
+              <span>{item.label}</span>
+            </label>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

@@ -21,6 +21,7 @@ import { renderToolMarkdown, type ArticleHeading } from '../utils/markdown';
 import { getAllTools, getRelatedTools, formatDisplayDate, formatIsoDate, type ToolDefinition } from '../registry';
 import { siteConfig } from '../config/site';
 import { getToolMedia } from '../config/tool-media';
+import { buildFaqSchema } from '../utils/seo';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -134,7 +135,12 @@ const webPageSchema = {
   },
 };
 
+const FAQ_SCHEMA_SLUGS = new Set(['prorated-rent-calculator', 'us-passport-photo-maker']);
 const schemas: any[] = isIndexable ? [webAppJsonLd, webPageSchema] : [];
+if (isIndexable && FAQ_SCHEMA_SLUGS.has(tool.slug) && tool.faq && tool.faq.length > 0) {
+  const faqSchema = buildFaqSchema(tool.faq);
+  if (faqSchema) schemas.push(faqSchema);
+}
 
 if (diagramUrl && isIndexable) {
   const isRaster16x9 = !diagramUrl.endsWith('.svg');

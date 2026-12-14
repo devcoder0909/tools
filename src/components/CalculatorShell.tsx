@@ -1803,6 +1803,40 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                 </div>
               </div>
 
+              <div class="bg-white rounded-lg border border-emerald-200/80 p-4 text-xs text-slate-700 space-y-2" aria-label="Step-by-Step Math Breakdown">
+                <div class="font-bold text-slate-900 uppercase tracking-wider text-2xs text-emerald-800">
+                  Step-by-Step Math Breakdown
+                </div>
+                <div class="font-mono text-xs sm:text-sm text-slate-800 bg-slate-50 border border-slate-200/80 rounded-lg px-3 py-2.5">
+                  {rentMethod === '30-day'
+                    ? `${fmtUsdCad(parseFloat(rentAmount) || 0, rentCurrency)} ÷ 30 days = ${fmtUsdCad(rentResult.dailyRate, rentCurrency)}/day × ${rentResult.proratedDays} days = `
+                    : rentMethod === '365-day'
+                    ? `(${fmtUsdCad(parseFloat(rentAmount) || 0, rentCurrency)} × 12) ÷ 365 days = ${fmtUsdCad(rentResult.dailyRate, rentCurrency)}/day × ${rentResult.proratedDays} days = `
+                    : `${fmtUsdCad(parseFloat(rentAmount) || 0, rentCurrency)} ÷ ${rentResult.daysInMonth} days = ${fmtUsdCad(rentResult.dailyRate, rentCurrency)}/day × ${rentResult.proratedDays} days = `}
+                  <strong class="text-emerald-800">{fmtUsdCad(rentResult.amountDue, rentCurrency)}</strong>
+                </div>
+                <ol class="list-decimal pl-5 space-y-1 text-slate-600">
+                  <li>
+                    <strong>Daily Rent Rate:</strong>{' '}
+                    {rentMethod === '30-day'
+                      ? `Monthly rent divided by 30 standard days = ${fmtUsdCad(rentResult.dailyRate, rentCurrency)}/day.`
+                      : rentMethod === '365-day'
+                      ? `Annualized rent divided by 365 days = ${fmtUsdCad(rentResult.dailyRate, rentCurrency)}/day.`
+                      : `Monthly rent divided by ${rentResult.daysInMonth} exact calendar days in ${rentResult.monthLabel} = ${fmtUsdCad(rentResult.dailyRate, rentCurrency)}/day.`}
+                  </li>
+                  <li>
+                    <strong>Total Prorated Days:</strong>{' '}
+                    {rentCustomDays.trim() !== ''
+                      ? `${rentResult.proratedDays} custom occupied days entered.`
+                      : `${rentResult.proratedDays} calendar days occupied (${rentMoveType === 'move-in' ? 'move-in date through end of month' : 'day 1 through move-out date'}).`}
+                  </li>
+                  <li>
+                    <strong>Final Prorated Total:</strong>{' '}
+                    {fmtUsdCad(rentResult.dailyRate, rentCurrency)}/day &times; {rentResult.proratedDays} days = <strong class="text-slate-900">{fmtUsdCad(rentResult.amountDue, rentCurrency)}</strong>.
+                  </li>
+                </ol>
+              </div>
+
               <div class="bg-white rounded-lg border border-slate-200 p-4 text-xs text-slate-700 space-y-2">
                 <div class="flex items-center justify-between font-bold text-slate-900">
                   <span>Itemized Summary for Landlord / Tenant</span>

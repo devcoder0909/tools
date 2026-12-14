@@ -1052,9 +1052,9 @@
   kind: media
   slug: us-passport-photo-maker
   name: US Passport Photo Maker
-  title: "US Passport Photo Maker — 2x2 Inch & 4x6 Sheet"
-  subtitle: Crop 1:1 portraits with US 2×2" head/eye guides and export 600×600px single JPG or 6-up 4×6" (1800×1200px) print sheet locally.
-  description: "Free us passport photo maker to crop 2x2 inch (600x600px) IDs and 6-up 4x6 print sheets in your browser with head/eye guides and zero uploads."
+  title: "US Passport Photo Maker & Official 2x2 Requirements (2026)"
+  subtitle: Crop 1:1 portraits to official 2026 US passport photo requirements (600×600px single JPG or 6-up 4×6 print sheet) free in your browser.
+  description: "Create 2x2 inch photos with our free US passport photo maker. Includes 2026 US passport photo requirements and a 4x6 printable sheet for $0.35 kiosk prints."
   from: image
   to: jpg
   engine: canvas
@@ -1063,14 +1063,16 @@
   presets: []
   content: src/content/tools/us-passport-photo-maker.mdx
   faq:
-    - q: What pixel size is required for a US 2x2 inch passport photo online?
-      a: At standard 300 DPI print and digital upload density, a 2×2 inch U.S. passport or DS-160 visa photo equals 600×600 pixels in baseline JPEG format.
-    - q: How many 2x2 photos fit on a 4x6 print sheet?
-      a: Our 4×6 Print Sheet option tiles 6 identical 600×600px copies in a 3×2 grid onto an 1800×1200px JPG canvas with faint dashed cut lines for inexpensive pharmacy printing.
-    - q: Are the green oval and eye-line guides included in my downloaded photo?
-      a: No. Alignment guides render strictly as a preview overlay inside your browser and are completely excluded from both the 600×600px single download and the 1800×1200px print sheet.
-    - q: Does US Passport Photo Maker send my ID photo to a server?
-      a: No. Cropping, zooming, and 300 DPI Canvas rendering run 100% inside your device memory—your portrait never leaves your browser.
+    - q: Can you wear glasses in a US passport photo?
+      a: No. Since November 2016, eyeglasses are not permitted in U.S. passport or visa photos, even clear prescription lenses, unless a signed doctor statement documents a medical necessity after recent eye surgery.
+    - q: What are the US passport photo requirements for babies and infants?
+      a: Infants must be photographed alone against a plain white or off-white sheet with no toys, pacifiers, or supporting hands visible. Lay the baby flat on a white blanket and shoot from directly above with both eyes open (acceptable for newborns if partially open).
+    - q: What background color and lighting are required for a 2x2 passport photo?
+      a: Use a plain pure white or off-white backdrop with soft, even front lighting and zero shadows across the face, ears, or wall behind the head.
+    - q: What are the digital pixel and file size requirements for DS-160 and online passport renewal?
+      a: Digital submissions require a square 1:1 sRGB JPEG image measuring at least 600×600 pixels (up to 1200×1200 pixels), sized under 240 KB for DS-160 portals or between 54 KB and 10 MB for MyTravelGov online renewals.
+    - q: How do I print 2x2 passport photos on a 4x6 sheet at Walmart, CVS, or Walgreens?
+      a: Download the 6-up 1800×1200px JPG sheet, upload it as a standard 4×6 photo print order (typically around $0.35), and select Do Not Crop or Fit Full Image at the kiosk so all 6 squares keep exact 2×2 inch proportions.
   related:
     - compress-image-to-200kb
     - compress-image-to-50kb
@@ -1086,11 +1088,12 @@
   seo:
     primary_kw: us passport photo maker
     secondary_kws:
+      - passport photo requirements
+      - us passport photo requirements
       - 2x2 passport photo maker
       - us passport photo 4x6 print sheet
       - 600x600 passport photo cropper
       - ds-160 photo maker free
-      - 2x2 inch photo converter
     intent: tool
     tier: 1
     sources: U.S. Department of State photo composition specifications
@@ -1100,22 +1103,24 @@
   kind: calculator
   slug: prorated-rent-calculator
   name: Prorated Rent Calculator
-  title: "Prorated Rent Calculator — Daily Rent for US & CA"
-  subtitle: Calculate daily rate, exact prorated days, and total move-in or move-out rent due in USD or CAD across 3 lease methods.
-  description: "Free prorated rent calculator for move-in or move-out dates in USD or CAD using exact month days, 30-day, or 365-day methods with shareable summaries."
+  title: "Prorated Rent Calculator – Free Daily Rent Proration Tool"
+  subtitle: Calculate daily rent, step-by-step prorated math, and exact move-in or move-out totals in USD or CAD across 3 standard lease formulas.
+  description: "Use our free prorated rent calculator for move-in or move-out daily rent. Learn how to calculate prorated rent with exact month or 30-day lease formulas."
   engine: calc-prorated-rent
   options: []
   presets: []
   content: src/content/tools/prorated-rent-calculator.mdx
   faq:
-    - q: How is prorated rent calculated for a mid-month move-in?
-      a: Under the most common U.S. and Canadian residential lease method, divide monthly rent by the exact calendar days in that month (28, 29, 30, or 31) and multiply by the number of days occupied including move-in day.
-    - q: Does the calculator handle leap-year February (29 days) vs. 28 days?
-      a: Yes. Our UTC calendar logic automatically detects leap years like February 2024 (29 days) versus non-leap years like February 2026 (28 days) so daily rates stay exact.
-    - q: When should I choose 30-Day Standard Month vs. Exact Days in Month?
-      a: Most state and provincial housing guidelines default to Exact Days in Month, whereas some corporate landlords and software systems specify a fixed 30-day banker's month or 365-day annualized formula in the signed lease.
-    - q: Can I share the breakdown with my landlord or roommate?
-      a: Yes. Click Copy Summary for Landlord/Tenant for plain text or Copy Shareable Breakdown Link to generate a pre-filled permalink URL.
+    - q: What Is Prorated Rent?
+      a: Prorated rent is a partial-month rent charge calculated proportionately from your daily rent rate when a tenant moves in after the 1st of the month or moves out before the final calendar day.
+    - q: How to Calculate Prorated Rent for Move-In Dates?
+      a: Divide your monthly rent by the actual calendar days in that month (28, 29, 30, or 31) to find your daily rate, then multiply by occupied days from move-in day through month-end (Days in Month - Move-In Day + 1).
+    - q: How Is 30-Day Standard Month Different From Exact Days in Month?
+      a: Exact Days in Month divides rent by 28, 29, 30, or 31 depending on the calendar month, whereas 30-Day Standard Month always divides by 30 (often used in property software) and 365-Day Annualized uses (Monthly Rent × 12) ÷ 365.
+    - q: How Is Move-Out Prorated Rent Calculated?
+      a: For mid-month move-outs, count occupied calendar days from day 1 through your move-out date (inclusive unless your lease excludes surrender day) and multiply by your daily rate.
+    - q: Does the Calculator Adjust for February Leap Years?
+      a: Yes. UTC date logic automatically sets February 2024 to 29 days and non-leap years like February 2026 to 28 days so your daily rate and prorated rent stay exact.
   related:
     - loan-calculator
     - percentage-calculator
@@ -1131,11 +1136,12 @@
   seo:
     primary_kw: prorated rent calculator
     secondary_kws:
+      - prorate rent calculator
+      - how to calculate prorated rent
+      - rent prorate calculator
+      - rent proration calculator
+      - what is prorated rent
       - prorated rent calculator canada
-      - calculate prorated rent move in
-      - daily rent calculator
-      - prorate rent 30 day vs actual days
-      - move out prorated rent calculator
     intent: calculator
     tier: 1
     sources: North American residential lease proration conventions

@@ -36,6 +36,12 @@ test.describe('4 New Flagship Client-Side Tools', () => {
       const parsed = schemas.flatMap((raw) => JSON.parse(raw));
       expect(parsed.some((node) => Array.isArray(node['@type']) && node['@type'].includes('SoftwareApplication'))).toBe(true);
       expect(parsed.some((node) => node['@type'] === 'BreadcrumbList')).toBe(true);
+      if (slug === 'prorated-rent-calculator' || slug === 'us-passport-photo-maker') {
+        const faqNode = parsed.find((node) => node['@type'] === 'FAQPage');
+        expect(faqNode).toBeTruthy();
+        expect(Array.isArray(faqNode.mainEntity)).toBe(true);
+        expect(faqNode.mainEntity.length).toBeGreaterThanOrEqual(5);
+      }
 
       const noOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
       expect(noOverflow).toBe(true);
@@ -63,6 +69,12 @@ test.describe('4 New Flagship Client-Side Tools', () => {
 
   test('us-passport-photo-maker crops uploaded portrait and exports 600x600 and 1800x1200 JPGs', async ({ page }) => {
     await page.goto('/us-passport-photo-maker/', { waitUntil: 'networkidle' });
+    await expect(page.locator('[aria-label="Passport Photo Compliance Pre-Flight Checklist"]')).toContainText('Ready for Print / DS-160 Upload');
+    await page.getByLabel('No glasses, hats, or shadows').uncheck();
+    await expect(page.locator('[aria-label="Passport Photo Compliance Pre-Flight Checklist"]')).toContainText('3/4 verified');
+    await page.getByLabel('No glasses, hats, or shadows').check();
+    await expect(page.locator('[aria-label="Passport Photo Compliance Pre-Flight Checklist"]')).toContainText('Ready for Print / DS-160 Upload');
+
     await page.setInputFiles('input[type="file"]', {
       name: 'portrait.png',
       mimeType: 'image/png',
@@ -88,6 +100,7 @@ test.describe('4 New Flagship Client-Side Tools', () => {
     await page.locator('#rent-move-date').fill('2024-02-15');
     await expect(page.locator('main')).toContainText('$1,500.00');
     await expect(page.locator('main')).toContainText('15 of 29 days');
+    await expect(page.locator('[aria-label="Step-by-Step Math Breakdown"]')).toContainText('$2,900.00 ÷ 29 days = $100.00/day × 15 days = $1,500.00');
 
     await page.getByRole('button', { name: '30-Day Standard Month' }).click();
     await page.locator('#rent-monthly-input').fill('2400');
