@@ -31,6 +31,11 @@ export default function PassportPhotoShell({ toolName: _toolName = 'US Passport 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    const preselected = fileInputRef.current?.files?.[0];
+    if (preselected) handleFile(preselected);
+  }, []);
+
+  useEffect(() => {
     return () => {
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };

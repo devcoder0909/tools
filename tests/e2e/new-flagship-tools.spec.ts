@@ -26,7 +26,11 @@ test.describe('4 New Flagship Client-Side Tools', () => {
       await page.goto(`/${slug}/`);
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://zixtool.online/${slug}/`);
+      await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `https://zixtool.online/images/tools/${slug}-workflow.jpg`);
       await expect(page.locator('main')).toContainText('100% Private');
+
+      const diagramLoaded = await page.locator(`img[src="/images/tools/${slug}-workflow.jpg"]`).evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth === 1200);
+      expect(diagramLoaded).toBe(true);
 
       const schemas = await page.locator('script[type="application/ld+json"]').allTextContents();
       const parsed = schemas.flatMap((raw) => JSON.parse(raw));
@@ -58,7 +62,7 @@ test.describe('4 New Flagship Client-Side Tools', () => {
   });
 
   test('us-passport-photo-maker crops uploaded portrait and exports 600x600 and 1800x1200 JPGs', async ({ page }) => {
-    await page.goto('/us-passport-photo-maker/');
+    await page.goto('/us-passport-photo-maker/', { waitUntil: 'networkidle' });
     await page.setInputFiles('input[type="file"]', {
       name: 'portrait.png',
       mimeType: 'image/png',
