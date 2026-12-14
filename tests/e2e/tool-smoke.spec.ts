@@ -47,22 +47,32 @@ test.describe('M0 Foundations Smoke Tests', () => {
     await expect(page.locator('main a[href^="/guides/"]')).toHaveCount(0);
     await expect(page.locator('main a[href="/about/"]')).toHaveCount(0);
     const searchInput = page.locator('#tool-search-input');
+    const kbdBadge = page.locator('#tool-search-kbd');
     await expect(searchInput).toBeVisible();
+    await expect(page.locator('.tool-card')).toHaveCount(28);
+    await expect(page.locator('h1 + p')).toContainText('28 fast, client-side tools');
 
-    // Type query
+    // Type query: clear button visible and shortcut badge hidden on both desktop & mobile
     await searchInput.fill('pdf');
     const feedback = page.locator('#tool-search-feedback');
     await expect(feedback).toBeVisible();
+    await expect(kbdBadge).toBeHidden();
     const matches = await page.locator('.tool-card:visible, .guide-search-card:visible').count();
     expect(matches).toBeGreaterThan(1);
     await expect(feedback).toHaveText(`Found ${matches} matching results`);
 
-    // Clear search
+    // Clear search: kbd badge remains hidden on mobile (< 640px)
     const clearBtn = page.locator('#tool-search-clear');
     await expect(clearBtn).toBeVisible();
     await clearBtn.click();
     await expect(searchInput).toHaveValue('');
     await expect(clearBtn).toBeHidden();
+    const vw = page.viewportSize()?.width ?? 1280;
+    if (vw < 640) {
+      await expect(kbdBadge).toBeHidden();
+    } else {
+      await expect(kbdBadge).toBeVisible();
+    }
 
     // Search nonexistent term for empty state
     await searchInput.fill('xyznonexistentquery');

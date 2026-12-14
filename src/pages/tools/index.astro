@@ -10,6 +10,36 @@ const imageTools = tools.filter((t) => t.kind === 'converter' || t.kind === 'med
 const calculators = tools.filter((t) => t.kind === 'finance' || t.kind === 'calculator');
 const utilityTools = tools.filter((t) => t.kind === 'developer' || t.kind === 'text' || t.kind === 'generator');
 
+const wordleCards = [
+  {
+    slug: 'wordle',
+    badge: 'Word Game',
+    name: 'Wordle Online Free',
+    description: 'Play daily UTC and Unlimited 5-letter puzzles across 7 languages with streaks and dark mode.',
+    cta: 'Play Wordle →',
+  },
+  {
+    slug: 'wordle/hint',
+    badge: 'Daily Clues',
+    name: 'Today’s Wordle Hints',
+    description: 'Reveal 5 progressive spoiler-free clues step by step before viewing today’s answer.',
+    cta: 'View hints →',
+  },
+  {
+    slug: 'wordle/solver',
+    badge: 'Word Finder',
+    name: 'Wordle Solver',
+    description: 'Filter valid 5-letter candidates instantly using green, yellow, and gray constraints.',
+    cta: 'Open solver →',
+  },
+];
+
+const totalDirectoryCount = tools.length + wordleCards.length;
+const directoryEntries = [
+  ...tools.map((t) => ({ name: t.name, slug: t.slug })),
+  ...wordleCards.map((w) => ({ name: w.name, slug: w.slug })),
+];
+
 const breadcrumbs = [
   { name: 'Home', href: '/' },
   { name: 'All Tools', href: '/tools/' },
@@ -20,15 +50,15 @@ const directoryJsonLd = {
   '@type': 'CollectionPage',
   name: `All Free Online Tools & File Converters | ${siteConfig.brand}`,
   url: `${siteConfig.url}/tools/`,
-  description: `Explore ZixTool's ${tools.length} free online tools: convert HEIC or JFIF to JPG, compress images to 50KB/100KB/200KB, merge PDFs, and run fast calculators.`,
+  description: `Explore ${totalDirectoryCount} free online tools on ZixTool: convert HEIC, AVIF & JFIF to JPG, compress images, merge PDFs, play Wordle, and run fast calculators in browser.`,
   mainEntity: {
     '@type': 'ItemList',
-    numberOfItems: tools.length,
-    itemListElement: tools.map((t, index) => ({
+    numberOfItems: totalDirectoryCount,
+    itemListElement: directoryEntries.map((item, index) => ({
       '@type': 'ListItem',
       position: index + 1,
-      name: t.name,
-      url: `${siteConfig.url}/${t.slug}/`,
+      name: item.name,
+      url: `${siteConfig.url}/${item.slug}/`,
     })),
   },
 };
@@ -36,7 +66,7 @@ const directoryJsonLd = {
 
 <Layout
   title={`Flagship Free Online Tools & File Converters | ${siteConfig.brand}`}
-  description={`Explore ZixTool's ${tools.length} free online tools: convert HEIC or JFIF to JPG, compress images to 50KB/100KB/200KB, merge PDFs, and run fast calculators.`}
+  description={`Explore ${totalDirectoryCount} free online tools on ZixTool: convert HEIC, AVIF & JFIF to JPG, compress images, merge PDFs, play Wordle, and run fast calculators in browser.`}
   canonical={`${siteConfig.url}/tools/`}
   jsonLd={[directoryJsonLd]}
 >
@@ -48,7 +78,7 @@ const directoryJsonLd = {
         All Free Online Tools &amp; File Converters
       </h1>
       <p class="text-base text-slate-600 max-w-3xl leading-relaxed">
-        Choose from {tools.length} fast, client-side tools by task. Start with the file type you have, the target size you need, or an everyday calculation.
+        Choose from {totalDirectoryCount} fast, client-side tools by task. Start with the file type you have, the target size you need, or an everyday calculation.
       </p>
     </div>
 
@@ -65,7 +95,7 @@ const directoryJsonLd = {
           autocorrect="off"
           autocapitalize="off"
           spellcheck="false"
-          placeholder={`Search ${tools.length} tools (e.g. pdf, tip, heic)...`}
+          placeholder={`Search ${totalDirectoryCount} tools (pdf, tip, heic)...`}
           class="w-full pl-11 pr-12 py-3.5 border border-slate-200/90 rounded-2xl text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 shadow-xs bg-white text-slate-900 transition"
         />
         <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-4 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -74,14 +104,14 @@ const directoryJsonLd = {
         <button
           type="button"
           id="tool-search-clear"
-          class="hidden absolute right-1 top-1 min-h-11 min-w-11 flex items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 focus:outline-none transition cursor-pointer"
+          class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 min-h-11 min-w-11 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 focus:outline-none transition cursor-pointer"
           aria-label="Clear search input"
         >
           <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
-        <span id="tool-search-kbd" class="hidden sm:inline-block absolute right-3.5 top-3.5 px-2 py-0.5 rounded-md bg-slate-100 text-2xs font-mono font-semibold text-slate-400 border border-slate-200 pointer-events-none">/</span>
+        <span id="tool-search-kbd" class="hidden sm:inline-block absolute right-3.5 top-1/2 -translate-y-1/2 px-2 py-0.5 rounded-md bg-slate-100 text-2xs font-mono font-semibold text-slate-400 border border-slate-200 pointer-events-none">/</span>
       </div>
       <div id="tool-search-feedback" class="hidden mt-2 text-xs font-semibold text-slate-600" aria-live="polite"></div>
     </div>
@@ -102,7 +132,7 @@ const directoryJsonLd = {
       <a href="#converters" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">Image Tools ({imageTools.length})</a>
       <a href="#calculators" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">Calculators ({calculators.length})</a>
       <a href="#developer" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">Text, QR &amp; Dev ({utilityTools.length})</a>
-      <a href="#wordle" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">Wordle Suite (3)</a>
+      <a href="#wordle" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-emerald-600 hover:text-white text-slate-700 text-xs font-semibold border border-slate-200/60 transition-all">Wordle Suite ({wordleCards.length})</a>
     </div>
 
     <!-- PDF Tools -->
@@ -162,7 +192,7 @@ const directoryJsonLd = {
           <a href={`/${calc.slug}/`} class="tool-card t-card">
             <div>
               <span class="t-badge">Calculator</span>
-              <h3 class="t-title">{calc.name}</h3>
+              <h3 class="t-title">{calc.name.replace(/\s*\([^)]*\)$/, '')}</h3>
               <p class="t-desc">{calc.description}</p>
             </div>
             <div class="t-cta">Launch calculator &rarr;</div>
@@ -202,30 +232,16 @@ const directoryJsonLd = {
         <span class="text-xs font-semibold text-slate-500">7 Languages &middot; Daily Puzzles &amp; Solver</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        <a href="/wordle/" class="tool-card t-card">
-          <div>
-            <span class="t-badge">Word Game</span>
-            <h3 class="t-title">Wordle Online Free</h3>
-            <p class="t-desc">Play daily UTC and Unlimited 5-letter puzzles across 7 languages with streaks and dark mode.</p>
-          </div>
-          <div class="t-cta">Play Wordle &rarr;</div>
-        </a>
-        <a href="/wordle/hint/" class="tool-card t-card">
-          <div>
-            <span class="t-badge">Daily Clues</span>
-            <h3 class="t-title">Today&rsquo;s Wordle Hints</h3>
-            <p class="t-desc">Reveal 5 progressive spoiler-free clues step by step before viewing today&rsquo;s answer.</p>
-          </div>
-          <div class="t-cta">View hints &rarr;</div>
-        </a>
-        <a href="/wordle/solver/" class="tool-card t-card">
-          <div>
-            <span class="t-badge">Word Finder</span>
-            <h3 class="t-title">Wordle Solver</h3>
-            <p class="t-desc">Filter valid 5-letter candidates instantly using green, yellow, and gray constraints.</p>
-          </div>
-          <div class="t-cta">Open solver &rarr;</div>
-        </a>
+        {wordleCards.map((item) => (
+          <a href={`/${item.slug}/`} class="tool-card t-card">
+            <div>
+              <span class="t-badge">{item.badge}</span>
+              <h3 class="t-title">{item.name}</h3>
+              <p class="t-desc">{item.description}</p>
+            </div>
+            <div class="t-cta">{item.cta}</div>
+          </a>
+        ))}
       </div>
     </section>
 
@@ -238,6 +254,7 @@ const directoryJsonLd = {
   </div>
 
   <style>
+    #tool-search-input::-webkit-search-cancel-button,#tool-search-input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
     .t-card{padding:1rem;border-radius:1rem;border:1px solid #e2e8f0;background:#fff;display:flex;flex-direction:column;justify-content:space-between;transition:all .2s}
     @media (min-width:640px){.t-card{padding:1.25rem}}
     .t-card:hover{border-color:#10b981;box-shadow:0 1px 2px rgba(0,0,0,.05)}
@@ -280,10 +297,12 @@ const directoryJsonLd = {
         if (clearBtn) {
           if (q) {
             clearBtn.classList.remove('hidden');
-            if (kbdBadge) kbdBadge.classList.add('hidden');
+            clearBtn.classList.add('flex');
+            if (kbdBadge) kbdBadge.style.display = 'none';
           } else {
             clearBtn.classList.add('hidden');
-            if (kbdBadge) kbdBadge.classList.remove('hidden');
+            clearBtn.classList.remove('flex');
+            if (kbdBadge) kbdBadge.style.display = '';
           }
         }
 
