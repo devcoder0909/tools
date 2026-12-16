@@ -1212,7 +1212,7 @@
   h1: "Shopify Image Resizer & Bulk Product Photo Optimizer"
   title: "Shopify Image Resizer – Bulk 2048x2048 Pad & WebP Optimizer"
   subtitle: "Prepare supplier product photos for your Shopify store in seconds without cropping out edges or slowing down mobile page speed. Drop your JPG, PNG, or WebP files to automatically resize to Shopify’s recommended 2048×2048 square dimensions, add clean #FFFFFF white background padding, compress files under 200KB, and batch-rename images by SKU—all processed locally in your browser."
-  description: "Bulk resize product photos for Shopify to 2048x2048 pixels with pure white background padding, WebP compression under 200KB, and automatic SKU file renaming."
+  description: "Free shopify image resizer to bulk resize product photos to 2048x2048px with white padding, WebP compression under 200KB, and automatic SKU file renaming."
   from: image
   to: webp
   engine: image-batch-pack
@@ -1263,7 +1263,7 @@
   h1: "3000x3000 Image Converter & Square Artwork Resizer"
   title: "3000x3000 Image Converter – Resize Album Art & POD Files"
   subtitle: "Convert rectangular photos, logos, or digital artwork into exact 3000×3000 pixel (1:1 square) JPG or PNG files required by music distributors and Print-on-Demand platforms. Choose between full-bleed center cropping or clean color-matched padding so your cover art passes Apple Music, Spotify, DistroKid, and Redbubble upload checks on the first try."
-  description: "Convert any photo or artwork to exact 3000x3000 pixels online. Ideal for Apple Music, Spotify, DistroKid cover art, and Print-on-Demand with no-crop padding."
+  description: "Free 3000x3000 image converter to turn any photo or art into exact 3000x3000px squares. Ideal for Apple Music, Spotify, DistroKid covers, and Print-on-Demand."
   from: image
   to: jpg
   engine: image-batch-pack
@@ -1312,7 +1312,7 @@
   h1: "Bulk Image Reducer & Exact KB Photo Compressor"
   title: "Bulk Image Reducer in KB – Compress Photos to 20KB–200KB"
   subtitle: "Shrink heavy JPG, PNG, and WebP photos down to exact kilobyte limits in seconds. Pick a one-click target (20KB, 50KB, 100KB, 200KB, or 500KB) or enter a custom KB ceiling, and our browser-based compressor automatically balances resolution and quality across single files or large multi-photo batches."
-  description: "Reduce image file size in KB in bulk without visible quality loss. Hit exact 20KB, 50KB, 100KB, or 200KB targets for web uploads, forms, and fast websites."
+  description: "Use this bulk image reducer to shrink photo file size in KB without quality loss. Hit exact 20KB, 50KB, 100KB, or 200KB limits for forms and fast websites."
   from: image
   to: jpg
   engine: image-batch-pack
@@ -1363,7 +1363,7 @@
   h1: "2x2 to 4x6 Photo Converter & Passport Print Sheet Maker"
   title: "2x2 to 4x6 Photo Converter – US Passport & Visa Print Sheet"
   subtitle: "Turn a smartphone headshot into both a compliant 2×2 inch (600×600px at 300 DPI) digital upload for US Passport and DS-160 visa portals and a print-ready 4×6 inch (1800×1200px) sheet containing multiple copies with subtle trim guides—saving you $15+ at retail photo counters."
-  description: "Convert any portrait into 2x2 inch (600x600px, 300 DPI) digital photos and a printable 4x6 sheet with 2, 4, or 6 copies for CVS, Walgreens, or home print."
+  description: "Free 2x2 to 4x6 photo converter to make a 600x600px (300 DPI) digital portrait and printable 4x6 sheet with 2, 4, or 6 copies for CVS, Walgreens, or home."
   from: image
   to: jpg
   engine: image-batch-pack
@@ -1412,7 +1412,7 @@
   h1: "Photo Size Increaser in KB (No Pixel Distortion)"
   title: "Photo Size Increaser in KB – Increase JPG File Size Online"
   subtitle: "Fix 'file size too small' upload errors on job applications, university admissions, and government portals. Enter your required minimum KB threshold (50KB, 100KB, 200KB, or custom) to cleanly increase your JPG file weight while preserving your original sharp resolution and aspect ratio."
-  description: "Increase photo size in KB online without stretching pixels or adding blur. Reach exact minimum KB requirements (50KB, 100KB, 200KB) for upload portals."
+  description: "Free photo size increaser in KB to expand JPG file weight without blur. Reach exact 50KB, 100KB, or 200KB minimums required by strict upload portals."
   from: image
   to: jpg
   engine: image-batch-pack
