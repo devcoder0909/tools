@@ -21,6 +21,7 @@ export interface ToolDefinition {
   kind: 'converter' | 'calculator' | 'text' | 'pdf' | 'generator' | 'finance' | 'media' | 'developer';
   slug: string;
   name: string;
+  h1?: string;
   title: string;
   subtitle?: string;
   description: string;

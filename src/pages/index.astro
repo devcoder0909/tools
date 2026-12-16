@@ -6,7 +6,7 @@ import { getIndexableTools, getFormatHubs } from '../registry';
 import { searchGuides } from '../content/guides';
 
 const allTools = getIndexableTools();
-const imageAndPdfTools = allTools.filter((t) => t.kind === 'converter' || t.kind === 'pdf' || t.slug === 'resize-image' || t.slug === 'background-remover');
+const imageAndPdfTools = allTools.filter((t) => t.kind === 'converter' || t.kind === 'pdf' || t.kind === 'media');
 const calculators = allTools.filter((t) => t.kind === 'calculator' || t.kind === 'finance');
 const textAndQrTools = allTools.filter((t) => t.kind === 'text' || t.kind === 'generator');
 const formatHubs = getFormatHubs().filter((format) => format.indexable);
@@ -69,6 +69,11 @@ const organizationJsonLd = {
         <a href="/heic-to-jpg/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 transition">HEIC to JPG</a>
         <a href="/jfif-to-jpg/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 transition">JFIF to JPG</a>
         <a href="/compress-image-to-100kb/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 transition">Compress to 100KB</a>
+        <a href="/shopify-image-resizer/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 transition">Shopify Image Resizer</a>
+        <a href="/3000x3000-image-converter/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 transition">3000×3000 Converter</a>
+        <a href="/bulk-image-reducer/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 transition">Bulk KB Reducer</a>
+        <a href="/2x2-to-4x6-photo-converter/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 transition">2×2 to 4×6 Sheet</a>
+        <a href="/increase-image-size-kb/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 transition">Increase KB Size</a>
         <a href="/merge-pdf/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold border border-slate-200 hover:border-emerald-300 transition">Merge PDF</a>
         <a href="/wordle/" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold transition">Play Wordle</a>
       </div>

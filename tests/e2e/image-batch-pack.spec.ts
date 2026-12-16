@@ -90,6 +90,7 @@ test.describe('Image Batch Pack (5 SEO Landing Tools)', () => {
 
       await expect(page.locator('h1')).toBeVisible();
       await expect(page.locator('.pack-shell')).toBeVisible();
+      await expect(page.locator(`nav[aria-label="ZixTool Image & E-Commerce Utilities"] a[href="${routePath}"]`)).toHaveAttribute('aria-current', 'page');
 
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
       expect(overflow).toBe(false);

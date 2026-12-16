@@ -207,6 +207,40 @@ const embedSnippet = isEmbeddable
     <!-- 1. Breadcrumbs -->
     <Breadcrumbs items={breadcrumbs} />
 
+    <!-- Image & E-Commerce Suite Switcher Bar -->
+    {(tool.kind === 'converter' || tool.kind === 'media' || tool.engine === 'image-batch-pack') && (
+      <nav aria-label="ZixTool Image & E-Commerce Utilities" class="mb-5 -mx-1 overflow-x-auto pb-1">
+        <div class="inline-flex sm:flex flex-nowrap sm:flex-wrap items-center gap-1.5 px-1">
+          <span class="text-2xs font-bold uppercase tracking-wider text-slate-500 mr-1 whitespace-nowrap">Image Suite:</span>
+          {[
+            { href: '/shopify-image-resizer/', label: 'Shopify Resizer', slug: 'shopify-image-resizer' },
+            { href: '/3000x3000-image-converter/', label: '3000×3000 Converter', slug: '3000x3000-image-converter' },
+            { href: '/bulk-image-reducer/', label: 'Bulk KB Reducer', slug: 'bulk-image-reducer' },
+            { href: '/2x2-to-4x6-photo-converter/', label: '2×2 to 4×6 Sheet', slug: '2x2-to-4x6-photo-converter' },
+            { href: '/increase-image-size-kb/', label: 'Increase KB Size', slug: 'increase-image-size-kb' },
+            { href: '/us-passport-photo-maker/', label: 'US Passport Photo', slug: 'us-passport-photo-maker' },
+            { href: '/avif-to-jpg/', label: 'AVIF to JPG', slug: 'avif-to-jpg' },
+            { href: '/heic-to-jpg/', label: 'HEIC to JPG', slug: 'heic-to-jpg' },
+          ].map((item) => {
+            const isCurrent = tool.slug === item.slug;
+            return (
+              <a
+                href={item.href}
+                aria-current={isCurrent ? 'page' : undefined}
+                class={`inline-flex items-center min-h-9 px-3 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap transition-colors ${
+                  isCurrent
+                    ? 'bg-emerald-700 border-emerald-700 text-white shadow-2xs'
+                    : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-600 hover:text-emerald-700'
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </div>
+      </nav>
+    )}
+
     <!-- 2. H1 & One-line unique promise -->
     <div class="mb-6">
       <div class="flex items-center gap-2 mb-2.5 flex-wrap">
@@ -221,7 +255,7 @@ const embedSnippet = isEmbeddable
         )}
       </div>
       <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
-        {tool.name}
+        {tool.h1 || tool.name}
       </h1>
       <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-2xl">
         {tool.subtitle || tool.description}

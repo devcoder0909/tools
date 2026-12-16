@@ -1209,9 +1209,10 @@
   kind: media
   slug: shopify-image-resizer
   name: Shopify Image Resizer
-  title: "Shopify Image Resizer – 2048×2048 Square & SKU Batch"
-  subtitle: Resize product catalogs to 2048×2048px white-pad WebP with CSV SKU batch renaming locally in your browser.
-  description: "Free shopify image resizer to resize product photos to 2048×2048px white-pad WebP with CSV SKU batch renaming locally in your browser."
+  h1: "Shopify Image Resizer & Bulk Product Photo Optimizer"
+  title: "Shopify Image Resizer – Bulk 2048x2048 Pad & WebP Optimizer"
+  subtitle: "Prepare supplier product photos for your Shopify store in seconds without cropping out edges or slowing down mobile page speed. Drop your JPG, PNG, or WebP files to automatically resize to Shopify’s recommended 2048×2048 square dimensions, add clean #FFFFFF white background padding, compress files under 200KB, and batch-rename images by SKU—all processed locally in your browser."
+  description: "Bulk resize product photos for Shopify to 2048x2048 pixels with pure white background padding, WebP compression under 200KB, and automatic SKU file renaming."
   from: image
   to: webp
   engine: image-batch-pack
@@ -1223,13 +1224,13 @@
   content: src/content/tools/shopify-image-resizer.mdx
   faq:
     - q: What is the best image size for Shopify product photos in 2026?
-      a: Shopify recommends 2048×2048px square images with a 1:1 aspect ratio so store collection grids stay aligned and product zoom stays sharp on Retina screens.
-    - q: How does Contain + White Pad avoid cropping tall or wide items?
-      a: "Instead of slicing off labels or bottle caps, Contain + Pad centers the entire original photo inside a 2048×2048px frame filled with pure #FFFFFF white or transparent pixels."
-    - q: Can I rename batches using my Shopify SKU list?
-      a: Yes. Set a {SKU}-{INDEX} pattern or upload a 2-column CSV mapping original filenames to new SEO product slugs before downloading your ZIP bundle.
-    - q: Are my product supplier photos uploaded to any server?
-      a: No. All resizing, WebP encoding, SKU renaming, and ZIP packaging run inside your local browser memory via HTML5 Canvas.
+      a: "Shopify recommends 2048×2048 pixels (1:1 square aspect ratio) for product images so high-resolution zoom works cleanly on desktop and mobile while keeping file sizes under 200KB in WebP or JPEG format."
+    - q: How do I resize rectangular supplier photos for Shopify without cropping?
+      a: "Select the Contain + White Pad (#FFFFFF) mode in our Shopify Image Resizer. It centers your product inside a 2048×2048 square frame and fills the side or top margins with pure white so nothing gets cut off."
+    - q: Can I bulk rename product images to match my Shopify SKU numbers?
+      a: "Yes. Enter your base SKU pattern (such as TEE-BLK-01) or upload a two-column CSV mapping original filenames to SKUs, then download all renamed, optimized images in a single ZIP archive."
+    - q: Are my supplier product photos uploaded to an external server?
+      a: "No. Every resize, white-pad, WebP conversion, and ZIP export runs 100% locally inside your web browser via HTML5 Canvas, keeping unreleased product catalogs private."
   related:
     - bulk-image-reducer
     - 3000x3000-image-converter
@@ -1259,9 +1260,10 @@
   kind: converter
   slug: 3000x3000-image-converter
   name: 3000x3000 Image Converter
-  title: "3000x3000 Image Converter – Album & POD Resizer Free"
-  subtitle: Convert album covers and print-on-demand designs to exact 3000×3000px square JPG or PNG with 300 DPI metadata.
-  description: "Free 3000x3000 image converter for Apple Music, Spotify, and print-on-demand covers. Resize 1:1 with white/black pad & 300 DPI metadata."
+  h1: "3000x3000 Image Converter & Square Artwork Resizer"
+  title: "3000x3000 Image Converter – Resize Album Art & POD Files"
+  subtitle: "Convert rectangular photos, logos, or digital artwork into exact 3000×3000 pixel (1:1 square) JPG or PNG files required by music distributors and Print-on-Demand platforms. Choose between full-bleed center cropping or clean color-matched padding so your cover art passes Apple Music, Spotify, DistroKid, and Redbubble upload checks on the first try."
+  description: "Convert any photo or artwork to exact 3000x3000 pixels online. Ideal for Apple Music, Spotify, DistroKid cover art, and Print-on-Demand with no-crop padding."
   from: image
   to: jpg
   engine: image-batch-pack
@@ -1272,14 +1274,14 @@
     - "3000"
   content: src/content/tools/3000x3000-image-converter.mdx
   faq:
-    - q: Why do Apple Music, Spotify, and DistroKid require 3000×3000px artwork?
-      a: Major streaming distributors enforce a minimum 3000×3000px 1:1 square JPEG or PNG standard so album covers stay crisp across 4K TVs, car displays, and Retina apps.
-    - q: Should I use Contain + Pad or Cover Crop for a non-square cover?
-      a: Choose Contain + White or Black Pad to keep every title and corner logo intact inside 3000×3000px, or choose Cover Crop when full-bleed edge-to-edge artwork is required.
-    - q: Does the converter embed 300 DPI print metadata in JPG exports?
-      a: Yes. Every JPEG export injects standard JFIF 300 DPI horizontal and vertical density headers alongside exact 3000×3000 pixel dimensions.
-    - q: Does upscaling or exporting 3000×3000 happen locally in my browser?
-      a: Yes. All canvas scaling, padding, and ZIP packaging run strictly inside local browser RAM with zero server uploads.
+    - q: Why do Apple Music, Spotify, and DistroKid require 3000x3000 pixels?
+      a: "Major streaming distributors enforce a strict minimum of 3000×3000 pixels in a 1:1 square ratio (RGB color space, JPG or PNG) so album artwork displays sharply on 4K TVs, tablets, and retina screens without rejection."
+    - q: How do I make a rectangular image 3000x3000 without stretching or cropping?
+      a: "Choose Contain + Pad and pick a matching solid background color (white, black, or transparent). The converter scales your artwork to 3000px on its longest side and pads the remaining border evenly without distorting proportions."
+    - q: Should I export my 3000x3000 image as JPG or PNG?
+      a: "Use PNG for crisp typography, vector logos, and Print-on-Demand t-shirt graphics where lossless edges matter, or high-quality JPG (90–95%) for photography and music distributor uploads."
+    - q: Can I convert multiple cover art or Print-on-Demand files to 3000x3000 at once?
+      a: "Yes. Drag and drop an entire batch of artwork files to resize and convert all of them to 3000×3000 simultaneously and export them together in one ZIP file."
   related:
     - shopify-image-resizer
     - bulk-image-reducer
@@ -1296,8 +1298,8 @@
     secondary_kws:
       - resize image to 3000x3000
       - make picture 3000x3000
+      - 3000x3000 image resizer
       - album cover 3000x3000 converter
-      - 3000x3000 pixel converter free
     intent: tool
     tier: 1
     sources: Apple Music & DistroKid cover artwork specifications
@@ -1307,9 +1309,10 @@
   kind: converter
   slug: bulk-image-reducer
   name: Bulk Image Reducer
-  title: "Bulk Image Reducer – Shrink Multiple Photos in KB Free"
-  subtitle: Reduce batches of photos to exact 20KB, 50KB, 100KB, 200KB, or 500KB limits locally and download all as ZIP.
-  description: "Free bulk image reducer to compress batches of photos to exact 20KB, 50KB, 100KB, 200KB, or 500KB limits locally and download all as ZIP."
+  h1: "Bulk Image Reducer & Exact KB Photo Compressor"
+  title: "Bulk Image Reducer in KB – Compress Photos to 20KB–200KB"
+  subtitle: "Shrink heavy JPG, PNG, and WebP photos down to exact kilobyte limits in seconds. Pick a one-click target (20KB, 50KB, 100KB, 200KB, or 500KB) or enter a custom KB ceiling, and our browser-based compressor automatically balances resolution and quality across single files or large multi-photo batches."
+  description: "Reduce image file size in KB in bulk without visible quality loss. Hit exact 20KB, 50KB, 100KB, or 200KB targets for web uploads, forms, and fast websites."
   from: image
   to: jpg
   engine: image-batch-pack
@@ -1320,14 +1323,14 @@
     - kb
   content: src/content/tools/bulk-image-reducer.mdx
   faq:
-    - q: How does Bulk Image Reducer hit exact 20KB, 50KB, or 100KB limits?
-      a: The client-side engine runs an iterative binary search over JPEG/WebP quality and gentle dimension fallbacks until every image in your queue lands under your target kilobyte limit.
-    - q: How many images can I compress in one batch?
-      a: There is no artificial 5-file limit or paywall—drop dozens of product photos, scans, or IDs at once and export them all together in a single ZIP archive.
-    - q: Which file formats work in the batch queue?
-      a: You can load JPG, PNG, WebP, AVIF, and BMP photos simultaneously and export unified WebP or JPEG assets.
-    - q: Do my compressed documents stay private on my device?
-      a: Yes. Zero images ever leave your browser memory or touch external servers.
+    - q: How do I reduce an image to an exact KB size like 50KB or 100KB?
+      a: "Upload your photo, select 50 KB or 100 KB from the Target File Size presets, and click Convert All. The tool runs a binary quality pass to land just under your chosen KB limit while keeping text and facial details legible."
+    - q: Can I compress dozens of website images in KB at the same time?
+      a: "Yes. Drop a folder of product images, blog photos, or scanned documents to reduce every file simultaneously, compare before-and-after KB savings in the live table, and download everything as a single ZIP."
+    - q: Which format gives the smallest KB file size without blur?
+      a: "WebP typically produces 25% to 35% smaller files than JPEG at the same visual sharpness—ideal for website Core Web Vitals. If a form strictly requires .jpg, select JPEG output and the tool will optimize within standard JPEG bounds."
+    - q: Does reducing KB size change my image’s pixel dimensions?
+      a: "By default, your original width and height stay locked while compression reduces file weight. If a file is too large in resolution (e.g., 4000px wide) to hit 20KB, the compressor steps dimensions down gently only as needed."
   related:
     - compress-image-to-100kb
     - compress-image-to-50kb
@@ -1357,9 +1360,10 @@
   kind: media
   slug: 2x2-to-4x6-photo-converter
   name: 2x2 to 4x6 Photo Converter
-  title: "2x2 to 4x6 Photo Converter – Free Passport Print Sheet"
-  subtitle: Crop 600×600px (2×2 inch) portraits and tile 2, 4, or 6 copies onto an unwatermarked 300 DPI 4×6 print sheet.
-  description: "Free 2x2 to 4x6 photo converter to crop 600×600px passport portraits and tile 2, 4, or 6 copies on a 300 DPI 4×6 print sheet in browser."
+  h1: "2x2 to 4x6 Photo Converter & Passport Print Sheet Maker"
+  title: "2x2 to 4x6 Photo Converter – US Passport & Visa Print Sheet"
+  subtitle: "Turn a smartphone headshot into both a compliant 2×2 inch (600×600px at 300 DPI) digital upload for US Passport and DS-160 visa portals and a print-ready 4×6 inch (1800×1200px) sheet containing multiple copies with subtle trim guides—saving you $15+ at retail photo counters."
+  description: "Convert any portrait into 2x2 inch (600x600px, 300 DPI) digital photos and a printable 4x6 sheet with 2, 4, or 6 copies for CVS, Walgreens, or home print."
   from: image
   to: jpg
   engine: image-batch-pack
@@ -1369,14 +1373,14 @@
     - 4x6
   content: src/content/tools/2x2-to-4x6-photo-converter.mdx
   faq:
-    - q: How does a 2x2 photo fit onto a 4x6 print sheet?
-      a: A standard 4×6 inch photo at 300 DPI measures 1800×1200px, matching a 3×2 grid of 600×600px (2×2 inch) squares so you can print 2, 4, or 6 clean passport copies on one sheet.
-    - q: Is the 4x6 print sheet watermarked or limited?
-      a: No. ZixTool generates a clean, unwatermarked 1800×1200px JPG with faint dashed trim guides and 300 DPI metadata completely free.
-    - q: How do I print the 4x6 sheet without kiosk auto-cropping?
-      a: Select Standard 4×6 Print at Walmart, CVS, or Walgreens and enable Do Not Crop / Fit Full Image so all 2×2 inch borders stay exact.
-    - q: Can I also download a single 600×600px photo for online upload?
-      a: Yes. Every processed portrait outputs both the single 600×600px JPG for digital portals and the tiled 4×6 print sheet in one ZIP or individual clicks.
+    - q: What are the exact pixel dimensions of a 2x2 photo on a 4x6 print sheet?
+      a: "At standard 300 DPI print resolution, a single 2×2 inch passport photo is 600×600 pixels, and a 4×6 inch sheet is 1800×1200 pixels, fitting 2, 4, or 6 exact 2×2 photos with cutting margins."
+    - q: How do I print my 4x6 passport sheet at Walgreens, CVS, or Walmart?
+      a: "Download the 4×6 inch sheet from this tool, upload it to your local pharmacy’s standard 4×6 photo print kiosk or website (select No Cropping / Fit to Paper), and trim along the light gray border lines for under $0.50."
+    - q: Can I also download the single 600x600px digital 2x2 file for online visa forms?
+      a: "Yes. Every export includes both the single 600×600px square digital photo (for US DS-160, USCIS, and Indian OCI portals) and the multi-photo 4×6 printable layout."
+    - q: What background and head positioning rules apply for US 2x2 photos?
+      a: "Use a plain white or off-white background with even lighting and no shadows, face the camera directly with a neutral expression, and align your head height between 1 inch and 1⅜ inches (50%–69% of the 2×2 frame)."
   related:
     - us-passport-photo-maker
     - compress-image-to-200kb
@@ -1393,8 +1397,9 @@
     secondary_kws:
       - 2x2 photo converter
       - resize photo to 4x6
+      - convert 2x2 photo to 4x6 free
       - passport photo size converter
-      - 4x6 passport photo print sheet
+      - photo resizer 4x6
     intent: tool
     tier: 1
     sources: U.S. 2x2 inch (300 DPI) retail print layout standards
@@ -1404,9 +1409,10 @@
   kind: converter
   slug: increase-image-size-kb
   name: Increase Image Size in KB
-  title: "Increase Image Size in KB – Exact Min KB JPG Expander"
-  subtitle: Expand undersized JPG photos to reach minimum 50KB, 100KB, 200KB, or 500KB portal limits safely in your browser.
-  description: "Use our tool to increase image size in kb safely by padding valid JPEG comment segments to meet 50KB–500KB portal minimums cleanly."
+  h1: "Photo Size Increaser in KB (No Pixel Distortion)"
+  title: "Photo Size Increaser in KB – Increase JPG File Size Online"
+  subtitle: "Fix 'file size too small' upload errors on job applications, university admissions, and government portals. Enter your required minimum KB threshold (50KB, 100KB, 200KB, or custom) to cleanly increase your JPG file weight while preserving your original sharp resolution and aspect ratio."
+  description: "Increase photo size in KB online without stretching pixels or adding blur. Reach exact minimum KB requirements (50KB, 100KB, 200KB) for upload portals."
   from: image
   to: jpg
   engine: image-batch-pack
@@ -1416,14 +1422,14 @@
     - increase-kb
   content: src/content/tools/increase-image-size-kb.mdx
   faq:
-    - q: How does Increase Image Size in KB make a JPEG file larger without blurring it?
-      a: After rendering clean 300 DPI JPEG pixels, the tool inserts valid 0xFF 0xFE JPEG COM (comment) padding segments directly before the End-Of-Image marker so file bytes reach your exact target KB without degrading pixels.
-    - q: Will portals accept padded JPEG files from this tool?
-      a: Yes. Comment segments (COM markers) are part of the official ISO/IEC 10918-1 JPEG standard, so browsers, government visa portals, and image viewers decode them normally.
-    - q: What happens if my uploaded photo is already larger than the minimum KB?
-      a: If an image already meets or exceeds your minimum KB threshold, the tool outputs a clean JPEG without bloating it unnecessarily.
-    - q: Are uploaded ID scans or exam photos sent to a server?
-      a: No. All binary padding runs strictly inside local JavaScript typed arrays in your browser memory.
+    - q: How can you increase an image’s KB size without making it blurry?
+      a: "Instead of artificially stretching pixel dimensions, our tool embeds compliant trailing JPEG comment (COM) padding bytes before the End-Of-Image marker and embeds 300 DPI headers—raising exact file size in KB while keeping every pixel crisp."
+    - q: Why do online application portals reject photos that are too small in KB?
+      a: "Many exam, visa, and HR portals enforce a minimum file size floor (such as 50KB or 100KB) to block low-resolution thumbnails. Increasing the file weight past that floor lets your clear photo pass validation immediately."
+    - q: Will portals accept a JPG whose KB size was increased with this tool?
+      a: "Yes. The output remains a 100% standard, valid ISO/IEC 10918-1 .jpg image file readable by all web browsers, Windows/Mac viewers, and automated portal validators."
+    - q: Can I increase the KB size of multiple documents or signatures at once?
+      a: "Yes. Upload your photo, signature, and ID scans together, set your target minimum KB for each, and download the compliant files individually or as a ZIP."
   related:
     - bulk-image-reducer
     - compress-image-to-50kb
@@ -1436,11 +1442,11 @@
   reviewer: ZixTool Image Engineering Team
   lang: en
   seo:
-    primary_kw: increase image size in kb
+    primary_kw: photo size increaser
     secondary_kws:
-      - photo size increaser
+      - increase image size in kb
       - increase photo file size
-      - increase jpg size in kb
+      - increase image kb size
       - make image 100kb without losing quality
     intent: tool
     tier: 1
