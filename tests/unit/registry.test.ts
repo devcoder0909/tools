@@ -2,11 +2,16 @@ import { describe, it, expect } from 'vitest';
 import { getAllTools, getToolBySlug, getAllFormats, getIndexableTools } from '../../src/registry';
 
 describe('Registry Loader (Focused High-Volume Core)', () => {
-  it('loads exactly the 25 flagship high-volume tools from tools.yaml', () => {
+  it('loads all 30 flagship high-volume tools from tools.yaml', () => {
     const tools = getAllTools();
-    expect(tools.length).toBe(25);
+    expect(tools.length).toBe(30);
     expect(tools.some((t) => t.slug === 'heic-to-jpg')).toBe(true);
     expect(tools.some((t) => t.slug === 'avif-to-jpg')).toBe(true);
+    expect(tools.some((t) => t.slug === 'shopify-image-resizer')).toBe(true);
+    expect(tools.some((t) => t.slug === '3000x3000-image-converter')).toBe(true);
+    expect(tools.some((t) => t.slug === 'bulk-image-reducer')).toBe(true);
+    expect(tools.some((t) => t.slug === '2x2-to-4x6-photo-converter')).toBe(true);
+    expect(tools.some((t) => t.slug === 'increase-image-size-kb')).toBe(true);
     expect(tools.some((t) => t.slug === 'us-passport-photo-maker')).toBe(true);
     expect(tools.some((t) => t.slug === 'prorated-rent-calculator')).toBe(true);
     expect(tools.some((t) => t.slug === 'tip-calculator-before-tax')).toBe(true);
@@ -17,7 +22,7 @@ describe('Registry Loader (Focused High-Volume Core)', () => {
 
   it('correctly filters indexable reviewed flagship tools and excludes retired bloat', () => {
     const indexable = getIndexableTools();
-    expect(indexable.length).toBe(25);
+    expect(indexable.length).toBe(30);
     expect(indexable.every((tool) => tool.indexable && tool.reviewed && !!tool.last_reviewed)).toBe(true);
 
     for (const slug of [

@@ -233,6 +233,9 @@
     - compress-image-to-50kb
     - compress-image-to-200kb
     - resize-image
+    - bulk-image-reducer
+    - increase-image-size-kb
+    - shopify-image-resizer
   indexable: true
   reviewed: true
   last_reviewed: 2026-12-16T00:00:00.000Z
@@ -279,6 +282,9 @@
     - compress-image-to-50kb
     - avif-to-jpg
     - resize-image
+    - bulk-image-reducer
+    - 3000x3000-image-converter
+    - 2x2-to-4x6-photo-converter
   indexable: true
   reviewed: true
   last_reviewed: 2026-12-16T00:00:00.000Z
@@ -322,6 +328,9 @@
     - background-remover
     - avif-to-jpg
     - heic-to-jpg
+    - shopify-image-resizer
+    - 3000x3000-image-converter
+    - 2x2-to-4x6-photo-converter
   indexable: true
   reviewed: true
   last_reviewed: 2026-11-13T00:00:00.000Z
@@ -899,6 +908,9 @@
     - passport-photo-resizer
     - compress-image-to-50kb
     - compress-image-to-100kb
+    - bulk-image-reducer
+    - shopify-image-resizer
+    - increase-image-size-kb
   indexable: true
   reviewed: true
   last_reviewed: '2026-11-15T00:00:00.000Z'
@@ -1080,6 +1092,8 @@
     - resize-image
     - heic-to-jpg
     - avif-to-jpg
+    - 2x2-to-4x6-photo-converter
+    - increase-image-size-kb
   indexable: true
   reviewed: true
   last_reviewed: 2026-12-14T00:00:00.000Z
@@ -1190,3 +1204,245 @@
     tier: 1
     sources: U.S. & Canadian hospitality etiquette standards
     last_reviewed: 2026-12-14T00:00:00.000Z
+
+- id: shopify-image-resizer
+  kind: media
+  slug: shopify-image-resizer
+  name: Shopify Image Resizer
+  title: "Shopify Image Resizer – 2048×2048 Square & SKU Batch"
+  subtitle: Resize product catalogs to 2048×2048px white-pad WebP with CSV SKU batch renaming locally in your browser.
+  description: "Free shopify image resizer to resize product photos to 2048×2048px white-pad WebP with CSV SKU batch renaming locally in your browser."
+  from: image
+  to: webp
+  engine: image-batch-pack
+  options:
+    - contain-pad
+    - sku-csv
+  presets:
+    - shopify
+  content: src/content/tools/shopify-image-resizer.mdx
+  faq:
+    - q: What is the best image size for Shopify product photos in 2026?
+      a: Shopify recommends 2048×2048px square images with a 1:1 aspect ratio so store collection grids stay aligned and product zoom stays sharp on Retina screens.
+    - q: How does Contain + White Pad avoid cropping tall or wide items?
+      a: "Instead of slicing off labels or bottle caps, Contain + Pad centers the entire original photo inside a 2048×2048px frame filled with pure #FFFFFF white or transparent pixels."
+    - q: Can I rename batches using my Shopify SKU list?
+      a: Yes. Set a {SKU}-{INDEX} pattern or upload a 2-column CSV mapping original filenames to new SEO product slugs before downloading your ZIP bundle.
+    - q: Are my product supplier photos uploaded to any server?
+      a: No. All resizing, WebP encoding, SKU renaming, and ZIP packaging run inside your local browser memory via HTML5 Canvas.
+  related:
+    - bulk-image-reducer
+    - 3000x3000-image-converter
+    - resize-image
+    - image-compressor
+    - avif-to-jpg
+    - heic-to-jpg
+  indexable: true
+  reviewed: true
+  last_reviewed: 2026-12-16T00:00:00.000Z
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: shopify image resizer
+    secondary_kws:
+      - image resizer shopify
+      - shopify resize images
+      - image size in shopify
+      - shopify 2048x2048 image converter
+      - bulk sku image renamer
+    intent: tool
+    tier: 1
+    sources: Shopify Help Center product media specifications
+    last_reviewed: 2026-12-16T00:00:00.000Z
+
+- id: 3000x3000-image-converter
+  kind: converter
+  slug: 3000x3000-image-converter
+  name: 3000x3000 Image Converter
+  title: "3000x3000 Image Converter – Album & POD Resizer Free"
+  subtitle: Convert album covers and print-on-demand designs to exact 3000×3000px square JPG or PNG with 300 DPI metadata.
+  description: "Free 3000x3000 image converter for Apple Music, Spotify, and print-on-demand covers. Resize 1:1 with white/black pad & 300 DPI metadata."
+  from: image
+  to: jpg
+  engine: image-batch-pack
+  options:
+    - contain-pad
+    - cover-crop
+  presets:
+    - "3000"
+  content: src/content/tools/3000x3000-image-converter.mdx
+  faq:
+    - q: Why do Apple Music, Spotify, and DistroKid require 3000×3000px artwork?
+      a: Major streaming distributors enforce a minimum 3000×3000px 1:1 square JPEG or PNG standard so album covers stay crisp across 4K TVs, car displays, and Retina apps.
+    - q: Should I use Contain + Pad or Cover Crop for a non-square cover?
+      a: Choose Contain + White or Black Pad to keep every title and corner logo intact inside 3000×3000px, or choose Cover Crop when full-bleed edge-to-edge artwork is required.
+    - q: Does the converter embed 300 DPI print metadata in JPG exports?
+      a: Yes. Every JPEG export injects standard JFIF 300 DPI horizontal and vertical density headers alongside exact 3000×3000 pixel dimensions.
+    - q: Does upscaling or exporting 3000×3000 happen locally in my browser?
+      a: Yes. All canvas scaling, padding, and ZIP packaging run strictly inside local browser RAM with zero server uploads.
+  related:
+    - shopify-image-resizer
+    - bulk-image-reducer
+    - resize-image
+    - compress-image-to-200kb
+    - avif-to-jpg
+  indexable: true
+  reviewed: true
+  last_reviewed: 2026-12-16T00:00:00.000Z
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: 3000x3000 image converter
+    secondary_kws:
+      - resize image to 3000x3000
+      - make picture 3000x3000
+      - album cover 3000x3000 converter
+      - 3000x3000 pixel converter free
+    intent: tool
+    tier: 1
+    sources: Apple Music & DistroKid cover artwork specifications
+    last_reviewed: 2026-12-16T00:00:00.000Z
+
+- id: bulk-image-reducer
+  kind: converter
+  slug: bulk-image-reducer
+  name: Bulk Image Reducer
+  title: "Bulk Image Reducer – Shrink Multiple Photos in KB Free"
+  subtitle: Reduce batches of photos to exact 20KB, 50KB, 100KB, 200KB, or 500KB limits locally and download all as ZIP.
+  description: "Free bulk image reducer to compress batches of photos to exact 20KB, 50KB, 100KB, 200KB, or 500KB limits locally and download all as ZIP."
+  from: image
+  to: jpg
+  engine: image-batch-pack
+  options:
+    - max-kb
+    - zip-export
+  presets:
+    - kb
+  content: src/content/tools/bulk-image-reducer.mdx
+  faq:
+    - q: How does Bulk Image Reducer hit exact 20KB, 50KB, or 100KB limits?
+      a: The client-side engine runs an iterative binary search over JPEG/WebP quality and gentle dimension fallbacks until every image in your queue lands under your target kilobyte limit.
+    - q: How many images can I compress in one batch?
+      a: There is no artificial 5-file limit or paywall—drop dozens of product photos, scans, or IDs at once and export them all together in a single ZIP archive.
+    - q: Which file formats work in the batch queue?
+      a: You can load JPG, PNG, WebP, AVIF, and BMP photos simultaneously and export unified WebP or JPEG assets.
+    - q: Do my compressed documents stay private on my device?
+      a: Yes. Zero images ever leave your browser memory or touch external servers.
+  related:
+    - compress-image-to-100kb
+    - compress-image-to-50kb
+    - compress-image-to-200kb
+    - image-compressor
+    - shopify-image-resizer
+    - increase-image-size-kb
+  indexable: true
+  reviewed: true
+  last_reviewed: 2026-12-16T00:00:00.000Z
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: bulk image reducer
+    secondary_kws:
+      - reduce image size in kb
+      - resize image to 100kb
+      - resize image to 50kb
+      - resize image to 20kb
+      - batch photo size reducer zip
+    intent: tool
+    tier: 1
+    sources: Browser Canvas binary-search compression benchmarks
+    last_reviewed: 2026-12-16T00:00:00.000Z
+
+- id: 2x2-to-4x6-photo-converter
+  kind: media
+  slug: 2x2-to-4x6-photo-converter
+  name: 2x2 to 4x6 Photo Converter
+  title: "2x2 to 4x6 Photo Converter – Free Passport Print Sheet"
+  subtitle: Crop 600×600px (2×2 inch) portraits and tile 2, 4, or 6 copies onto an unwatermarked 300 DPI 4×6 print sheet.
+  description: "Free 2x2 to 4x6 photo converter to crop 600×600px passport portraits and tile 2, 4, or 6 copies on a 300 DPI 4×6 print sheet in browser."
+  from: image
+  to: jpg
+  engine: image-batch-pack
+  options:
+    - sheet-4x6
+  presets:
+    - 4x6
+  content: src/content/tools/2x2-to-4x6-photo-converter.mdx
+  faq:
+    - q: How does a 2x2 photo fit onto a 4x6 print sheet?
+      a: A standard 4×6 inch photo at 300 DPI measures 1800×1200px, matching a 3×2 grid of 600×600px (2×2 inch) squares so you can print 2, 4, or 6 clean passport copies on one sheet.
+    - q: Is the 4x6 print sheet watermarked or limited?
+      a: No. ZixTool generates a clean, unwatermarked 1800×1200px JPG with faint dashed trim guides and 300 DPI metadata completely free.
+    - q: How do I print the 4x6 sheet without kiosk auto-cropping?
+      a: Select Standard 4×6 Print at Walmart, CVS, or Walgreens and enable Do Not Crop / Fit Full Image so all 2×2 inch borders stay exact.
+    - q: Can I also download a single 600×600px photo for online upload?
+      a: Yes. Every processed portrait outputs both the single 600×600px JPG for digital portals and the tiled 4×6 print sheet in one ZIP or individual clicks.
+  related:
+    - us-passport-photo-maker
+    - compress-image-to-200kb
+    - resize-image
+    - increase-image-size-kb
+    - heic-to-jpg
+  indexable: true
+  reviewed: true
+  last_reviewed: 2026-12-16T00:00:00.000Z
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: 2x2 to 4x6 photo converter
+    secondary_kws:
+      - 2x2 photo converter
+      - resize photo to 4x6
+      - passport photo size converter
+      - 4x6 passport photo print sheet
+    intent: tool
+    tier: 1
+    sources: U.S. 2x2 inch (300 DPI) retail print layout standards
+    last_reviewed: 2026-12-16T00:00:00.000Z
+
+- id: increase-image-size-kb
+  kind: converter
+  slug: increase-image-size-kb
+  name: Increase Image Size in KB
+  title: "Increase Image Size in KB – Exact Min KB JPG Expander"
+  subtitle: Expand undersized JPG photos to reach minimum 50KB, 100KB, 200KB, or 500KB portal limits safely in your browser.
+  description: "Use our tool to increase image size in kb safely by padding valid JPEG comment segments to meet 50KB–500KB portal minimums cleanly."
+  from: image
+  to: jpg
+  engine: image-batch-pack
+  options:
+    - min-kb
+  presets:
+    - increase-kb
+  content: src/content/tools/increase-image-size-kb.mdx
+  faq:
+    - q: How does Increase Image Size in KB make a JPEG file larger without blurring it?
+      a: After rendering clean 300 DPI JPEG pixels, the tool inserts valid 0xFF 0xFE JPEG COM (comment) padding segments directly before the End-Of-Image marker so file bytes reach your exact target KB without degrading pixels.
+    - q: Will portals accept padded JPEG files from this tool?
+      a: Yes. Comment segments (COM markers) are part of the official ISO/IEC 10918-1 JPEG standard, so browsers, government visa portals, and image viewers decode them normally.
+    - q: What happens if my uploaded photo is already larger than the minimum KB?
+      a: If an image already meets or exceeds your minimum KB threshold, the tool outputs a clean JPEG without bloating it unnecessarily.
+    - q: Are uploaded ID scans or exam photos sent to a server?
+      a: No. All binary padding runs strictly inside local JavaScript typed arrays in your browser memory.
+  related:
+    - bulk-image-reducer
+    - compress-image-to-50kb
+    - compress-image-to-100kb
+    - us-passport-photo-maker
+    - 2x2-to-4x6-photo-converter
+  indexable: true
+  reviewed: true
+  last_reviewed: 2026-12-16T00:00:00.000Z
+  reviewer: ZixTool Image Engineering Team
+  lang: en
+  seo:
+    primary_kw: increase image size in kb
+    secondary_kws:
+      - photo size increaser
+      - increase photo file size
+      - increase jpg size in kb
+      - make image 100kb without losing quality
+    intent: tool
+    tier: 1
+    sources: ISO/IEC 10918-1 JPEG marker segment specification
+    last_reviewed: 2026-12-16T00:00:00.000Z

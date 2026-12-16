@@ -10,6 +10,11 @@ Zero-Upload Architecture: https://zixtool.online/privacy-explained/
 
 - [HEIC to JPG](https://zixtool.online/heic-to-jpg/): Convert Apple iPhone HEIC and HEIF photos to universal JPG format using in-browser libheif WebAssembly with zero uploads.
 - [AVIF to JPG](https://zixtool.online/avif-to-jpg/): Batch convert .avif images to universal JPG or lossless PNG directly inside your browser with zero uploads.
+- [Shopify Image Resizer](https://zixtool.online/shopify-image-resizer/): Batch resize supplier photos to 2048×2048px white-pad WebP/JPG with CSV SKU renaming locally.
+- [3000x3000 Image Converter](https://zixtool.online/3000x3000-image-converter/): Convert album covers and print-on-demand graphics to 3000×3000px square JPG/PNG with 300 DPI metadata.
+- [Bulk Image Reducer](https://zixtool.online/bulk-image-reducer/): Shrink multiple images in batch to exact 20KB, 50KB, 100KB, 200KB, or 500KB limits and export ZIP locally.
+- [2x2 to 4x6 Photo Converter](https://zixtool.online/2x2-to-4x6-photo-converter/): Crop 600×600px 2×2 inch portraits and tile 2, 4, or 6 copies on a 300 DPI 4×6 print sheet.
+- [Increase Image Size in KB](https://zixtool.online/increase-image-size-kb/): Expand small JPG/PNG/WebP images to target minimum KB requirements using valid JPEG comment segments.
 - [US Passport Photo Maker](https://zixtool.online/us-passport-photo-maker/): Crop 2×2 inch (600×600px) US passport photos and export 6-up 4×6 print sheets locally on HTML5 Canvas.
 - [JFIF to JPG](https://zixtool.online/jfif-to-jpg/): Convert Chrome and Windows .jfif downloads into standard .jpg photos locally in your browser.
 - [Image Compressor](https://zixtool.online/image-compressor/): Smart browser-based photo compressor reducing JPG, PNG, and WebP sizes cleanly.

@@ -12,6 +12,7 @@ import MediaShell from '../components/MediaShell';
 import ImageToText from '../components/ImageToText';
 import BackgroundRemoverShell from '../components/BackgroundRemoverShell';
 import PassportPhotoShell from '../components/PassportPhotoShell';
+import ImageBatchPackShell from '../components/ImageBatchPackShell';
 import AdSlot from '../components/AdSlot.astro';
 import PromoSlot from '../components/PromoSlot.astro';
 import FAQ from '../components/FAQ.astro';
@@ -135,7 +136,15 @@ const webPageSchema = {
   },
 };
 
-const FAQ_SCHEMA_SLUGS = new Set(['prorated-rent-calculator', 'us-passport-photo-maker']);
+const FAQ_SCHEMA_SLUGS = new Set([
+  'prorated-rent-calculator',
+  'us-passport-photo-maker',
+  'shopify-image-resizer',
+  '3000x3000-image-converter',
+  'bulk-image-reducer',
+  '2x2-to-4x6-photo-converter',
+  'increase-image-size-kb',
+]);
 const schemas: any[] = isIndexable ? [webAppJsonLd, webPageSchema] : [];
 if (isIndexable && FAQ_SCHEMA_SLUGS.has(tool.slug) && tool.faq && tool.faq.length > 0) {
   const faqSchema = buildFaqSchema(tool.faq);
@@ -222,6 +231,8 @@ const embedSnippet = isEmbeddable
     <!-- 3. The working tool above the fold -->
     {tool.id === 'image-to-text' ? (
       <ImageToText client:load />
+    ) : tool.engine === 'image-batch-pack' ? (
+      <ImageBatchPackShell client:load toolId={tool.id} toolName={tool.name} />
     ) : tool.id === 'us-passport-photo-maker' ? (
       <PassportPhotoShell client:load toolId={tool.id} toolName={tool.name} />
     ) : tool.id === 'background-remover' ? (

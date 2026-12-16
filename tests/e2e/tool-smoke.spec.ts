@@ -59,8 +59,8 @@ test.describe('M0 Foundations Smoke Tests', () => {
     const searchInput = page.locator('#tool-search-input');
     const kbdBadge = page.locator('#tool-search-kbd');
     await expect(searchInput).toBeVisible();
-    await expect(page.locator('.tool-card')).toHaveCount(28);
-    await expect(page.locator('h1 + p')).toContainText('28 fast, client-side tools');
+    await expect(page.locator('.tool-card')).toHaveCount(33);
+    await expect(page.locator('h1 + p')).toContainText('33 fast, client-side tools');
 
     // Type query: clear button visible and shortcut badge hidden on both desktop & mobile
     await searchInput.fill('pdf');
