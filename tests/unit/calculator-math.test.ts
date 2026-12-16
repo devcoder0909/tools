@@ -14,6 +14,8 @@ import {
   computeBodyFatSuite,
   computeProratedRent,
   computeTipTaxComparison,
+  computeOriginalBillFromTip,
+  computeTipOutPool,
   getBornWeekday,
   getNextAgeMilestone,
 } from '../../src/utils/calculator-math';
@@ -282,6 +284,55 @@ describe('calculator math utilities', () => {
       expect(fromTotal.preTaxTip).toBe(15);
       expect(fromTotal.postTaxTip).toBe(16.5);
       expect(fromTotal.savingsAmount).toBe(1.5);
+    }
+  });
+
+  it('recovers original pre-tip bill and tip dollars from final paid receipt', () => {
+    const simple = computeOriginalBillFromTip({ finalTotal: 120, tipPercent: 20, taxPercent: 0 });
+    expect('error' in simple).toBe(false);
+    if (!('error' in simple)) {
+      expect(simple.preTipBill).toBeCloseTo(100, 4);
+      expect(simple.tipAmount).toBeCloseTo(20, 4);
+    }
+
+    const withTax = computeOriginalBillFromTip({ finalTotal: 128, tipPercent: 20, taxPercent: 8 });
+    expect('error' in withTax).toBe(false);
+    if (!('error' in withTax)) {
+      expect(withTax.preTaxSubtotal).toBeCloseTo(100, 4);
+      expect(withTax.taxAmount).toBeCloseTo(8, 4);
+      expect(withTax.preTipBill).toBeCloseTo(108, 4);
+      expect(withTax.tipAmount).toBeCloseTo(20, 4);
+    }
+  });
+
+  it('computes server tip-out payouts across both tips and sales bases', () => {
+    const byTips = computeTipOutPool({
+      shiftTips: 200,
+      grossSales: 1000,
+      basis: 'tips',
+      roles: [
+        { name: 'Bartender', percent: 10 },
+        { name: 'Busser', percent: 15 },
+        { name: 'Food Runner', percent: 5 },
+      ],
+    });
+    expect('error' in byTips).toBe(false);
+    if (!('error' in byTips)) {
+      expect(byTips.totalTipOut).toBe(60);
+      expect(byTips.netTakeHome).toBe(140);
+      expect(byTips.exceedsTips).toBe(false);
+    }
+
+    const bySales = computeTipOutPool({
+      shiftTips: 200,
+      grossSales: 1000,
+      basis: 'sales',
+      roles: [{ name: 'Bartender', percent: 3 }],
+    });
+    expect('error' in bySales).toBe(false);
+    if (!('error' in bySales)) {
+      expect(bySales.totalTipOut).toBe(30);
+      expect(bySales.netTakeHome).toBe(170);
     }
   });
 });

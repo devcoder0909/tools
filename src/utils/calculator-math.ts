@@ -708,3 +708,95 @@ export function computeTipTaxComparison(
     effectivePreTaxRatePct,
   };
 }
+
+export interface OriginalBillOutput {
+  preTaxSubtotal: number;
+  taxAmount: number;
+  preTipBill: number;
+  tipAmount: number;
+  finalTotal: number;
+  formula: string;
+}
+
+export function computeOriginalBillFromTip(input: {
+  finalTotal: number;
+  tipPercent: number;
+  taxPercent?: number;
+}): OriginalBillOutput | { error: string } {
+  const { finalTotal, tipPercent, taxPercent = 0 } = input;
+  if (
+    !Number.isFinite(finalTotal) ||
+    !Number.isFinite(tipPercent) ||
+    !Number.isFinite(taxPercent) ||
+    finalTotal < 0 ||
+    tipPercent < 0 ||
+    taxPercent < 0
+  ) {
+    return { error: 'Final total, tip %, and tax % must be zero or positive numbers' };
+  }
+  const tipRate = tipPercent / 100;
+  const taxRate = taxPercent / 100;
+  const divisor = 1 + taxRate + tipRate;
+  if (divisor <= 0) return { error: 'Invalid tip and tax divisor' };
+
+  const preTaxSubtotal = finalTotal / divisor;
+  const taxAmount = preTaxSubtotal * taxRate;
+  const preTipBill = preTaxSubtotal + taxAmount;
+  const tipAmount = finalTotal - preTipBill;
+
+  return {
+    preTaxSubtotal,
+    taxAmount,
+    preTipBill,
+    tipAmount,
+    finalTotal,
+    formula:
+      taxRate > 0
+        ? `${finalTotal.toFixed(2)} ÷ (1 + ${taxRate.toFixed(4)} + ${tipRate.toFixed(4)}) = ${preTaxSubtotal.toFixed(2)} subtotal`
+        : `${finalTotal.toFixed(2)} ÷ (1 + ${tipRate.toFixed(2)}) = ${preTipBill.toFixed(2)}`,
+  };
+}
+
+export interface TipOutRoleInput {
+  name: string;
+  percent: number;
+}
+
+export interface TipOutPoolOutput {
+  poolBase: number;
+  totalTipOut: number;
+  netTakeHome: number;
+  exceedsTips: boolean;
+  rolePayouts: Array<{ name: string; percent: number; amount: number }>;
+}
+
+export function computeTipOutPool(input: {
+  shiftTips: number;
+  grossSales: number;
+  basis: 'tips' | 'sales';
+  roles: TipOutRoleInput[];
+}): TipOutPoolOutput | { error: string } {
+  const { shiftTips, grossSales, basis, roles } = input;
+  if (!Number.isFinite(shiftTips) || !Number.isFinite(grossSales) || shiftTips < 0 || grossSales < 0) {
+    return { error: 'Shift tips and gross sales must be zero or positive amounts' };
+  }
+  const poolBase = basis === 'tips' ? shiftTips : grossSales;
+  const rolePayouts = roles.map((r) => {
+    const pct = Number.isFinite(r.percent) && r.percent >= 0 ? r.percent : 0;
+    const cents = Math.round(((poolBase * pct) / 100 + Number.EPSILON) * 100);
+    return {
+      name: r.name.trim() || 'Support Role',
+      percent: pct,
+      amount: cents / 100,
+    };
+  });
+  const totalTipOutCents = rolePayouts.reduce((sum, r) => sum + Math.round((r.amount + Number.EPSILON) * 100), 0);
+  const shiftCents = Math.round((shiftTips + Number.EPSILON) * 100);
+  return {
+    poolBase,
+    totalTipOut: totalTipOutCents / 100,
+    netTakeHome: (shiftCents - totalTipOutCents) / 100,
+    exceedsTips: totalTipOutCents > shiftCents,
+    rolePayouts,
+  };
+}

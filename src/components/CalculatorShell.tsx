@@ -10,6 +10,8 @@ import {
   computeAgeDifference,
   computeProratedRent,
   computeTipTaxComparison,
+  computeOriginalBillFromTip,
+  computeTipOutPool,
   type ProrationMethod,
 } from '../utils/calculator-math';
 import BirthYearCalculator from './BirthYearCalculator';
@@ -53,15 +55,29 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
 
   // Tip Calculator State
   const [tipCurrency, setTipCurrency] = useState<string>('$');
-  const [tipMode, setTipMode] = useState<'standard' | 'reverse'>('standard');
+  const [tipMode, setTipMode] = useState<'standard' | 'reverse' | 'tip-out'>('standard');
+  const [tipServicePreset, setTipServicePreset] = useState<'restaurant' | 'salon' | 'tattoo' | 'delivery' | 'nails' | 'catering'>('restaurant');
+  const [tipRevSubMode, setTipRevSubMode] = useState<'find-pct' | 'find-bill'>('find-pct');
   const [tipRevTotal, setTipRevTotal] = useState<string>('78');
+  const [tipRevFinalTotal, setTipRevFinalTotal] = useState<string>('102.40');
+  const [tipRevTipPct, setTipRevTipPct] = useState<string>('20');
+  const [tipRevTaxPct, setTipRevTaxPct] = useState<string>('8');
   const [billAmount, setBillAmount] = useState<string>('65');
   const [tipRate, setTipRate] = useState<string>('18');
   const [splitCount, setSplitCount] = useState<string>('2');
   const [tipTaxPercent, setTipTaxPercent] = useState<string>('0');
+  const [tipTaxMode, setTipTaxMode] = useState<'percent' | 'dollar'>('percent');
   const [tipPreTax, setTipPreTax] = useState<boolean>(true);
   const [tipRounding, setTipRounding] = useState<'none' | 'round-total' | 'round-person'>('none');
   const [tipCopied, setTipCopied] = useState<boolean>(false);
+  const [shiftTips, setShiftTips] = useState<string>('240');
+  const [grossSales, setGrossSales] = useState<string>('1200');
+  const [tipOutBasis, setTipOutBasis] = useState<'tips' | 'sales'>('tips');
+  const [tipOutRoles, setTipOutRoles] = useState<Array<{ id: string; name: string; percent: string }>>([
+    { id: 'r1', name: 'Bartender', percent: '10' },
+    { id: 'r2', name: 'Busser / Barback', percent: '15' },
+    { id: 'r3', name: 'Food Runner / Expo', percent: '5' },
+  ]);
 
   // Prorated Rent Calculator State
   const [rentAmount, setRentAmount] = useState<string>('2400');
@@ -130,6 +146,27 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
   const tipRevResult = useMemo(
     () => computeReverseTip(parseFloat(billAmount), parseFloat(tipRevTotal)),
     [billAmount, tipRevTotal]
+  );
+
+  const tipRevBillResult = useMemo(
+    () =>
+      computeOriginalBillFromTip({
+        finalTotal: parseFloat(tipRevFinalTotal),
+        tipPercent: parseFloat(tipRevTipPct || '0'),
+        taxPercent: parseFloat(tipRevTaxPct || '0'),
+      }),
+    [tipRevFinalTotal, tipRevTipPct, tipRevTaxPct]
+  );
+
+  const tipOutResult = useMemo(
+    () =>
+      computeTipOutPool({
+        shiftTips: parseFloat(shiftTips),
+        grossSales: parseFloat(grossSales),
+        basis: tipOutBasis,
+        roles: tipOutRoles.map((r) => ({ name: r.name, percent: parseFloat(r.percent || '0') })),
+      }),
+    [shiftTips, grossSales, tipOutBasis, tipOutRoles]
   );
 
   const discAltResult = useMemo(
@@ -231,25 +268,26 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
   const tipResult = useMemo(() => {
     const bill = parseFloat(billAmount);
     const rate = parseFloat(tipRate);
-    const count = Number(splitCount);
-    const taxRate = Number(tipTaxPercent);
+    const rawCount = Number(splitCount);
+    const taxInput = Number(tipTaxPercent || '0');
     if (
       !Number.isFinite(bill) ||
       !Number.isFinite(rate) ||
-      !Number.isFinite(taxRate) ||
+      !Number.isFinite(taxInput) ||
       bill < 0 ||
       rate < 0 ||
-      taxRate < 0 ||
-      !Number.isSafeInteger(count) ||
-      count < 1
+      taxInput < 0 ||
+      !Number.isSafeInteger(rawCount) ||
+      rawCount < 1
     ) {
       return null;
     }
+    const count = Math.min(50, rawCount);
 
     const cents = (amount: number) => Math.round((amount + Number.EPSILON) * 100);
     const money = (amountInCents: number) => (amountInCents / 100).toFixed(2);
     const billCents = cents(bill);
-    const taxCents = cents((billCents / 100) * (taxRate / 100));
+    const taxCents = tipTaxMode === 'dollar' ? cents(taxInput) : cents((billCents / 100) * (taxInput / 100));
     const baseForTip = tipPreTax ? billCents : billCents + taxCents;
     let tipCents = cents((baseForTip / 100) * (rate / 100));
     let totalCents = billCents + taxCents + tipCents;
@@ -257,6 +295,10 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
     if (tipRounding === 'round-person') totalCents = Math.ceil(totalCents / count / 100) * 100 * count;
     if (!Number.isSafeInteger(totalCents)) return null;
     tipCents = totalCents - billCents - taxCents;
+
+    const preTaxOnlyCents = cents((billCents / 100) * (rate / 100));
+    const postTaxOnlyCents = cents(((billCents + taxCents) / 100) * (rate / 100));
+    const preTaxSavings = money(Math.max(0, postTaxOnlyCents - preTaxOnlyCents));
 
     const lowerShare = Math.floor(totalCents / count);
     const higherCount = totalCents % count;
@@ -274,11 +316,12 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
       taxAmount: money(taxCents),
       tip: money(tipCents),
       total: money(totalCents),
+      preTaxSavings,
       allocation,
       perPersonTotal: money(lowerShare),
       perPersonTip: perPersonTip.toFixed(2),
       perPersonFoodAndTax: perPersonFoodAndTax.toFixed(2),
-      effectiveTipPercent: baseForTip > 0 ? ((tipCents / baseForTip) * 100).toFixed(1) : rate.toFixed(1),
+      effectiveTipPercent: billCents > 0 ? ((tipCents / billCents) * 100).toFixed(1) : rate.toFixed(1),
       comparisons: ['15', '18', '20', '25']
         .filter((r) => r !== tipRate)
         .map((r) => {
@@ -292,7 +335,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
           };
         }),
     };
-  }, [billAmount, tipRate, splitCount, tipTaxPercent, tipPreTax, tipRounding, tipCurrency]);
+  }, [billAmount, tipRate, splitCount, tipTaxPercent, tipTaxMode, tipPreTax, tipRounding, tipCurrency]);
 
   const handleCopyTipSummary = () => {
     if (!tipResult) return;
@@ -337,10 +380,12 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
     const currencies = ['$', 'CA$', 'A$', '€', '£', '₹', 'zł'];
 
     if (toolId === 'tip-calculator') {
+      if (p.get('m') === 'reverse' || p.get('m') === 'tip-out') setTipMode(p.get('m') as 'reverse' | 'tip-out');
       if (numOk(p.get('bill'))) setBillAmount(p.get('bill')!);
       if (numOk(p.get('rate'))) setTipRate(p.get('rate')!);
       if (numOk(p.get('split'))) setSplitCount(p.get('split')!);
       if (numOk(p.get('tax'))) setTipTaxPercent(p.get('tax')!);
+      if (p.get('taxmode') === 'dollar') setTipTaxMode('dollar');
       if (p.get('pre') === '0') setTipPreTax(false);
       if (p.get('cur') && currencies.includes(p.get('cur')!)) setTipCurrency(p.get('cur')!);
     } else if (toolId === 'percentage-calculator') {
@@ -382,10 +427,13 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
   const buildShareParams = () => {
     const params = new URLSearchParams();
     if (toolId === 'tip-calculator') {
+      if (tipMode !== 'standard') params.set('m', tipMode);
       params.set('bill', billAmount);
       params.set('rate', tipRate);
       params.set('split', splitCount);
       if (parseFloat(tipTaxPercent) > 0) params.set('tax', tipTaxPercent);
+      if (tipTaxMode === 'dollar') params.set('taxmode', 'dollar');
+      if (!tipPreTax) params.set('pre', '0');
       params.set('cur', tipCurrency);
     } else if (toolId === 'percentage-calculator') {
       params.set('m', percMode);
@@ -1304,24 +1352,36 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
       {toolId === 'tip-calculator' && (
         <div class="space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-100">
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Tip calculator modes">
               <button
                 type="button"
+                aria-pressed={tipMode === 'standard'}
                 onClick={() => setTipMode('standard')}
                 class={`px-3.5 py-1.5 text-xs font-semibold rounded-xl transition cursor-pointer ${
-                  tipMode === 'standard' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  tipMode === 'standard' ? 'bg-emerald-700 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
                 Calculate Tip &amp; Split
               </button>
               <button
                 type="button"
+                aria-pressed={tipMode === 'reverse'}
                 onClick={() => setTipMode('reverse')}
                 class={`px-3.5 py-1.5 text-xs font-semibold rounded-xl transition cursor-pointer ${
-                  tipMode === 'reverse' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  tipMode === 'reverse' ? 'bg-emerald-700 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
                 Reverse Tip (What % Paid?)
+              </button>
+              <button
+                type="button"
+                aria-pressed={tipMode === 'tip-out'}
+                onClick={() => setTipMode('tip-out')}
+                class={`px-3.5 py-1.5 text-xs font-semibold rounded-xl transition cursor-pointer ${
+                  tipMode === 'tip-out' ? 'bg-emerald-700 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                Server Tip-Out Pool
               </button>
             </div>
             <div class="flex items-center gap-1.5">
@@ -1345,71 +1405,325 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
 
           {tipMode === 'reverse' ? (
             <div class="space-y-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setTipRevSubMode('find-pct')}
+                  class={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer ${
+                    tipRevSubMode === 'find-pct'
+                      ? 'bg-emerald-700 text-white border-emerald-700'
+                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                  }`}
+                >
+                  Find Tip % Paid
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTipRevSubMode('find-bill')}
+                  class={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer ${
+                    tipRevSubMode === 'find-bill'
+                      ? 'bg-emerald-700 text-white border-emerald-700'
+                      : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                  }`}
+                >
+                  Recover Pre-Tip Bill (Total &rarr; Subtotal)
+                </button>
+              </div>
+
+              {tipRevSubMode === 'find-pct' ? (
+                <>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label for="tip-rev-bill" class="block text-xs font-semibold text-slate-700 mb-1">Bill Subtotal ({tipCurrency})</label>
+                      <input
+                        id="tip-rev-bill"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={billAmount}
+                        onInput={(e) => setBillAmount((e.target as HTMLInputElement).value)}
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 font-mono text-lg"
+                      />
+                    </div>
+                    <div>
+                      <label for="tip-rev-total" class="block text-xs font-semibold text-slate-700 mb-1">Total Amount Paid ({tipCurrency})</label>
+                      <input
+                        id="tip-rev-total"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={tipRevTotal}
+                        onInput={(e) => setTipRevTotal((e.target as HTMLInputElement).value)}
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 font-mono text-lg"
+                      />
+                    </div>
+                  </div>
+                  {tipRevResult && ('error' in tipRevResult ? (
+                    <p role="status" class="text-sm text-rose-700 font-medium">{tipRevResult.error}</p>
+                  ) : (
+                    <div class="p-6 bg-emerald-50/70 border border-emerald-200/80 rounded-xl space-y-3">
+                      <span class="text-xs uppercase font-bold tracking-wider text-emerald-700">Tip Percentage Paid</span>
+                      <div class="text-3xl sm:text-4xl font-extrabold text-emerald-950 font-mono">
+                        {tipRevResult.tipPercent.toFixed(1)}%
+                      </div>
+                      <div class="text-xs text-slate-700 font-medium">
+                        Tip Amount Paid: <strong class="text-emerald-800">{tipCurrency}{tipRevResult.tipAmount.toFixed(2)}</strong>
+                      </div>
+                    </div>
+                  ))}
+                </>
+              ) : (
+                <>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label for="tip-rev-final-paid" class="block text-xs font-semibold text-slate-700 mb-1">Final Total Paid ({tipCurrency})</label>
+                      <input
+                        id="tip-rev-final-paid"
+                        type="number"
+                        min="0"
+                        step="0.01"
+                        value={tipRevFinalTotal}
+                        onInput={(e) => setTipRevFinalTotal((e.target as HTMLInputElement).value)}
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 font-mono text-lg"
+                      />
+                    </div>
+                    <div>
+                      <label for="tip-rev-pct-given" class="block text-xs font-semibold text-slate-700 mb-1">Tip Percentage Given (%)</label>
+                      <input
+                        id="tip-rev-pct-given"
+                        type="number"
+                        min="0"
+                        step="0.5"
+                        value={tipRevTipPct}
+                        onInput={(e) => setTipRevTipPct((e.target as HTMLInputElement).value)}
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 font-mono text-lg"
+                      />
+                    </div>
+                    <div>
+                      <label for="tip-rev-tax-rate" class="block text-xs font-semibold text-slate-700 mb-1">Optional Sales Tax (%)</label>
+                      <input
+                        id="tip-rev-tax-rate"
+                        type="number"
+                        min="0"
+                        step="0.1"
+                        value={tipRevTaxPct}
+                        onInput={(e) => setTipRevTaxPct((e.target as HTMLInputElement).value)}
+                        class="w-full px-4 py-2.5 rounded-lg border border-slate-300 font-mono text-lg"
+                      />
+                    </div>
+                  </div>
+                  {tipRevBillResult && ('error' in tipRevBillResult ? (
+                    <p role="status" class="text-sm text-rose-700 font-medium">{tipRevBillResult.error}</p>
+                  ) : (
+                    <div class="p-5 sm:p-6 bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl space-y-4">
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-white p-3.5 rounded-lg border border-slate-200">
+                          <div class="text-2xs text-slate-500 uppercase font-bold">Original Pre-Tip Bill</div>
+                          <div class="text-2xl font-extrabold text-slate-900 font-mono mt-1">{tipCurrency}{tipRevBillResult.preTipBill.toFixed(2)}</div>
+                          {tipRevBillResult.taxAmount > 0 && (
+                            <div class="text-2xs text-slate-500 mt-0.5">
+                              {tipCurrency}{tipRevBillResult.preTaxSubtotal.toFixed(2)} subtotal + {tipCurrency}{tipRevBillResult.taxAmount.toFixed(2)} tax
+                            </div>
+                          )}
+                        </div>
+                        <div class="bg-white p-3.5 rounded-lg border border-slate-200">
+                          <div class="text-2xs text-slate-500 uppercase font-bold">Exact Tip Dollar Amount</div>
+                          <div class="text-2xl font-extrabold text-emerald-700 font-mono mt-1">{tipCurrency}{tipRevBillResult.tipAmount.toFixed(2)}</div>
+                        </div>
+                        <div class="bg-white p-3.5 rounded-lg border border-slate-200">
+                          <div class="text-2xs text-slate-500 uppercase font-bold">Formula</div>
+                          <div class="text-xs font-mono text-slate-700 mt-1.5">{tipRevBillResult.formula}</div>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </>
+              )}
+            </div>
+          ) : tipMode === 'tip-out' ? (
+            <div class="space-y-5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="tip-rev-bill" class="block text-xs font-semibold text-slate-700 mb-1">Bill Subtotal ({tipCurrency})</label>
+                  <label for="tipout-shift-tips" class="block text-xs font-semibold text-slate-700 mb-1">Total Shift Tips Collected ({tipCurrency})</label>
                   <input
-                    id="tip-rev-bill"
+                    id="tipout-shift-tips"
                     type="number"
                     min="0"
-                    step="0.01"
-                    value={billAmount}
-                    onInput={(e) => setBillAmount((e.target as HTMLInputElement).value)}
+                    step="1"
+                    value={shiftTips}
+                    onInput={(e) => setShiftTips((e.target as HTMLInputElement).value)}
                     class="w-full px-4 py-2.5 rounded-lg border border-slate-300 font-mono text-lg"
                   />
                 </div>
                 <div>
-                  <label for="tip-rev-total" class="block text-xs font-semibold text-slate-700 mb-1">Total Amount Paid ({tipCurrency})</label>
+                  <label for="tipout-gross-sales" class="block text-xs font-semibold text-slate-700 mb-1">Total Food / Bar Sales ({tipCurrency})</label>
                   <input
-                    id="tip-rev-total"
+                    id="tipout-gross-sales"
                     type="number"
                     min="0"
-                    step="0.01"
-                    value={tipRevTotal}
-                    onInput={(e) => setTipRevTotal((e.target as HTMLInputElement).value)}
+                    step="10"
+                    value={grossSales}
+                    onInput={(e) => setGrossSales((e.target as HTMLInputElement).value)}
                     class="w-full px-4 py-2.5 rounded-lg border border-slate-300 font-mono text-lg"
                   />
                 </div>
               </div>
-              {tipRevResult && ('error' in tipRevResult ? (
-                <p role="status" class="text-sm text-rose-700 font-medium">{tipRevResult.error}</p>
-              ) : (
-                <div class="p-6 bg-emerald-50/70 border border-emerald-200/80 rounded-xl space-y-3">
-                  <span class="text-xs uppercase font-bold tracking-wider text-emerald-700">Tip Percentage Paid</span>
-                  <div class="text-3xl sm:text-4xl font-extrabold text-emerald-950 font-mono">
-                    {tipRevResult.tipPercent.toFixed(1)}%
+
+              <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-slate-700">Tip-Out Pool Basis:</span>
+                  <button
+                    type="button"
+                    onClick={() => setTipOutBasis('tips')}
+                    class={`px-3 py-1 rounded-lg font-semibold cursor-pointer ${
+                      tipOutBasis === 'tips' ? 'bg-emerald-700 text-white' : 'bg-white border border-slate-300 text-slate-700'
+                    }`}
+                  >
+                    % of Total Shift Tips
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setTipOutBasis('sales')}
+                    class={`px-3 py-1 rounded-lg font-semibold cursor-pointer ${
+                      tipOutBasis === 'sales' ? 'bg-emerald-700 text-white' : 'bg-white border border-slate-300 text-slate-700'
+                    }`}
+                  >
+                    % of Gross Sales
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setTipOutRoles((prev) => [
+                      ...prev,
+                      { id: `r-${Date.now()}`, name: `Support Role ${prev.length + 1}`, percent: '5' },
+                    ])
+                  }
+                  class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 font-semibold text-slate-800 cursor-pointer"
+                >
+                  + Add Support Role
+                </button>
+              </div>
+
+              <div class="space-y-2">
+                {tipOutRoles.map((role, idx) => (
+                  <div key={role.id} class="grid grid-cols-12 gap-2 items-center text-xs">
+                    <input
+                      type="text"
+                      aria-label={`Support role ${idx + 1} name`}
+                      value={role.name}
+                      onInput={(e) => {
+                        const v = (e.target as HTMLInputElement).value;
+                        setTipOutRoles((prev) => prev.map((r) => (r.id === role.id ? { ...r, name: v } : r)));
+                      }}
+                      class="col-span-6 sm:col-span-6 px-3 py-2 rounded-lg border border-slate-300 bg-white font-semibold text-slate-800"
+                    />
+                    <div class="col-span-4 sm:col-span-4 relative">
+                      <input
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="0.5"
+                        aria-label={`${role.name} tip-out percentage`}
+                        value={role.percent}
+                        onInput={(e) => {
+                          const v = (e.target as HTMLInputElement).value;
+                          setTipOutRoles((prev) => prev.map((r) => (r.id === role.id ? { ...r, percent: v } : r)));
+                        }}
+                        class="w-full px-3 py-2 pr-7 rounded-lg border border-slate-300 bg-white font-mono text-slate-900"
+                      />
+                      <span class="absolute right-2.5 top-2 text-slate-500 font-bold">%</span>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={tipOutRoles.length <= 1}
+                      onClick={() => setTipOutRoles((prev) => prev.filter((r) => r.id !== role.id))}
+                      aria-label={`Remove ${role.name}`}
+                      class="col-span-2 py-2 rounded-lg border border-slate-200 bg-white text-rose-700 hover:bg-rose-50 font-semibold disabled:opacity-40 cursor-pointer"
+                    >
+                      Remove
+                    </button>
                   </div>
-                  <div class="text-xs text-slate-700 font-medium">
-                    Tip Amount Paid: <strong class="text-emerald-800">{tipCurrency}{tipRevResult.tipAmount.toFixed(2)}</strong>
+                ))}
+              </div>
+
+              {tipOutResult && ('error' in tipOutResult ? (
+                <p role="status" class="text-sm text-rose-700 font-medium">{tipOutResult.error}</p>
+              ) : (
+                <div class="p-5 sm:p-6 bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-700 rounded-xl space-y-4">
+                  <div class="flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                      <span class="text-xs uppercase font-bold tracking-wider text-emerald-800">Net Take-Home Tips</span>
+                      <div class={`text-3xl sm:text-4xl font-extrabold font-mono mt-1 ${tipOutResult.exceedsTips ? 'text-rose-700' : 'text-slate-900'}`}>
+                        {tipCurrency}{tipOutResult.netTakeHome.toFixed(2)}
+                      </div>
+                    </div>
+                    <div class="text-xs text-slate-600 sm:text-right space-y-0.5">
+                      <div>Total Support Tip-Out: <strong class="font-mono text-slate-900">{tipCurrency}{tipOutResult.totalTipOut.toFixed(2)}</strong></div>
+                      <div>Pool Base ({tipOutBasis === 'tips' ? 'Shift Tips' : 'Gross Sales'}): <strong class="font-mono text-slate-900">{tipCurrency}{tipOutResult.poolBase.toFixed(2)}</strong></div>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 border-t border-slate-200 text-xs">
+                    {tipOutResult.rolePayouts.map((rp) => (
+                      <div key={rp.name} class="bg-white p-3 rounded-lg border border-slate-200 flex items-center justify-between">
+                        <div>
+                          <div class="font-bold text-slate-800">{rp.name}</div>
+                          <div class="text-2xs text-slate-500">{rp.percent}% of {tipOutBasis === 'tips' ? 'tips' : 'sales'}</div>
+                        </div>
+                        <span class="font-mono font-bold text-emerald-700 text-sm">{tipCurrency}{rp.amount.toFixed(2)}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
               ))}
             </div>
           ) : (
             <>
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="text-2xs font-bold text-slate-500 uppercase tracking-wider mr-1">Service Presets:</span>
-                {[
-                  { label: 'Cafe / Europe', rate: '10' },
-                  { label: 'Delivery', rate: '15' },
-                  { label: 'Restaurant', rate: '18' },
-                  { label: 'Salon / Barber', rate: '20' },
-                  { label: 'Fine Dining', rate: '25' },
-                ].map((preset) => (
-                  <button
-                    key={preset.label}
-                    type="button"
-                    onClick={() => setTipRate(preset.rate)}
-                    class={`px-2.5 py-1 text-2xs font-semibold rounded-lg border transition cursor-pointer ${
-                      tipRate === preset.rate
-                        ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
-                    }`}
-                  >
-                    {preset.label}
-                  </button>
-                ))}
-              </div>
+              {(() => {
+                const servicePresets: Array<{
+                  id: typeof tipServicePreset;
+                  label: string;
+                  rate: string;
+                  hint: string;
+                }> = [
+                  { id: 'restaurant', label: 'Restaurant / Sit-Down', rate: '20', hint: '15% acceptable · 18% good · 20% standard · 25% exceptional on pre-tax subtotal.' },
+                  { id: 'salon', label: 'Hair Stylist / Barber', rate: '20', hint: '20% of total cut, color, or styling service price.' },
+                  { id: 'tattoo', label: 'Tattoo Artist', rate: '20', hint: '20%–25% per session ($20–$30 minimum for small flash tattoos).' },
+                  { id: 'delivery', label: 'DoorDash / Uber Eats', rate: '18', hint: '15%–20% of food subtotal, or $5.00 minimum on small deliveries.' },
+                  { id: 'nails', label: 'Nail Salon / Massage', rate: '20', hint: '20% on full pre-discount service value.' },
+                  { id: 'catering', label: 'Catering / Bartender', rate: '18', hint: '15%–20% or $1–$2 per drink (check invoice for auto-gratuity first).' },
+                ];
+                const activePreset = servicePresets.find((s) => s.id === tipServicePreset);
+                return (
+                  <div class="space-y-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="text-2xs font-bold text-slate-500 uppercase tracking-wider mr-1">Service Presets:</span>
+                      {servicePresets.map((preset) => (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          onClick={() => {
+                            setTipServicePreset(preset.id);
+                            setTipRate(preset.rate);
+                          }}
+                          class={`px-2.5 py-1 text-2xs font-semibold rounded-lg border transition cursor-pointer ${
+                            tipServicePreset === preset.id
+                              ? 'bg-emerald-50 text-emerald-800 border-emerald-400'
+                              : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+                          }`}
+                        >
+                          {preset.label}
+                        </button>
+                      ))}
+                    </div>
+                    {activePreset && (
+                      <p class="text-2xs text-emerald-800 bg-emerald-50/60 border border-emerald-200/70 rounded-lg px-3 py-1.5">
+                        <strong>Etiquette Rule ({activePreset.label}):</strong> {activePreset.hint}
+                      </p>
+                    )}
+                  </div>
+                );
+              })()}
 
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
@@ -1434,7 +1748,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                         type="button"
                         onClick={() => setTipRate(rate)}
                         class={`flex-1 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
-                          tipRate === rate ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          tipRate === rate ? 'bg-emerald-700 text-white shadow-xs' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                         }`}
                       >
                         {rate}%
@@ -1450,9 +1764,19 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                     onInput={(e) => setTipRate((e.target as HTMLInputElement).value)}
                     class="w-full px-4 py-1.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-base"
                   />
+                  <input
+                    type="range"
+                    aria-label="Tip percentage slider"
+                    min="0"
+                    max="40"
+                    step="1"
+                    value={Math.min(40, Math.max(0, parseFloat(tipRate) || 0))}
+                    onInput={(e) => setTipRate((e.target as HTMLInputElement).value)}
+                    class="mt-2 w-full accent-emerald-700 cursor-pointer"
+                  />
                 </div>
                 <div>
-                  <label for="tip-split-input" class="block text-xs font-semibold text-slate-700 mb-1">Split Between (Guests)</label>
+                  <label for="tip-split-input" class="block text-xs font-semibold text-slate-700 mb-1">Split Between (1–50 Guests)</label>
                   <div class="flex items-center space-x-1.5">
                     <button
                       type="button"
@@ -1469,6 +1793,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                       id="tip-split-input"
                       type="number"
                       min="1"
+                      max="50"
                       value={splitCount}
                       onInput={(e) => setSplitCount((e.target as HTMLInputElement).value)}
                       class="flex-1 px-3 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 font-mono text-lg text-center"
@@ -1477,7 +1802,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                       type="button"
                       onClick={() => {
                         const cur = parseInt(splitCount, 10) || 1;
-                        setSplitCount(String(cur + 1));
+                        if (cur < 50) setSplitCount(String(cur + 1));
                       }}
                       class="px-3 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-sm font-bold transition cursor-pointer"
                       title="Increase diners"
@@ -1490,8 +1815,10 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
 
               <div class="p-4 bg-slate-50 border border-slate-200/80 rounded-xl space-y-3 text-xs">
                 <div class="flex flex-wrap items-center justify-between gap-3">
-                  <div class="flex items-center gap-2">
-                    <label for="tip-tax-input" class="font-semibold text-slate-700">Optional Sales Tax (%):</label>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <label for="tip-tax-input" class="font-semibold text-slate-700">
+                      Optional Sales Tax ({tipTaxMode === 'percent' ? '%' : tipCurrency}):
+                    </label>
                     <input
                       id="tip-tax-input"
                       type="number"
@@ -1499,9 +1826,25 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                       step="0.1"
                       value={tipTaxPercent}
                       onInput={(e) => setTipTaxPercent((e.target as HTMLInputElement).value)}
-                      class="w-16 px-2 py-1 rounded border border-slate-300 focus:border-emerald-500 font-mono bg-white"
+                      class="w-20 px-2 py-1 rounded border border-slate-300 focus:border-emerald-500 font-mono bg-white"
                       placeholder="0"
                     />
+                    <div class="inline-flex rounded-lg border border-slate-300 bg-white p-0.5 text-2xs font-bold">
+                      <button
+                        type="button"
+                        onClick={() => setTipTaxMode('percent')}
+                        class={`px-2 py-0.5 rounded cursor-pointer ${tipTaxMode === 'percent' ? 'bg-emerald-700 text-white' : 'text-slate-600'}`}
+                      >
+                        %
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setTipTaxMode('dollar')}
+                        class={`px-2 py-0.5 rounded cursor-pointer ${tipTaxMode === 'dollar' ? 'bg-emerald-700 text-white' : 'text-slate-600'}`}
+                      >
+                        {tipCurrency}
+                      </button>
+                    </div>
                   </div>
                   <div class="flex flex-wrap items-center gap-2">
                     <span class="text-slate-600">Tip basis:</span>
@@ -1509,52 +1852,61 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                       type="button"
                       onClick={() => setTipPreTax(true)}
                       class={`px-2.5 py-1 rounded font-medium transition cursor-pointer ${
-                        tipPreTax ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                        tipPreTax ? 'bg-emerald-700 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
                       }`}
                     >
-                      Pre-tax Subtotal (Recommended)
+                      Tip on Pre-Tax Subtotal (Recommended)
                     </button>
                     <button
                       type="button"
                       onClick={() => setTipPreTax(false)}
                       class={`px-2.5 py-1 rounded font-medium transition cursor-pointer ${
-                        !tipPreTax ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                        !tipPreTax ? 'bg-emerald-700 text-white' : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
                       }`}
                     >
-                      Post-tax Total
+                      Tip on Total After Tax
                     </button>
                   </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/60">
-                  <span class="font-semibold text-slate-700">Rounding Options:</span>
-                  <button
-                    type="button"
-                    onClick={() => setTipRounding('none')}
-                    class={`px-2.5 py-1 rounded font-medium transition cursor-pointer ${
-                      tipRounding === 'none' ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
-                    }`}
-                  >
-                    Exact Cents
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setTipRounding('round-total')}
-                    class={`px-2.5 py-1 rounded font-medium transition cursor-pointer ${
-                      tipRounding === 'round-total' ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
-                    }`}
-                  >
-                    Round Up Total Bill ({tipCurrency})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setTipRounding('round-person')}
-                    class={`px-2.5 py-1 rounded font-medium transition cursor-pointer ${
-                      tipRounding === 'round-person' ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
-                    }`}
-                  >
-                    Round Up Per Person ({tipCurrency})
-                  </button>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200/60">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-semibold text-slate-700">Rounding Options:</span>
+                    <button
+                      type="button"
+                      onClick={() => setTipRounding('none')}
+                      class={`px-2.5 py-1 rounded font-medium transition cursor-pointer ${
+                        tipRounding === 'none' ? 'bg-emerald-700 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
+                      }`}
+                    >
+                      Exact Cents
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setTipRounding('round-total')}
+                      class={`px-2.5 py-1 rounded font-medium transition cursor-pointer ${
+                        tipRounding === 'round-total' ? 'bg-emerald-700 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
+                      }`}
+                    >
+                      Round Up Total Bill ({tipCurrency})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setTipRounding('round-person')}
+                      class={`px-2.5 py-1 rounded font-medium transition cursor-pointer ${
+                        tipRounding === 'round-person' ? 'bg-emerald-700 text-white' : 'bg-white border border-slate-300 text-slate-700 hover:bg-slate-100'
+                      }`}
+                    >
+                      Round Up Per Person ({tipCurrency})
+                    </button>
+                  </div>
+                  {tipResult && parseFloat(tipResult.taxAmount) > 0 && parseFloat(tipResult.preTaxSavings) > 0 && (
+                    <span class="font-semibold text-emerald-800">
+                      {tipPreTax
+                        ? `Pre-tax tipping saves ${tipCurrency}${tipResult.preTaxSavings}`
+                        : `Post-tax adds ${tipCurrency}${tipResult.preTaxSavings} extra`}
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -1575,7 +1927,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                     </div>
                     <div class="sm:text-right text-xs text-slate-600 space-y-0.5">
                       <div>Food &amp; Tax: <strong>{tipCurrency}{tipResult.perPersonFoodAndTax}</strong> / person</div>
-                      <div>Gratuity: <strong>{tipCurrency}{tipResult.perPersonTip}</strong> / person</div>
+                      <div>Gratuity: <strong>{tipCurrency}{tipResult.perPersonTip}</strong> / person · Effective on Subtotal: <strong>{tipResult.effectiveTipPercent}%</strong></div>
                     </div>
                   </div>
 
@@ -1586,7 +1938,9 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                     </div>
                     {parseFloat(tipResult.taxAmount) > 0 && (
                       <div class="bg-white p-3 rounded-lg border border-slate-200">
-                        <div class="text-2xs text-slate-500 uppercase font-bold">Sales Tax ({tipTaxPercent}%)</div>
+                        <div class="text-2xs text-slate-500 uppercase font-bold">
+                          Sales Tax {tipTaxMode === 'percent' ? `(${tipTaxPercent}%)` : ''}
+                        </div>
                         <div class="font-bold font-mono text-slate-900 mt-0.5">{tipCurrency}{tipResult.taxAmount}</div>
                       </div>
                     )}
@@ -1625,6 +1979,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                           setTipRate('18');
                           setSplitCount('2');
                           setTipTaxPercent('0');
+                          setTipTaxMode('percent');
                           setTipRounding('none');
                         }}
                         class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold transition cursor-pointer"
@@ -1634,7 +1989,7 @@ export default function CalculatorShell({ toolId, toolName: _toolName }: Calcula
                       <button
                         type="button"
                         onClick={handleCopyTipSummary}
-                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-xs transition cursor-pointer"
                       >
                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />

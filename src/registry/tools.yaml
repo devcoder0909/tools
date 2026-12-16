@@ -499,30 +499,22 @@
   kind: calculator
   slug: tip-calculator
   name: Tip Calculator
-  title: "Tip Calculator — Free 15%, 18%, 20% & Bill Split"
-  subtitle: Calculate 15%, 18%, 20% or custom restaurant tips before or after tax and split bills evenly to the exact cent.
-  description: "Free tip calculator for 15%, 18%, 20% & custom tips. Split bills to the exact cent, tip pre-tax or post-tax, round totals & see how to calculate tip fast."
+  title: "Tip Calculator – Tax, Split Bill, Delivery & Tip-Out Math"
+  subtitle: "Calculate restaurant gratuities before or after sales tax, switch presets for hair stylists, tattoos, and DoorDash, reverse-check paid totals, or calculate server tip-out pools."
+  description: "Free online tip calculator for restaurants, tax and gratuity, hair stylists, tattoos, DoorDash, and server tip-outs. Split bills and round totals fast."
   engine: calc-tip
   options: []
   presets: []
   content: src/content/tools/tip-calculator.mdx
   faq:
-    - q: How do you calculate a tip?
-      a: Multiply your pre-tax subtotal by the tip rate (e.g., Subtotal × 0.15 for 15% or Subtotal × 0.20 for 20%). Or take 10% by moving the decimal one digit left—double it for 20%, or add half for 15%. Our free tip calculator handles 15%, 18%, 20%, pre-tax/post-tax, and fair group splits automatically.
-    - q: What is the customary tip percentage at restaurants?
-      a: In the United States and Canada, 15% is standard for acceptable service, 18% for good service, and 20% or more for exceptional dining service.
-    - q: How can I split a restaurant bill to the cent?
-      a: Choose Exact Cents and enter the number of guests. When the total cannot divide evenly, the calculator shows who pays one cent more. For a $10 total split three ways, two guests pay $3.33 and one pays $3.34.
-    - q: Should you tip on the pre-tax or post-tax amount?
-      a: Etiquette guides traditionally recommend tipping on the food and beverage subtotal prior to sales tax.
-    - q: How do you calculate an 18% tip quickly in your head?
-      a: Find 10% (move decimal one place left), double it to get 20%, and subtract one-tenth of that amount. Our calculator computes exact 18% cents automatically.
-    - q: How should groups handle unequal orders when splitting a bill?
-      a: When guests order similarly priced meals, split equally. If one or two diners ordered expensive entrees or multiple cocktails, itemize those charges separately before dividing the shared tab.
-    - q: What should you check on the receipt to avoid double-tipping?
-      a: For parties of 5 to 6 or more (or checks in the UK and India), look for an auto-gratuity or service charge line. If an 18% auto-gratuity or 10%–12.5% service charge is already in the total, do not add another full tip.
-    - q: Should you tip before or after a coupon or gift card discount?
-      a: Always calculate your tip on the full pre-discount menu value. If a $100 meal drops to $70 with a $30 coupon or gift card, tip 20% on $100 ($20), not on $70.
+    - q: Should you calculate tip before or after sales tax?
+      a: "Standard etiquette is to calculate your tip on the pre-tax subtotal, not the final taxed total. Using a tax and tip calculator with pre-tax mode saves you 1% to 2% on every bill while still giving your server a full 20% gratuity."
+    - q: How much should I tip on DoorDash, Uber Eats, or grocery delivery?
+      a: "A good baseline for food and grocery delivery is 15% to 20% of the order subtotal, with a $5.00 minimum on small orders. Increase the tip during bad weather, heavy traffic, or large multi-bag grocery deliveries."
+    - q: How much do you tip a hair stylist, nail technician, or tattoo artist?
+      a: "Plan on tipping 20% for hair stylists, barbers, nail salons, and massage therapists based on the full pre-coupon service price. For tattoo artists, 20% per session is standard across the US."
+    - q: How does a restaurant server tip-out calculator work?
+      a: "At the end of a shift, servers share a set percentage of their tips or gross sales with support staff. A tip out calculator multiplies your shift pool by each role’s percentage (such as 10% to the bartender and 15% to the busser) and shows your exact take-home pay."
   related:
     - tip-calculator-before-tax
     - percentage-calculator
@@ -532,19 +524,21 @@
     - bmi-calculator
   indexable: true
   reviewed: true
-  last_reviewed: 2026-12-12T00:00:00.000Z
+  last_reviewed: 2026-12-16T00:00:00.000Z
   reviewer: ZixTool Team
   lang: en
   seo:
     primary_kw: tip calculator
     secondary_kws:
-      - how to calculate tip
+      - tax and tip calculator
       - restaurant tip calculator
-      - bill split calculator
-      - tip calculator online
-      - tip on tax or subtotal
+      - gratuity calculator
+      - tip out calculator
+      - reverse tip calculator
     intent: calculator
     tier: 1
+    sources: Google Search Console live queries & U.S. hospitality etiquette standards
+    last_reviewed: 2026-12-16T00:00:00.000Z
 
 - id: word-counter
   kind: text
