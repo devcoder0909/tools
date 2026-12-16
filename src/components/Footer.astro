@@ -31,10 +31,10 @@ import PromoSlot from './PromoSlot.astro';
 
       <!-- Clean 7 Primary Navigation Links -->
       <nav aria-label="Footer Navigation">
-        <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-slate-600">
+        <ul class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs sm:text-sm font-medium text-slate-600">
           {footerLinks.map((item) => (
             <li>
-              <a href={item.href} class="hover:text-emerald-600 transition-colors">
+              <a href={item.href} class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 transition-colors">
                 {item.label}
               </a>
             </li>
@@ -43,82 +43,80 @@ import PromoSlot from './PromoSlot.astro';
       </nav>
     </div>
 
-    <div class="py-4 border-b border-slate-200/80 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600">
+    <div class="py-4 border-b border-slate-200/80 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600">
       <span class="font-semibold text-slate-700">Flagship Tools:</span>
-      <a href="/heic-to-jpg/" class="hover:text-emerald-700 underline-offset-2 hover:underline">HEIC to JPG</a>
-      <a href="/jfif-to-jpg/" class="hover:text-emerald-700 underline-offset-2 hover:underline">JFIF to JPG</a>
-      <a href="/image-compressor/" class="hover:text-emerald-700 underline-offset-2 hover:underline">Image Compressor</a>
-      <a href="/merge-pdf/" class="hover:text-emerald-700 underline-offset-2 hover:underline">Merge PDF</a>
-      <a href="/tip-calculator/" class="hover:text-emerald-700 underline-offset-2 hover:underline">Tip Calculator</a>
-      <a href="/percentage-calculator/" class="hover:text-emerald-700 underline-offset-2 hover:underline">Percentage Calculator</a>
-      <a href="/age-calculator/" class="hover:text-emerald-700 underline-offset-2 hover:underline">Age Calculator</a>
-      <a href="/discount-calculator/" class="hover:text-emerald-700 underline-offset-2 hover:underline">Discount Calculator</a>
-      <a href="/bmi-calculator/" class="hover:text-emerald-700 underline-offset-2 hover:underline">BMI Calculator</a>
-      <a href="/loan-calculator/" class="hover:text-emerald-700 underline-offset-2 hover:underline">Loan Calculator</a>
-      <a href="/word-counter/" class="hover:text-emerald-700 underline-offset-2 hover:underline">Word Counter</a>
-      <a href="/qr-code-generator/" class="hover:text-emerald-700 underline-offset-2 hover:underline">QR Generator</a>
-      <a href="/formats/png/" class="hover:text-emerald-700 underline-offset-2 hover:underline">PNG Format Guide</a>
+      <a href="/heic-to-jpg/" class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 underline-offset-2 hover:underline">HEIC to JPG</a>
+      <a href="/jfif-to-jpg/" class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 underline-offset-2 hover:underline">JFIF to JPG</a>
+      <a href="/image-compressor/" class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 underline-offset-2 hover:underline">Image Compressor</a>
+      <a href="/merge-pdf/" class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 underline-offset-2 hover:underline">Merge PDF</a>
+      <a href="/tip-calculator/" class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 underline-offset-2 hover:underline">Tip Calculator</a>
+      <a href="/percentage-calculator/" class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 underline-offset-2 hover:underline">Percentage Calculator</a>
+      <a href="/age-calculator/" class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 underline-offset-2 hover:underline">Age Calculator</a>
+      <a href="/discount-calculator/" class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 underline-offset-2 hover:underline">Discount Calculator</a>
+      <a href="/bmi-calculator/" class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 underline-offset-2 hover:underline">BMI Calculator</a>
+      <a href="/loan-calculator/" class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 underline-offset-2 hover:underline">Loan Calculator</a>
+      <a href="/word-counter/" class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 underline-offset-2 hover:underline">Word Counter</a>
+      <a href="/qr-code-generator/" class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 underline-offset-2 hover:underline">QR Generator</a>
+      <a href="/formats/png/" class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 underline-offset-2 hover:underline">PNG Format Guide</a>
     </div>
 
     <!-- Authoritative Web Standards & External References -->
     <div class="border-t border-slate-200/80 pt-6 mb-8">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-500 gap-4">
-        <div>
-          <span class="font-semibold text-slate-700">Standards & Specifications:</span>
-          <span class="ml-2 inline-flex flex-wrap gap-x-4 gap-y-1">
-            <a
-              href="https://www.w3.org/TR/html52/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-emerald-600 transition-colors"
-              title="W3C HTML5 Specification"
-            >
-              W3C HTML5
-            </a>
-            <a
-              href="https://developer.mozilla.org/en-US/docs/Web/API/File_API"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-emerald-600 transition-colors"
-              title="MDN Web Docs File API Reference"
-            >
-              MDN File API
-            </a>
-            <a
-              href="https://webassembly.org/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-emerald-600 transition-colors"
-              title="WebAssembly Official Specifications"
-            >
-              WebAssembly.org
-            </a>
-            <a
-              href="https://www.rfc-editor.org/rfc/rfc7932"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-emerald-600 transition-colors"
-              title="IETF RFC 7932 Compression Standards"
-            >
-              IETF RFC 7932
-            </a>
-            <a
-              href="https://www.iso.org/standard/75839.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="hover:text-emerald-600 transition-colors"
-              title="ISO 32000-2 Document Management - Portable Document Format"
-            >
-              ISO 32000-2
-            </a>
-          </span>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-600 gap-4">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <span class="font-semibold text-slate-700">Standards &amp; Specifications:</span>
+          <a
+            href="https://www.w3.org/TR/html52/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 transition-colors"
+            title="W3C HTML5 Specification"
+          >
+            W3C HTML5
+          </a>
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/API/File_API"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 transition-colors"
+            title="MDN Web Docs File API Reference"
+          >
+            MDN File API
+          </a>
+          <a
+            href="https://webassembly.org/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 transition-colors"
+            title="WebAssembly Official Specifications"
+          >
+            WebAssembly.org
+          </a>
+          <a
+            href="https://www.rfc-editor.org/rfc/rfc7932"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 transition-colors"
+            title="IETF RFC 7932 Compression Standards"
+          >
+            IETF RFC 7932
+          </a>
+          <a
+            href="https://www.iso.org/standard/75839.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center min-h-7 py-1 hover:text-emerald-700 transition-colors"
+            title="ISO 32000-2 Document Management - Portable Document Format"
+          >
+            ISO 32000-2
+          </a>
         </div>
-        <div class="flex items-center space-x-4">
+        <div class="flex items-center space-x-4 shrink-0">
           <a
             href="https://github.com/devcoder0909/tools"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center space-x-1.5 hover:text-slate-900 transition-colors font-medium text-slate-600"
+            class="inline-flex items-center min-h-7 py-1 space-x-1.5 hover:text-slate-900 transition-colors font-medium text-slate-600"
             title={`${siteConfig.brand} Open Source GitHub Repository`}
           >
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -130,16 +128,16 @@ import PromoSlot from './PromoSlot.astro';
       </div>
     </div>
 
-    <div class="border-t border-slate-200/80 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 space-y-4 md:space-y-0">
+    <div class="border-t border-slate-200/80 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-600 space-y-4 md:space-y-0">
       <p>
         &copy; {new Date().getFullYear()} {siteConfig.company}. All tools operate entirely on your client device.
       </p>
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <a href="/privacy/" class="hover:underline">Privacy Policy</a>
-        <a href="/editorial-policy/" class="hover:underline">Editorial Policy</a>
-        <a href="/cookies/" class="hover:underline">Cookie Policy</a>
-        <a href="/terms/" class="hover:underline">Terms of Use</a>
-        <a href="/contact/" class="hover:underline">Contact</a>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <a href="/privacy/" class="inline-flex items-center min-h-7 py-1 hover:underline">Privacy Policy</a>
+        <a href="/editorial-policy/" class="inline-flex items-center min-h-7 py-1 hover:underline">Editorial Policy</a>
+        <a href="/cookies/" class="inline-flex items-center min-h-7 py-1 hover:underline">Cookie Policy</a>
+        <a href="/terms/" class="inline-flex items-center min-h-7 py-1 hover:underline">Terms of Use</a>
+        <a href="/contact/" class="inline-flex items-center min-h-7 py-1 hover:underline">Contact</a>
       </div>
     </div>
   </div>

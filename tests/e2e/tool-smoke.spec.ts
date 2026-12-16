@@ -13,6 +13,16 @@ test.describe('M0 Foundations Smoke Tests', () => {
     await expect(page.locator('#mobile-menu')).not.toContainText('Guides');
     await expect(page.locator('#mobile-menu')).not.toContainText('About');
     await expect(page.locator('#mobile-menu')).not.toContainText('70+');
+
+    const tabs = page.locator('[role="tablist"] [role="tab"]');
+    await expect(tabs).toHaveCount(4);
+    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+    await tabs.nth(1).click();
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs.first()).toHaveAttribute('aria-selected', 'false');
+
+    const stdLinkBox = await page.locator('footer a[href="https://www.rfc-editor.org/rfc/rfc7932"]').boundingBox();
+    expect(stdLinkBox?.height ?? 0).toBeGreaterThanOrEqual(24);
   });
 
   test('heic-to-jpg tool page renders tool shell and how-to steps', async ({ page }) => {

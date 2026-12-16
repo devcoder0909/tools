@@ -358,8 +358,8 @@ export default function HomeConverterShell() {
         <div class="max-w-md mx-auto space-y-3.5">
           <div
             class={`mx-auto w-12 h-12 sm:w-14 sm:h-14 rounded-xl flex items-center justify-center transition-all duration-300 ${isDragging
-                ? 'bg-emerald-600 text-white scale-105 shadow-sm'
-                : 'bg-emerald-50 text-emerald-600 border border-emerald-100 group-hover:scale-105 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600'
+                ? 'bg-emerald-700 text-white scale-105 shadow-sm'
+                : 'bg-emerald-50 text-emerald-700 border border-emerald-100 group-hover:scale-105 group-hover:bg-emerald-700 group-hover:text-white group-hover:border-emerald-700'
               }`}
           >
             <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
@@ -368,14 +368,14 @@ export default function HomeConverterShell() {
           </div>
 
           <div>
-            <div class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-xs hover:shadow-sm transition-all duration-200">
+            <div class="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto px-7 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-xs hover:shadow-sm transition-all duration-200">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
               </svg>
               <span>Choose Photos</span>
             </div>
-            <p class="text-xs text-slate-500 mt-2.5">
-              Drag & drop photos or paste from clipboard <kbd class="px-1.5 py-0.5 rounded bg-slate-100 text-2xs font-mono font-semibold text-slate-500 border border-slate-200">Ctrl+V</kbd>
+            <p class="text-xs text-slate-600 mt-2.5">
+              Drag & drop photos or paste from clipboard <kbd class="px-1.5 py-0.5 rounded bg-slate-100 text-2xs font-mono font-semibold text-slate-700 border border-slate-300">Ctrl+V</kbd>
             </p>
           </div>
         </div>
