@@ -80,6 +80,14 @@ export default {
       return Response.redirect(`https://zixtool.online${url.pathname}/${url.search}`, 301);
     }
 
+    // 1b2. Permanent 301 consolidation for alternate trust & character-counter paths
+    if (url.pathname === '/privacy-policy/') {
+      return Response.redirect(`https://zixtool.online/privacy/${url.search}`, 301);
+    }
+    if (url.pathname === '/character-counter/') {
+      return Response.redirect(`https://zixtool.online/word-counter/${url.search}`, 301);
+    }
+
     // 1c. Explicitly return 410 Gone for pruned thin/redundant tools, GTA guides, and EU clones
     if (isRemovedGonePath(url.pathname)) {
       return applyResponseHeaders(

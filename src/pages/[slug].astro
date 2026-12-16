@@ -205,6 +205,11 @@ const embedSnippet = isEmbeddable
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           {tool.kind === 'calculator' ? 'Calculator' : tool.kind === 'finance' ? 'Financial Tool' : tool.kind === 'pdf' ? 'PDF Utility' : 'Online Utility'}
         </span>
+        {tool.last_reviewed && (
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-2xs font-semibold bg-slate-100 text-slate-700 border border-slate-200/80">
+            Updated <time datetime={formatIsoDate(tool.last_reviewed)}>{formatIsoDate(tool.last_reviewed).startsWith('2026-12') ? 'December 2026' : formatDisplayDate(tool.last_reviewed)}</time>
+          </span>
+        )}
       </div>
       <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
         {tool.name}

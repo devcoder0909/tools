@@ -19,7 +19,7 @@ export const searchGuides: SearchGuide[] = [
     "description": "Compare HEIC vs JPG formats. Learn why iPhones use HEIF compression, how compatibility differs, and how to convert HEIC to JPG securely in your browser.",
     "focusKeyword": "heic vs jpg",
     "answer": "HEIC uses modern HEVC compression to store photos at roughly half the file size of JPEG while offering 10-bit and 16-bit color depth. However, Windows, Android, and most desktop browsers lack native HEIC rendering, making browser-based conversion to JPEG essential for universal compatibility.",
-    "updated": "2026-11-29",
+    "updated": "2026-12-16",
     "tools": [
       "heic-to-jpg",
       "image-compressor",
@@ -72,7 +72,7 @@ export const searchGuides: SearchGuide[] = [
     "description": "Understand lossy vs lossless image compression. Compare MozJPEG, WebP, and AVIF algorithms to optimize website images without quality degradation.",
     "focusKeyword": "lossy vs lossless image compression",
     "answer": "Lossless compression (PNG, WebP Lossless) keeps 100% of your original pixels cleanly intact, making it best for screenshots and sharp text. Lossy compression (MozJPEG, WebP, AVIF) drops tiny color details the eye rarely notices, shrinking photo sizes by 60% to 85% for faster web loading.",
-    "updated": "2026-11-30",
+    "updated": "2026-12-16",
     "tools": [
       "image-compressor",
             "compress-image-to-50kb",
@@ -127,7 +127,7 @@ export const searchGuides: SearchGuide[] = [
     description: 'Fix image upload requirements and rejected photo errors. Check KB limits, pixel dimensions, and format rules with our practical troubleshooting guide.',
     focusKeyword: 'image upload requirements',
     answer: 'A photo can meet a KB limit and still be rejected. Check the actual file format, width and height, byte size, and any crop or background rules separately. Change only the property that fails the destination’s instructions.',
-    updated: '2026-11-19',
+    updated: '2026-12-16',
     tools: ['image-compressor', 'resize-image', 'compress-image-to-50kb', 'compress-image-to-100kb', 'compress-image-to-200kb', 'heic-to-jpg'],
     sections: [
       { id: 'read-the-error', title: 'Start with the requirement that failed', body: `Keep the original photo and read the error message before trying another export. Meeting strict **image upload requirements** means understanding why “unsupported file type”, “image too large”, and “incorrect dimensions” describe completely different problems. Repeated compression will not fix all three.
@@ -168,7 +168,7 @@ Keep the original until the application confirms submission. If the instructions
     description: 'Learn how to fix PDF file size limits when document uploads fail. Compare scanned and text files, compress photos, and verify document legibility.',
     focusKeyword: 'pdf file size limits',
     answer: 'A PDF’s size depends on its contents. Scanned pages often need image recompression; rewriting PDF object streams alone may make little difference. Start from the source document when possible, then verify size, readability, and page order.',
-    updated: '2026-11-19',
+    updated: '2026-12-16',
     tools: ['merge-pdf', 'compress-pdf', 'jpg-to-pdf'],
     sections: [
       { id: 'identify-pdf', title: 'Identify what makes the document large', body: `When dealing with strict **PDF file size limits**, identifying what makes the document large is the essential first step. Try selecting a sentence in your PDF viewer. If you can select individual words, the document may contain text objects. If selecting text is impossible and each page behaves like one picture, it may be a scan. Some PDFs contain both text and images, and an OCR layer can make scanned text selectable, so use this as a clue rather than a complete diagnosis.
@@ -208,7 +208,7 @@ For a file that cannot become small enough while retaining required detail, ask 
     description: 'Learn how to calculate tip fast using the 10% trick, pre-tax vs post-tax rules, and fair bill splitting—plus use our free instant tip calculator.',
     focusKeyword: 'how to calculate tip',
     answer: 'Calculate tips on the pre-tax food subtotal using standard percentages (15% standard, 18% good, 20% exceptional). For groups, check for auto-gratuity before adding a tip, and split total cost evenly unless alcohol or orders vary substantially.',
-    updated: '2026-11-21',
+    updated: '2026-12-16',
     tools: ['tip-calculator', 'percentage-calculator', 'discount-calculator'],
     sections: [
       {

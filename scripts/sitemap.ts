@@ -57,22 +57,22 @@ function generateUrlXml(loc: string, lastmod?: unknown, _changefreq?: string, _p
 export function buildSitemaps() {
   ensureDist();
 
-  // 1. Static Pages Sitemap
+  // 1. Static Pages Sitemap (lastmod reflects actual verified updates)
   const staticPages: { url: string; priority: string; lastmod?: string }[] = [
-    { url: `${siteConfig.url}/`, priority: '1.0', lastmod: '2026-11-30' },
-    { url: `${siteConfig.url}/tools/`, priority: '0.9', lastmod: '2026-11-30' },
-    { url: `${siteConfig.url}/calculators/`, priority: '0.9', lastmod: '2026-11-30' },
+    { url: `${siteConfig.url}/`, priority: '1.0', lastmod: '2026-12-16' },
+    { url: `${siteConfig.url}/tools/`, priority: '0.9', lastmod: '2026-12-16' },
+    { url: `${siteConfig.url}/calculators/`, priority: '0.9', lastmod: '2026-12-16' },
     { url: `${siteConfig.url}/formats/`, priority: '0.8', lastmod: '2026-11-30' },
     { url: `${siteConfig.url}/privacy-explained/`, priority: '0.7', lastmod: '2026-11-30' },
-    { url: `${siteConfig.url}/about/`, priority: '0.5', lastmod: '2026-11-29' },
+    { url: `${siteConfig.url}/about/`, priority: '0.5', lastmod: '2026-12-16' },
     { url: `${siteConfig.url}/editorial-policy/`, priority: '0.5', lastmod: '2026-11-26' },
-    { url: `${siteConfig.url}/privacy/`, priority: '0.3', lastmod: '2026-11-19' },
+    { url: `${siteConfig.url}/privacy/`, priority: '0.5', lastmod: '2026-12-16' },
     { url: `${siteConfig.url}/cookies/`, priority: '0.3', lastmod: '2026-11-19' },
     { url: `${siteConfig.url}/terms/`, priority: '0.3', lastmod: '2026-11-19' },
-    { url: `${siteConfig.url}/contact/`, priority: '0.5', lastmod: '2026-11-30' },
-    { url: `${siteConfig.url}/guides/`, priority: '0.7', lastmod: '2026-11-30' },
-    ...searchGuides.map(guide => ({ url: `${siteConfig.url}/guides/${guide.slug}/`, priority: '0.7', lastmod: guide.updated })),
-    ...topicHubs.map(hub => ({ url: `${siteConfig.url}/topics/${hub.slug}/`, priority: '0.7', lastmod: '2026-11-30' })),
+    { url: `${siteConfig.url}/contact/`, priority: '0.5', lastmod: '2026-12-16' },
+    { url: `${siteConfig.url}/guides/`, priority: '0.8', lastmod: '2026-12-16' },
+    ...searchGuides.map(guide => ({ url: `${siteConfig.url}/guides/${guide.slug}/`, priority: '0.8', lastmod: guide.updated })),
+    ...topicHubs.map(hub => ({ url: `${siteConfig.url}/topics/${hub.slug}/`, priority: '0.8', lastmod: '2026-11-30' })),
   ];
 
   const pagesXml = `<?xml version="1.0" encoding="UTF-8"?>

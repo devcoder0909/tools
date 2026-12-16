@@ -2,9 +2,9 @@
   kind: converter
   slug: heic-to-jpg
   name: HEIC to JPG Converter
-  title: "HEIC to JPG Converter — Free iPhone .heic to .jpg"
+  title: "HEIC to JPG Converter – Free iPhone Photo Converter"
   subtitle: Open iPhone .heic photos anywhere. Drop HEIC files, get clean JPGs locally—nothing uploaded.
-  description: "Convert iPhone HEIC to JPG (.heic to .jpg) free in your browser. Batch convert unlimited Apple photos with zero server uploads & crisp original colors."
+  description: "Convert iPhone HEIC to JPG (.heic to .jpg) free in your browser. Batch convert unlimited Apple photos with zero uploads & original colors."
   from: heic
   to: jpg
   engine: heic-decode+canvas
@@ -73,9 +73,9 @@
   kind: converter
   slug: jfif-to-jpg
   name: JFIF to JPG
-  title: "JFIF to JPG Converter — Fix .jfif Photos Free"
+  title: "JFIF to JPG Converter – Instant Browser Conversion (Free)"
   subtitle: Convert Chrome & Windows .jfif downloads into standard universal JPG images directly in your browser.
-  description: "Free JFIF to JPG converter for Chrome & Windows .jfif downloads. Convert JFIF to crisp universal JPG files directly in your browser with zero uploads."
+  description: "Free JFIF to JPG converter for Chrome & Windows .jfif downloads. Convert JFIF to crisp universal JPG files right in browser with no uploads."
   from: jfif
   to: jpg
   engine: canvas
@@ -163,9 +163,9 @@
   kind: converter
   slug: compress-image-to-50kb
   name: Compress Image to 50KB
-  title: Compress Image to 50KB | Reduce JPG Photo Size
-  subtitle: Reduce photo size to under 50KB for government forms and official portals.
-  description: Free online tool to compress image to 50kb without losing clarity. Perfect for government forms, job portals, and ID uploads with 100% in-browser privacy.
+  title: "Compress Image to 50KB Online Free (Exact KB, No Upload)"
+  subtitle: Reduce photo size to under 50KB with portal upload presets for passport, visa, and job forms.
+  description: "Free online tool to compress image to 50kb with portal presets. Hit exact KB limits for passports, visas, & job forms locally in browser."
   from: image
   to: jpg
   engine: target-size
@@ -191,7 +191,7 @@
     - resize-image
   indexable: true
   reviewed: true
-  last_reviewed: 2026-11-13T00:00:00.000Z
+  last_reviewed: 2026-12-16T00:00:00.000Z
   reviewer: ZixTool Image Engineering Team
   lang: en
   seo:
@@ -209,9 +209,9 @@
   kind: converter
   slug: compress-image-to-100kb
   name: Compress Image to 100KB
-  title: Compress Image to 100KB for Online Forms
-  subtitle: Shrink photos to 100KB or less for job portals and email attachments.
-  description: Compress image to 100KB online free. Reduce photo file size under 100KB for university admissions, job portals, and email with 100% in-browser privacy.
+  title: "Compress Image to 100KB Without Losing Quality (2026)"
+  subtitle: Shrink photos under 100KB with 1-click job, university, and passport portal presets.
+  description: "Compress image to 100kb online free. Shrink JPG, PNG & WebP photos for admissions, jobs, & email in your browser with portal presets."
   from: image
   to: jpg
   engine: target-size
@@ -235,7 +235,7 @@
     - resize-image
   indexable: true
   reviewed: true
-  last_reviewed: 2026-11-13T00:00:00.000Z
+  last_reviewed: 2026-12-16T00:00:00.000Z
   reviewer: ZixTool Image Engineering Team
   lang: en
   seo:
@@ -253,9 +253,9 @@
   kind: converter
   slug: compress-image-to-200kb
   name: Compress Image to 200KB
-  title: Compress Image to 200KB for File Uploads
-  subtitle: Optimize photos to under 200KB. Perfect balance of sharpness and file size.
-  description: Compress image to 200KB online for free. Reduce photo and document scan size strictly under 200KB for visa forms, KYC, and job portals in your browser.
+  title: "Compress Image to 200KB Online Free (Instant & Private)"
+  subtitle: Optimize photos & scans under 200KB with USCIS, DS-160, and KYC portal presets locally.
+  description: "Compress image to 200kb online free. Reduce photos & KYC scans strictly under 200KB with portal upload presets and zero server uploads."
   from: image
   to: jpg
   engine: target-size
@@ -281,7 +281,7 @@
     - resize-image
   indexable: true
   reviewed: true
-  last_reviewed: 2026-11-13T00:00:00.000Z
+  last_reviewed: 2026-12-16T00:00:00.000Z
   reviewer: ZixTool Image Engineering Team
   lang: en
   seo:
@@ -445,7 +445,7 @@
   name: Discount Calculator
   title: "Discount Calculator — Free % Off, Sale Price & Tax"
   subtitle: Calculate single or stacked % off deals, dollar savings, reverse sticker price, and register total after sales tax.
-  description: "Free discount calculator for % off deals, double stacked coupons, BOGO rates & checkout totals with sales tax. Find final sale price and savings in seconds."
+  description: "Free discount calculator for % off deals, double stacked coupons, BOGO rates & sales tax totals. Find final sale price and savings in seconds."
   engine: calc-discount
   options: []
   presets: []
@@ -541,9 +541,9 @@
   kind: text
   slug: word-counter
   name: Word Counter
-  title: Word Counter | Essay Word Limits and Character Count
-  subtitle: Count words, characters, sentences, and estimated reading time.
-  description: Free online word counter to count words, characters, sentences, and reading time in real time. Fast client-side tool with complete in-browser privacy.
+  title: "Word Counter – Live Character, SMS & Social Limit Check"
+  subtitle: Count words, characters, sentences, SMS segments, and X/Instagram/LinkedIn limits locally.
+  description: "Free online word counter and character counter with live X/Twitter, Instagram, LinkedIn, Google meta (155), and 160-char SMS segment limits."
   engine: text-word-count
   options: []
   presets: []
@@ -569,7 +569,7 @@
     - reading-time-calculator
   indexable: true
   reviewed: true
-  last_reviewed: '2026-11-27'
+  last_reviewed: '2026-12-16'
   reviewer: ZixTool Editorial Team
   lang: en
   seo:
@@ -589,7 +589,7 @@
   name: JSON Formatter & Validator
   title: JSON Formatter Online for Readable JSON
   subtitle: Prettify, minify, and validate JSON data instantly in your browser.
-  description: Free online json formatter to prettify, validate, format, and inspect JSON data in your browser. Fast client-side tool with zero server uploads and privacy.
+  description: Free online json formatter to prettify, validate, and inspect JSON data in browser. Fast client-side formatting with zero uploads and privacy.
   engine: text-json
   options: []
   presets: []
@@ -694,7 +694,7 @@
   name: Merge PDF
   title: Merge PDF Online | Combine PDFs into One File
   subtitle: Combine multiple PDF documents into one file directly in browser memory.
-  description: Free online tool to merge pdf files into a single organized document in your browser. Reorder pages, combine reports, and download with zero server uploads.
+  description: Free online tool to merge pdf files into a single document in your browser. Reorder pages, combine reports, and save cleanly with no uploads.
   engine: pdf
   options: []
   presets: []
@@ -747,7 +747,7 @@
   name: Compress PDF
   title: Compress PDF Online | Reduce PDF File Size
   subtitle: Optimize and compress PDF document size locally in browser memory.
-  description: Free online tool to compress pdf files and reduce document size for email and web uploads. Fast in-browser compression with zero server uploads and privacy.
+  description: Free online tool to compress pdf files and reduce document size for email and web uploads. Fast in-browser compression with complete privacy.
   engine: pdf
   options: []
   presets: []
@@ -1003,9 +1003,9 @@
   kind: converter
   slug: avif-to-jpg
   name: AVIF to JPG Converter
-  title: "AVIF to JPG Converter — Free Batch .avif to .jpg"
+  title: "AVIF to JPG Converter – Free, Batch & Private (No Upload)"
   subtitle: Convert .avif photos into universal JPG (92% default) or lossless PNG locally in your browser with zero uploads.
-  description: "Free avif to jpg converter to turn AVIF photos into JPG (70%–100%) or PNG in your browser. Batch export ZIP with 100% private local processing."
+  description: "Free avif to jpg converter to turn .avif photos into JPG (70%–100%) or PNG in your browser. Batch export ZIP with 100% private processing."
   from: image
   to: jpg
   engine: canvas
@@ -1052,9 +1052,9 @@
   kind: media
   slug: us-passport-photo-maker
   name: US Passport Photo Maker
-  title: "US Passport Photo Maker & Official 2x2 Requirements (2026)"
+  title: "US Passport Photo Maker & 2x2 Requirements (4x6 Sheet)"
   subtitle: Crop 1:1 portraits to official 2026 US passport photo requirements (600×600px single JPG or 6-up 4×6 print sheet) free in your browser.
-  description: "Create 2x2 inch photos with our free US passport photo maker. Includes 2026 US passport photo requirements and a 4x6 printable sheet for $0.35 kiosk prints."
+  description: "Create 2x2 photos with our free US passport photo maker. Includes 2026 US passport photo requirements and a 4x6 printable sheet for $0.35 prints."
   from: image
   to: jpg
   engine: canvas
@@ -1103,7 +1103,7 @@
   kind: calculator
   slug: prorated-rent-calculator
   name: Prorated Rent Calculator
-  title: "Prorated Rent Calculator – Free Daily Rent Proration Tool"
+  title: "Prorated Rent Calculator – Accurate Daily Move-In Rent"
   subtitle: Calculate daily rent, step-by-step prorated math, and exact move-in or move-out totals in USD or CAD across 3 standard lease formulas.
   description: "Use our free prorated rent calculator for move-in or move-out daily rent. Learn how to calculate prorated rent with exact month or 30-day lease formulas."
   engine: calc-prorated-rent
@@ -1151,9 +1151,9 @@
   kind: calculator
   slug: tip-calculator-before-tax
   name: Tip Calculator Before Tax (vs. After Sales Tax)
-  title: "Tip Calculator Before Tax — Pre vs Post-Tax Tips"
+  title: "Tip Calculator Before Tax vs. After Tax – Fair Bill Split"
   subtitle: Compare pre-tax etiquette tipping vs. post-tax tipping side by side, extract subtotal from card totals, and see exact dollar savings.
-  description: "Free tip calculator before tax to compare pre-tax subtotal vs. post-tax receipt tips. Enter subtotal or grand total + tax % to see exact dollar savings."
+  description: "Free tip calculator before tax to compare pre-tax subtotal vs. post-tax receipt tips. Enter subtotal or grand total + tax % to see savings."
   engine: calc-tip-tax-compare
   options: []
   presets: []

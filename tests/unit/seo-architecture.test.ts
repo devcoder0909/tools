@@ -90,6 +90,14 @@ describe('search architecture', () => {
     const resRootIndex = await worker.fetch(new Request('https://zixtool.online/index.html'), { ASSETS: { fetch } });
     expect(resRootIndex.status).toBe(301);
     expect(resRootIndex.headers.get('location')).toBe('https://zixtool.online/');
+
+    const resPrivacyPolicy = await worker.fetch(new Request('https://zixtool.online/privacy-policy/'), { ASSETS: { fetch } });
+    expect(resPrivacyPolicy.status).toBe(301);
+    expect(resPrivacyPolicy.headers.get('location')).toBe('https://zixtool.online/privacy/');
+
+    const resCharCounter = await worker.fetch(new Request('https://zixtool.online/character-counter/'), { ASSETS: { fetch } });
+    expect(resCharCounter.status).toBe(301);
+    expect(resCharCounter.headers.get('location')).toBe('https://zixtool.online/word-counter/');
     expect(fetch).not.toHaveBeenCalled();
   });
   it('aligns worker and IndexNow submission key with published verification file', async () => {
@@ -106,7 +114,11 @@ describe('search architecture', () => {
   it('exposes valid AI agent discovery signals in robots.txt and .well-known/ai-catalog.json', () => {
     const robots = fs.readFileSync(path.resolve('public/robots.txt'), 'utf8');
     expect(robots).toContain('Content-Signal:');
+    expect(robots).toContain('Googlebot');
+    expect(robots).toContain('Bingbot');
+    expect(robots).toContain('Applebot');
     expect(robots).toContain('Sitemap: https://zixtool.online/sitemap-index.xml');
+    expect(robots).toContain('Sitemap: https://zixtool.online/sitemap.xml');
     const catalog = JSON.parse(fs.readFileSync(path.resolve('public/.well-known/ai-catalog.json'), 'utf8'));
     expect(catalog.specVersion).toBe('1.0');
     expect(catalog.discovery?.llms_txt).toBe('https://zixtool.online/llms.txt');

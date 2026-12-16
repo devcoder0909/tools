@@ -3,6 +3,15 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 User-agent: OAI-SearchBot
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
@@ -37,3 +46,4 @@ Allow: /
 
 # Allow /internal/ and /embed/ crawling so search engines can read noindex metadata.
 Sitemap: https://zixtool.online/sitemap-index.xml
+Sitemap: https://zixtool.online/sitemap.xml

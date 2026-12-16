@@ -156,7 +156,47 @@ export default function TextShell({ toolId }: TextShellProps) {
             </output>
           </div>
 
-          <div class="flex flex-wrap items-center justify-between text-xs text-slate-500 gap-4 pt-3 border-t border-slate-100">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3" aria-label="Social Media and SMS Character Limits">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Social Media, SEO &amp; SMS Limits</span>
+              <span class="text-xs font-mono font-semibold text-emerald-800">
+                SMS Segments: {stats.chars === 0 ? 0 : Math.ceil(stats.chars / 160)} ({160 - (stats.chars % 160 || (stats.chars > 0 ? 160 : 0))} left in segment)
+              </span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              {[
+                { label: 'X / Twitter', max: 280 },
+                { label: 'Google Meta Desc', max: 155 },
+                { label: 'Instagram Caption', max: 2200 },
+                { label: 'LinkedIn Post', max: 3000 },
+              ].map((platform) => {
+                const diff = platform.max - stats.chars;
+                const pct = Math.min(100, Math.round((stats.chars / platform.max) * 100));
+                const over = diff < 0;
+                return (
+                  <div key={platform.label} class="bg-white p-3 rounded-lg border border-slate-200/90 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-semibold text-slate-800">{platform.label}</span>
+                      <span class={`font-mono font-bold ${over ? 'text-rose-700' : 'text-emerald-800'}`}>
+                        {over ? `${Math.abs(diff)} over` : `${diff} left`}
+                      </span>
+                    </div>
+                    <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                      <div
+                        class={`h-full rounded-full transition-all ${over ? 'bg-rose-600' : pct > 85 ? 'bg-amber-500' : 'bg-emerald-600'}`}
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                    <div class="text-2xs text-slate-600 font-mono">
+                      {stats.chars} / {platform.max.toLocaleString('en-US')} chars
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between text-xs text-slate-600 gap-4 pt-3 border-t border-slate-100">
             <div class="flex items-center gap-4 flex-wrap">
               <span>Paragraphs: <strong class="text-slate-800">{stats.paragraphs}</strong></span>
               <span class="text-slate-300">&bull;</span>
@@ -164,7 +204,7 @@ export default function TextShell({ toolId }: TextShellProps) {
               <span class="text-slate-300">&bull;</span>
               <span>Speaking: <strong class="text-slate-800">{stats.speakingTime}</strong></span>
             </div>
-            <div class="text-slate-400 text-2xs font-mono">100% In-Browser Execution</div>
+            <div class="text-slate-600 text-2xs font-mono">100% In-Browser Execution</div>
           </div>
         </div>
       )}

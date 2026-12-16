@@ -102,10 +102,26 @@ test.describe('M0 Foundations Smoke Tests', () => {
     await page.goto('/word-counter/');
     await expect(page).toHaveTitle(/Word Counter/);
     await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('main')).toContainText('Updated December 2026');
+    const limitsCard = page.locator('[aria-label="Social Media and SMS Character Limits"]');
+    await expect(limitsCard).toContainText('X / Twitter');
+    await expect(limitsCard).toContainText('SMS Segments: 1');
     const textarea = page.locator('textarea').first();
     await expect(textarea).toBeVisible();
     await textarea.fill('ZixTool flagship utilities run fast');
     await expect(page.locator('main')).toContainText('5');
+    await expect(limitsCard).toContainText('245 left');
+  });
+
+  test('compress-image-to-100kb portal presets adjust target KB limit without overflow', async ({ page }) => {
+    await page.goto('/compress-image-to-100kb/');
+    await expect(page.locator('main')).toContainText('Updated December 2026');
+    const presetSelect = page.locator('#portal-preset-select');
+    await expect(presetSelect).toBeVisible();
+    await presetSelect.selectOption('uscis-ds160');
+    await expect(page.locator('main')).toContainText(/240 KB per photo/);
+    const noOverflow = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth);
+    expect(noOverflow).toBe(true);
   });
 
   test('bmi-calculator renders metric and imperial controls cleanly', async ({ page }) => {

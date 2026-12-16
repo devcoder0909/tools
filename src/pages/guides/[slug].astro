@@ -49,8 +49,14 @@ if (guideFaqs.length > 0) {
 <Layout title={guide.title} description={guide.description} canonical={canonical} type="article" jsonLd={schemas} ogImage={guideDiagram}>
   <article class="max-w-4xl mx-auto px-4 sm:px-6 py-8 text-slate-700 leading-relaxed">
     <Breadcrumbs items={breadcrumbs} />
-    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-6 mb-4">{guide.title}</h1>
-    <p class="text-sm text-slate-500 mb-6">By <a class="underline" href="/about/">ZixTool</a> · Updated <time datetime={guide.updated}>{guide.updated}</time></p>
+    <div class="flex flex-wrap items-center gap-2 mt-6 mb-3">
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-2xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 uppercase tracking-wide">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-600" aria-hidden="true"></span>
+        Updated December 2026
+      </span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">{guide.title}</h1>
+    <p class="text-sm text-slate-600 mb-6">By <a class="underline" href="/about/">ZixTool</a> · Published &amp; Verified <time datetime={guide.updated}>{guide.updated}</time></p>
     <p class="guide-direct-answer text-lg leading-relaxed border-l-4 border-emerald-600 pl-5 mb-8">{guide.answer}</p>
     <nav aria-label="Guide contents" class="border-y border-slate-200 py-5 mb-8">
       <p class="font-semibold text-slate-900 mb-2">In this guide</p>

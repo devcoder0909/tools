@@ -16,17 +16,18 @@ interface DimensionPreset {
 }
 
 const PHOTO_PRESETS: DimensionPreset[] = [
-  { id: 'none', label: 'Original Size', width: 0, height: 0, defaultKb: 200 },
-  { id: 'us-passport-photo-resizer', label: 'US Passport 2×2" (600×600px)', width: 600, height: 600, defaultKb: 240 },
-  { id: 'canada-visa-photo-resizer', label: 'Canada IRCC (420×540px)', width: 420, height: 540, defaultKb: 240 },
-  { id: 'schengen-visa-photo-resizer', label: 'Schengen Visa (413×531px)', width: 413, height: 531, defaultKb: 240 },
-  { id: 'uk-passport-photo-resizer', label: 'UK Passport (600×750px)', width: 600, height: 750, defaultKb: 240 },
-  { id: 'india-passport-photo-resizer', label: 'India Passport 2×2" (600×600px)', width: 600, height: 600, defaultKb: 200 },
+  { id: 'none', label: 'Keep Original Dimensions', width: 0, height: 0, defaultKb: 200 },
+  { id: 'uscis-ds160', label: 'USCIS / DS-160 Visa Portal (Max 240KB, 600×600px)', width: 600, height: 600, defaultKb: 240 },
+  { id: 'passport-id-50-100', label: 'Passport / ID Renewal Upload (50KB–100KB)', width: 600, height: 600, defaultKb: 100 },
+  { id: 'job-university-100', label: 'Job Application / University Portal (Max 100KB)', width: 0, height: 0, defaultKb: 100 },
+  { id: 'web-email-200', label: 'Web / Email Attachment (Max 200KB)', width: 0, height: 0, defaultKb: 200 },
+  { id: 'canada-visa-photo-resizer', label: 'Canada IRCC (420×540px, 240KB)', width: 420, height: 540, defaultKb: 240 },
+  { id: 'uk-passport-photo-resizer', label: 'UK Passport (600×750px, 240KB)', width: 600, height: 750, defaultKb: 240 },
 ];
 
 function resolveInitialPreset(toolId: string): string {
   if (PHOTO_PRESETS.some((p) => p.id === toolId)) return toolId;
-  if (toolId === 'passport-photo-resizer') return 'us-passport-photo-resizer';
+  if (toolId === 'passport-photo-resizer') return 'uscis-ds160';
   return 'none';
 }
 
@@ -365,7 +366,7 @@ export default function TargetSizeShell({
                 onClick={() => setTargetKb(kb)}
                 class={`px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer ${
                   targetKb === kb
-                    ? 'bg-emerald-600 text-white shadow-2xs'
+                    ? 'bg-emerald-700 text-white shadow-2xs'
                     : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
                 }`}
               >
@@ -393,28 +394,32 @@ export default function TargetSizeShell({
         </div>
 
         <div class="flex items-center flex-wrap gap-3">
-          {toolId.endsWith('-photo-resizer') && (
-            <div class="flex items-center space-x-2">
-              <label class="text-xs font-bold text-slate-700 uppercase tracking-wider">Photo Standard:</label>
-              <select
-                value={dimensionPresetId}
-                onChange={(e) => {
-                  const id = (e.target as HTMLSelectElement).value;
-                  setDimensionPresetId(id);
-                  const found = PHOTO_PRESETS.find((p) => p.id === id);
-                  if (found && found.id !== 'none') setTargetKb(found.defaultKb);
-                }}
-                class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-2xs cursor-pointer"
-              >
-                {PHOTO_PRESETS.map((p) => (
-                  <option key={p.id} value={p.id}>{p.label}</option>
-                ))}
-              </select>
-            </div>
-          )}
           <div class="flex items-center space-x-2">
-            <label class="text-xs font-bold text-slate-700 uppercase tracking-wider">Format:</label>
+            <label for="portal-preset-select" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Portal Requirement Preset:</label>
             <select
+              id="portal-preset-select"
+              value={dimensionPresetId}
+              onChange={(e) => {
+                const id = (e.target as HTMLSelectElement).value;
+                setDimensionPresetId(id);
+                const found = PHOTO_PRESETS.find((p) => p.id === id);
+                if (found && found.id !== 'none') {
+                  const adjustedKb =
+                    id === 'passport-id-50-100' && toolId === 'compress-image-to-50kb' ? 50 : found.defaultKb;
+                  setTargetKb(adjustedKb);
+                }
+              }}
+              class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-2xs cursor-pointer max-w-full"
+            >
+              {PHOTO_PRESETS.map((p) => (
+                <option key={p.id} value={p.id}>{p.label}</option>
+              ))}
+            </select>
+          </div>
+          <div class="flex items-center space-x-2">
+            <label for="target-output-format" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Format:</label>
+            <select
+              id="target-output-format"
               value={outputFormat}
               onChange={(e) => setOutputFormat((e.target as HTMLSelectElement).value as any)}
               class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-2xs cursor-pointer"
@@ -473,18 +478,18 @@ export default function TargetSizeShell({
           </div>
 
           <div>
-            <div class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-xs hover:shadow-sm transition-all active:scale-[0.99]">
+            <div class="inline-flex items-center justify-center gap-2 w-full sm:w-auto px-7 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm shadow-xs hover:shadow-sm transition-all active:scale-[0.99]">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
               </svg>
               <span>Choose Images</span>
             </div>
-            <p class="text-xs text-slate-500 mt-2.5">
+            <p class="text-xs text-slate-600 mt-2.5">
               Drag &amp; drop photos or paste from clipboard (Ctrl+V)
             </p>
           </div>
 
-          <p class="text-2xs text-slate-400 pt-0.5">
+          <p class="text-2xs text-slate-600 pt-0.5">
             Automatic compression to &le; {targetKb} KB per photo
           </p>
         </div>

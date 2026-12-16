@@ -38,7 +38,6 @@ export const REMOVED_TOOL_SLUGS = [
   'typing-test',
   'compress-image-to-20kb',
   'mortgage-calculator',
-  'character-counter',
   'celsius-to-fahrenheit',
   'online-calculator',
   'online-stopwatch',
