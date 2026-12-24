@@ -18,16 +18,16 @@ import AttachmentTool from '../components/AttachmentTool.astro';
 >
   <h1>Winmail.dat opener</h1>
   <p class="tool-lead">
-    Unpack Microsoft Outlook TNEF attachments in your browser. Zero uploads, sandboxed HTML preview, and sanitised filenames.
+    Open Outlook <code>winmail.dat</code> attachments right in your browser. Nothing is uploaded, and internet images and scripts are blocked.
   </p>
 
   <AttachmentTool
     mode="winmail-dat-opener"
     accept=".dat,application/ms-tnef,application/vnd.ms-tnef"
-    dropLabel="Drop a winmail.dat (or ATT0001.dat) file here"
-    buttonLabel="Choose winmail.dat"
-    sampleLabel="Try a sample winmail.dat"
-    limitNote="Limit: 50 MB · Checks TNEF signature (0x223E9F78) first · Scripts and remote images are blocked."
+    dropLabel="Drop a winmail.dat file here"
+    buttonLabel="Choose a file"
+    sampleLabel="Try a sample file"
+    limitNote="Up to 50 MB. Nothing leaves your device."
   />
 
   <div class="direct-answer prose">

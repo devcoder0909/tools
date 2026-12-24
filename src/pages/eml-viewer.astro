@@ -18,16 +18,16 @@ import AttachmentTool from '../components/AttachmentTool.astro';
 >
   <h1>EML viewer</h1>
   <p class="tool-lead">
-    Read <code>.eml</code> messages, headers, attachments, and nested <code>winmail.dat</code> parts in your browser. Zero uploads and sandboxed HTML.
+    Read saved <code>.eml</code> emails and save their attached files right in your browser. Nothing is uploaded.
   </p>
 
   <AttachmentTool
     mode="eml-viewer"
     accept=".eml,message/rfc822"
     dropLabel="Drop an .eml email file here"
-    buttonLabel="Choose EML file"
-    sampleLabel="Try a sample EML"
-    limitNote="Limit: 50 MB · RFC 5322 / MIME parsed locally · Scripts and remote tracking images are blocked."
+    buttonLabel="Choose a file"
+    sampleLabel="Try a sample file"
+    limitNote="Up to 50 MB. Scripts and internet tracking images are blocked."
   />
 
   <div class="direct-answer prose">

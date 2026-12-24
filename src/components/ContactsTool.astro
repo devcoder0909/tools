@@ -13,6 +13,21 @@ const inputId = `file-input-${mode}`;
 ---
 
 <section class="tool-panel" data-contacts-tool data-tool-mode={mode} aria-label={dropLabel}>
+  <ol class="stepper" aria-label="Steps" data-stepper>
+    <li class="step-item" data-step="1" data-state="active">
+      <span class="step-num" aria-hidden="true">1</span>
+      <span>Add file</span>
+    </li>
+    <li class="step-item" data-step="2" data-state="todo">
+      <span class="step-num" aria-hidden="true">2</span>
+      <span>Check preview</span>
+    </li>
+    <li class="step-item" data-step="3" data-state="todo">
+      <span class="step-num" aria-hidden="true">3</span>
+      <span>Download</span>
+    </li>
+  </ol>
+
   <div class="dropzone" data-dropzone>
     <p class="dropzone-title">{dropLabel}</p>
     <div class="dropzone-actions">
@@ -45,7 +60,7 @@ const inputId = `file-input-${mode}`;
 
   <noscript>
     <p class="noscript-box">
-      JavaScript is required to run file conversion privately inside your browser. Files are never uploaded to a server.
+      JavaScript is required to convert files privately inside your browser. Files are never uploaded to a server.
     </p>
   </noscript>
 </section>

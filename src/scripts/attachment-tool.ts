@@ -39,6 +39,10 @@ function clear(node: Element): void {
   while (node.firstChild) node.removeChild(node.firstChild);
 }
 
+function plural(n: number, singular: string, pluralForm = `${singular}s`): string {
+  return `${n.toLocaleString()} ${n === 1 ? singular : pluralForm}`;
+}
+
 function formatBytes(n: number): string {
   if (n < 1024) return `${n} B`;
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
@@ -58,6 +62,55 @@ function bytesToDataUri(bytes: Uint8Array, mime: string): string {
   return `data:${mime};base64,${btoa(binary)}`;
 }
 
+function friendlyDatLabel(kind: string): string {
+  const labels: Record<string, string> = {
+    tnef: 'Outlook email attachment',
+    plain_text: 'Plain text file',
+    vcf: 'Contact card file (.vcf)',
+    ics: 'Calendar invite (.ics)',
+    eml: 'Email message (.eml)',
+    genomics_vcf: 'DNA/genetics file (not supported)',
+    pdf: 'PDF document',
+    png: 'PNG image',
+    jpeg: 'JPEG image',
+    gif: 'GIF image',
+    zip: 'ZIP archive',
+    gzip: 'GZIP archive',
+    sqlite: 'SQLite database',
+    unknown_binary: 'Unknown file type'
+  };
+  return labels[kind] ?? kind.replace(/_/g, ' ');
+}
+
+function friendlyAttachmentError(raw: string): { text: string; linkHref?: string; linkLabel?: string } {
+  const lower = raw.toLowerCase();
+  if (lower.includes('magic signature') || lower.includes('not a valid winmail.dat')) {
+    return {
+      text: 'This file is not an Outlook winmail.dat attachment (it does not start with the Outlook header). Check what kind of file it really is with the DAT file opener.',
+      linkHref: '/dat-file-opener/',
+      linkLabel: 'Open DAT file opener'
+    };
+  }
+  if (lower.includes('empty')) {
+    return {
+      text: 'This file is empty (0 bytes), so there is nothing to show. Download or save it again from your email app and check that its size is above 0 bytes.'
+    };
+  }
+  if (lower.includes('cut off') || lower.includes('incomplete') || lower.includes('truncated')) {
+    return {
+      text: `${raw} Email apps sometimes cut off attachments when forwarding messages.`
+    };
+  }
+  if (lower.includes('exceeds') && lower.includes('limit')) {
+    return {
+      text: `${raw} Larger files cannot be opened safely in a browser tab (limit: 50 MB). Try a desktop viewer on your computer instead.`
+    };
+  }
+  return {
+    text: `${raw} Try downloading the attachment again from your email app and opening it here.`
+  };
+}
+
 /**
  * Sanitises untrusted email HTML using an inert DOMParser document, then wraps it with a
  * strict meta CSP. Output is ALWAYS placed inside <iframe sandbox="" referrerpolicy="no-referrer">.
@@ -71,14 +124,12 @@ function buildSandboxedSrcdoc(
   let blockedRemoteCount = 0;
   let strippedActiveCount = 0;
 
-  // Strip active or navigation-altering elements completely.
   for (const selector of ['script', 'iframe', 'frame', 'frameset', 'object', 'embed', 'applet', 'base', 'link', 'form', 'meta']) {
     const found = doc.querySelectorAll(selector);
     strippedActiveCount += found.length;
     found.forEach((n) => n.remove());
   }
 
-  // Case-insensitive CID lookup for safe inline images only (never SVG).
   const cidLookup = new Map<string, SafeAttachment>();
   for (const [k, att] of Object.entries(inlineImages)) {
     const cleanKey = k.replace(/^<|>$/g, '').toLowerCase();
@@ -87,7 +138,17 @@ function buildSandboxedSrcdoc(
     }
   }
 
-  // Clean attributes across all elements.
+  // Replace blocked remote <img> tags with plain text note so users do not see broken icons.
+  doc.querySelectorAll('img').forEach((img) => {
+    const src = (img.getAttribute('src') ?? '').trim();
+    if (/^(https?:)?\/\//i.test(src)) {
+      blockedRemoteCount++;
+      const note = doc.createElement('span');
+      note.textContent = '[Image blocked for privacy]';
+      img.replaceWith(note);
+    }
+  });
+
   doc.querySelectorAll('*').forEach((node) => {
     for (const attr of Array.from(node.attributes)) {
       const name = attr.name.toLowerCase();
@@ -99,7 +160,6 @@ function buildSandboxedSrcdoc(
         continue;
       }
 
-      // Drop inline styles so strict parent CSP (style-src 'self') is never violated.
       if (name === 'style') {
         node.removeAttribute(attr.name);
         continue;
@@ -135,7 +195,6 @@ function buildSandboxedSrcdoc(
     }
   });
 
-  // Remove <style> elements for clean compatibility with strict style-src 'self'.
   doc.querySelectorAll('style').forEach((n) => n.remove());
 
   const metaCsp =
@@ -145,7 +204,15 @@ function buildSandboxedSrcdoc(
   return { srcdoc, blockedRemoteCount, strippedActiveCount };
 }
 
-function initAttachmentTool(root: HTMLElement): void {
+export function mountAttachmentTool(root: HTMLElement, initialFile?: File): void {
+  if (root.dataset.mounted === 'true') {
+    if (initialFile) {
+      root.dispatchEvent(new CustomEvent('zixtool:load-file', { detail: initialFile }));
+    }
+    return;
+  }
+  root.dataset.mounted = 'true';
+
   const mode = root.dataset.toolMode as AttachmentMode;
   const worker = new Worker(new URL('../workers/attachment-worker.ts', import.meta.url), {
     type: 'module'
@@ -154,6 +221,7 @@ function initAttachmentTool(root: HTMLElement): void {
   let jobCounter = 0;
   let activeJobId: string | null = null;
   let pushNested = false;
+  let lastSavedNote: string | null = null;
   const viewStack: ViewEntry[] = [];
 
   const dropzone = root.querySelector<HTMLElement>('[data-dropzone]')!;
@@ -165,20 +233,38 @@ function initAttachmentTool(root: HTMLElement): void {
   const progressBox = root.querySelector<HTMLElement>('[data-progress-box]')!;
   const progressLabel = root.querySelector<HTMLElement>('[data-progress-label]')!;
   const cancelBtn = root.querySelector<HTMLButtonElement>('[data-cancel-btn]')!;
+  const stepper = root.querySelector<HTMLElement>('[data-stepper]');
+
+  function setStep(activeStep: 1 | 2 | 3): void {
+    if (!stepper) return;
+    stepper.querySelectorAll<HTMLElement>('.step-item').forEach((item) => {
+      const n = Number(item.dataset.step);
+      if (n < activeStep) item.dataset.state = 'done';
+      else if (n === activeStep) item.dataset.state = 'active';
+      else item.dataset.state = 'todo';
+    });
+  }
 
   function announce(msg: string): void {
     statusRegion.textContent = msg;
   }
 
-  function showError(msg: string): void {
+  function showError(rawMsg: string): void {
+    const info = friendlyAttachmentError(rawMsg);
+    clear(errorBox);
     errorBox.hidden = false;
-    errorBox.textContent = msg;
-    announce(msg);
+    errorBox.append(el('span', {}, info.text));
+    if (info.linkHref && info.linkLabel) {
+      errorBox.append(el('span', {}, ' '));
+      errorBox.append(el('a', { href: info.linkHref }, info.linkLabel));
+    }
+    setStep(1);
+    announce(info.text);
   }
 
   function clearError(): void {
     errorBox.hidden = true;
-    errorBox.textContent = '';
+    clear(errorBox);
   }
 
   function showProgress(label: string): void {
@@ -195,7 +281,7 @@ function initAttachmentTool(root: HTMLElement): void {
     return `att-job-${jobCounter}`;
   }
 
-  function downloadBytes(data: Uint8Array | ArrayBuffer, mime: string, fileName: string): void {
+  function downloadBytes(data: Uint8Array | ArrayBuffer, mime: string, fileName: string, count = 1): void {
     const buf =
       data instanceof ArrayBuffer
         ? data
@@ -209,6 +295,10 @@ function initAttachmentTool(root: HTMLElement): void {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    lastSavedNote = `Saved ${fileName} (${plural(count, 'file')}). Check unfamiliar attachments before opening them on your device.`;
+    setStep(3);
+    renderCurrent();
+    announce(`Saved ${fileName}.`);
   }
 
   function resetTool(): void {
@@ -217,12 +307,14 @@ function initAttachmentTool(root: HTMLElement): void {
       activeJobId = null;
     }
     pushNested = false;
+    lastSavedNote = null;
     viewStack.length = 0;
     fileInput.value = '';
     hideProgress();
     clearError();
     workspace.hidden = true;
     dropzone.hidden = false;
+    setStep(1);
     clear(workspace);
     announce('Cleared. Ready for a new file.');
   }
@@ -256,8 +348,12 @@ function initAttachmentTool(root: HTMLElement): void {
     if (msg.type === 'result' && msg.data) {
       const data = msg.data as Record<string, unknown>;
       if (data.kind === 'download') {
-        downloadBytes(data.buffer as ArrayBuffer, data.mime as string, data.fileName as string);
-        announce(`Downloaded ${data.fileName} (${data.count} file(s)).`);
+        downloadBytes(
+          data.buffer as ArrayBuffer,
+          data.mime as string,
+          data.fileName as string,
+          data.count as number
+        );
         return;
       }
 
@@ -268,7 +364,7 @@ function initAttachmentTool(root: HTMLElement): void {
       if (data.kind === 'tnef') {
         const tnef = data.tnef as TnefContainer;
         const fatal = tnef.issues.find((i) => i.severity === 'error');
-        if (fatal && !tnef.validSignature) {
+        if (fatal) {
           pushNested = false;
           showError(fatal.message);
           return;
@@ -311,11 +407,13 @@ function initAttachmentTool(root: HTMLElement): void {
 
       if (!pushNested) viewStack.length = 0;
       pushNested = false;
+      lastSavedNote = null;
       viewStack.push(entry);
 
       clearError();
       dropzone.hidden = true;
       workspace.hidden = false;
+      setStep(2);
       renderCurrent();
       announce(`Opened ${fileName}.`);
     }
@@ -323,6 +421,10 @@ function initAttachmentTool(root: HTMLElement): void {
 
   function startFile(fileName: string, buffer: ArrayBuffer, asNestedTnef = false): void {
     clearError();
+    if (buffer.byteLength === 0) {
+      showError('This file is empty.');
+      return;
+    }
     pushNested = asNestedTnef;
     const jobId = nextJobId();
     activeJobId = jobId;
@@ -359,7 +461,6 @@ function initAttachmentTool(root: HTMLElement): void {
     if (!entry) return;
     clear(workspace);
 
-    // 1. Verdict / file summary bar
     const tnefObj = entry.kind === 'tnef' ? entry.tnef : entry.kind === 'dat' ? entry.dat?.tnef : undefined;
     const emlObj = entry.kind === 'eml' ? entry.eml : undefined;
     const datObj = entry.kind === 'dat' ? entry.dat : undefined;
@@ -372,21 +473,22 @@ function initAttachmentTool(root: HTMLElement): void {
     const bar = el('div', { class: 'tool-bar' });
     const left = el('div', { class: 'verdict-group' });
     if (viewStack.length > 1) {
-      const backBtn = el('button', { type: 'button', class: 'btn' }, 'Back to parent email');
+      const backBtn = el('button', { type: 'button', class: 'btn' }, 'Back to email');
       backBtn.addEventListener('click', () => {
         viewStack.pop();
+        lastSavedNote = null;
         renderCurrent();
       });
       left.append(backBtn);
     }
 
     const badgeText = tnefObj?.validSignature
-      ? 'TNEF verified (0x223E9F78)'
+      ? 'Outlook attachment'
       : emlObj
-        ? 'EML message parsed'
+        ? 'Email ready'
         : datObj
-          ? `Detected: ${datObj.detectedKind.replace(/_/g, ' ')}`
-          : 'Loaded';
+          ? friendlyDatLabel(datObj.detectedKind)
+          : 'Ready';
 
     left.append(el('span', { class: verdictStatus === 'ok' ? 'verdict-badge verdict-ok' : 'verdict-badge verdict-warn' }, badgeText));
     const fileLabel = el('span', { class: 'tool-meta' }, `${entry.fileName} `);
@@ -398,14 +500,13 @@ function initAttachmentTool(root: HTMLElement): void {
     bar.append(left, resetBtn);
     workspace.append(bar);
 
-    // Honest DAT banner when non-TNEF
+    // Honest banner for non-Outlook .dat files
     if (datObj && !datObj.tnef?.validSignature) {
       const cls = datObj.detectedKind === 'genomics_vcf' ? 'notice notice-error' : datObj.detectedKind === 'unknown_binary' ? 'notice' : 'notice notice-ok';
-      const noteP = el('p', { class: cls }, datObj.honestNote);
-      workspace.append(noteP);
+      workspace.append(el('p', { class: cls }, datObj.honestNote));
       if (datObj.detectedKind === 'vcf') {
         const linkRow = el('p', { class: 'hint-row' });
-        linkRow.append(el('a', { href: '/vcf-to-csv/' }, 'Open this contact file in VCF to CSV converter'));
+        linkRow.append(el('a', { href: '/vcf-to-csv/' }, 'Open this contact file in VCF to CSV'));
         workspace.append(linkRow);
       } else if (datObj.detectedKind === 'eml') {
         const linkRow = el('p', { class: 'hint-row' });
@@ -414,24 +515,21 @@ function initAttachmentTool(root: HTMLElement): void {
       }
     }
 
-    // 2. Metadata key-value list
+    // Plain human-readable metadata only (technical fields moved to Details tab)
     const metaRows: [string, string][] = [];
     if (tnefObj) {
       if (tnefObj.subject) metaRows.push(['Subject', tnefObj.subject]);
       if (tnefObj.from) metaRows.push(['From', tnefObj.from]);
-      if (tnefObj.recipients.length > 0) metaRows.push(['Recipients', tnefObj.recipients.join(', ')]);
-      if (tnefObj.sentDate) metaRows.push(['Date sent', tnefObj.sentDate]);
-      if (tnefObj.messageClass) metaRows.push(['Message class', tnefObj.messageClass]);
-      if (tnefObj.oemCodepage) metaRows.push(['OEM codepage', String(tnefObj.oemCodepage)]);
+      if (tnefObj.recipients.length > 0) metaRows.push(['To', tnefObj.recipients.join(', ')]);
+      if (tnefObj.sentDate) metaRows.push(['Date', tnefObj.sentDate]);
     } else if (emlObj) {
       if (emlObj.subject) metaRows.push(['Subject', emlObj.subject]);
       if (emlObj.from) metaRows.push(['From', emlObj.from]);
       if (emlObj.to.length > 0) metaRows.push(['To', emlObj.to.join(', ')]);
       if (emlObj.cc.length > 0) metaRows.push(['Cc', emlObj.cc.join(', ')]);
-      if (emlObj.replyTo) metaRows.push(['Reply-To', emlObj.replyTo]);
+      if (emlObj.replyTo) metaRows.push(['Reply to', emlObj.replyTo]);
       if (emlObj.date) metaRows.push(['Date', emlObj.date]);
     } else if (datObj) {
-      metaRows.push(['Signature (first 16 bytes)', datObj.signatureHex || '(empty)']);
       metaRows.push(['File size', formatBytes(datObj.byteLength)]);
     }
 
@@ -443,19 +541,18 @@ function initAttachmentTool(root: HTMLElement): void {
       workspace.append(dl);
     }
 
-    // 3. Tabs
     const attachments = tnefObj?.attachments ?? emlObj?.attachments ?? [];
     const embeddedCount = (tnefObj?.embeddedContacts.length ?? 0) + (tnefObj?.embeddedEvents.length ?? 0);
 
     const tabs: { id: string; label: string }[] = [];
     if (tnefObj || emlObj) {
-      tabs.push({ id: 'body', label: 'Message body' });
+      tabs.push({ id: 'body', label: 'Message' });
       tabs.push({ id: 'attachments', label: `Attachments (${attachments.length})` });
     }
     if (embeddedCount > 0) {
-      tabs.push({ id: 'embedded', label: `Calendar / Contacts (${embeddedCount})` });
+      tabs.push({ id: 'embedded', label: `Contacts / Invites (${embeddedCount})` });
     }
-    tabs.push({ id: 'details', label: datObj && !tnefObj ? 'Preview & Hex' : 'Details & headers' });
+    tabs.push({ id: 'details', label: datObj && !tnefObj ? 'Preview' : 'Details' });
 
     if (!tabs.some((t) => t.id === entry.activeTab)) {
       entry.activeTab = tabs[0]!.id;
@@ -495,10 +592,16 @@ function initAttachmentTool(root: HTMLElement): void {
 
     workspace.append(panel);
 
+    if (lastSavedNote) {
+      const box = el('div', { class: 'post-dl-box', role: 'status' });
+      box.append(el('p', {}, lastSavedNote));
+      workspace.append(box);
+    }
+
     const issues = tnefObj?.issues ?? emlObj?.issues ?? datObj?.issues ?? [];
     if (issues.length > 0) {
       const details = el('details', { class: 'issues-panel' });
-      details.append(el('summary', {}, `${issues.length} notice(s) from parser`));
+      details.append(el('summary', {}, `${plural(issues.length, 'note')} about this file`));
       const ul = el('ul', { class: 'issues-list' });
       for (const issue of issues) {
         ul.append(el('li', {}, issue.message));
@@ -519,12 +622,12 @@ function initAttachmentTool(root: HTMLElement): void {
     const rtf = tnefObj?.bodyRtf;
 
     const formats: { id: 'html' | 'plain' | 'rtf'; label: string }[] = [];
-    if (html) formats.push({ id: 'html', label: 'Sandboxed HTML' });
+    if (html) formats.push({ id: 'html', label: 'Formatted message (safe view)' });
     if (plain) formats.push({ id: 'plain', label: 'Plain text' });
-    if (rtf?.rawRtf) formats.push({ id: 'rtf', label: `RTF (${rtf.magic})` });
+    if (rtf?.rawRtf) formats.push({ id: 'rtf', label: 'Formatted text (RTF)' });
 
     if (formats.length === 0) {
-      panel.append(el('p', { class: 'tool-limits' }, 'No text, HTML, or RTF message body was stored in this file. Check the Attachments tab.'));
+      panel.append(el('p', { class: 'tool-limits' }, 'No message text was stored inside this file. Check the Attachments tab to see included files.'));
       return;
     }
 
@@ -557,12 +660,12 @@ function initAttachmentTool(root: HTMLElement): void {
       const inlineImages = emlObj?.inlineImages ?? {};
       const { srcdoc, blockedRemoteCount, strippedActiveCount } = buildSandboxedSrcdoc(html, inlineImages);
 
-      const notes: string[] = ['Rendered inside a sandboxed iframe (scripts and remote content blocked).'];
+      const notes: string[] = ['Safe view: scripts and internet images are blocked.'];
       if (rawFlags.hasScripts || rawFlags.hasEventHandlers || strippedActiveCount > 0) {
-        notes.push(`${strippedActiveCount} active/markup tag(s) removed.`);
+        notes.push(`Removed ${plural(strippedActiveCount, 'unsafe item')}.`);
       }
       if (rawFlags.hasRemoteResources || blockedRemoteCount > 0) {
-        notes.push(`${blockedRemoteCount} remote image/resource request(s) blocked.`);
+        notes.push(`Blocked ${plural(blockedRemoteCount, 'external image')}.`);
       }
 
       panel.append(el('p', { class: 'notice' }, notes.join(' ')));
@@ -570,7 +673,7 @@ function initAttachmentTool(root: HTMLElement): void {
         class: 'sandbox-frame',
         sandbox: '',
         referrerpolicy: 'no-referrer',
-        title: 'Sandboxed email HTML preview'
+        title: 'Safe email preview'
       });
       iframe.srcdoc = srcdoc;
       panel.append(iframe);
@@ -584,12 +687,12 @@ function initAttachmentTool(root: HTMLElement): void {
 
     if (entry.bodyFormat === 'rtf' && rtf) {
       if (rtf.plainFallback) {
-        panel.append(el('p', { class: 'mapping-preview-label' }, `Decoded plain text from ${rtf.magic} stream:`));
+        panel.append(el('p', { class: 'mapping-preview-label' }, 'Plain text read from this Outlook message:'));
         panel.append(el('pre', { class: 'code-preview' }, rtf.plainFallback));
       }
       if (rtf.rawRtf) {
-        const rawDet = el('details', { class: 'issues-panel' });
-        rawDet.append(el('summary', {}, 'Show raw RTF markup'));
+        const rawDet = el('details', { class: 'advanced-panel' });
+        rawDet.append(el('summary', {}, 'Advanced: show raw RTF formatting'));
         rawDet.append(el('pre', { class: 'code-preview' }, rtf.rawRtf));
         panel.append(rawDet);
       }
@@ -602,7 +705,7 @@ function initAttachmentTool(root: HTMLElement): void {
     attachments: readonly SafeAttachment[]
   ): void {
     if (attachments.length === 0) {
-      panel.append(el('p', { class: 'tool-limits' }, 'No file attachments were found inside this container.'));
+      panel.append(el('p', { class: 'tool-limits' }, 'No attached files were found inside this message.'));
       return;
     }
 
@@ -610,7 +713,7 @@ function initAttachmentTool(root: HTMLElement): void {
     const table = el('table');
     const thead = el('thead');
     const hrow = el('tr');
-    for (const h of ['Filename (sanitised)', 'Type', 'Size', 'Action']) {
+    for (const h of ['File name', 'Type', 'Size', 'Save']) {
       hrow.append(el('th', {}, h));
     }
     thead.append(hrow);
@@ -621,19 +724,19 @@ function initAttachmentTool(root: HTMLElement): void {
       const nameTd = el('td');
       nameTd.append(el('strong', {}, att.sanitisedName));
       if (att.originalName !== att.sanitisedName) {
-        nameTd.append(el('div', { class: 'mapping-preview-label' }, `Original: ${att.originalName}`));
+        nameTd.append(el('div', { class: 'mapping-preview-label' }, `Renamed for safety from: ${att.originalName}`));
       }
       if (att.warnings.length > 0) {
         nameTd.append(el('div', { class: 'tag-soon' }, att.warnings.join(' ')));
       }
 
-      const typeTd = el('td', {}, att.isTnef ? 'MS-TNEF (winmail.dat)' : att.mimeType);
+      const typeTd = el('td', {}, att.isTnef ? 'Outlook attachment (winmail.dat)' : att.mimeType);
       const sizeTd = el('td', {}, formatBytes(att.byteLength));
       const actTd = el('td');
       const actGroup = el('div', { class: 'inline-actions' });
 
       if (att.isTnef) {
-        const inspectBtn = el('button', { type: 'button', class: 'btn btn-primary btn-sm' }, 'Inspect');
+        const inspectBtn = el('button', { type: 'button', class: 'btn btn-primary btn-sm' }, 'Open');
         inspectBtn.addEventListener('click', () => {
           const buf = att.data.buffer.slice(att.data.byteOffset, att.data.byteOffset + att.data.byteLength) as ArrayBuffer;
           startFile(att.sanitisedName, buf, true);
@@ -641,9 +744,9 @@ function initAttachmentTool(root: HTMLElement): void {
         actGroup.append(inspectBtn);
       }
 
-      const dlBtn = el('button', { type: 'button', class: att.isTnef ? 'btn btn-sm' : 'btn btn-primary btn-sm' }, 'Download');
+      const dlBtn = el('button', { type: 'button', class: att.isTnef ? 'btn btn-sm' : 'btn btn-primary btn-sm' }, 'Save');
       dlBtn.addEventListener('click', () => {
-        downloadBytes(att.data, att.mimeType, att.sanitisedName);
+        downloadBytes(att.data, att.mimeType, att.sanitisedName, 1);
       });
       actGroup.append(dlBtn);
       actTd.append(actGroup);
@@ -657,11 +760,11 @@ function initAttachmentTool(root: HTMLElement): void {
     panel.append(scroll);
 
     const actions = el('div', { class: 'action-footer' });
-    const zipBtn = el('button', { type: 'button', class: 'btn btn-primary' }, `Download all as ZIP (${attachments.length} files)`);
+    const zipBtn = el('button', { type: 'button', class: 'btn btn-primary' }, `Save all as ZIP (${plural(attachments.length, 'file')})`);
     zipBtn.addEventListener('click', () => {
       const jobId = nextJobId();
       activeJobId = jobId;
-      showProgress('Building ZIP archive...');
+      showProgress('Creating ZIP file...');
       const zipName = `${stripExt(entry.fileName) || 'attachments'}-files.zip`;
       worker.postMessage({
         jobId,
@@ -675,12 +778,12 @@ function initAttachmentTool(root: HTMLElement): void {
 
   function renderEmbeddedTab(panel: HTMLElement, tnefObj: TnefContainer): void {
     if (tnefObj.embeddedContacts.length > 0) {
-      panel.append(el('h3', { class: 'subhead' }, 'Embedded contacts (vCard)'));
+      panel.append(el('h3', { class: 'subhead' }, 'Contacts inside this file'));
       const scroll = el('div', { class: 'table-scroll' });
       const table = el('table');
       const thead = el('thead');
       const hr = el('tr');
-      for (const h of ['Name', 'Organization', 'Phone', 'Email']) hr.append(el('th', {}, h));
+      for (const h of ['Name', 'Company', 'Phone', 'Email']) hr.append(el('th', {}, h));
       thead.append(hr);
       const tbody = el('tbody');
       for (const c of tnefObj.embeddedContacts) {
@@ -699,12 +802,12 @@ function initAttachmentTool(root: HTMLElement): void {
     }
 
     if (tnefObj.embeddedEvents.length > 0) {
-      panel.append(el('h3', { class: 'subhead' }, 'Embedded calendar events (iCalendar)'));
+      panel.append(el('h3', { class: 'subhead' }, 'Calendar invites inside this file'));
       const scroll = el('div', { class: 'table-scroll' });
       const table = el('table');
       const thead = el('thead');
       const hr = el('tr');
-      for (const h of ['Summary', 'Start', 'End', 'Location']) hr.append(el('th', {}, h));
+      for (const h of ['Event', 'Starts', 'Ends', 'Location']) hr.append(el('th', {}, h));
       thead.append(hr);
       const tbody = el('tbody');
       for (const ev of tnefObj.embeddedEvents) {
@@ -730,17 +833,13 @@ function initAttachmentTool(root: HTMLElement): void {
     datObj?: DatInspectionResult
   ): void {
     if (datObj?.previewText) {
-      panel.append(el('h3', { class: 'subhead' }, 'Plain text preview (bounded)'));
+      panel.append(el('h3', { class: 'subhead' }, 'Text preview'));
       panel.append(el('pre', { class: 'code-preview' }, datObj.previewText));
     }
 
-    if (datObj) {
-      panel.append(el('h3', { class: 'subhead' }, 'First 512 bytes (hex / ASCII)'));
-      panel.append(el('pre', { class: 'code-preview' }, datObj.hexPreview || '(empty file)'));
-    }
-
     if (emlObj && emlObj.headers.length > 0) {
-      panel.append(el('h3', { class: 'subhead' }, 'Raw email headers'));
+      const adv = el('details', { class: 'advanced-panel' });
+      adv.append(el('summary', {}, `Technical details (${plural(emlObj.headers.length, 'header')})`));
       const scroll = el('div', { class: 'table-scroll' });
       const table = el('table');
       const tbody = el('tbody');
@@ -751,14 +850,47 @@ function initAttachmentTool(root: HTMLElement): void {
       }
       table.append(tbody);
       scroll.append(table);
-      panel.append(scroll);
+      adv.append(scroll);
+      panel.append(adv);
+    }
+
+    if (datObj) {
+      if (!datObj.previewText) {
+        panel.append(
+          el(
+            'p',
+            { class: 'tool-limits' },
+            'This file does not contain readable plain text. Open Technical details below if you want to inspect the start of the file.'
+          )
+        );
+      }
+      const adv = el('details', { class: 'advanced-panel' });
+      adv.append(el('summary', {}, 'Technical details (file start bytes)'));
+      const dl = el('dl', { class: 'kv-list' });
+      dl.append(el('dt', {}, 'Opening bytes'), el('dd', {}, datObj.signatureHex || '(empty)'));
+      adv.append(dl);
+      adv.append(el('pre', { class: 'code-preview' }, datObj.hexPreview || '(empty file)'));
+      panel.append(adv);
     }
 
     if (tnefObj) {
+      const adv = el('details', { class: 'advanced-panel' });
+      adv.append(el('summary', {}, 'Technical details'));
+      const dl = el('dl', { class: 'kv-list' });
+      dl.append(el('dt', {}, 'Header check'), el('dd', {}, 'Outlook TNEF signature matched (0x223E9F78)'));
+      if (tnefObj.messageClass) dl.append(el('dt', {}, 'Message type'), el('dd', {}, tnefObj.messageClass));
+      if (tnefObj.oemCodepage) dl.append(el('dt', {}, 'Text encoding ID'), el('dd', {}, String(tnefObj.oemCodepage)));
       const skipped = tnefObj.skippedAttributes.length > 0 ? tnefObj.skippedAttributes.join(', ') : 'None';
-      panel.append(el('p', { class: 'tool-limits' }, `Skipped TNEF attributes: ${skipped}`));
+      dl.append(el('dt', {}, 'Skipped fields'), el('dd', {}, skipped));
+      adv.append(dl);
+      panel.append(adv);
     }
   }
+
+  root.addEventListener('zixtool:load-file', (e) => {
+    const file = (e as CustomEvent<File>).detail;
+    if (file) void handleFile(file);
+  });
 
   fileInput.addEventListener('change', () => {
     const file = fileInput.files?.[0];
@@ -786,8 +918,12 @@ function initAttachmentTool(root: HTMLElement): void {
     const file = e.dataTransfer?.files?.[0];
     if (file) void handleFile(file);
   });
+
+  if (initialFile) {
+    void handleFile(initialFile);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll<HTMLElement>('[data-attachment-tool]').forEach(initAttachmentTool);
+  document.querySelectorAll<HTMLElement>('[data-attachment-tool]').forEach((node) => mountAttachmentTool(node));
 });

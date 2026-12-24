@@ -18,16 +18,16 @@ import AttachmentTool from '../components/AttachmentTool.astro';
 >
   <h1>DAT file opener</h1>
   <p class="tool-lead">
-    Inspect <code>.dat</code> files by file signature inside your browser. Zero uploads and honest detection for unknown formats.
+    Check what is inside a <code>.dat</code> file right in your browser. Nothing is uploaded.
   </p>
 
   <AttachmentTool
     mode="dat-file-opener"
     accept=".dat,application/octet-stream,application/ms-tnef"
-    dropLabel="Drop a .dat file to check its type and preview it"
-    buttonLabel="Choose DAT file"
-    sampleLabel="Try a sample DAT"
-    limitNote="Limit: 50 MB · Detects by magic bytes (not file extension) · Unknown binary .dat files show first 512 bytes as hex."
+    dropLabel="Drop a .dat file here"
+    buttonLabel="Choose a file"
+    sampleLabel="Try a sample file"
+    limitNote="Up to 50 MB. Opens Outlook winmail.dat files and plain text safely."
   />
 
   <div class="direct-answer prose">

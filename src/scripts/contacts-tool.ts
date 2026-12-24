@@ -13,37 +13,54 @@ import type {
 
 type ToolMode = 'csv-to-vcf' | 'excel-to-vcf' | 'vcf-to-csv' | 'vcf-to-excel';
 
-const FIELD_OPTIONS: readonly { value: CanonicalFieldKey | ''; label: string; group: string }[] = [
-  { value: '', label: 'Do not import', group: '' },
-  { value: 'formattedName', label: 'Full name (FN)', group: 'Name' },
-  { value: 'givenName', label: 'First name (N)', group: 'Name' },
-  { value: 'additionalName', label: 'Middle name (N)', group: 'Name' },
-  { value: 'familyName', label: 'Last name (N)', group: 'Name' },
-  { value: 'prefix', label: 'Prefix (N)', group: 'Name' },
-  { value: 'suffix', label: 'Suffix (N)', group: 'Name' },
-  { value: 'nickname', label: 'Nickname', group: 'Name' },
-  { value: 'phone', label: 'Phone (TEL)', group: 'Contact' },
-  { value: 'email', label: 'Email (EMAIL)', group: 'Contact' },
-  { value: 'organization', label: 'Organization (ORG)', group: 'Work' },
-  { value: 'title', label: 'Job title (TITLE)', group: 'Work' },
-  { value: 'role', label: 'Role (ROLE)', group: 'Work' },
-  { value: 'addressStreet', label: 'Street (ADR)', group: 'Address' },
-  { value: 'addressExtended', label: 'Address line 2', group: 'Address' },
-  { value: 'addressPoBox', label: 'PO box (ADR)', group: 'Address' },
-  { value: 'addressLocality', label: 'City (ADR)', group: 'Address' },
-  { value: 'addressRegion', label: 'State / region', group: 'Address' },
-  { value: 'addressPostalCode', label: 'Postal code', group: 'Address' },
-  { value: 'addressCountry', label: 'Country (ADR)', group: 'Address' },
-  { value: 'addressFull', label: 'Full address', group: 'Address' },
-  { value: 'url', label: 'Website (URL)', group: 'More' },
-  { value: 'birthday', label: 'Birthday (BDAY)', group: 'More' },
-  { value: 'anniversary', label: 'Anniversary', group: 'More' },
-  { value: 'notes', label: 'Notes (NOTE)', group: 'More' },
-  { value: 'categories', label: 'Categories', group: 'More' }
+const FIELD_OPTIONS: readonly { value: CanonicalFieldKey | ''; label: string }[] = [
+  { value: '', label: 'Skip this column' },
+  { value: 'formattedName', label: 'Full name' },
+  { value: 'givenName', label: 'First name' },
+  { value: 'additionalName', label: 'Middle name' },
+  { value: 'familyName', label: 'Last name' },
+  { value: 'prefix', label: 'Title prefix' },
+  { value: 'suffix', label: 'Name suffix' },
+  { value: 'nickname', label: 'Nickname' },
+  { value: 'phone', label: 'Phone' },
+  { value: 'email', label: 'Email' },
+  { value: 'organization', label: 'Company' },
+  { value: 'title', label: 'Job title' },
+  { value: 'role', label: 'Role' },
+  { value: 'addressStreet', label: 'Street' },
+  { value: 'addressExtended', label: 'Address line 2' },
+  { value: 'addressPoBox', label: 'PO box' },
+  { value: 'addressLocality', label: 'City' },
+  { value: 'addressRegion', label: 'State / region' },
+  { value: 'addressPostalCode', label: 'Postal code' },
+  { value: 'addressCountry', label: 'Country' },
+  { value: 'addressFull', label: 'Full address' },
+  { value: 'url', label: 'Website' },
+  { value: 'birthday', label: 'Birthday' },
+  { value: 'anniversary', label: 'Anniversary' },
+  { value: 'notes', label: 'Notes' },
+  { value: 'categories', label: 'Groups / tags' }
 ];
 
-const PHONE_TYPES = ['CELL', 'WORK', 'HOME', 'FAX', 'OTHER'];
-const EMAIL_TYPES = ['HOME', 'WORK', 'INTERNET'];
+const FIELD_LABEL_MAP = new Map<string, string>(
+  FIELD_OPTIONS.filter((o) => o.value !== '').map((o) => [o.value, o.label])
+);
+
+const PHONE_TYPES: readonly [string, string][] = [
+  ['CELL', 'Mobile'],
+  ['WORK', 'Work'],
+  ['HOME', 'Home'],
+  ['FAX', 'Fax'],
+  ['OTHER', 'Other']
+];
+
+const EMAIL_TYPES: readonly [string, string][] = [
+  ['HOME', 'Home'],
+  ['WORK', 'Work'],
+  ['INTERNET', 'Other']
+];
+
+const SCI_NOTATION_RE = /^[+-]?\d+(?:\.\d+)?[eE]\+\d+$/;
 
 const SAMPLE_CSV = `First Name,Last Name,Mobile Phone,Work Phone,Email,Organization,City,Postal Code,Country,Notes
 Priya,Sharma,+91 98765 43210,0044123456,priya@example.test,"Arya Tech",New Delhi,110001,India,Sample contact (dummy data)
@@ -101,6 +118,10 @@ function clear(node: Element): void {
   while (node.firstChild) node.removeChild(node.firstChild);
 }
 
+function plural(n: number, singular: string, pluralForm = `${singular}s`): string {
+  return `${n.toLocaleString()} ${n === 1 ? singular : pluralForm}`;
+}
+
 function formatBytes(n: number): string {
   if (n < 1024) return `${n} B`;
   if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
@@ -112,7 +133,68 @@ function stripExt(name: string): string {
   return dot > 0 ? name.slice(0, dot) : name;
 }
 
-function initContactsTool(root: HTMLElement): void {
+function friendlyTypeLabel(field: CanonicalFieldKey, typeLabel?: string): string {
+  const base = FIELD_LABEL_MAP.get(field) ?? field;
+  if (field === 'phone') {
+    const match = PHONE_TYPES.find(([code]) => code === (typeLabel ?? 'CELL'));
+    return `${base} · ${match?.[1] ?? 'Mobile'}`;
+  }
+  if (field === 'email') {
+    const match = EMAIL_TYPES.find(([code]) => code === (typeLabel ?? 'HOME'));
+    return `${base} · ${match?.[1] ?? 'Home'}`;
+  }
+  return base;
+}
+
+function friendlyErrorMessage(raw: string): { text: string; linkHref?: string; linkLabel?: string } {
+  const lower = raw.toLowerCase();
+  if (lower.includes('doesn\'t look like an') && lower.includes('xlsx')) {
+    return {
+      text: 'This file is not a valid Excel (.xlsx) workbook. If it is an older .xls file or a CSV renamed to .xlsx, open it in Excel or LibreOffice, choose File → Save As → Excel Workbook (.xlsx), and try again.'
+    };
+  }
+  if (lower.includes('##fileformat=vcf') || lower.includes('genomics')) {
+    return {
+      text: 'This is a genetics/DNA data file (Variant Call Format), not a contact card. ZixTool only converts contact .vcf (vCard) files. Export contacts from Google Contacts, iCloud, or your phone as a .vcf file instead.'
+    };
+  }
+  if (lower.includes('no vcard') || lower.includes('begin:vcard')) {
+    return {
+      text: 'No contacts were found inside this file. Make sure it is a contact .vcf export. If it is actually a spreadsheet or CSV file, open it in CSV to VCF instead.',
+      linkHref: '/csv-to-vcf/',
+      linkLabel: 'Open CSV to VCF converter'
+    };
+  }
+  if (lower.includes('exceeds') && lower.includes('limit')) {
+    return {
+      text: `${raw} Split the file into smaller batches (under 25 MB and 10,000 contacts per file) in Excel or a text editor, then convert each batch.`
+    };
+  }
+  return {
+    text: `${raw} Check that the file opens normally in Excel, Google Sheets, or your contacts app, save a fresh copy, and try again.`
+  };
+}
+
+function friendlyIssueMessage(issue: ConversionIssue): string {
+  const msg = issue.message;
+  if (issue.code === 'SCIENTIFIC_NOTATION') {
+    return `${msg} Fix this column in Excel by formatting it as Text and re-entering the full number before converting.`;
+  }
+  if (issue.code === 'INVALID_ENCODING_FALLBACK') {
+    return 'Some characters did not match standard UTF-8, so we opened the file as Windows text. If names look wrong, open Advanced options and switch Text encoding.';
+  }
+  return msg;
+}
+
+export function mountContactsTool(root: HTMLElement, initialFile?: File): void {
+  if (root.dataset.mounted === 'true') {
+    if (initialFile) {
+      root.dispatchEvent(new CustomEvent('zixtool:load-file', { detail: initialFile }));
+    }
+    return;
+  }
+  root.dataset.mounted = 'true';
+
   const mode = root.dataset.toolMode as ToolMode;
   const isToVcf = mode === 'csv-to-vcf' || mode === 'excel-to-vcf';
   const defaultExportFmt: 'csv' | 'xlsx' = mode === 'vcf-to-excel' ? 'xlsx' : 'csv';
@@ -142,7 +224,9 @@ function initContactsTool(root: HTMLElement): void {
   let selectedColIndices = new Set<number>(EXPORT_PRESETS.generic.columns.map((_, i) => i));
   let exportFormat: 'csv' | 'xlsx' = defaultExportFmt;
 
-  // Bind DOM refs
+  // Post-download confirmation state
+  let lastDownload: { fileName: string; count: number; format: 'vcf' | 'csv' | 'xlsx' | 'zip'; neutralized: number } | null = null;
+
   const dropzone = root.querySelector<HTMLElement>('[data-dropzone]')!;
   const fileInput = root.querySelector<HTMLInputElement>('[data-file-input]')!;
   const sampleBtn = root.querySelector<HTMLButtonElement>('[data-sample-btn]')!;
@@ -153,20 +237,38 @@ function initContactsTool(root: HTMLElement): void {
   const progressFill = root.querySelector<HTMLElement>('[data-progress-fill]')!;
   const progressLabel = root.querySelector<HTMLElement>('[data-progress-label]')!;
   const cancelBtn = root.querySelector<HTMLButtonElement>('[data-cancel-btn]')!;
+  const stepper = root.querySelector<HTMLElement>('[data-stepper]');
+
+  function setStep(activeStep: 1 | 2 | 3): void {
+    if (!stepper) return;
+    stepper.querySelectorAll<HTMLElement>('.step-item').forEach((item) => {
+      const n = Number(item.dataset.step);
+      if (n < activeStep) item.dataset.state = 'done';
+      else if (n === activeStep) item.dataset.state = 'active';
+      else item.dataset.state = 'todo';
+    });
+  }
 
   function announce(msg: string): void {
     statusRegion.textContent = msg;
   }
 
-  function showError(msg: string): void {
+  function showError(rawMsg: string): void {
+    const info = friendlyErrorMessage(rawMsg);
+    clear(errorBox);
     errorBox.hidden = false;
-    errorBox.textContent = msg;
-    announce(msg);
+    errorBox.append(el('span', {}, info.text));
+    if (info.linkHref && info.linkLabel) {
+      errorBox.append(el('span', {}, ' '));
+      errorBox.append(el('a', { href: info.linkHref }, info.linkLabel));
+    }
+    setStep(1);
+    announce(info.text);
   }
 
   function clearError(): void {
     errorBox.hidden = true;
-    errorBox.textContent = '';
+    clear(errorBox);
   }
 
   function showProgress(label: string, current: number, total: number): void {
@@ -204,7 +306,7 @@ function initContactsTool(root: HTMLElement): void {
 
     if (msg.type === 'progress' && msg.progress) {
       showProgress(
-        `Processing ${msg.progress.current.toLocaleString()} / ${msg.progress.total.toLocaleString()}...`,
+        `Working on ${msg.progress.current.toLocaleString()} of ${msg.progress.total.toLocaleString()}...`,
         msg.progress.current,
         msg.progress.total
       );
@@ -220,7 +322,7 @@ function initContactsTool(root: HTMLElement): void {
     }
 
     if (msg.type === 'error') {
-      showError(msg.error ?? 'Could not process this file.');
+      showError(msg.error ?? 'Could not read this file.');
       return;
     }
 
@@ -230,6 +332,7 @@ function initContactsTool(root: HTMLElement): void {
         tabular = data.tabular as ParsedTabularFile;
         mappings = data.mappings as ColumnMapping[];
         rowCursor = 0;
+        lastDownload = null;
 
         const fatal = tabular.issues.find((i) => i.severity === 'error');
         if (fatal) {
@@ -238,14 +341,28 @@ function initContactsTool(root: HTMLElement): void {
           showError(fatal.message);
           return;
         }
+        if (tabular.rows.length === 0) {
+          workspace.hidden = true;
+          dropzone.hidden = false;
+          clear(errorBox);
+          errorBox.hidden = false;
+          errorBox.textContent =
+            'This file is empty or has no contact rows. Open it in Excel or Google Sheets, make sure row 1 has column headings and your contacts start on row 2, save it again, and retry.';
+          setStep(1);
+          announce('This file is empty or has no contact rows.');
+          return;
+        }
+
         clearError();
         dropzone.hidden = true;
         workspace.hidden = false;
+        setStep(2);
         renderTabularWorkspace();
-        announce(`Loaded ${tabular.rows.length} contacts from ${tabular.fileName}.`);
+        announce(`Loaded ${plural(tabular.rows.length, 'contact')} from ${tabular.fileName}.`);
       } else if (data.kind === 'vcard') {
         contacts = data.contacts as ContactRecord[];
         vcardIssues = data.issues as ConversionIssue[];
+        lastDownload = null;
 
         const fatal = vcardIssues.find((i) => i.severity === 'error');
         if (fatal) {
@@ -257,30 +374,37 @@ function initContactsTool(root: HTMLElement): void {
         if (contacts.length === 0) {
           workspace.hidden = true;
           dropzone.hidden = false;
-          showError('No vCard contacts (BEGIN:VCARD ... END:VCARD) were found in this file.');
+          showError('No vCard contacts (BEGIN:VCARD) were found in this file.');
           return;
         }
+
         clearError();
         dropzone.hidden = true;
         workspace.hidden = false;
+        setStep(2);
         renderVCardWorkspace();
-        announce(`Loaded ${contacts.length} contacts from ${lastFileName}.`);
+        announce(`Loaded ${plural(contacts.length, 'contact')} from ${lastFileName}.`);
       } else if (data.kind === 'download') {
-        sendDownload(
-          data.buffer as ArrayBuffer,
-          data.mime as string,
-          data.fileName as string
-        );
+        const fileName = data.fileName as string;
         const count = data.count as number;
         const neutralized = (data.neutralizedCount as number | undefined) ?? 0;
-        const extra = neutralized > 0 ? ` ${neutralized} formula-like cell(s) neutralised.` : '';
-        announce(`Downloaded ${data.fileName} (${count} contacts).${extra}`);
+        sendDownload(data.buffer as ArrayBuffer, data.mime as string, fileName);
+
+        const lower = fileName.toLowerCase();
+        const fmt = lower.endsWith('.zip') ? 'zip' : lower.endsWith('.xlsx') ? 'xlsx' : lower.endsWith('.csv') ? 'csv' : 'vcf';
+        lastDownload = { fileName, count, format: fmt, neutralized };
+        setStep(3);
+        if (isToVcf) renderTabularWorkspace();
+        else renderVCardWorkspace();
+        const extra = neutralized > 0 ? ` ${plural(neutralized, 'formula-like cell')} made safe for spreadsheets.` : '';
+        announce(`Downloaded ${fileName} (${plural(count, 'contact')}).${extra}`);
       }
     }
   });
 
   function startParseBytes(fileName: string, buffer: ArrayBuffer): void {
     clearError();
+    lastDownload = null;
     lastFileName = fileName;
     lastFileBytes = buffer.slice(0);
     const jobId = nextJobId();
@@ -322,6 +446,17 @@ function initContactsTool(root: HTMLElement): void {
   }
 
   async function handleFile(file: File): Promise<void> {
+    if (file.size === 0) {
+      workspace.hidden = true;
+      dropzone.hidden = false;
+      clear(errorBox);
+      errorBox.hidden = false;
+      errorBox.textContent =
+        'This file is empty (0 bytes). Save or export it again from your contacts app or spreadsheet, check that it is not empty, and retry.';
+      setStep(1);
+      announce('This file is empty.');
+      return;
+    }
     encodingOverride = '';
     delimiterOverride = '';
     sheetOverride = '';
@@ -349,6 +484,7 @@ function initContactsTool(root: HTMLElement): void {
     }
     hideProgress();
     clearError();
+    lastDownload = null;
     tabular = null;
     contacts = [];
     mappings = [];
@@ -356,6 +492,7 @@ function initContactsTool(root: HTMLElement): void {
     fileInput.value = '';
     workspace.hidden = true;
     dropzone.hidden = false;
+    setStep(1);
     clear(workspace);
     announce('Cleared. Ready for a new file.');
   }
@@ -365,21 +502,72 @@ function initContactsTool(root: HTMLElement): void {
     startParseBytes(lastFileName, lastFileBytes);
   }
 
+  function renderPostDownloadPanel(): HTMLElement | null {
+    if (!lastDownload) return null;
+    const box = el('div', { class: 'post-dl-box', role: 'status' });
+    const extra =
+      lastDownload.neutralized > 0
+        ? ` ${plural(lastDownload.neutralized, 'cell')} starting with a spreadsheet formula character were made safe.`
+        : '';
+    box.append(
+      el('h3', {}, `Saved ${lastDownload.fileName} (${plural(lastDownload.count, 'contact')})`),
+      el('p', {}, `Your file was created right in this browser and nothing was uploaded.${extra}`)
+    );
+
+    if (lastDownload.format === 'vcf') {
+      box.append(el('p', {}, 'Verified places to import this .vcf file:'));
+      const ul = el('ul');
+      const gLi = el('li');
+      gLi.append(el('strong', {}, 'Google Contacts (web): '), el('span', {}, 'Import the .vcf file from Google Contacts.'));
+      const aLi = el('li');
+      aLi.append(el('strong', {}, 'Android Contacts: '), el('span', {}, 'Open Contacts → Fix & manage (or Organize) → Import from file, then select the .vcf file.'));
+      const iLi = el('li');
+      iLi.append(el('strong', {}, 'iCloud (web): '), el('span', {}, 'Sign in at iCloud.com/contacts and import the .vcf file (Apple limits: 256 KB per contact card, 50,000 cards total).'));
+      ul.append(gLi, aLi, iLi);
+      box.append(ul);
+
+      const note = el('p', { class: 'tool-limits' });
+      note.append(
+        el('span', {}, 'iPhone app and Outlook bulk .vcf steps are not listed here until verified against current app versions. '),
+        el('a', { href: '/vcard-compatibility/' }, 'See compatibility table')
+      );
+      box.append(note);
+    } else if (lastDownload.format === 'zip') {
+      box.append(
+        el('p', { class: 'tool-limits' }, 'Unzip this archive first if your contacts app asks for individual .vcf files.')
+      );
+    } else {
+      box.append(el('p', {}, 'Next steps (verified):'));
+      const ul = el('ul');
+      if (lastDownload.format === 'xlsx') {
+        ul.append(el('li', {}, 'Open directly in Excel or Google Sheets. Phone numbers and leading zeros are saved as text.'));
+      } else {
+        ul.append(el('li', {}, 'To keep leading zeros in Excel, use Data → From Text/CSV and choose UTF-8 instead of double-clicking the file.'));
+      }
+      ul.append(el('li', {}, 'Google Contacts (web) imports CSV files; check column names in the preview before importing.'));
+      ul.append(el('li', {}, 'New Outlook for Windows uses UTF-8 CSV for bulk contact import (exact column header list still being verified).'));
+      box.append(ul);
+    }
+
+    return box;
+  }
+
   function renderTabularWorkspace(): void {
     if (!tabular) return;
     clear(workspace);
 
     const preview = rowsToContacts(tabular, mappings);
     const activeRow = tabular.rows[rowCursor] ?? [];
+    const mappedCount = mappings.filter((m) => m.targetField !== null).length;
 
-    // 1. File summary bar
+    // 1. Compact file summary bar
     const bar = el('div', { class: 'tool-bar' });
     const meta = el('div', { class: 'tool-meta' }, `${tabular.fileName} `);
     meta.append(
       el(
         'span',
         {},
-        `(${tabular.rows.length.toLocaleString()} contacts · ${formatBytes(tabular.byteLength)} · ${tabular.detectedEncoding}${tabular.format === 'xlsx' ? '' : ` · ${delimiterLabel(tabular.detectedDelimiter)}`})`
+        `(${plural(tabular.rows.length, 'contact')} · ${formatBytes(tabular.byteLength)})`
       )
     );
     const changeBtn = el('button', { type: 'button', class: 'btn' }, 'Choose another file');
@@ -387,12 +575,12 @@ function initContactsTool(root: HTMLElement): void {
     bar.append(meta, changeBtn);
     workspace.append(bar);
 
-    // 2. Overrides + output version controls
-    const controls = el('div', { class: 'control-row' });
+    // Multi-sheet selector stays visible if workbook has >1 sheet.
     if (tabular.format === 'xlsx' && tabular.sheetNames && tabular.sheetNames.length > 1) {
+      const sheetRow = el('div', { class: 'control-row' });
       const sheetWrap = el('div', { class: 'field' });
       const sheetId = `${mode}-sheet`;
-      sheetWrap.append(el('label', { for: sheetId }, 'Worksheet'));
+      sheetWrap.append(el('label', { for: sheetId }, 'Sheet'));
       const sheetSel = el('select', { id: sheetId });
       for (const name of tabular.sheetNames) {
         const opt = el('option', { value: name }, name);
@@ -404,17 +592,28 @@ function initContactsTool(root: HTMLElement): void {
         reparseIfLoaded();
       });
       sheetWrap.append(sheetSel);
-      controls.append(sheetWrap);
-    } else if (tabular.format !== 'xlsx') {
+      sheetRow.append(sheetWrap);
+      workspace.append(sheetRow);
+    }
+
+    // 2. Collapsed Advanced options (encoding, separator, vCard version)
+    const adv = el('details', { class: 'advanced-panel' });
+    const advSummaryParts = tabular.format === 'xlsx'
+      ? [`Contact card v${selectedVersion}`]
+      : [tabular.detectedEncoding.toUpperCase(), delimiterLabel(tabular.detectedDelimiter), `vCard ${selectedVersion}`];
+    adv.append(el('summary', {}, `Advanced options (${advSummaryParts.join(' · ')})`));
+
+    const controls = el('div', { class: 'control-row' });
+    if (tabular.format !== 'xlsx') {
       const encWrap = el('div', { class: 'field' });
       const encId = `${mode}-enc`;
-      encWrap.append(el('label', { for: encId }, 'Encoding'));
+      encWrap.append(el('label', { for: encId }, 'Text encoding'));
       const encSel = el('select', { id: encId });
       for (const [val, label] of [
-        ['', `Auto (${tabular.detectedEncoding})`],
-        ['utf-8', 'UTF-8'],
-        ['utf-16le', 'UTF-16 LE'],
-        ['windows-1252', 'Windows-1252']
+        ['', `Auto (${tabular.detectedEncoding.toUpperCase()})`],
+        ['utf-8', 'UTF-8 (recommended)'],
+        ['utf-16le', 'UTF-16'],
+        ['windows-1252', 'Windows text (1252)']
       ] as const) {
         const opt = el('option', { value: val }, label);
         if (val === encodingOverride) opt.selected = true;
@@ -428,7 +627,7 @@ function initContactsTool(root: HTMLElement): void {
 
       const delimWrap = el('div', { class: 'field' });
       const delimId = `${mode}-delim`;
-      delimWrap.append(el('label', { for: delimId }, 'Delimiter'));
+      delimWrap.append(el('label', { for: delimId }, 'Column separator'));
       const delimSel = el('select', { id: delimId });
       for (const [val, label] of [
         ['', `Auto (${delimiterLabel(tabular.detectedDelimiter)})`],
@@ -451,12 +650,12 @@ function initContactsTool(root: HTMLElement): void {
 
     const verWrap = el('div', { class: 'field' });
     const verId = `${mode}-vcard-ver`;
-    verWrap.append(el('label', { for: verId }, 'Output vCard version'));
+    verWrap.append(el('label', { for: verId }, 'Contact card format'));
     const verSel = el('select', { id: verId });
     for (const [val, label] of [
-      ['3.0', 'vCard 3.0 (recommended)'],
-      ['4.0', 'vCard 4.0 (RFC 6350)'],
-      ['2.1', 'vCard 2.1 (legacy / Quoted-Printable)']
+      ['3.0', 'vCard 3.0 (works almost everywhere)'],
+      ['4.0', 'vCard 4.0 (newer standard)'],
+      ['2.1', 'vCard 2.1 (older phones)']
     ] as const) {
       const opt = el('option', { value: val }, label);
       if (val === selectedVersion) opt.selected = true;
@@ -464,32 +663,38 @@ function initContactsTool(root: HTMLElement): void {
     }
     verSel.addEventListener('change', () => {
       selectedVersion = verSel.value as VCardVersion;
+      renderTabularWorkspace();
     });
     verWrap.append(verSel);
     controls.append(verWrap);
-    workspace.append(controls);
+    adv.append(controls);
+    workspace.append(adv);
 
-    // 3. Signature live field-mapping view
-    const mappedCount = mappings.filter((m) => m.targetField !== null).length;
+    // 3. Signature live field-mapping view (Step 2)
     const sciWarnings = preview.issues.filter((i) => i.code === 'SCIENTIFIC_NOTATION');
-    const warnCols = new Set(sciWarnings.map((i) => i.columnIndex).filter((x): x is number => x !== undefined));
+    const sciRowsByCol = new Map<number, Set<number>>();
+    for (const w of sciWarnings) {
+      if (w.columnIndex !== undefined && w.rowIndex !== null) {
+        const set = sciRowsByCol.get(w.columnIndex) ?? new Set<number>();
+        set.add(w.rowIndex);
+        sciRowsByCol.set(w.columnIndex, set);
+      }
+    }
 
     const mapHead = el('div', { class: 'mapping-head' });
-    mapHead.append(el('p', { class: 'mapping-title' }, 'Live field mapping'));
-    mapHead.append(
-      el(
-        'span',
-        { class: 'mapping-stats' },
-        `${mappedCount} of ${mappings.length} columns mapped · ${preview.duplicateIndices.length} duplicate(s) · ${preview.issues.length} notice(s)`
-      )
-    );
+    mapHead.append(el('p', { class: 'mapping-title' }, 'Check how columns match contact fields'));
+    const statParts = [`${mappedCount} of ${mappings.length} matched`];
+    if (preview.duplicateIndices.length > 0) statParts.push(plural(preview.duplicateIndices.length, 'duplicate'));
+    if (preview.issues.length > 0) statParts.push(plural(preview.issues.length, 'warning'));
+    mapHead.append(el('span', { class: 'mapping-stats' }, statParts.join(' · ')));
     workspace.append(mapHead);
 
     const mapList = el('div', { class: 'mapping-list' });
     mappings.forEach((m, idx) => {
       const rawVal = activeRow[m.sourceIndex] ?? '';
-      const isWarn = warnCols.has(m.sourceIndex);
-      const status = !m.targetField ? 'ignored' : isWarn ? 'warn' : 'mapped';
+      const badRows = Array.from(sciRowsByCol.get(m.sourceIndex) ?? []).sort((a, b) => a - b);
+      const rowIsBad = SCI_NOTATION_RE.test(rawVal.trim());
+      const status = !m.targetField ? 'ignored' : rowIsBad ? 'warn' : 'mapped';
 
       const row = el('div', { class: 'mapping-row', 'data-status': status });
 
@@ -501,7 +706,7 @@ function initContactsTool(root: HTMLElement): void {
       conn.append(el('div', { class: 'connector-line' }));
 
       const ctrls = el('div', { class: 'mapping-controls' });
-      const fieldSel = el('select', { 'aria-label': `Map column ${m.sourceHeader} to contact field` });
+      const fieldSel = el('select', { 'aria-label': `Match column ${m.sourceHeader} to contact field` });
       for (const optDef of FIELD_OPTIONS) {
         const opt = el('option', { value: optDef.value }, optDef.label);
         if ((m.targetField ?? '') === optDef.value) opt.selected = true;
@@ -521,11 +726,11 @@ function initContactsTool(root: HTMLElement): void {
       ctrls.append(fieldSel);
 
       if (m.targetField === 'phone' || m.targetField === 'email') {
-        const typeSel = el('select', { 'aria-label': `Type for ${m.sourceHeader}` });
+        const typeSel = el('select', { 'aria-label': `Label for ${m.sourceHeader}` });
         const list = m.targetField === 'phone' ? PHONE_TYPES : EMAIL_TYPES;
-        for (const t of list) {
-          const opt = el('option', { value: t }, t);
-          if ((m.typeLabel ?? list[0]) === t) opt.selected = true;
+        for (const [code, label] of list) {
+          const opt = el('option', { value: code }, label);
+          if ((m.typeLabel ?? list[0]![0]) === code) opt.selected = true;
           typeSel.append(opt);
         }
         typeSel.addEventListener('change', () => {
@@ -537,13 +742,14 @@ function initContactsTool(root: HTMLElement): void {
 
       const prev = el('div');
       if (m.targetField) {
-        const labelText =
-          m.targetField === 'phone'
-            ? `TEL;TYPE=${m.typeLabel ?? 'CELL'}`
-            : m.targetField === 'email'
-              ? `EMAIL;TYPE=${m.typeLabel ?? 'HOME'}`
-              : m.targetField;
-        prev.append(el('div', { class: 'mapping-preview-label' }, isWarn ? `${labelText} (scientific notation)` : labelText));
+        const plainLabel = friendlyTypeLabel(m.targetField, m.typeLabel);
+        let noteSuffix = '';
+        if (rowIsBad) {
+          noteSuffix = ' — rounded number';
+        } else if (badRows.length > 0) {
+          noteSuffix = ` — check row ${badRows.slice(0, 3).join(', ')}`;
+        }
+        prev.append(el('div', { class: 'mapping-preview-label' }, `${plainLabel}${noteSuffix}`));
         prev.append(el('div', { class: 'mapping-preview-val' }, rawVal || '—'));
       } else {
         prev.append(el('div', { class: 'mapping-preview-label' }, 'Skipped'));
@@ -554,18 +760,17 @@ function initContactsTool(root: HTMLElement): void {
     });
     workspace.append(mapList);
 
-    // 4. Pager through contacts
     if (tabular.rows.length > 1) {
       const pager = el('div', { class: 'pager-row' });
-      const prevBtn = el('button', { type: 'button', class: 'btn' }, 'Previous row');
+      const prevBtn = el('button', { type: 'button', class: 'btn' }, 'Previous contact');
       prevBtn.disabled = rowCursor <= 0;
       prevBtn.addEventListener('click', () => {
         rowCursor = Math.max(0, rowCursor - 1);
         renderTabularWorkspace();
       });
-      const info = el('span', {}, `Previewing contact ${(rowCursor + 1).toLocaleString()} of ${tabular.rows.length.toLocaleString()}`);
+      const info = el('span', {}, `Previewing ${(rowCursor + 1).toLocaleString()} of ${tabular.rows.length.toLocaleString()}`);
       const totalRows = tabular.rows.length;
-      const nextBtn = el('button', { type: 'button', class: 'btn' }, 'Next row');
+      const nextBtn = el('button', { type: 'button', class: 'btn' }, 'Next contact');
       nextBtn.disabled = rowCursor >= totalRows - 1;
       nextBtn.addEventListener('click', () => {
         rowCursor = Math.min(totalRows - 1, rowCursor + 1);
@@ -575,29 +780,31 @@ function initContactsTool(root: HTMLElement): void {
       workspace.append(pager);
     }
 
-    // 5. Issues summary
     appendIssuesPanel(workspace, preview.issues);
 
-    // 6. Download actions
+    // 4. Download actions (Step 3)
     const actions = el('div', { class: 'action-footer' });
     const baseName = stripExt(tabular.fileName) || 'contacts';
     const dlSingle = el('button', { type: 'button', class: 'btn btn-primary' }, `Download ${baseName}.vcf`);
     dlSingle.disabled = mappedCount === 0;
     dlSingle.addEventListener('click', () => triggerVCardExport('single', baseName));
 
-    const dlZip = el('button', { type: 'button', class: 'btn' }, `Download ZIP (${tabular.rows.length.toLocaleString()} cards)`);
+    const dlZip = el('button', { type: 'button', class: 'btn' }, `Download ZIP (${plural(tabular.rows.length, 'card')})`);
     dlZip.disabled = mappedCount === 0;
     dlZip.addEventListener('click', () => triggerVCardExport('zip', baseName));
 
     actions.append(dlSingle, dlZip);
     workspace.append(actions);
+
+    const postDl = renderPostDownloadPanel();
+    if (postDl) workspace.append(postDl);
   }
 
   function triggerVCardExport(exportMode: 'single' | 'zip', baseName: string): void {
     if (!tabular) return;
     const jobId = nextJobId();
     activeJobId = jobId;
-    showProgress(exportMode === 'zip' ? 'Packing ZIP of individual vCards...' : 'Building .vcf file...', 0, 1);
+    showProgress(exportMode === 'zip' ? 'Packing ZIP file...' : 'Building contact file...', 0, 1);
     worker.postMessage({
       jobId,
       action: 'convert',
@@ -618,21 +825,29 @@ function initContactsTool(root: HTMLElement): void {
     const activeColumns = presetObj.columns.filter((_, i) => selectedColIndices.has(i));
     const tablePreview = contactsToTable(contacts.slice(0, 5), activeColumns);
 
-    // 1. File summary bar
+    // 1. Compact file summary bar
     const bar = el('div', { class: 'tool-bar' });
     const meta = el('div', { class: 'tool-meta' }, `${lastFileName} `);
-    meta.append(el('span', {}, `(${contacts.length.toLocaleString()} contacts loaded)`));
+    meta.append(el('span', {}, `(${plural(contacts.length, 'contact')})`));
     const changeBtn = el('button', { type: 'button', class: 'btn' }, 'Choose another file');
     changeBtn.addEventListener('click', resetTool);
     bar.append(meta, changeBtn);
     workspace.append(bar);
 
-    // 2. Preset & output format controls
-    const controls = el('div', { class: 'control-row' });
+    // 2. Collapsed Advanced options (preset + 23 column checkboxes + format)
+    const adv = el('details', { class: 'advanced-panel' });
+    adv.append(
+      el(
+        'summary',
+        {},
+        `Advanced options (${activeColumns.length} of ${presetObj.columns.length} columns · ${exportFormat.toUpperCase()})`
+      )
+    );
 
+    const controls = el('div', { class: 'control-row' });
     const presetWrap = el('div', { class: 'field' });
     const presetId = `${mode}-preset`;
-    presetWrap.append(el('label', { for: presetId }, 'Column preset'));
+    presetWrap.append(el('label', { for: presetId }, 'Column layout'));
     const presetSel = el('select', { id: presetId });
     for (const p of Object.values(EXPORT_PRESETS)) {
       const opt = el('option', { value: p.id }, p.label);
@@ -648,11 +863,11 @@ function initContactsTool(root: HTMLElement): void {
 
     const fmtWrap = el('div', { class: 'field' });
     const fmtId = `${mode}-fmt`;
-    fmtWrap.append(el('label', { for: fmtId }, 'Download format'));
+    fmtWrap.append(el('label', { for: fmtId }, 'Save as'));
     const fmtSel = el('select', { id: fmtId });
     for (const [val, label] of [
-      ['csv', 'CSV (.csv — UTF-8)'],
-      ['xlsx', 'Excel (.xlsx — phones kept as text)']
+      ['csv', 'CSV (.csv)'],
+      ['xlsx', 'Excel (.xlsx — keeps leading zeros)']
     ] as const) {
       const opt = el('option', { value: val }, label);
       if (val === exportFormat) opt.selected = true;
@@ -663,24 +878,18 @@ function initContactsTool(root: HTMLElement): void {
       renderVCardWorkspace();
     });
     fmtWrap.append(fmtSel);
-
     controls.append(presetWrap, fmtWrap);
-    workspace.append(controls);
+    adv.append(controls);
 
     if (presetObj.status === 'TODO-VERIFY') {
-      const note = el(
-        'p',
-        { class: 'notice' },
-        'These preset headers match documented common names, but live verification against the current app export is pending. Confirm columns in the preview below before importing.'
+      adv.append(
+        el(
+          'p',
+          { class: 'notice' },
+          'These column names still need a fresh check against the latest app export. Look at the preview table below before importing.'
+        )
       );
-      workspace.append(note);
     }
-
-    // 3. Column picker
-    const mapHead = el('div', { class: 'mapping-head' });
-    mapHead.append(el('p', { class: 'mapping-title' }, 'Select columns to export'));
-    mapHead.append(el('span', { class: 'mapping-stats' }, `${activeColumns.length} of ${presetObj.columns.length} columns selected`));
-    workspace.append(mapHead);
 
     const picker = el('div', { class: 'picker-grid' });
     presetObj.columns.forEach((col, i) => {
@@ -695,11 +904,18 @@ function initContactsTool(root: HTMLElement): void {
       lbl.append(cb, el('span', {}, col.header));
       picker.append(lbl);
     });
-    workspace.append(picker);
+    adv.append(picker);
+    workspace.append(adv);
 
-    // 4. Preview table (first 5 rows)
+    // 3. Preview table (first 5 rows, clean and right above Download)
     const previewWrap = el('div', { class: 'preview-wrap' });
-    previewWrap.append(el('p', { class: 'mapping-title' }, `Preview (first ${Math.min(5, contacts.length)} of ${contacts.length.toLocaleString()} contacts)`));
+    previewWrap.append(
+      el(
+        'p',
+        { class: 'mapping-title' },
+        `Preview (first ${Math.min(5, contacts.length)} of ${plural(contacts.length, 'contact')})`
+      )
+    );
     const scroll = el('div', { class: 'table-scroll' });
     const table = el('table');
     const thead = el('thead');
@@ -717,10 +933,9 @@ function initContactsTool(root: HTMLElement): void {
     previewWrap.append(scroll);
     workspace.append(previewWrap);
 
-    // 5. Issues
     appendIssuesPanel(workspace, [...vcardIssues, ...tablePreview.issues]);
 
-    // 6. Download actions
+    // 4. Download actions (Step 3)
     const actions = el('div', { class: 'action-footer' });
     const baseName = stripExt(lastFileName) || 'contacts';
     const dlPrimary = el(
@@ -735,13 +950,16 @@ function initContactsTool(root: HTMLElement): void {
     const dlAlt = el(
       'button',
       { type: 'button', class: 'btn' },
-      altFmt === 'xlsx' ? 'Also download as .xlsx' : 'Also download as .csv'
+      altFmt === 'xlsx' ? 'Also save as Excel (.xlsx)' : 'Also save as CSV (.csv)'
     );
     dlAlt.disabled = activeColumns.length === 0;
     dlAlt.addEventListener('click', () => triggerTableExport(activeColumns, altFmt, baseName));
 
     actions.append(dlPrimary, dlAlt);
     workspace.append(actions);
+
+    const postDl = renderPostDownloadPanel();
+    if (postDl) workspace.append(postDl);
   }
 
   function triggerTableExport(
@@ -769,14 +987,14 @@ function initContactsTool(root: HTMLElement): void {
   function appendIssuesPanel(parent: HTMLElement, issues: readonly ConversionIssue[]): void {
     if (issues.length === 0) return;
     const details = el('details', { class: 'issues-panel' });
-    const summary = el('summary', {}, `${issues.length} notice(s) to review before importing`);
+    const summary = el('summary', {}, `${plural(issues.length, 'warning')} to check before importing`);
     const list = el('ul', { class: 'issues-list' });
     for (const issue of issues.slice(0, 25)) {
       const prefix = issue.rowIndex !== null ? `Row ${issue.rowIndex}: ` : '';
-      list.append(el('li', {}, `${prefix}${issue.message}`));
+      list.append(el('li', {}, `${prefix}${friendlyIssueMessage(issue)}`));
     }
     if (issues.length > 25) {
-      list.append(el('li', {}, `...and ${issues.length - 25} more notice(s).`));
+      list.append(el('li', {}, `...and ${issues.length - 25} more.`));
     }
     details.append(summary, list);
     parent.append(details);
@@ -789,7 +1007,11 @@ function initContactsTool(root: HTMLElement): void {
     return 'Comma';
   }
 
-  // Event bindings
+  root.addEventListener('zixtool:load-file', (e) => {
+    const file = (e as CustomEvent<File>).detail;
+    if (file) void handleFile(file);
+  });
+
   fileInput.addEventListener('change', () => {
     const file = fileInput.files?.[0];
     if (file) void handleFile(file);
@@ -816,8 +1038,12 @@ function initContactsTool(root: HTMLElement): void {
     const file = e.dataTransfer?.files?.[0];
     if (file) void handleFile(file);
   });
+
+  if (initialFile) {
+    void handleFile(initialFile);
+  }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll<HTMLElement>('[data-contacts-tool]').forEach(initContactsTool);
+  document.querySelectorAll<HTMLElement>('[data-contacts-tool]').forEach((node) => mountContactsTool(node));
 });

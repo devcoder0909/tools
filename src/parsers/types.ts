@@ -29,6 +29,7 @@ export type IssueCode =
   | 'NESTED_TNEF_FOUND'
   | 'UNSUPPORTED_DAT_FORMAT'
   | 'CANCELLED'
+  | 'EMPTY_FILE'
   | 'MALFORMED_ROW';
 
 export interface ConversionIssue {

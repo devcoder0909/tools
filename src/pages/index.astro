@@ -4,117 +4,135 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <BaseLayout
   title="ZixTool: Private Browser Tools for Contacts and Email"
-  description="Convert CSV, Excel, and vCard contact files in your browser with zero uploads, zero sign-up, and strict privacy on every tool."
+  description="Convert CSV, Excel, and vCard contact files or open winmail.dat and EML emails right in your browser. Zero uploads, zero sign-up, and strict privacy."
   canonicalPath="/"
   breadcrumbs={[{ name: 'Home', url: '/' }]}
 >
-  <h1>Private browser tools for contacts and email attachments</h1>
-  <p class="tool-lead">
-    Every file runs locally inside your browser using Web Workers. No uploads, no sign-up, no analytics scripts, and no contact data ever leaves your device.
-  </p>
-
-  <section class="dir-section">
-    <h2>Contacts tools (CSV, Excel, and vCard)</h2>
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Tool</th>
-            <th>What it converts</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><a href="/csv-to-vcf/">CSV to VCF converter</a></td>
-            <td>Convert CSV, TSV, or XLSX contact sheets to vCard 3.0, 4.0, or 2.1 (or a ZIP of individual cards).</td>
-            <td><span class="tag-live">Live</span></td>
-          </tr>
-          <tr>
-            <td><a href="/excel-to-vcf/">Excel to VCF converter</a></td>
-            <td>Read <code>.xlsx</code> worksheets directly without saving as CSV first; warns on scientific notation.</td>
-            <td><span class="tag-live">Live</span></td>
-          </tr>
-          <tr>
-            <td><a href="/vcf-to-csv/">VCF to CSV converter</a></td>
-            <td>Parse vCard 2.1, 3.0, and 4.0 (including quoted-printable and photos) into formula-safe CSV.</td>
-            <td><span class="tag-live">Live</span></td>
-          </tr>
-          <tr>
-            <td><a href="/vcf-to-excel/">VCF to Excel converter</a></td>
-            <td>Export <code>.vcf</code> contact files to <code>.xlsx</code> with phone numbers and leading zeros stored as text.</td>
-            <td><span class="tag-live">Live</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="dir-section">
-    <h2>Email and DAT attachment tools</h2>
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Tool</th>
-            <th>What it opens</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><a href="/winmail-dat-opener/">Winmail.dat opener</a></td>
-            <td>Parses Microsoft TNEF (<code>0x223E9F78</code>), compressed RTF, attachments, and sandboxed HTML.</td>
-            <td><span class="tag-live">Live</span></td>
-          </tr>
-          <tr>
-            <td><a href="/eml-viewer/">EML viewer</a></td>
-            <td>Reads RFC 5322 email headers, MIME bodies, attachments, and nested <code>winmail.dat</code>.</td>
-            <td><span class="tag-live">Live</span></td>
-          </tr>
-          <tr>
-            <td><a href="/dat-file-opener/">DAT file opener</a></td>
-            <td>Checks file signature first, decodes TNEF, previews plain text, and explains unknown <code>.dat</code> files honestly.</td>
-            <td><span class="tag-live">Live</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="dir-section">
-    <h2>Guides and trust documentation</h2>
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th>Page</th>
-            <th>What it covers</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><a href="/how-to-open-winmail-dat/">How to open winmail.dat</a></td>
-            <td>Browser, Windows, Mac, iPhone, Android, Gmail, and Outlook sender-side fix.</td>
-          </tr>
-          <tr>
-            <td><a href="/vcard-compatibility/">vCard compatibility matrix</a></td>
-            <td>Which vCard 2.1, 3.0, and 4.0 fields apps keep (untested cells left blank).</td>
-          </tr>
-          <tr>
-            <td><a href="/how-we-test/">How we test</a></td>
-            <td>Fixtures, multilingual coverage, strict CSP checks, and zero-network verification.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <div class="direct-answer prose">
-    <p>
-      ZixTool processes contact lists and email attachments entirely in client-side JavaScript inside your browser tab. If you open developer tools on any converter page, you will see zero network requests carrying file contents.
+  <section class="hero-block">
+    <h1>Private tools for contacts and email files</h1>
+    <p class="hero-lead">
+      Drop any supported file below. ZixTool opens the right tool automatically in your browser — nothing is uploaded, saved, or sent anywhere.
     </p>
+
+    <div class="home-dropzone" data-home-dropzone>
+      <p class="home-drop-title">Drop a contact or email file here</p>
+      <p class="home-drop-sub">CSV, TSV, Excel (.xlsx), vCard (.vcf), winmail.dat, .eml, or .dat</p>
+      <div class="home-drop-actions">
+        <label class="btn btn-primary btn-lg" for="home-file-input">Choose a file</label>
+        <input
+          id="home-file-input"
+          class="sr-only"
+          type="file"
+          accept=".csv,.tsv,.xlsx,.vcf,.vcard,.eml,.dat,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/vcard,text/x-vcard,message/rfc822,application/ms-tnef"
+          data-home-file-input
+        />
+      </div>
+      <p class="tool-limits">
+        No account needed. Your file stays in this tab&rsquo;s memory while the tool opens.
+      </p>
+    </div>
+
+    <div class="notice notice-error home-msg" data-home-error role="alert" hidden></div>
+    <div class="notice notice-ok home-msg" data-home-status role="status" aria-live="polite" hidden></div>
+
+    <noscript>
+      <p class="noscript-box">
+        JavaScript is turned off, so automatic file detection is unavailable. Pick a tool directly from the list below.
+      </p>
+    </noscript>
+  </section>
+
+  <div class="content-center">
+    <section class="dir-section">
+      <h2>Contact tools</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="/csv-to-vcf/">CSV to VCF</a></td>
+              <td>Turn a CSV or TSV contact list into a phone-ready <code>.vcf</code> card file (or one file per contact in a ZIP).</td>
+            </tr>
+            <tr>
+              <td><a href="/excel-to-vcf/">Excel to VCF</a></td>
+              <td>Convert an <code>.xlsx</code> spreadsheet straight to <code>.vcf</code> without saving as CSV first.</td>
+            </tr>
+            <tr>
+              <td><a href="/vcf-to-csv/">VCF to CSV</a></td>
+              <td>Turn a <code>.vcf</code> contact file into a clean spreadsheet CSV.</td>
+            </tr>
+            <tr>
+              <td><a href="/vcf-to-excel/">VCF to Excel</a></td>
+              <td>Save <code>.vcf</code> contacts as <code>.xlsx</code> with phone numbers kept as text so zeros are not lost.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dir-section">
+      <h2>Email and .dat file tools</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>What it does</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="/winmail-dat-opener/">Winmail.dat opener</a></td>
+              <td>Read Outlook <code>winmail.dat</code> messages and save their attached files, contacts, or calendar invites.</td>
+            </tr>
+            <tr>
+              <td><a href="/eml-viewer/">EML viewer</a></td>
+              <td>Read saved <code>.eml</code> emails, save attachments, and open any <code>winmail.dat</code> inside.</td>
+            </tr>
+            <tr>
+              <td><a href="/dat-file-opener/">DAT file opener</a></td>
+              <td>Check what kind of <code>.dat</code> file you have, unpack Outlook files, or read plain text safely.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dir-section">
+      <h2>Helpful guides</h2>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Guide</th>
+              <th>What it covers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="/how-to-open-winmail-dat/">How to open winmail.dat</a></td>
+              <td>Step-by-step help for browser, Windows, Mac, iPhone, Android, Gmail, and Outlook senders.</td>
+            </tr>
+            <tr>
+              <td><a href="/vcard-compatibility/">Contact compatibility table</a></td>
+              <td>Which fields different contact apps keep when importing <code>.vcf</code> files (untested cells left blank).</td>
+            </tr>
+            <tr>
+              <td><a href="/how-we-test/">How we test</a></td>
+              <td>How we check multilingual names, privacy, blocked scripts, and zero uploads.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
   </div>
 
-  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+  <script src="../scripts/home-drop.ts"></script>
 </BaseLayout>

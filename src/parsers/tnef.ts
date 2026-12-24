@@ -110,6 +110,17 @@ export function parseTnefBytes(bytes: Uint8Array, options: ParseOptions = {}): T
     ]);
   }
 
+  if (bytes.byteLength < 15) {
+    return emptyTnef(true, [
+      {
+        rowIndex: null,
+        severity: 'error',
+        code: 'TNEF_TRUNCATED',
+        message: `This winmail.dat file is cut off (${bytes.byteLength} bytes). Download it again from your email app or ask the sender to resend it.`
+      }
+    ]);
+  }
+
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   let pos = 6; // 4-byte signature + 2-byte legacy key.
 
@@ -343,6 +354,16 @@ export function parseTnefBytes(bytes: Uint8Array, options: ParseOptions = {}): T
     bodyPlain = htmlToPlainText(bodyHtml);
   } else if (!bodyPlain && bodyRtf?.plainFallback) {
     bodyPlain = bodyRtf.plainFallback;
+  }
+
+  const hasContent = Boolean(bodyPlain || bodyHtml || bodyRtf?.rawRtf || attachments.length > 0 || embeddedContacts.length > 0 || embeddedEvents.length > 0 || subject || from);
+  if (!hasContent && issues.some((i) => i.code === 'TNEF_TRUNCATED')) {
+    issues.push({
+      rowIndex: null,
+      severity: 'error',
+      code: 'TNEF_TRUNCATED',
+      message: 'This winmail.dat file appears incomplete and no message or attachments could be read. Download it again or ask the sender to resend it.'
+    });
   }
 
   return {

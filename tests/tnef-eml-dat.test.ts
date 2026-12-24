@@ -128,6 +128,14 @@ describe('TNEF / RTF / EML / DAT parsers', () => {
     expect(bin.hexPreview).toContain('DE AD BE EF');
   });
 
+  it('reports empty EML and truncated winmail.dat files as clear errors', () => {
+    const emptyEml = parseEmlBytes(new Uint8Array(0), { fileName: 'empty.eml' });
+    expect(emptyEml.issues.some((i) => i.severity === 'error')).toBe(true);
+
+    const truncatedTnef = parseTnefBytes(new Uint8Array([0x78, 0x9f, 0x3e, 0x22, 0x01, 0x02]));
+    expect(truncatedTnef.issues.some((i) => i.severity === 'error' && i.code === 'TNEF_TRUNCATED')).toBe(true);
+  });
+
   it('sanitises Windows reserved names, traversal paths, and bidi override chars', () => {
     expect(sanitizeFilename('..\\..\\Windows\\System32\\CON.txt').name).toBe('_CON.txt');
     expect(sanitizeFilename('invoice\u202Egpj.exe').name).not.toContain('\u202E');

@@ -126,14 +126,14 @@ try {
   await page.setInputFiles('[data-file-input]', path.resolve('tests/fixtures/genomics-sample.vcf'));
   await page.waitForSelector('[data-error-box]:not([hidden])', { timeout: 5000 });
   const errText = await page.textContent('[data-error-box]');
-  if (!errText?.includes('##fileformat=VCF')) {
+  if (!errText?.includes('Variant Call Format')) {
     throw new Error(`Expected genomics VCF error, got: ${errText}`);
   }
 
   // Test VCF -> Excel lazy-load & text export
   await page.goto(`${baseUrl}/vcf-to-excel/`, { waitUntil: 'networkidle' });
   await page.click('[data-sample-btn]');
-  await page.waitForSelector('.picker-grid', { timeout: 5000 });
+  await page.waitForSelector('.preview-wrap table', { timeout: 5000 });
   await page.screenshot({ path: path.join(SHOTS_DIR, 'vcf-to-excel-1440.png'), fullPage: false });
   const [xlsxDl] = await Promise.all([
     page.waitForEvent('download'),

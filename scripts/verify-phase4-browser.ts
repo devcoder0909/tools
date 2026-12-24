@@ -139,12 +139,12 @@ try {
   }
   const [zipDl] = await Promise.all([
     page.waitForEvent('download'),
-    page.click('button:has-text("Download all as ZIP")')
+    page.click('button:has-text("Save all as ZIP")')
   ]);
   const zipSize = fs.statSync(await zipDl.path()).size;
   if (zipSize < 200) throw new Error(`ZIP unexpectedly small: ${zipSize}`);
 
-  await page.click('button[role="tab"]:has-text("Calendar / Contacts")');
+  await page.click('button[role="tab"]:has-text("Contacts / Invites")');
   const embText = (await page.textContent('.tab-panel')) ?? '';
   if (!embText.includes('Alice Example') || !embText.includes('Project Review')) {
     throw new Error(`Embedded vCard/iCal missing: ${embText}`);
@@ -156,8 +156,8 @@ try {
   await page.setInputFiles('[data-file-input]', path.resolve('public/samples/sample-unknown.dat'));
   await page.waitForSelector('[data-error-box]:not([hidden])', { timeout: 5000 });
   const badTnefErr = (await page.textContent('[data-error-box]')) ?? '';
-  if (!badTnefErr.includes('0x223E9F78')) {
-    throw new Error(`Expected invalid TNEF signature message, got: ${badTnefErr}`);
+  if (!badTnefErr.includes('not an Outlook winmail.dat')) {
+    throw new Error(`Expected invalid TNEF message, got: ${badTnefErr}`);
   }
 
   // 2c. EML viewer + inline cid: + nested winmail.dat inspection
@@ -183,10 +183,10 @@ try {
     throw new Error(`EML attachments missing expected items: ${emlAttText}`);
   }
   // Inspect nested winmail.dat inline
-  await page.click('button:has-text("Inspect")');
-  await page.waitForSelector('button:has-text("Back to parent email")', { timeout: 5000 });
+  await page.click('td button:has-text("Open")');
+  await page.waitForSelector('button:has-text("Back to email")', { timeout: 5000 });
   const nestedBadge = (await page.textContent('.verdict-badge')) ?? '';
-  if (!nestedBadge.includes('0x223E9F78')) {
+  if (!nestedBadge.includes('Outlook attachment')) {
     throw new Error(`Nested TNEF inspect failed: ${nestedBadge}`);
   }
 

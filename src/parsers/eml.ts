@@ -52,6 +52,28 @@ export function parseEmlBytes(
     };
   }
 
+  if (bytes.byteLength === 0) {
+    return {
+      fileName,
+      byteLength: 0,
+      headers: [],
+      to: [],
+      cc: [],
+      bcc: [],
+      inlineImages: {},
+      attachments: [],
+      nestedTnefParts: [],
+      issues: [
+        {
+          rowIndex: null,
+          severity: 'error',
+          code: 'EMPTY_FILE',
+          message: 'This email file is empty. Save the email again from your mail app as an .eml file and make sure the file size is greater than 0 bytes.'
+        }
+      ]
+    };
+  }
+
   checkAborted(options.signal);
   // Decode raw RFC 5322 container as latin1 so byte values 0x00–0xFF survive intact for MIME slicing.
   const raw = new TextDecoder('latin1').decode(bytes);
