@@ -6,7 +6,7 @@ Site: `ZixTool` · Domain: `https://zixtool.online/` (`zixtool.online`, canonica
 
 ## Current Phase
 
-**Phase 6 built — awaiting owner approval** before committing/pushing Phase 6 or starting Phase 7 (final QA, `docs/launch-and-growth.md`, Search Console & Bing setup, Cloudflare deploy checklist). Phases 1–5 complete and pushed to `main` (`98e8ada`).
+**Phase 7 QA complete — ready for owner deploy approval** (`docs/launch-and-growth.md` ready; `wrangler deploy --dry-run` clean). Phases 1–6 complete and pushed to `main` (`7ef23a2`). Do not deploy live or promote drafts without owner approval.
 
 ## Stack
 
