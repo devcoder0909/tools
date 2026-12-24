@@ -1,0 +1,724 @@
+{
+  "schema_version": 1,
+  "max_records": 20,
+  "records": [
+    {
+      "id": "hub-import-vcf",
+      "status": "draft",
+      "template": "hub",
+      "slug": "/import-vcf/",
+      "target_product": "Cross-platform VCF import hub",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": [
+        "https://support.google.com/contacts/",
+        "https://support.apple.com/",
+        "https://support.microsoft.com/"
+      ],
+      "seo": {
+        "focus_keyword": "import vcf contacts",
+        "title": "Import VCF Contacts: Guides by App and Device",
+        "description": "Compare how Google Contacts, iPhone, Android, iCloud, Classic Outlook, and New Outlook handle .vcf contact imports and CSV workarounds."
+      },
+      "direct_answer": "Choose your destination address book below for verified steps, file limits, and whether direct multi-contact .vcf import is supported or needs a CSV conversion first.",
+      "unique_detail_table": {
+        "caption": "Overview of .vcf import support across major destinations (TODO-VERIFY)",
+        "columns": ["Destination", "Direct multi-contact .vcf", "Recommended format"],
+        "rows": [
+          ["Google Contacts (web)", "TODO-VERIFY", "vCard 3.0 or Google CSV"],
+          ["iPhone", "TODO-VERIFY", "vCard 3.0 via iCloud or Mail"],
+          ["Android", "TODO-VERIFY", "vCard 3.0 or 2.1"],
+          ["iCloud.com", "TODO-VERIFY", "vCard 3.0"],
+          ["New Outlook", "TODO-VERIFY", "CSV (UTF-8)"],
+          ["Classic Outlook", "TODO-VERIFY", "Single .vcf or CSV workaround"]
+        ]
+      },
+      "steps": [
+        { "heading": "Confirm your file is a contact vCard", "body": "Ensure the file starts with BEGIN:VCARD rather than genomics ##fileformat=VCF." }
+      ],
+      "limits": ["TODO-VERIFY exact limits per product version before publishing."],
+      "troubleshooting": [
+        { "symptom": "Multi-contact .vcf only imports the first card", "fix": "Verify destination support below or convert to CSV with /vcf-to-csv/." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/csv-to-vcf/",
+      "related_urls": ["/vcard-compatibility/", "/vcf-to-csv/"],
+      "todo_verify_items": ["Verify current import dialogs and screenshots for all 6 child products."],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "hub-export-contacts",
+      "status": "draft",
+      "template": "hub",
+      "slug": "/export-contacts/",
+      "target_product": "Cross-platform contact export hub",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": [
+        "https://support.google.com/contacts/",
+        "https://support.apple.com/",
+        "https://support.microsoft.com/"
+      ],
+      "seo": {
+        "focus_keyword": "export contacts",
+        "title": "Export Contacts to VCF or CSV: Source App Guides",
+        "description": "Step-by-step instructions to export address books from Google Contacts, iPhone, iCloud, and Outlook into portable .vcf or CSV backups."
+      },
+      "direct_answer": "Pick the app holding your current address book to learn which export formats it writes natively and how to avoid losing phone labels or non-Latin characters.",
+      "unique_detail_table": {
+        "caption": "Native contact export formats by source app (TODO-VERIFY)",
+        "columns": ["Source", "vCard (.vcf)", "CSV"],
+        "rows": [
+          ["Google Contacts (web)", "Yes (TODO-VERIFY version)", "Google CSV & Outlook CSV"],
+          ["iPhone", "TODO-VERIFY iOS native export vs iCloud", "No direct native CSV"],
+          ["iCloud.com", "Yes (Export vCard)", "No direct native CSV"],
+          ["Outlook", "Single card (TODO-VERIFY)", "Yes (CSV)"]
+        ]
+      },
+      "steps": [
+        { "heading": "Back up before converting", "body": "Store an untouched copy of the original export before editing in a spreadsheet or converting." }
+      ],
+      "limits": ["TODO-VERIFY exact menu labels per source product version."],
+      "troubleshooting": [
+        { "symptom": "Exported CSV scrambles Hindi, Arabic, or accented names in Excel", "fix": "Use /vcf-to-excel/ instead so UTF-8 text stays intact." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/vcf-to-csv/",
+      "related_urls": ["/vcf-to-excel/", "/vcard-compatibility/"],
+      "todo_verify_items": ["Verify current UI screenshots for all 4 source apps."],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "hub-open-winmail-dat",
+      "status": "draft",
+      "template": "hub",
+      "slug": "/open-winmail-dat/",
+      "target_product": "Cross-platform winmail.dat hub",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": [
+        "https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxtnef",
+        "https://support.microsoft.com/"
+      ],
+      "seo": {
+        "focus_keyword": "open winmail.dat by platform",
+        "title": "Open Winmail.dat on Windows, Mac, iPhone, Android, Gmail",
+        "description": "Platform guides explaining how to open Outlook winmail.dat (TNEF) attachments privately across Windows, macOS, iOS, Android, and Gmail."
+      },
+      "direct_answer": "Every platform below can decode winmail.dat locally inside the ZixTool browser opener without installing software or uploading confidential attachments, alongside native OS options.",
+      "unique_detail_table": {
+        "caption": "Platform decoding capability for TNEF attachments (TODO-VERIFY)",
+        "columns": ["Platform", "Built-in standalone decoder", "Local browser option"],
+        "rows": [
+          ["Windows", "No (Outlook reads received mail only)", "Yes (/winmail-dat-opener/)"],
+          ["Mac", "No (Apple Mail ignores TNEF)", "Yes (/winmail-dat-opener/)"],
+          ["iPhone", "No native Files unpacker", "Yes (Safari)"],
+          ["Android", "No native unpacker", "Yes (Chrome/Firefox)"],
+          ["Gmail", "No native unpacker", "Yes after downloading attachment"]
+        ]
+      },
+      "steps": [
+        { "heading": "Save the attachment first", "body": "Download winmail.dat or ATT0001.dat to local storage before decoding." }
+      ],
+      "limits": ["TODO-VERIFY exact app versions and OS menus before publishing."],
+      "troubleshooting": [
+        { "symptom": "File fails signature check 0x223E9F78", "fix": "Inspect the opening bytes with /dat-file-opener/." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/winmail-dat-opener/",
+      "related_urls": ["/how-to-open-winmail-dat/", "/eml-viewer/", "/dat-file-opener/"],
+      "todo_verify_items": ["Verify platform-specific screenshots for all 5 child guides."],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "import-vcf-google-contacts",
+      "status": "draft",
+      "template": "import-vcf",
+      "slug": "/import-vcf/google-contacts/",
+      "target_product": "Google Contacts (web)",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": ["https://support.google.com/contacts/"],
+      "seo": {
+        "focus_keyword": "import vcf to google contacts",
+        "title": "Import VCF to Google Contacts (Web): Limits & Field Map",
+        "description": "Learn how Google Contacts on the web imports .vcf files, which fields need Google CSV headers instead, and how to recover bad imports."
+      },
+      "direct_answer": "Google Contacts on the web accepts both .vcf and CSV uploads via the left-sidebar Import button. Use vCard 3.0 for broad field survival or check the Google CSV column mapping below if importing from a spreadsheet.",
+      "unique_detail_table": {
+        "caption": "Google Contacts CSV vs vCard column mapping notes (TODO-VERIFY live export)",
+        "columns": ["vCard property", "Google CSV header (TODO-VERIFY)", "Import behavior note"],
+        "rows": [
+          ["N (given / family)", "First Name / Last Name", "TODO-VERIFY vs Given Name"],
+          ["TEL", "Phone 1 - Value", "Unrecognised headers may fall into Notes"],
+          ["EMAIL", "E-mail 1 - Value", "Separate Type column pairs label"]
+        ]
+      },
+      "steps": [
+        { "heading": "Open contacts.google.com", "body": "TODO-VERIFY exact sidebar label ('Import') and batch label option." },
+        { "heading": "Select .vcf file", "body": "TODO-VERIFY current file count/size limit displayed on Google Support." }
+      ],
+      "limits": ["TODO-VERIFY max contacts per account (25,000?) and max CSV/VCF file size."],
+      "troubleshooting": [
+        { "symptom": "Custom spreadsheet columns end up inside Notes", "fix": "Map columns to Google CSV headers or convert via /csv-to-vcf/ first." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/csv-to-vcf/",
+      "related_urls": ["/vcf-to-csv/", "/vcard-compatibility/", "/export-contacts/google-contacts/"],
+      "todo_verify_items": ["Live Google Contacts CSV header export", "Exact contact/import limits", "Real screenshot with dummy contacts"],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "import-vcf-iphone",
+      "status": "draft",
+      "template": "import-vcf",
+      "slug": "/import-vcf/iphone/",
+      "target_product": "iPhone Contacts (iOS)",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": ["https://support.apple.com/"],
+      "seo": {
+        "focus_keyword": "import vcf to iphone",
+        "title": "Add a VCF Contact File on iPhone (Files, Mail, or iCloud)",
+        "description": "Import a multi-contact .vcf file onto an iPhone using Files, Mail, AirDrop, or iCloud.com, with Apple card size limits and duplicate tips."
+      },
+      "direct_answer": "You can tap a .vcf attachment directly in Apple Mail or Messages on iPhone, or upload larger multi-contact files via iCloud.com/contacts from a computer browser so they sync automatically.",
+      "unique_detail_table": {
+        "caption": "iPhone direct tap vs iCloud.com import comparison",
+        "columns": ["Channel", "Card size limit (Apple Support)", "Best for"],
+        "rows": [
+          ["Mail / Messages tap", "TODO-VERIFY", "Small single or few-contact cards"],
+          ["Files app", "TODO-VERIFY", "Offline local device storage"],
+          ["iCloud.com/contacts", "256 KB per card · 224 KB photo", "Large multi-contact lists"]
+        ]
+      },
+      "steps": [
+        { "heading": "Transfer the .vcf file to iPhone", "body": "TODO-VERIFY iOS exact button labels for AirDrop/Mail/Files." },
+        { "heading": "Confirm Add All Contacts", "body": "TODO-VERIFY current iOS sheet wording and target default account behavior." }
+      ],
+      "limits": ["iCloud limit from Apple Support: 50,000 cards, 256 KB max card, 224 KB max photo."],
+      "troubleshooting": [
+        { "symptom": "Huge .vcf fails to open on iOS Mail", "fix": "Remove embedded photos or import in smaller batches through iCloud.com." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/csv-to-vcf/",
+      "related_urls": ["/import-vcf/icloud/", "/export-contacts/iphone/", "/vcard-compatibility/"],
+      "todo_verify_items": ["Exact iOS version tested", "Files vs Mail tap screenshots", "Verify vCard 2.1 QP support on iOS"],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "import-vcf-android",
+      "status": "draft",
+      "template": "import-vcf",
+      "slug": "/import-vcf/android/",
+      "target_product": "Google Contacts app (Android)",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": ["https://support.google.com/contacts/"],
+      "seo": {
+        "focus_keyword": "import vcf on android",
+        "title": "Import a VCF File on Android Contacts (Google vs Device)",
+        "description": "Follow Android Contacts steps to import a .vcf file from local storage into a Google account, and learn why CSV needs Google Contacts web."
+      },
+      "direct_answer": "Android's Google Contacts app imports .vcf files directly from device storage using Organize (or Fix & manage) → Import from file. Android does not import CSV spreadsheets directly; convert CSV to .vcf first or use contacts.google.com.",
+      "unique_detail_table": {
+        "caption": "Android storage target choices during .vcf import (TODO-VERIFY)",
+        "columns": ["Destination", "Cloud sync", "OEM label variance"],
+        "rows": [
+          ["Google account", "Syncs across devices", "Google Contacts app: Organize / Fix & manage"],
+          ["Phone / Device only", "Local only", "Risk of loss on factory reset"],
+          ["SIM card", "No (limited fields)", "Truncates names & extra phones"]
+        ]
+      },
+      "steps": [
+        { "heading": "Open Google Contacts on Android", "body": "TODO-VERIFY exact bottom tab label on current Android release." },
+        { "heading": "Choose Import from file and target account", "body": "Pick your .vcf from Downloads or Google Drive." }
+      ],
+      "limits": ["No native CSV import inside the Android Contacts app."],
+      "troubleshooting": [
+        { "symptom": "Samsung Contacts menu looks different", "fix": "Document exact One UI Manage Contacts path separately once verified." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/csv-to-vcf/",
+      "related_urls": ["/excel-to-vcf/", "/import-vcf/google-contacts/", "/vcard-compatibility/"],
+      "todo_verify_items": ["Exact Android & Google Contacts app version", "Screenshots with dummy contacts"],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "import-vcf-icloud",
+      "status": "draft",
+      "template": "import-vcf",
+      "slug": "/import-vcf/icloud/",
+      "target_product": "iCloud.com Contacts (web)",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": ["https://support.apple.com/"],
+      "seo": {
+        "focus_keyword": "import vcard to icloud",
+        "title": "Upload a VCF vCard to iCloud.com: Quotas & Photo Limits",
+        "description": "Import .vcf files into iCloud.com/contacts on Windows or Mac, noting Apple's 50,000-card ceiling, 256 KB per-vCard cap, and photo formats."
+      },
+      "direct_answer": "Sign in at iCloud.com/contacts in a desktop browser, open the Actions menu, and choose Import vCard. Every uploaded contact must fit Apple's 256 KB card limit (with photos capped at 224 KB).",
+      "unique_detail_table": {
+        "caption": "Official iCloud Contacts quotas (Apple Support)",
+        "columns": ["Limit item", "Maximum", "Notes"],
+        "rows": [
+          ["Total contact cards", "50,000", "Includes existing + imported cards"],
+          ["Single vCard size", "256 KB", "Text + embedded photo combined"],
+          ["Contact photo size", "224 KB", "JPEG, BMP, PNG, or GIF only"],
+          ["Total text / photo pool", "48 MB text · 200 MB photos", "Account-wide ceiling"]
+        ]
+      },
+      "steps": [
+        { "heading": "Open iCloud.com/contacts", "body": "TODO-VERIFY current icon placement (gear/sidebar vs overflow menu)." },
+        { "heading": "Select Import vCard", "body": "Upload a vCard 3.0 .vcf file for best field fidelity." }
+      ],
+      "limits": ["vCard 4.0 and 2.1 rejection edge cases remain TODO-VERIFY."],
+      "troubleshooting": [
+        { "symptom": "Some cards are skipped during upload", "fix": "Check single-card size against the 256 KB cap and inspect vCard version." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/csv-to-vcf/",
+      "related_urls": ["/export-contacts/icloud/", "/import-vcf/iphone/", "/vcard-compatibility/"],
+      "todo_verify_items": ["Exact iCloud web UI screenshot", "Test vCard 2.1, 3.0, and 4.0 uploads against live iCloud"],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "import-vcf-new-outlook",
+      "status": "draft",
+      "template": "import-vcf",
+      "slug": "/import-vcf/new-outlook/",
+      "target_product": "New Outlook for Windows",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": ["https://support.microsoft.com/"],
+      "seo": {
+        "focus_keyword": "import vcf into new outlook",
+        "title": "New Outlook VCF Import: Use UTF-8 CSV Workaround",
+        "description": "New Outlook for Windows imports bulk contacts from UTF-8 CSV rather than multi-contact .vcf files. Convert safely with ZixTool first."
+      },
+      "direct_answer": "Microsoft's documentation for New Outlook for Windows focuses on importing UTF-8 CSV files rather than bulk multi-contact .vcf files. Convert your .vcf to UTF-8 CSV (using /vcf-to-csv/) before opening People → Import contacts.",
+      "unique_detail_table": {
+        "caption": "New Outlook CSV headers vs vCard fields (TODO-VERIFY live template)",
+        "columns": ["vCard field", "Outlook CSV header (TODO-VERIFY)", "Encoding requirement"],
+        "rows": [
+          ["N (given / family)", "First Name / Last Name", "UTF-8"],
+          ["TEL (CELL)", "Mobile Phone", "Keep as text / quotes"],
+          ["EMAIL", "E-mail Address", "UTF-8"]
+        ]
+      },
+      "steps": [
+        { "heading": "Convert .vcf to UTF-8 CSV", "body": "Open /vcf-to-csv/, pick Outlook preset once headers are verified, and download." },
+        { "heading": "Open People → Import contacts in New Outlook", "body": "TODO-VERIFY exact ribbon location and sample-preview dialog wording." }
+      ],
+      "limits": ["TODO-VERIFY whether Microsoft has added native bulk .vcf import in New Outlook since initial docs."],
+      "troubleshooting": [
+        { "symptom": "Garbled names in Outlook import preview", "fix": "Cancel import and save/export as UTF-8 CSV with BOM." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/vcf-to-csv/",
+      "related_urls": ["/import-vcf/classic-outlook/", "/export-contacts/outlook/", "/vcard-compatibility/"],
+      "todo_verify_items": ["Check latest New Outlook build for direct .vcf import", "Verify live CSV sample template headers", "Capture real screenshot"],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "import-vcf-classic-outlook",
+      "status": "draft",
+      "template": "import-vcf",
+      "slug": "/import-vcf/classic-outlook/",
+      "target_product": "Classic Outlook for Windows",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": ["https://support.microsoft.com/"],
+      "seo": {
+        "focus_keyword": "import multiple vcf classic outlook",
+        "title": "Import Multiple VCF Files into Classic Outlook (CSV Path)",
+        "description": "Classic Outlook only imports one .vcf card at a time via Save & Close. Convert multi-contact .vcf backups to CSV for bulk Import/Export."
+      },
+      "direct_answer": "Classic Outlook lets you open a single .vcf card and click Save & Close, but multi-contact .vcf files only load the first entry. Convert your .vcf to CSV first (or use Microsoft's Windows Contacts folder workaround) to run the Import/Export wizard.",
+      "unique_detail_table": {
+        "caption": "Classic Outlook bulk import options compared",
+        "columns": ["Approach", "Handles 100+ cards", "Map Custom Fields"],
+        "rows": [
+          ["Open .vcf directly", "No (single card)", "No"],
+          ["Windows Contacts folder -> CSV", "Yes (manual step)", "Yes"],
+          ["ZixTool /vcf-to-csv/ -> Import/Export", "Yes (up to 10,000)", "Yes"]
+        ]
+      },
+      "steps": [
+        { "heading": "Convert multi-contact .vcf to CSV", "body": "Download a UTF-8 CSV from /vcf-to-csv/." },
+        { "heading": "Run File → Open & Export → Import/Export", "body": "TODO-VERIFY Map Custom Fields screenshots on current Microsoft 365 desktop build." }
+      ],
+      "limits": ["Direct .vcf import only processes one contact per file."],
+      "troubleshooting": [
+        { "symptom": "Only the first contact appears in Outlook", "fix": "That is expected when opening a multi-contact .vcf directly; switch to CSV import." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/vcf-to-csv/",
+      "related_urls": ["/import-vcf/new-outlook/", "/export-contacts/outlook/", "/vcf-to-excel/"],
+      "todo_verify_items": ["Verify Microsoft 365 Classic Outlook version & Import/Export screenshots", "Verify exact Classic Outlook CSV headers"],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "export-contacts-google-contacts",
+      "status": "draft",
+      "template": "export-contacts",
+      "slug": "/export-contacts/google-contacts/",
+      "target_product": "Google Contacts (web)",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": ["https://support.google.com/contacts/"],
+      "seo": {
+        "focus_keyword": "export google contacts vcf csv",
+        "title": "Export Google Contacts: Google CSV vs Outlook CSV vs vCard",
+        "description": "See which export format to pick in Google Contacts (web) — Google CSV, Outlook CSV, or vCard (.vcf) — depending on where you move next."
+      },
+      "direct_answer": "In Google Contacts on the web, click Export and pick Google CSV for re-importing into Google, Outlook CSV for Microsoft Outlook, or vCard (.vcf) for Apple and mobile devices.",
+      "unique_detail_table": {
+        "caption": "Choosing the right Google Contacts export option",
+        "columns": ["Export choice", "Best target", "Preserves labels / photos note"],
+        "rows": [
+          ["Google CSV", "Another Google account or Sheets", "TODO-VERIFY exact group/photo behavior"],
+          ["Outlook CSV", "Classic or New Outlook", "Flattens extra phones into preset columns"],
+          ["vCard (for iOS Contacts)", "iPhone / iCloud / Mac", "TODO-VERIFY exported vCard version"]
+        ]
+      },
+      "steps": [
+        { "heading": "Select all contacts or one label", "body": "TODO-VERIFY exact selection checkboxes and Export icon location." },
+        { "heading": "Choose format and download", "body": "Keep an unmodified backup copy before opening in Excel." }
+      ],
+      "limits": ["TODO-VERIFY whether vCard export produces 3.0 and how photos behave."],
+      "troubleshooting": [
+        { "symptom": "Opening Google CSV in Excel strips leading zeros", "fix": "Export vCard instead and convert via /vcf-to-excel/." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/vcf-to-excel/",
+      "related_urls": ["/vcf-to-csv/", "/import-vcf/google-contacts/", "/vcard-compatibility/"],
+      "todo_verify_items": ["Capture live Google Contacts export dialog screenshot", "Verify exported vCard VERSION header"],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "export-contacts-iphone",
+      "status": "draft",
+      "template": "export-contacts",
+      "slug": "/export-contacts/iphone/",
+      "target_product": "iPhone Contacts (iOS)",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": ["https://support.apple.com/"],
+      "seo": {
+        "focus_keyword": "export iphone contacts to vcf",
+        "title": "Export iPhone Contacts to VCF (Lists or iCloud Backup)",
+        "description": "Back up iPhone contacts as a .vcf file using the Contacts app Lists export or iCloud.com, then turn that backup into CSV or Excel locally."
+      },
+      "direct_answer": "You can export a whole contact list directly inside modern iOS Contacts via Lists → long-press All Contacts → Export (verify exact iOS version), or sign in at iCloud.com/contacts to download a .vcf file on any computer.",
+      "unique_detail_table": {
+        "caption": "iPhone contact export paths compared (TODO-VERIFY iOS version)",
+        "columns": ["Method", "Works for non-iCloud accounts", "Output file"],
+        "rows": [
+          ["iOS Contacts Lists → Export", "TODO-VERIFY", "Single multi-contact .vcf"],
+          ["iCloud.com/contacts", "iCloud-synced contacts only", "Single .vcf"],
+          ["Mac Contacts app", "All synced accounts", "vCard 3.0 default"]
+        ]
+      },
+      "steps": [
+        { "heading": "Open Contacts → Lists", "body": "TODO-VERIFY exact iOS field-inclusion toggles on Export." },
+        { "heading": "Convert .vcf to CSV or Excel if needed", "body": "Drop the saved .vcf into /vcf-to-csv/ or /vcf-to-excel/." }
+      ],
+      "limits": ["TODO-VERIFY exact iOS field privacy toggles and vCard version emitted."],
+      "troubleshooting": [
+        { "symptom": "Missing Gmail or Exchange contacts in iCloud export", "fix": "Export directly from Google Contacts or Outlook instead of iCloud." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/vcf-to-csv/",
+      "related_urls": ["/vcf-to-excel/", "/export-contacts/icloud/", "/import-vcf/iphone/"],
+      "todo_verify_items": ["Verify exact iOS version menu labels", "Inspect emitted vCard VERSION & PHOTO lines", "Real screenshot"],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "export-contacts-icloud",
+      "status": "draft",
+      "template": "export-contacts",
+      "slug": "/export-contacts/icloud/",
+      "target_product": "iCloud.com Contacts (web)",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": ["https://support.apple.com/"],
+      "seo": {
+        "focus_keyword": "export icloud contacts vcard",
+        "title": "Export iCloud Contacts as vCard (.vcf) on Windows or Mac",
+        "description": "Download all or selected contacts from iCloud.com/contacts into a .vcf file without a Mac, then convert to CSV or Excel locally."
+      },
+      "direct_answer": "Go to iCloud.com/contacts in any desktop browser, select one or all contacts, open the Actions menu, and choose Export vCard. The browser downloads a single .vcf file that you can keep as a backup or convert to CSV or Excel locally.",
+      "unique_detail_table": {
+        "caption": "Selection shortcuts on iCloud.com/contacts",
+        "columns": ["Operating system", "Multi-select key", "Select all"],
+        "rows": [
+          ["Windows", "Ctrl + Click", "Menu → Select All Contacts"],
+          ["macOS", "Command + Click", "Menu → Select All Contacts"]
+        ]
+      },
+      "steps": [
+        { "heading": "Sign in at iCloud.com/contacts", "body": "TODO-VERIFY exact current Actions icon (gear / dots / share icon)." },
+        { "heading": "Click Export vCard", "body": "Save the downloaded .vcf file before converting." }
+      ],
+      "limits": ["Only exports contacts synced to iCloud; excludes local-only or third-party accounts."],
+      "troubleshooting": [
+        { "symptom": "Need a spreadsheet for Excel or Outlook", "fix": "Load the .vcf inside /vcf-to-excel/ (keeps phone numbers as text)." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/vcf-to-excel/",
+      "related_urls": ["/vcf-to-csv/", "/import-vcf/icloud/", "/export-contacts/iphone/"],
+      "todo_verify_items": ["Screenshot current iCloud.com/contacts UI", "Verify vCard version emitted by iCloud.com"],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "export-contacts-outlook",
+      "status": "draft",
+      "template": "export-contacts",
+      "slug": "/export-contacts/outlook/",
+      "target_product": "Microsoft Outlook (Classic & New)",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": ["https://support.microsoft.com/"],
+      "seo": {
+        "focus_keyword": "export outlook contacts csv",
+        "title": "Export Outlook Contacts (Classic & New Outlook to CSV)",
+        "description": "Export your address book to CSV from either New Outlook for Windows or Classic Outlook, then convert to .vcf locally for phones."
+      },
+      "direct_answer": "Both New Outlook and Classic Outlook export bulk contacts as CSV rather than a single multi-contact .vcf file. Use the People ribbon in New Outlook or File → Open & Export → Import/Export in Classic Outlook, then convert that CSV with /csv-to-vcf/.",
+      "unique_detail_table": {
+        "caption": "New Outlook vs Classic Outlook export paths",
+        "columns": ["Edition", "Menu path", "Output format"],
+        "rows": [
+          ["New Outlook for Windows", "People → Export contacts", "CSV (.csv) to Downloads"],
+          ["Classic Outlook", "File → Open & Export → Import/Export", "Comma Separated Values (.csv) or .pst"]
+        ]
+      },
+      "steps": [
+        { "heading": "Choose the right Outlook edition", "body": "TODO-VERIFY exact ribbon buttons in both editions." },
+        { "heading": "Convert the CSV to .vcf for phone import", "body": "Drop the exported CSV into /csv-to-vcf/ and review column mappings." }
+      ],
+      "limits": ["TODO-VERIFY encoding (ANSI vs UTF-8) emitted by Classic Outlook CSV export."],
+      "troubleshooting": [
+        { "symptom": "Non-English names turn into question marks in Classic export", "fix": "Re-check encoding options or export via New Outlook / Outlook Web." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/csv-to-vcf/",
+      "related_urls": ["/import-vcf/new-outlook/", "/import-vcf/classic-outlook/", "/vcard-compatibility/"],
+      "todo_verify_items": ["Verify Classic Outlook CSV encoding & headers", "Capture screenshots for both editions"],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "open-winmail-dat-windows",
+      "status": "draft",
+      "template": "open-winmail-dat",
+      "slug": "/open-winmail-dat/windows/",
+      "target_product": "Windows 11 / 10",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": [
+        "https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxtnef",
+        "https://support.microsoft.com/"
+      ],
+      "seo": {
+        "focus_keyword": "open winmail.dat on windows",
+        "title": "Open Winmail.dat on Windows 11/10 Without Installing Apps",
+        "description": "Decode Outlook winmail.dat files on Windows in your browser with zero uploads, or compare Microsoft Store viewers and Classic Outlook limits."
+      },
+      "direct_answer": "Windows has no built-in standalone extractor for saved winmail.dat files. Save the attachment and drop it into /winmail-dat-opener/ to inspect compressed RTF, sandboxed HTML, and files without installing software.",
+      "unique_detail_table": {
+        "caption": "Windows opening options for standalone winmail.dat",
+        "columns": ["Option", "Requires install", "Handles nested ZIP & RTF"],
+        "rows": [
+          ["ZixTool browser opener", "No", "Yes (local Worker)"],
+          ["Microsoft Store viewer", "Yes", "TODO-VERIFY exact app features"],
+          ["Classic Outlook", "Yes", "Reads incoming mail, not loose .dat"]
+        ]
+      },
+      "steps": [
+        { "heading": "Save winmail.dat to Downloads", "body": "Do not rename it to .zip or .pdf — TNEF is a separate binary container." },
+        { "heading": "Unpack in browser", "body": "Open /winmail-dat-opener/, select the file, and download extracted attachments." }
+      ],
+      "limits": ["TODO-VERIFY exact Windows 11 File Explorer & Microsoft Store app screenshots."],
+      "troubleshooting": [
+        { "symptom": "Extracted filename contains invalid Windows characters", "fix": "ZixTool automatically strips unsafe characters and prefixes reserved names like CON or NUL." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/winmail-dat-opener/",
+      "related_urls": ["/how-to-open-winmail-dat/", "/dat-file-opener/", "/eml-viewer/"],
+      "todo_verify_items": ["Windows 11 screenshot with dummy winmail.dat", "Verify Microsoft Store viewer listing if referenced"],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "open-winmail-dat-mac",
+      "status": "draft",
+      "template": "open-winmail-dat",
+      "slug": "/open-winmail-dat/mac/",
+      "target_product": "macOS (Apple Mail)",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": ["https://support.apple.com/", "https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxtnef"],
+      "seo": {
+        "focus_keyword": "open winmail.dat on mac",
+        "title": "Open Winmail.dat on Mac (Apple Mail Workaround)",
+        "description": "Apple Mail cannot natively unpack Outlook winmail.dat attachments. Extract documents and calendar invites on macOS locally in Safari or Chrome."
+      },
+      "direct_answer": "Apple Mail displays Outlook Rich Text (TNEF) emails as a winmail.dat attachment because macOS does not decode TNEF natively. Drag the saved attachment into /winmail-dat-opener/ inside Safari or Chrome to unpack it without uploading.",
+      "unique_detail_table": {
+        "caption": "macOS options for winmail.dat attachments",
+        "columns": ["Option", "App Store needed", "Privacy model"],
+        "rows": [
+          ["ZixTool in Safari / Chrome", "No", "Local Web Worker, zero uploads"],
+          ["Mac App Store viewer (e.g. Letter Opener)", "Yes", "Depends on app privacy policy"],
+          ["Thunderbird + extension", "Yes", "TODO-VERIFY current extension support"]
+        ]
+      },
+      "steps": [
+        { "heading": "Save attachment from Apple Mail", "body": "Right-click winmail.dat and choose Save Attachment." },
+        { "heading": "Open in ZixTool", "body": "Select the saved file in /winmail-dat-opener/ and download individual files or ZIP." }
+      ],
+      "limits": ["TODO-VERIFY macOS version & Apple Mail UI wording."],
+      "troubleshooting": [
+        { "symptom": "macOS says no application set to open .dat", "fix": "Open the file inside a browser tab instead of double-clicking in Finder." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/winmail-dat-opener/",
+      "related_urls": ["/how-to-open-winmail-dat/", "/open-winmail-dat/iphone/", "/eml-viewer/"],
+      "todo_verify_items": ["Verify macOS screenshot", "Check Thunderbird TNEF extension compatibility"],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "open-winmail-dat-iphone",
+      "status": "draft",
+      "template": "open-winmail-dat",
+      "slug": "/open-winmail-dat/iphone/",
+      "target_product": "iPhone / iPad (iOS)",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": ["https://support.apple.com/", "https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxtnef"],
+      "seo": {
+        "focus_keyword": "open winmail.dat on iphone",
+        "title": "Open Winmail.dat on iPhone or iPad Using Safari and Files",
+        "description": "Save a winmail.dat attachment to the iPhone Files app and unpack its hidden PDFs, images, or invites in Safari with zero uploads or App Store fees."
+      },
+      "direct_answer": "iOS Quick Look cannot preview TNEF winmail.dat files inside Apple Mail. Save the attachment to the Files app, open /winmail-dat-opener/ in Safari, and pick the file to extract attachments directly on your iPhone.",
+      "unique_detail_table": {
+        "caption": "iPhone handling details",
+        "columns": ["Step", "iOS location", "Note"],
+        "rows": [
+          ["Save from Mail", "Share → Save to Files", "TODO-VERIFY exact iOS sheet label"],
+          ["Extract in Safari", "/winmail-dat-opener/", "Runs offline once page loads"],
+          ["Save extracted ZIP", "Files → Downloads", "Tap ZIP once to expand natively"]
+        ]
+      },
+      "steps": [
+        { "heading": "Save winmail.dat to Files", "body": "Tap and hold the attachment inside Mail, then choose Save to Files." },
+        { "heading": "Open Safari and choose the file", "body": "Pick the saved file from On My iPhone or iCloud Drive inside /winmail-dat-opener/." }
+      ],
+      "limits": ["Very large files near the 50 MB limit can trigger higher memory pressure on older phones."],
+      "troubleshooting": [
+        { "symptom": "Extracted PDF shows blank preview in Safari", "fix": "Save the file to Files first and tap it from the Files app." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/winmail-dat-opener/",
+      "related_urls": ["/how-to-open-winmail-dat/", "/open-winmail-dat/mac/", "/dat-file-opener/"],
+      "todo_verify_items": ["Exact iOS version screenshots", "Confirm Safari download flow on real iPhone"],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "open-winmail-dat-android",
+      "status": "draft",
+      "template": "open-winmail-dat",
+      "slug": "/open-winmail-dat/android/",
+      "target_product": "Android",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": ["https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxtnef"],
+      "seo": {
+        "focus_keyword": "open winmail.dat on android",
+        "title": "Open Winmail.dat on Android Without Play Store Apps",
+        "description": "Download winmail.dat from Gmail or Outlook on Android and extract attachments locally in Chrome or Firefox without installing ad-supported apps."
+      },
+      "direct_answer": "Android cannot natively open TNEF winmail.dat attachments from your Downloads folder. Download the file from your email app, open /winmail-dat-opener/ in Chrome or Firefox, and extract the enclosed files locally without extra Play Store permissions.",
+      "unique_detail_table": {
+        "caption": "Android browser vs Play Store utility tradeoffs",
+        "columns": ["Aspect", "Browser opener", "Play Store TNEF app"],
+        "rows": [
+          ["Storage / install", "0 MB app install", "Requires install & updates"],
+          ["Ads / trackers", "None", "Varies by app"],
+          ["Offline reuse", "After page load", "Yes if offline-capable"]
+        ]
+      },
+      "steps": [
+        { "heading": "Save winmail.dat to Downloads", "body": "Tap the download icon on the attachment inside Gmail or your mail app." },
+        { "heading": "Pick from file browser", "body": "Open /winmail-dat-opener/ in Chrome and choose the file from Recent/Downloads." }
+      ],
+      "limits": ["TODO-VERIFY exact Android Chrome file-picker screenshots."],
+      "troubleshooting": [
+        { "symptom": "File picker grays out winmail.dat", "fix": "Switch the picker filter to All files; ZixTool reads the binary signature directly." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/winmail-dat-opener/",
+      "related_urls": ["/how-to-open-winmail-dat/", "/open-winmail-dat/gmail/", "/dat-file-opener/"],
+      "todo_verify_items": ["Android Chrome screenshots", "Confirm accept='.dat' filter behavior on real Android WebView/Chrome"],
+      "human_approved": false,
+      "approved_by": ""
+    },
+    {
+      "id": "open-winmail-dat-gmail",
+      "status": "draft",
+      "template": "open-winmail-dat",
+      "slug": "/open-winmail-dat/gmail/",
+      "target_product": "Gmail (web & mobile)",
+      "exact_version_tested": "TODO-VERIFY",
+      "last_verified_date": "TODO-VERIFY",
+      "official_sources": ["https://support.microsoft.com/", "https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxtnef"],
+      "seo": {
+        "focus_keyword": "open winmail.dat in gmail",
+        "title": "Why Gmail Shows Winmail.dat and How to Read It Safely",
+        "description": "Gmail cannot unpack Outlook TNEF (winmail.dat) attachments directly. Download the file from Gmail, extract it privately, or tell the sender how to fix it."
+      },
+      "direct_answer": "Gmail does not decode Microsoft's TNEF format, so emails sent with Outlook Rich Text formatting arrive with a winmail.dat attachment. Download that attachment to your device and decode it locally in /winmail-dat-opener/, or export the full message as .eml and open it in /eml-viewer/.",
+      "unique_detail_table": {
+        "caption": "Gmail workflows for recovering a winmail.dat message",
+        "columns": ["Gmail action", "ZixTool route", "Best when"],
+        "rows": [
+          ["Download attachment", "/winmail-dat-opener/", "Only winmail.dat matters"],
+          ["More (⋮) → Download message (.eml)", "/eml-viewer/", "You also need full headers & inline mail"],
+          ["Ask sender to switch to HTML", "No tool needed", "Sender emails you regularly"]
+        ]
+      },
+      "steps": [
+        { "heading": "Download winmail.dat (or .eml) from Gmail", "body": "TODO-VERIFY current Gmail web overflow menu wording ('Download message')." },
+        { "heading": "Extract locally without uploading", "body": "Keep confidential invoices off third-party upload sites by using the browser Web Worker." }
+      ],
+      "limits": ["Gmail itself cannot be configured to decode incoming TNEF server-side."],
+      "troubleshooting": [
+        { "symptom": "Only ATT0001.dat appears in Gmail", "fix": "Mail gateways sometimes rename winmail.dat to ATT0001.dat; the TNEF signature check handles both." }
+      ],
+      "screenshots": [],
+      "related_tool_url": "/winmail-dat-opener/",
+      "related_urls": ["/eml-viewer/", "/how-to-open-winmail-dat/", "/open-winmail-dat/android/"],
+      "todo_verify_items": ["Verify Gmail Download message menu label & screenshot", "Verify sender-side fix wording for New Outlook"],
+      "human_approved": false,
+      "approved_by": ""
+    }
+  ]
+}

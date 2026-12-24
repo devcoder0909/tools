@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "fixtures:huge": "node --experimental-strip-types tests/fixtures/generate-huge.ts",
+    "validate:programmatic": "node --experimental-strip-types scripts/validate-programmatic.ts --check-dist",
     "cf:dev": "wrangler dev",
     "cf:deploy": "astro build && wrangler deploy"
   },

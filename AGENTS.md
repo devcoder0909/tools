@@ -6,7 +6,7 @@ Site: `ZixTool` · Domain: `https://zixtool.online/` (`zixtool.online`, canonica
 
 ## Current Phase
 
-**Phase 5 built — awaiting owner approval** before committing/pushing Phase 5 or starting Phase 6 (programmatic SEO drafts + build-time uniqueness/publish validator). Phases 1–4 complete and pushed to `main` (`bb26687`).
+**Phase 6 built — awaiting owner approval** before committing/pushing Phase 6 or starting Phase 7 (final QA, `docs/launch-and-growth.md`, Search Console & Bing setup, Cloudflare deploy checklist). Phases 1–5 complete and pushed to `main` (`98e8ada`).
 
 ## Stack
 
@@ -27,6 +27,7 @@ Verified commands (Node `v24.19.0`, npm `11.17.0`):
 - `npm run typecheck` — TypeScript strict check (`tsc --noEmit`)
 - `npm test` — Vitest unit test suite (`vitest run`)
 - `npm run fixtures:huge` — generates `tests/fixtures/huge-10k.csv` and `huge-10k.vcf` locally
+- `npm run validate:programmatic` — validates `data/programmatic-pages.json` publish/uniqueness gates & zero draft leaks in `dist/`
 - `npm run cf:dev` / `npm run cf:deploy` — Cloudflare Workers Static Assets (`wrangler`)
 - `node --experimental-strip-types scripts/check-dist-seo.ts` — static HTML SEO & sitemap gate
 - `node --experimental-strip-types scripts/verify-phase3-browser.ts` — Playwright CSV/VCF/XLSX strict-CSP check
