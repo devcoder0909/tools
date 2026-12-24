@@ -1,0 +1,83 @@
+From: =?UTF-8?Q?Priya_Sharma?= <priya@example.test>
+To: Bob Example <bob@example.test>, Carol <carol@example.test>
+Subject: =?UTF-8?B?4KSw4KS/4KSq4KWL4KSw4KWN4KSfIOKAlCBTYW1wbGUgRW1haWwgd2l0aCBBdHRhY2htZW50cw==?=
+Date: Fri, 25 Dec 2026 10:15:00 +0530
+Message-ID: <sample-eml-1@zixtool.online>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="outer-sample"
+
+--outer-sample
+Content-Type: multipart/related; boundary="rel-sample"
+
+--rel-sample
+Content-Type: multipart/alternative; boundary="alt-sample"
+
+--alt-sample
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello Bob,=0D=0AHere is a dummy .eml message with a nested winmail.dat attachment.
+
+--alt-sample
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+<!doctype html><html><body><p><strong>Hello Bob,</strong></p><p>Inline image (safe local data URI): <img src="cid:badge1" width="16" height="16" alt="Inline blue square"></p><p>Remote tracker (blocked): <img src="https://tracker.invalid/pixel.png" alt="Blocked remote image"></p><script>window.__zixtoolXss = true;</script></body></html>
+
+--alt-sample--
+
+--rel-sample
+Content-Type: image/png; name="badge.png"
+Content-Disposition: inline; filename="badge.png"
+Content-ID: <badge1>
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPj/HwADBwIAMCbHYQAAAABJRU5ErkJggg==
+
+--rel-sample--
+
+--outer-sample
+Content-Type: text/plain; charset="utf-8"
+Content-Disposition: attachment;
+ filename*0*=utf-8''%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D;
+ filename*1*=%E0%A4%9F-notes.txt
+Content-Transfer-Encoding: 7bit
+
+Dummy UTF-8 notes file encoded with RFC 2231 filename continuation.
+
+--outer-sample
+Content-Type: application/ms-tnef; name="winmail.dat"
+Content-Disposition: attachment; filename="winmail.dat"
+Content-Transfer-Encoding: base64
+
+eJ8+IgEAAQaQAwAEAAAAAAABAAEAAQeQBgAEAAAA6f0AAOYBAQiABwAJAAAASVBNLk5vdGUAqgIB
+BIABABgAAABTYW1wbGUgUXVhcnRlcmx5IFVwZGF0ZQDOCAEAgAYAFAAAAHNlbmRlckBleGFtcGxl
+LnRlc3QAmwcBBYADAA4AAADqBwwAGQAKAA8AAAAFADQBAQOQBgAQAgAAAgAAAAIBExABAAAAnQEA
+ADwhZG9jdHlwZSBodG1sPjxodG1sPjxib2R5PjxoMz5TYW1wbGUgT3V0bG9vayBSVEYgbWVzc2Fn
+ZTwvaDM+PHA+VGhpcyBkdW1teSA8c3Ryb25nPndpbm1haWwuZGF0PC9zdHJvbmc+IGZpbGUgd2Fz
+IGRlY29kZWQgbG9jYWxseSBpbiB5b3VyIGJyb3dzZXIuPC9wPjxwPkl0IGluY2x1ZGVzIGEgdGV4
+dCByZXBvcnQgKHdpdGggYSBwYXRoIHByZWZpeCBzdHJpcHBlZCBmb3Igc2FmZXR5KSwgYW4gZW1i
+ZWRkZWQgdkNhcmQgY29udGFjdCwgYW5kIGEgY2FsZW5kYXIgaW52aXRlLjwvcD48aW1nIHNyYz0i
+aHR0cHM6Ly90cmFja2VyLmludmFsaWQvcGl4ZWwuZ2lmIiBhbHQ9IkJsb2NrZWQgcmVtb3RlIHRy
+YWNraW5nIHBpeGVsIj48c2NyaXB0PndpbmRvdy5fX3ppeHRvb2xYc3MgPSB0cnVlOzwvc2NyaXB0
+PjwvYm9keT48L2h0bWw+AAAAAgEJEAEAAABRAAAATQAAADwAAABMWkZ1AAAAAAEABFxhbnNpIFMA
+YW1wbGUgY28AbXByZXNzZWQAIFJURiBib2QAeSBmcm9tIE0AUy1PWFJURkOAUC5ccGFyfRCwAAAA
+QasCApAGAA4AAAAAAAAAAAAAAAAAAAAAAAAAAhCAAQAMAAAAc3VtbWFyeS50eHQAnAQCD4AGAG0A
+AABaaXhUb29sIHNhbXBsZSBhdHRhY2htZW50DQoNCkR1bW15IHF1YXJ0ZXJseSBzdW1tYXJ5Og0K
+LSBJdGVtIEE6IDQyDQotIEl0ZW0gQjogMTgNCg0KQWxsIGRhdGEgaXMgZmljdGlvbmFsLg0KtiEC
+BZAGAGwAAAACAAAAHwAHNwEAAAA4AAAALgAuAC8ALgAuAC8AcQB1AGEAcgB0AGUAcgBsAHkALQBz
+AHUAbQBtAGEAcgB5AC4AdAB4AHQAAAAfAA43AQAAABYAAAB0AGUAeAB0AC8AcABsAGEAaQBuAAAA
+AADjDgICkAYADgAAAAAAAAAAAAAAAAAAAAAAAAACEIABAAoAAABhbGljZS52Y2YAawMCD4AGAJwA
+AABCRUdJTjpWQ0FSRA0KVkVSU0lPTjozLjANCk46RXhhbXBsZTtBbGljZTs7Ow0KRk46QWxpY2Ug
+RXhhbXBsZQ0KT1JHOk5vcnRoIENvDQpURUw7VFlQRT1DRUxMOisxIDU1NSAwMTAgMDE5OQ0KRU1B
+SUw7VFlQRT1XT1JLOmFsaWNlQGV4YW1wbGUudGVzdA0KRU5EOlZDQVJEDQpdKwIFkAYASAAAAAIA
+AAAfAAc3AQAAABQAAABhAGwAaQBjAGUALgB2AGMAZgAAAB8ADjcBAAAAFgAAAHQAZQB4AHQALwB2
+AGMAYQByAGQAAAAAAF4IAgKQBgAOAAAAAAAAAAAAAAAAAAAAAAAAAAIQgAEADAAAAG1lZXRpbmcu
+aWNzAFYEAg+ABgC1AAAAQkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KQkVHSU46VkVWRU5U
+DQpTVU1NQVJZOlByb2plY3QgUmV2aWV3IChEdW1teSkNCkRUU1RBUlQ6MjAyNjEyMjhUMTAwMDAw
+Wg0KRFRFTkQ6MjAyNjEyMjhUMTEwMDAwWg0KTE9DQVRJT046Q29uZmVyZW5jZSBSb29tIEINCkVO
+RDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCr0vAgWQBgBQAAAAAgAAAB8ABzcBAAAAGAAAAG0AZQBl
+AHQAaQBuAGcALgBpAGMAcwAAAB8ADjcBAAAAHAAAAHQAZQB4AHQALwBjAGEAbABlAG4AZABhAHIA
+AAB9Cg==
+
+--outer-sample--

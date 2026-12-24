@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AttachmentTool from '../components/AttachmentTool.astro';
+---
+
+<BaseLayout
+  title="EML Viewer Online: Read Emails Privately in Browser"
+  description="Use this browser-based EML viewer to read email headers, plain text, sandboxed HTML, attachments, and nested winmail.dat files with zero server uploads."
+  canonicalPath="/eml-viewer/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'EML viewer', url: '/eml-viewer/' }
+  ]}
+  appSchema={{
+    name: 'ZixTool EML Viewer',
+    description: 'Browser-based RFC 5322 .eml email viewer supporting MIME attachments, sandboxed HTML, and nested winmail.dat parsing.'
+  }}
+>
+  <h1>EML viewer</h1>
+  <p class="tool-lead">
+    Read <code>.eml</code> messages, headers, attachments, and nested <code>winmail.dat</code> parts in your browser. Zero uploads and sandboxed HTML.
+  </p>
+
+  <AttachmentTool
+    mode="eml-viewer"
+    accept=".eml,message/rfc822"
+    dropLabel="Drop an .eml email file here"
+    buttonLabel="Choose EML file"
+    sampleLabel="Try a sample EML"
+    limitNote="Limit: 50 MB · RFC 5322 / MIME parsed locally · Scripts and remote tracking images are blocked."
+  />
+
+  <div class="direct-answer prose">
+    <p>
+      This EML viewer parses RFC 5322 email files directly inside your browser so private correspondence never leaves your device. Drop an <code>.eml</code> file above to inspect sender headers, switch between sandboxed HTML and plain text, download sanitised attachments or a ZIP archive, and inspect nested <code>winmail.dat</code> attachments inline.
+    </p>
+  </div>
+
+  <div class="prose">
+    <h2>How to open a file with this EML viewer</h2>
+    <ol>
+      <li>Select an <code>.eml</code> file (or click <strong>Try a sample EML</strong> to inspect a dummy multipart message with a nested <code>winmail.dat</code>).</li>
+      <li>Read headers and message text under <strong>Message body</strong>, or switch to <strong>Details &amp; headers</strong> to review every raw email header.</li>
+      <li>Open the <strong>Attachments</strong> tab to download individual files, save all as ZIP, or click <strong>Inspect</strong> next to any nested <code>winmail.dat</code>.</li>
+    </ol>
+
+    <h2>Supported email standards and limits</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Message syntax</td>
+            <td>RFC 5322 headers and nested <code>multipart/*</code> MIME trees (RFC 2045)</td>
+          </tr>
+          <tr>
+            <td>Non-ASCII headers &amp; filenames</td>
+            <td>RFC 2047 encoded words (<code>B</code> and <code>Q</code>) and RFC 2231 filename continuations</td>
+          </tr>
+          <tr>
+            <td>Inline images</td>
+            <td>Local <code>cid:</code> PNG, JPEG, GIF, and WebP references converted safely to <code>data:</code> URIs (SVGs excluded)</td>
+          </tr>
+          <tr>
+            <td>Nested TNEF</td>
+            <td>Detects <code>winmail.dat</code> parts by MIME type, filename, or magic signature and lets you inspect them without re-uploading</td>
+          </tr>
+          <tr>
+            <td>Security sandbox</td>
+            <td>Active HTML elements stripped via inert <code>DOMParser</code>, remote URLs blocked, and rendered inside an empty-sandbox iframe</td>
+          </tr>
+          <tr>
+            <td>Browser limit</td>
+            <td>50 MB max file size per run</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked example</h2>
+    <p>
+      Download the fictional test email below to see RFC 2047 Hindi subject decoding, RFC 2231 attachment filenames, a safe inline <code>cid:</code> PNG image, a blocked remote tracking pixel, and a nested <code>winmail.dat</code> container.
+    </p>
+    <p class="sample-dl">
+      <a class="btn" href="/samples/sample-message.eml" download>Download sample-message.eml</a>
+    </p>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>File is <code>.msg</code> or <code>.mbox</code>:</strong> This viewer supports single <code>.eml</code> (RFC 5322) files only, not Outlook binary <code>.msg</code> or multi-message <code>.mbox</code> archives.</li>
+      <li><strong>Missing remote images or logos:</strong> External images are blocked on purpose so senders cannot detect when you open the email.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq-item">
+      <summary>Can this EML viewer open a winmail.dat hidden inside an email?</summary>
+      <p>Yes. Open the Attachments tab and click <strong>Inspect</strong> beside the <code>winmail.dat</code> entry to unpack it inside the same browser tab.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is it safe to open a suspicious phishing .eml file?</summary>
+      <p>HTML is sanitised and placed inside a strict sandbox iframe with scripts, forms, and remote fetches blocked. Still avoid downloading or running unfamiliar executable attachments.</p>
+    </details>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="/winmail-dat-opener/">Open a standalone winmail.dat file</a></li>
+      <li><a href="/dat-file-opener/">Inspect an unknown .dat file by signature</a></li>
+      <li><a href="/vcf-to-csv/">Convert contact .vcf files to CSV</a></li>
+    </ul>
+  </div>
+
+  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+</BaseLayout>

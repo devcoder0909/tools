@@ -6,7 +6,7 @@ Site: `ZixTool` · Domain: `https://zixtool.online/` (`zixtool.online`, canonica
 
 ## Current Phase
 
-**Phase 3 in progress** (Astro static site, Cloudflare Workers Static Assets config, theme tokens, and CSV/VCF/Excel browser UI). Phase 1 approved and Phase 2 parsers built (`22/22` tests passing). Wait for owner approval before starting Phase 4 (Winmail.dat, EML, DAT UI).
+**Phase 4 built — awaiting owner approval** before committing/pushing Phase 4 or starting Phase 5 (guides, `/vcard-compatibility/`, trust pages, images/SVGs, full SEO checks). Phases 1–3 complete and pushed to `main` (`756e947`).
 
 ## Stack
 
@@ -20,13 +20,17 @@ Site: `ZixTool` · Domain: `https://zixtool.online/` (`zixtool.online`, canonica
 
 ## Commands
 
-Verified Phase 2 parser commands (Node `v24.19.0`, npm `11.17.0`):
+Verified commands (Node `v24.19.0`, npm `11.17.0`):
+- `npm run dev` — Astro dev server
+- `npm run build` — Astro static build + `@astrojs/sitemap` (`dist/`)
+- `npm run preview` — preview built `dist/` locally
 - `npm run typecheck` — TypeScript strict check (`tsc --noEmit`)
 - `npm test` — Vitest unit test suite (`vitest run`)
-- `npm run test:watch` — Vitest watch mode
 - `npm run fixtures:huge` — generates `tests/fixtures/huge-10k.csv` and `huge-10k.vcf` locally
-
-*(No `wp-env`, Vite, or Playwright commands exist yet; add after Phase 3 scaffolding.)*
+- `npm run cf:dev` / `npm run cf:deploy` — Cloudflare Workers Static Assets (`wrangler`)
+- `node --experimental-strip-types scripts/check-dist-seo.ts` — static HTML SEO & sitemap gate
+- `node --experimental-strip-types scripts/verify-phase3-browser.ts` — Playwright CSV/VCF/XLSX strict-CSP check
+- `node --experimental-strip-types scripts/verify-phase4-browser.ts` — Playwright TNEF/EML/DAT sandbox/CSP check
 
 ## Hard Rules
 

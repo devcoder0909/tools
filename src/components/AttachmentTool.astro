@@ -1,0 +1,50 @@
+---
+export interface Props {
+  mode: 'winmail-dat-opener' | 'eml-viewer' | 'dat-file-opener';
+  accept: string;
+  dropLabel: string;
+  buttonLabel: string;
+  sampleLabel: string;
+  limitNote: string;
+}
+
+const { mode, accept, dropLabel, buttonLabel, sampleLabel, limitNote } = Astro.props;
+const inputId = `file-input-${mode}`;
+---
+
+<section class="tool-panel" data-attachment-tool data-tool-mode={mode} aria-label={dropLabel}>
+  <div class="dropzone" data-dropzone>
+    <p class="dropzone-title">{dropLabel}</p>
+    <div class="dropzone-actions">
+      <label class="btn btn-primary" for={inputId}>{buttonLabel}</label>
+      <input
+        id={inputId}
+        class="sr-only"
+        type="file"
+        accept={accept}
+        data-file-input
+      />
+      <button type="button" class="btn-link" data-sample-btn>
+        {sampleLabel}
+      </button>
+    </div>
+    <p class="tool-limits">{limitNote}</p>
+  </div>
+
+  <div class="progress-box" data-progress-box hidden aria-live="polite">
+    <span data-progress-label>Reading file...</span>
+    <button type="button" class="btn" data-cancel-btn>Cancel</button>
+  </div>
+
+  <div class="notice notice-error" data-error-box role="alert" hidden></div>
+  <div data-workspace hidden></div>
+  <div class="sr-only" role="status" aria-live="polite" data-status></div>
+
+  <noscript>
+    <p class="noscript-box">
+      JavaScript is required to open and inspect files privately inside your browser. Files are never uploaded to a server.
+    </p>
+  </noscript>
+</section>
+
+<script src="../scripts/attachment-tool.ts"></script>

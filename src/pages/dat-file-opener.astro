@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AttachmentTool from '../components/AttachmentTool.astro';
+---
+
+<BaseLayout
+  title="Open DAT File Online: Detect Type and Preview Safely"
+  description="Open a DAT file online privately in your browser. Checks file signatures first, unpacks winmail.dat (TNEF), previews plain text, and inspects raw hex."
+  canonicalPath="/dat-file-opener/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'DAT file opener', url: '/dat-file-opener/' }
+  ]}
+  appSchema={{
+    name: 'ZixTool DAT File Opener',
+    description: 'Browser-based .dat file inspector that detects format by magic bytes, unpacks TNEF, previews plain text, and shows bounded hex.'
+  }}
+>
+  <h1>DAT file opener</h1>
+  <p class="tool-lead">
+    Inspect <code>.dat</code> files by file signature inside your browser. Zero uploads and honest detection for unknown formats.
+  </p>
+
+  <AttachmentTool
+    mode="dat-file-opener"
+    accept=".dat,application/octet-stream,application/ms-tnef"
+    dropLabel="Drop a .dat file to check its type and preview it"
+    buttonLabel="Choose DAT file"
+    sampleLabel="Try a sample DAT"
+    limitNote="Limit: 50 MB · Detects by magic bytes (not file extension) · Unknown binary .dat files show first 512 bytes as hex."
+  />
+
+  <div class="direct-answer prose">
+    <p>
+      To open a DAT file online safely, drop it above so ZixTool can read its opening magic bytes locally without uploading anything. If the file is an Outlook <code>winmail.dat</code> (TNEF), it unpacks right here; if it is readable plain text, you can preview it immediately; otherwise ZixTool states clearly that proprietary <code>.dat</code> files depend on the program that created them and displays the first 512 bytes in hex.
+    </p>
+  </div>
+
+  <div class="prose">
+    <h2>How to open a DAT file online</h2>
+    <ol>
+      <li>Select your <code>.dat</code> file (or try the built-in sample to see how TNEF detection works).</li>
+      <li>Read the verdict badge at the top showing the detected format and first 16 bytes of the file signature.</li>
+      <li>Use the unpacked tabs for TNEF email containers, read the bounded text preview for logs/configs, or check the hex/ASCII dump for unknown binary data.</li>
+    </ol>
+
+    <h2>What this detector recognises honestly</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Detected type</th>
+            <th>How ZixTool handles it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Microsoft TNEF (<code>winmail.dat</code> / <code>ATT0001.dat</code>)</td>
+            <td>Parses message body (sandboxed HTML/plain/RTF), attachments, vCards, and calendar invites right in this tab</td>
+          </tr>
+          <tr>
+            <td>Common renamed binary headers</td>
+            <td>Identifies PDF, PNG, JPEG, GIF, ZIP (including <code>.docx</code>/<code>.xlsx</code>), GZIP, and SQLite and tells you which app or extension matches</td>
+          </tr>
+          <tr>
+            <td>Text-based formats</td>
+            <td>Detects vCard (<code>.vcf</code>), iCalendar (<code>.ics</code>), EML email text, genomics VCF (rejected as unsupported), and generic plain text (logs/config)</td>
+          </tr>
+          <tr>
+            <td>Unknown proprietary binary <code>.dat</code></td>
+            <td>Shows an honest explanation plus a safe 512-byte hex/ASCII dump — never claims to decode every proprietary app file</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked examples</h2>
+    <p>
+      Test with a dummy Outlook TNEF container or a fictional unknown binary header:
+    </p>
+    <p class="sample-dl inline-actions">
+      <a class="btn" href="/samples/sample-winmail.dat" download>Download sample-winmail.dat</a>
+      <a class="btn" href="/samples/sample-unknown.dat" download>Download sample-unknown.dat</a>
+    </p>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>Why can&rsquo;t a website open my game or app <code>.dat</code> file?</strong> Unlike <code>.pdf</code> or <code>.png</code>, <code>.dat</code> is a generic label used by thousands of programs for unrelated private formats. Only the creating app (or a format-specific tool) knows its internal structure.</li>
+      <li><strong>Renamed PDF or image:</strong> If ZixTool detects <code>%PDF-</code>, PNG, JPEG, or GIF inside a <code>.dat</code> file, rename a <em>copy</em> with the suggested extension and open it normally.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq-item">
+      <summary>Are all .dat files from Microsoft Outlook?</summary>
+      <p>No. Only files beginning with the TNEF signature (<code>78 9F 3E 22</code> / <code>0x223E9F78</code>) are Outlook <code>winmail.dat</code> containers.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does this tool upload my .dat file to check its type?</summary>
+      <p>No. Signature matching, TNEF decoding, text preview, and hex dumping all execute locally in your browser.</p>
+    </details>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="/winmail-dat-opener/">Open a winmail.dat (TNEF) email attachment</a></li>
+      <li><a href="/eml-viewer/">View an .eml email message</a></li>
+      <li><a href="/vcf-to-csv/">Convert a contact .vcf file to CSV</a></li>
+    </ul>
+  </div>
+
+  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+</BaseLayout>

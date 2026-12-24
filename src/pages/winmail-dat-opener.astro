@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AttachmentTool from '../components/AttachmentTool.astro';
+---
+
+<BaseLayout
+  title="Winmail.dat Opener: Get Your Attachments in 3 Steps"
+  description="Open winmail.dat (TNEF) files directly in your browser with zero uploads. Extract attachments, RTF or HTML bodies, contacts, and calendar invites safely."
+  canonicalPath="/winmail-dat-opener/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Winmail.dat opener', url: '/winmail-dat-opener/' }
+  ]}
+  appSchema={{
+    name: 'ZixTool Winmail.dat Opener',
+    description: 'Browser-based Microsoft TNEF (winmail.dat) extractor with sandboxed HTML preview and zero server uploads.'
+  }}
+>
+  <h1>Winmail.dat opener</h1>
+  <p class="tool-lead">
+    Unpack Microsoft Outlook TNEF attachments in your browser. Zero uploads, sandboxed HTML preview, and sanitised filenames.
+  </p>
+
+  <AttachmentTool
+    mode="winmail-dat-opener"
+    accept=".dat,application/ms-tnef,application/vnd.ms-tnef"
+    dropLabel="Drop a winmail.dat (or ATT0001.dat) file here"
+    buttonLabel="Choose winmail.dat"
+    sampleLabel="Try a sample winmail.dat"
+    limitNote="Limit: 50 MB · Checks TNEF signature (0x223E9F78) first · Scripts and remote images are blocked."
+  />
+
+  <div class="direct-answer prose">
+    <p>
+      This winmail.dat opener reads Microsoft TNEF files locally in your browser tab so you never have to upload confidential invoices or contracts to a third-party server. Drop the file above to inspect the message body, preview embedded calendar invites or contact cards, and download individual attachments or a ZIP archive.
+    </p>
+  </div>
+
+  <div class="prose">
+    <h2>How to use this winmail.dat opener</h2>
+    <ol>
+      <li>Save the <code>winmail.dat</code> (or <code>ATT0001.dat</code>) attachment from your email app to your computer or phone.</li>
+      <li>Select the file above (or click <strong>Try a sample winmail.dat</strong> to test with dummy data).</li>
+      <li>Check the <strong>Message body</strong>, <strong>Attachments</strong>, or <strong>Calendar / Contacts</strong> tabs and download one file or all files as a ZIP.</li>
+    </ol>
+
+    <h2>What it extracts and security limits</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Support details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Signature check</td>
+            <td>Verifies Microsoft <code>MS-OXTNEF</code> magic bytes <code>0x223E9F78</code> (<code>78 9F 3E 22</code>) before parsing</td>
+          </tr>
+          <tr>
+            <td>Message bodies</td>
+            <td>Plain text, sandboxed HTML, and compressed RTF (<code>LZFu</code> and uncompressed <code>MELA</code> per <code>MS-OXRTFCP</code>)</td>
+          </tr>
+          <tr>
+            <td>Attachments &amp; embedded data</td>
+            <td>Binary files, embedded vCard (<code>.vcf</code>) contacts, and iCalendar (<code>.ics</code>) invites; single or ZIP download</td>
+          </tr>
+          <tr>
+            <td>Safety controls</td>
+            <td>Strips path traversal and reserved Windows names from extracted filenames; blocks scripts and remote tracking images inside an empty-sandbox iframe</td>
+          </tr>
+          <tr>
+            <td>Browser limit</td>
+            <td>50 MB max file size per run inside a local Web Worker</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked example</h2>
+    <p>
+      Download the dummy file below to test extraction of compressed RTF, a path-sanitised text report (<code>../../quarterly-summary.txt</code> becomes <code>quarterly-summary.txt</code>), an embedded vCard, an iCalendar invite, and blocked script/tracking markup.
+    </p>
+    <p class="sample-dl">
+      <a class="btn" href="/samples/sample-winmail.dat" download>Download sample-winmail.dat</a>
+    </p>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>Invalid TNEF signature error:</strong> Not every <code>.dat</code> file comes from Outlook. Try the <a href="/dat-file-opener/">DAT file opener</a> to check the file signature and inspect plain text or hex bytes.</li>
+      <li><strong>Checksum warning:</strong> Some mail gateways alter bytes or truncate streams; ZixTool reports mismatches and still extracts any intact attributes.</li>
+      <li><strong>Stopping future winmail.dat files:</strong> Ask the sender to switch Outlook message format from Rich Text to HTML or Plain Text.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq-item">
+      <summary>Why are remote images blank inside the HTML preview?</summary>
+      <p>ZixTool blocks scripts and remote image URLs inside a sandboxed iframe to stop tracking pixels and malicious code. Switch to Plain text if you prefer unformatted reading.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Are my winmail.dat attachments uploaded anywhere?</summary>
+      <p>No. Decoding and ZIP packing run strictly inside a Web Worker in your browser.</p>
+    </details>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="/eml-viewer/">Open an .eml email file (including nested winmail.dat)</a></li>
+      <li><a href="/dat-file-opener/">Check an unknown .dat file by signature</a></li>
+      <li><a href="/vcf-to-csv/">Convert an extracted .vcf contact file to CSV</a></li>
+    </ul>
+  </div>
+
+  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+</BaseLayout>

@@ -7,6 +7,9 @@ const pages = [
   'excel-to-vcf/index.html',
   'vcf-to-csv/index.html',
   'vcf-to-excel/index.html',
+  'winmail-dat-opener/index.html',
+  'eml-viewer/index.html',
+  'dat-file-opener/index.html',
   '404.html'
 ];
 
