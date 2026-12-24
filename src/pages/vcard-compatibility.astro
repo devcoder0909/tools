@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import compat from '../../data/vcard-compatibility.json';
+
+type CellResult = 'kept' | 'altered' | 'dropped' | 'failed';
+interface CompatCell {
+  app_id: string;
+  vcard_version: string;
+  field: string;
+  result: CellResult | null;
+  note?: string;
+}
+
+const cellMap = new Map<string, CompatCell>();
+for (const c of compat.cells as CompatCell[]) {
+  cellMap.set(`${c.app_id}:${c.vcard_version}:${c.field}`, c);
+}
+
+const labelFor = (res: CellResult | null | undefined): string => {
+  if (res === 'kept') return 'Kept';
+  if (res === 'altered') return 'Altered';
+  if (res === 'dropped') return 'Dropped';
+  if (res === 'failed') return 'Failed';
+  return '';
+};
+---
+
+<BaseLayout
+  title="vCard Compatibility Matrix: 2.1, 3.0, and 4.0 Fields"
+  description="Compare which vCard 2.1, 3.0, and 4.0 contact fields Google Contacts, iPhone, Android, iCloud, and Outlook keep. Untested cells stay blank."
+  canonicalPath="/vcard-compatibility/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'vCard compatibility', url: '/vcard-compatibility/' }
+  ]}
+  articleSchema={{
+    headline: 'vCard Compatibility Matrix: 2.1, 3.0, and 4.0 Fields',
+    dateModified: '2026-12-25'
+  }}
+>
+  <h1>vCard compatibility matrix</h1>
+  <p class="tool-lead">
+    Which vCard versions and contact fields each major address book keeps, alters, or drops. <strong>Blank cells have not been tested hands-on yet.</strong>
+  </p>
+
+  <div class="direct-answer prose">
+    <p>
+      Start with <strong>vCard 3.0</strong> (<a href="https://datatracker.ietf.org/doc/html/rfc2426">RFC 2426</a>) when moving contacts between apps because it offers the widest baseline compatibility across phones and web address books. We leave every cell below blank until each exact app version is tested using the downloadable dummy fixtures and re-export method.
+    </p>
+  </div>
+
+  <div class="prose">
+    <p class="notice">
+      <strong>Last tested date:</strong> {compat.last_tested_date ?? 'Not yet tested (baseline template published; results will be filled as each app is verified hands-on).'}
+    </p>
+
+    <h2>Test method and fixtures</h2>
+    <p>{compat.method_summary}</p>
+    <p class="sample-dl inline-actions">
+      <a class="btn" href="/samples/compat-test-v21.vcf" download>compat-test-v21.vcf</a>
+      <a class="btn" href="/samples/compat-test-v30.vcf" download>compat-test-v30.vcf</a>
+      <a class="btn" href="/samples/compat-test-v40.vcf" download>compat-test-v40.vcf</a>
+    </p>
+    <p>
+      Legend: <strong>Kept</strong> (unchanged after import and re-export) · <strong>Altered</strong> (imported with modified format or label) · <strong>Dropped</strong> (silently omitted) · <strong>Failed</strong> (file rejected) · <em>blank</em> (untested).
+    </p>
+  </div>
+
+  {compat.vcard_versions.map((version) => (
+    <section>
+      <h2>vCard {version} field retention</h2>
+      <div class="table-scroll">
+        <table class="compat-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              {compat.apps.map((app) => (
+                <th>
+                  {app.name}
+                  {app.version && <div class="mapping-preview-label">{app.version}</div>}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {compat.fields.map((field) => (
+              <tr>
+                <td>{field.label}</td>
+                {compat.apps.map((app) => {
+                  const cell = cellMap.get(`${app.id}:${version}:${field.key}`);
+                  return (
+                    <td title={cell?.note || undefined}>
+                      {labelFor(cell?.result)}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+
+  <div class="prose">
+    <h2>Documented platform limits (from official docs)</h2>
+    <p>
+      While per-field import behavior remains blank pending direct testing, Apple publishes explicit iCloud Contacts limits on <a href="https://support.apple.com/">Apple Support</a>: 50,000 total contact cards, 256 KB max per contact card/vCard (text + photo), 224 KB max contact photo, 48 MB total card text, and 200 MB total photos (JPEG, BMP, PNG, GIF).
+    </p>
+    <p>
+      Standard specifications: <a href="https://datatracker.ietf.org/doc/html/rfc2426">vCard 3.0 (RFC 2426)</a> and <a href="https://datatracker.ietf.org/doc/html/rfc6350">vCard 4.0 (RFC 6350)</a>. vCard 2.1 was published by versit/IMC rather than the IETF.
+    </p>
+
+    <h2>Submit a verified test result</h2>
+    <p>
+      Tested one of the blank rows above on an exact app and OS version using our dummy fixtures? Open a report on <a href="https://github.com/devcoder0909/tools/issues">GitHub Issues</a> with the app version, OS version, fixture used, and what survived re-export.
+    </p>
+
+    <h2>Related converters</h2>
+    <ul>
+      <li><a href="/csv-to-vcf/">CSV to VCF converter (exports vCard 2.1, 3.0, or 4.0)</a></li>
+      <li><a href="/excel-to-vcf/">Excel to VCF converter</a></li>
+      <li><a href="/vcf-to-csv/">VCF to CSV converter</a></li>
+      <li><a href="/vcf-to-excel/">VCF to Excel converter</a></li>
+    </ul>
+  </div>
+
+  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+</BaseLayout>

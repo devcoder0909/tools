@@ -1,0 +1,28 @@
+{
+  "last_tested_date": null,
+  "method_summary": "Import each dummy vCard test fixture (2.1, 3.0, 4.0) into a clean test account/device of the listed app, open the imported contact, re-export it, and record whether each field is kept, altered, dropped, or failed to import. Untested cells remain blank.",
+  "apps": [
+    { "id": "google-contacts-web", "name": "Google Contacts (web)", "version": "", "os": "Web" },
+    { "id": "iphone-ios", "name": "iPhone Contacts", "version": "", "os": "iOS" },
+    { "id": "android-contacts", "name": "Android Contacts", "version": "", "os": "Android" },
+    { "id": "icloud-web", "name": "iCloud.com Contacts", "version": "", "os": "Web" },
+    { "id": "classic-outlook", "name": "Classic Outlook", "version": "", "os": "Windows" },
+    { "id": "new-outlook", "name": "New Outlook", "version": "", "os": "Windows" }
+  ],
+  "vcard_versions": ["2.1", "3.0", "4.0"],
+  "fields": [
+    { "key": "FN", "label": "Full name (FN)" },
+    { "key": "N", "label": "Structured name (N)" },
+    { "key": "TEL", "label": "Phone number (TEL)" },
+    { "key": "TEL_TYPE", "label": "Phone label (CELL/WORK/HOME)" },
+    { "key": "EMAIL", "label": "Email address (EMAIL)" },
+    { "key": "ADR", "label": "Postal address (ADR)" },
+    { "key": "ORG", "label": "Organization (ORG)" },
+    { "key": "TITLE", "label": "Job title (TITLE)" },
+    { "key": "BDAY", "label": "Birthday (BDAY)" },
+    { "key": "NOTE", "label": "Notes (NOTE)" },
+    { "key": "PHOTO", "label": "Photo (PHOTO)" },
+    { "key": "NON_LATIN_EMOJI", "label": "Hindi, Odia, Arabic, Chinese, emoji" }
+  ],
+  "cells": []
+}

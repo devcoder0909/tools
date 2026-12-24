@@ -6,7 +6,7 @@ Site: `ZixTool` · Domain: `https://zixtool.online/` (`zixtool.online`, canonica
 
 ## Current Phase
 
-**Phase 4 built — awaiting owner approval** before committing/pushing Phase 4 or starting Phase 5 (guides, `/vcard-compatibility/`, trust pages, images/SVGs, full SEO checks). Phases 1–3 complete and pushed to `main` (`756e947`).
+**Phase 5 built — awaiting owner approval** before committing/pushing Phase 5 or starting Phase 6 (programmatic SEO drafts + build-time uniqueness/publish validator). Phases 1–4 complete and pushed to `main` (`bb26687`).
 
 ## Stack
 
@@ -31,6 +31,7 @@ Verified commands (Node `v24.19.0`, npm `11.17.0`):
 - `node --experimental-strip-types scripts/check-dist-seo.ts` — static HTML SEO & sitemap gate
 - `node --experimental-strip-types scripts/verify-phase3-browser.ts` — Playwright CSV/VCF/XLSX strict-CSP check
 - `node --experimental-strip-types scripts/verify-phase4-browser.ts` — Playwright TNEF/EML/DAT sandbox/CSP check
+- `node --experimental-strip-types scripts/verify-phase5-browser.ts` — Playwright guide/trust/SVG `0 KB` tool-JS check
 
 ## Hard Rules
 
@@ -87,5 +88,5 @@ Verified commands (Node `v24.19.0`, npm `11.17.0`):
 
 ### Programmatic SEO (Max 20 Drafts Initially)
 - Templates: `/import-vcf/{destination}/` (6), `/export-contacts/{source}/` (4), `/open-winmail-dat/{platform}/` (5) — total 15 defined, cap 20.
-- Import as **drafts** via WP-CLI. Publish only after human approval, validator pass (no missing fields or near-duplicate text), verified steps for exact product & version, ≥1 real screenshot, unique limits/troubleshooting, and unique CSV field mapping or platform detail.
+- Import programmatic records as **`draft`** (`status: "draft"` in `data/programmatic-pages.json`; never emit draft HTML routes or sitemap entries). Publish only after human approval, validator pass (no missing fields, no `TODO-VERIFY`, no near-duplicate text), verified steps for exact product & version, ≥1 real screenshot, unique limits/troubleshooting, and unique CSV field mapping or platform detail.
 - Never generate city, year, or word-order variants. Expand only after Search Console shows impressions.

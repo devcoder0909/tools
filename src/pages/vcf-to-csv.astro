@@ -83,6 +83,17 @@ import ContactsTool from '../components/ContactsTool.astro';
       <a class="btn" href="/samples/sample-contacts.vcf" download>Download sample-contacts.vcf</a>
     </p>
 
+    <figure class="diagram-figure">
+      <img
+        src="/images/vcf-to-csv-flow.svg"
+        width="840"
+        height="200"
+        loading="lazy"
+        alt="VCF to CSV browser conversion flow unfolding vCard 2.1, 3.0, and 4.0 into formula-safe spreadsheets"
+      />
+      <figcaption>Photos are skipped from table rows while UTF-8 names, leading zeros, and strict <code>+</code> phone numbers stay intact.</figcaption>
+    </figure>
+
     <h2>Troubleshooting</h2>
     <ul>
       <li><strong>Excel drops leading zeros when opening the CSV:</strong> Download the <code>.xlsx</code> export instead, which tags every cell as Text (<code>@</code>).</li>
@@ -104,6 +115,7 @@ import ContactsTool from '../components/ContactsTool.astro';
       <li><a href="/vcf-to-excel/">Export VCF directly to Excel (.xlsx)</a></li>
       <li><a href="/csv-to-vcf/">Convert CSV back to VCF</a></li>
       <li><a href="/excel-to-vcf/">Convert Excel (.xlsx) to VCF</a></li>
+      <li><a href="/vcard-compatibility/">Check vCard compatibility across apps</a></li>
     </ul>
   </div>
 

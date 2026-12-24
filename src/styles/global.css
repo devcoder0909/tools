@@ -1061,3 +1061,28 @@ tr:last-child td {
 .subhead:first-child {
   margin-top: 0;
 }
+
+/* Diagrams & figures */
+.diagram-figure {
+  margin: 20px 0 24px;
+  max-width: 840px;
+}
+
+.diagram-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  background: #ffffff;
+}
+
+.diagram-figure figcaption {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-top: 6px;
+}
+
+.compat-table th:not(:first-child) {
+  white-space: normal;
+  min-width: 112px;
+}

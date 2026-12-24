@@ -24,6 +24,7 @@ export interface Props {
     headline: string;
     dateModified: string;
   };
+  pageType?: 'AboutPage' | 'ContactPage' | 'WebPage';
   noindex?: boolean;
 }
 
@@ -34,6 +35,7 @@ const {
   breadcrumbs = [],
   appSchema,
   articleSchema,
+  pageType,
   noindex = false
 } = Astro.props;
 
@@ -97,6 +99,17 @@ if (articleSchema) {
   });
 }
 
+if (pageType) {
+  graph.push({
+    '@type': pageType,
+    name: title,
+    url: canonical,
+    description,
+    isPartOf: { '@id': `${siteUrl}/#website` }
+  });
+}
+
+const ogImageUrl = `${siteUrl}/images/og-zixtool.png`;
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 ---
 
@@ -114,9 +127,15 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="ZixTool" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ZixTool private browser tools for contacts and email attachments" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
@@ -174,14 +193,13 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
           <strong>ZixTool</strong> — Private browser tools for contacts and email attachments. Files stay on your device.
         </div>
         <div class="footer-links">
-          <a href="/csv-to-vcf/">CSV to VCF</a>
-          <a href="/vcf-to-csv/">VCF to CSV</a>
-          <a href="/vcf-to-excel/">VCF to Excel</a>
-          <a href="/excel-to-vcf/">Excel to VCF</a>
-          <a href="/winmail-dat-opener/">Winmail.dat</a>
-          <a href="/eml-viewer/">EML viewer</a>
-          <a href="/dat-file-opener/">DAT opener</a>
-          <a href="https://github.com/devcoder0909/tools/issues">Report an issue</a>
+          <a href="/how-to-open-winmail-dat/">How to open winmail.dat</a>
+          <a href="/vcard-compatibility/">vCard compatibility</a>
+          <a href="/how-we-test/">How we test</a>
+          <a href="/about/">About</a>
+          <a href="/contact/">Contact</a>
+          <a href="/privacy/">Privacy</a>
+          <a href="/terms/">Terms</a>
         </div>
       </div>
     </footer>

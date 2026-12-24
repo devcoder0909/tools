@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Contact ZixTool: Report Bugs or Request Features"
+  description="Report parser bugs or suggest improvements for ZixTool via GitHub Issues. Never share private contact files or confidential email attachments publicly."
+  canonicalPath="/contact/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Contact', url: '/contact/' }
+  ]}
+  pageType="ContactPage"
+>
+  <h1>Contact ZixTool</h1>
+  <div class="prose">
+    <p>
+      ZixTool does not collect or publish a personal email address. To report a bug, flag an incorrect CSV header mapping, submit a tested vCard compatibility result, or ask a question, open an issue on GitHub:
+    </p>
+    <p>
+      <a class="btn btn-primary" href="https://github.com/devcoder0909/tools/issues">Open a GitHub Issue</a>
+    </p>
+
+    <p class="notice">
+      <strong>Privacy reminder:</strong> GitHub Issues are public. Never attach real contact lists, phone numbers, email addresses, <code>winmail.dat</code> attachments, or <code>.eml</code> files containing personal or confidential data. Recreate any bug using fictional dummy data first.
+    </p>
+
+    <h2>Helpful details for bug reports</h2>
+    <ul>
+      <li>Which tool URL you used (for example, <code>/csv-to-vcf/</code> or <code>/winmail-dat-opener/</code>).</li>
+      <li>Your browser name, version, and device/OS (for example, mobile vs desktop).</li>
+      <li>What you expected to happen and any notice or error text displayed on screen.</li>
+      <li>A tiny synthetic sample file (fictional values only) if the bug depends on formatting.</li>
+    </ul>
+  </div>
+
+  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+</BaseLayout>

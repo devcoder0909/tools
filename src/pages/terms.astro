@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Terms of Use — ZixTool"
+  description="Plain-language terms for using ZixTool browser converters and viewers. Keep backups of original files and verify converted data before importing."
+  canonicalPath="/terms/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Terms', url: '/terms/' }
+  ]}
+>
+  <h1>Terms of use</h1>
+  <div class="prose">
+    <p>
+      By using ZixTool (<strong>zixtool.online</strong>), you agree to these plain-language terms.
+    </p>
+
+    <h2>As-is utility software</h2>
+    <p>
+      All converters, parsers, and viewers are provided free of charge, &ldquo;as is&rdquo;, without warranties of any kind. Always keep an unmodified backup copy of your original contact file, spreadsheet, email, or attachment, and inspect the preview before importing converted data into an address book or deleting originals.
+    </p>
+
+    <h2>Security precautions for email attachments</h2>
+    <p>
+      While ZixTool sanitises extracted filenames and renders email HTML inside a strict sandbox with scripts and remote content blocked, downloading and opening untrusted executable or macro-enabled attachments on your device remains your responsibility.
+    </p>
+
+    <h2>Acceptable use</h2>
+    <p>
+      Use these tools only on files you are authorised to read or convert. Do not attempt to disrupt hosting infrastructure or abuse automated access.
+    </p>
+
+    <h2>Changes and contact</h2>
+    <p>
+      We update this page&rsquo;s date only when terms actually change. Report issues via <a href="https://github.com/devcoder0909/tools/issues">GitHub Issues</a>.
+    </p>
+  </div>
+
+  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+</BaseLayout>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="220" viewBox="0 0 840 220" role="img" aria-label="Diagram showing EML MIME structure decoded locally into headers, sandboxed HTML with safe cid images, attachments, and nested winmail.dat inspection">
+  <rect width="840" height="220" fill="#FFFFFF" stroke="#D8DEE6" stroke-width="1"/>
+  <rect x="24" y="42" width="200" height="136" fill="#F6F8FA" stroke="#B6C0CE"/>
+  <text x="40" y="70" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="700" fill="#17202A">.eml (RFC 5322)</text>
+  <text x="40" y="96" font-family="ui-monospace, monospace" font-size="11" fill="#4B5563">RFC 2047 headers</text>
+  <text x="40" y="116" font-family="ui-monospace, monospace" font-size="11" fill="#4B5563">multipart/* tree</text>
+  <text x="40" y="136" font-family="ui-monospace, monospace" font-size="11" fill="#4B5563">RFC 2231 filenames</text>
+  <text x="40" y="156" font-family="ui-monospace, monospace" font-size="11" fill="#4B5563">Base64 / QP parts</text>
+
+  <line x1="224" y1="110" x2="284" y2="110" stroke="#1F4FD8" stroke-width="2"/>
+  <polygon points="284,105 294,110 284,115" fill="#1F4FD8"/>
+
+  <rect x="294" y="24" width="240" height="40" fill="#F6F8FA" stroke="#B6C0CE"/>
+  <text x="310" y="49" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" font-weight="600" fill="#17202A">Headers (From, To, Subject, Raw)</text>
+
+  <rect x="294" y="72" width="240" height="44" fill="#FFF6EC" stroke="#A65300"/>
+  <text x="310" y="92" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" font-weight="600" fill="#17202A">Body (Plain / Sandboxed HTML)</text>
+  <text x="310" y="108" font-family="ui-monospace, monospace" font-size="10" fill="#A65300">cid: PNG/JPG ok · SVG &amp; http blocked</text>
+
+  <rect x="294" y="124" width="240" height="32" fill="#ECF7F3" stroke="#0F7B5F"/>
+  <text x="310" y="145" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" font-weight="600" fill="#17202A">Attachments (sanitised ZIP)</text>
+
+  <rect x="294" y="164" width="240" height="34" fill="#EEF3FF" stroke="#1F4FD8"/>
+  <text x="310" y="186" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" font-weight="600" fill="#17202A">Nested winmail.dat (MS-TNEF)</text>
+
+  <line x1="534" y1="181" x2="588" y2="181" stroke="#1F4FD8" stroke-width="2"/>
+  <polygon points="588,176 598,181 588,186" fill="#1F4FD8"/>
+  <rect x="598" y="148" width="218" height="60" fill="#EEF3FF" stroke="#1F4FD8"/>
+  <text x="614" y="173" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" font-weight="700" fill="#17202A">Inline TNEF inspector</text>
+  <text x="614" y="193" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="11" fill="#4B5563">Opens inside same browser tab</text>
+
+  <rect x="598" y="24" width="218" height="106" fill="#F6F8FA" stroke="#D8DEE6"/>
+  <text x="614" y="50" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" font-weight="700" fill="#17202A">Zero-upload guarantee</text>
+  <text x="614" y="72" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="11" fill="#4B5563">Parsed locally with Web Workers</text>
+  <text x="614" y="90" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="11" fill="#4B5563">No external tracker requests</text>
+  <text x="614" y="108" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="11" fill="#4B5563">No scripts executed from email</text>
+</svg>

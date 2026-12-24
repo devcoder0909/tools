@@ -1,0 +1,30 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Sharma;Priya;K.;Dr.;
+FN:Priya Sharma (Dummy Test)
+ORG:Arya Tech\; Research
+TITLE:Engineer
+TEL;TYPE=CELL:+91 98765 43210
+TEL;TYPE=WORK:0044123456
+EMAIL;TYPE=HOME:priya@example.test
+EMAIL;TYPE=WORK:priya.work@example.test
+ADR;TYPE=WORK:;Floor 3;12 MG Road;New Delhi;DL;110001;India
+URL:https://example.test/priya
+BDAY:1992-04-18
+NOTE:Multilingual test: नमस्ते ଓଡ଼ିଆ مرحبا 中
+ 文 🚀
+CATEGORIES:CompatTest
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+N:O'Brien;Emma;;;PhD
+FN:Emma O'Brien (Dummy Test)
+ORG:North\, West & Co.
+TITLE:Analyst
+TEL;TYPE=CELL:+1 (555) 234-5678
+EMAIL;TYPE=WORK:emma@example.test
+ADR;TYPE=HOME:;;00105 Elm St;Boston;MA;02108;USA
+BDAY:1988-11-02
+NOTE:Leading zero ZIP (02108) and escaped punctuation test\; note\, line 1\
+ nline 2
+END:VCARD

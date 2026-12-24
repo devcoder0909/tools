@@ -86,6 +86,17 @@ import AttachmentTool from '../components/AttachmentTool.astro';
       <a class="btn" href="/samples/sample-winmail.dat" download>Download sample-winmail.dat</a>
     </p>
 
+    <figure class="diagram-figure">
+      <img
+        src="/images/winmail-tnef-flow.svg"
+        width="840"
+        height="210"
+        loading="lazy"
+        alt="Winmail.dat opener decoding Microsoft TNEF signature 0x223E9F78 inside a sandboxed browser worker"
+      />
+      <figcaption>Signature check runs first; HTML preview stays inside an empty-sandbox iframe with remote images blocked.</figcaption>
+    </figure>
+
     <h2>Troubleshooting</h2>
     <ul>
       <li><strong>Invalid TNEF signature error:</strong> Not every <code>.dat</code> file comes from Outlook. Try the <a href="/dat-file-opener/">DAT file opener</a> to check the file signature and inspect plain text or hex bytes.</li>
@@ -108,6 +119,7 @@ import AttachmentTool from '../components/AttachmentTool.astro';
       <li><a href="/eml-viewer/">Open an .eml email file (including nested winmail.dat)</a></li>
       <li><a href="/dat-file-opener/">Check an unknown .dat file by signature</a></li>
       <li><a href="/vcf-to-csv/">Convert an extracted .vcf contact file to CSV</a></li>
+      <li><a href="/how-to-open-winmail-dat/">Step-by-step guide: how to open winmail.dat on any device</a></li>
     </ul>
   </div>
 

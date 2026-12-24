@@ -90,6 +90,17 @@ import AttachmentTool from '../components/AttachmentTool.astro';
       <a class="btn" href="/samples/sample-message.eml" download>Download sample-message.eml</a>
     </p>
 
+    <figure class="diagram-figure">
+      <img
+        src="/images/eml-mime-flow.svg"
+        width="840"
+        height="220"
+        loading="lazy"
+        alt="EML viewer decoding RFC 5322 headers, MIME attachments, safe inline cid images, and nested winmail.dat"
+      />
+      <figcaption>Multipart MIME trees and nested <code>winmail.dat</code> parts open in the same tab without uploading email contents.</figcaption>
+    </figure>
+
     <h2>Troubleshooting</h2>
     <ul>
       <li><strong>File is <code>.msg</code> or <code>.mbox</code>:</strong> This viewer supports single <code>.eml</code> (RFC 5322) files only, not Outlook binary <code>.msg</code> or multi-message <code>.mbox</code> archives.</li>
@@ -111,6 +122,7 @@ import AttachmentTool from '../components/AttachmentTool.astro';
       <li><a href="/winmail-dat-opener/">Open a standalone winmail.dat file</a></li>
       <li><a href="/dat-file-opener/">Inspect an unknown .dat file by signature</a></li>
       <li><a href="/vcf-to-csv/">Convert contact .vcf files to CSV</a></li>
+      <li><a href="/how-to-open-winmail-dat/">Guide to opening winmail.dat attachments</a></li>
     </ul>
   </div>
 

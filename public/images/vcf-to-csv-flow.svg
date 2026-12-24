@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="200" viewBox="0 0 840 200" role="img" aria-label="Flow diagram showing vCard 2.1, 3.0, and 4.0 parsed locally in a Web Worker into formula-safe CSV and text-formatted Excel XLSX">
+  <rect width="840" height="200" fill="#FFFFFF" stroke="#D8DEE6" stroke-width="1"/>
+  <rect x="24" y="34" width="220" height="132" fill="#F6F8FA" stroke="#B6C0CE"/>
+  <text x="40" y="62" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="700" fill="#17202A">Input vCard (.vcf)</text>
+  <text x="40" y="88" font-family="ui-monospace, monospace" font-size="11" fill="#4B5563">Versions 2.1 / 3.0 / 4.0</text>
+  <text x="40" y="108" font-family="ui-monospace, monospace" font-size="11" fill="#4B5563">Quoted-Printable UTF-8</text>
+  <text x="40" y="128" font-family="ui-monospace, monospace" font-size="11" fill="#4B5563">Multi-contact exports</text>
+  <text x="40" y="148" font-family="ui-monospace, monospace" font-size="11" fill="#A65300">Rejects ##fileformat=VCF</text>
+
+  <line x1="244" y1="100" x2="296" y2="100" stroke="#1F4FD8" stroke-width="2"/>
+  <polygon points="296,95 306,100 296,105" fill="#1F4FD8"/>
+
+  <rect x="306" y="34" width="228" height="132" fill="#EEF3FF" stroke="#1F4FD8"/>
+  <text x="322" y="62" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="700" fill="#17202A">Local Web Worker</text>
+  <text x="322" y="88" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" fill="#17202A">Unfolds lines &amp; QP breaks</text>
+  <text x="322" y="109" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" fill="#17202A">Skips base64 PHOTO bytes</text>
+  <text x="322" y="130" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="12" fill="#17202A">Neutralises = - @ formulas</text>
+  <text x="322" y="151" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="11" fill="#0F7B5F">Keeps strict + phone strings</text>
+
+  <line x1="534" y1="100" x2="586" y2="100" stroke="#0F7B5F" stroke-width="2"/>
+  <polygon points="586,95 596,100 586,105" fill="#0F7B5F"/>
+
+  <rect x="596" y="34" width="220" height="58" fill="#ECF7F3" stroke="#0F7B5F"/>
+  <text x="612" y="59" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="700" fill="#17202A">CSV (.csv)</text>
+  <text x="612" y="79" font-family="ui-monospace, monospace" font-size="11" fill="#4B5563">RFC 4180 · quoted UTF-8</text>
+
+  <rect x="596" y="108" width="220" height="58" fill="#ECF7F3" stroke="#0F7B5F"/>
+  <text x="612" y="133" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="700" fill="#17202A">Excel (.xlsx)</text>
+  <text x="612" y="153" font-family="ui-monospace, monospace" font-size="11" fill="#4B5563">Text format "@" · lazy load</text>
+</svg>

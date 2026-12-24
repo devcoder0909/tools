@@ -17,6 +17,8 @@ const MIME: Record<string, string> = {
   '.vcf': 'text/vcard; charset=utf-8',
   '.dat': 'application/octet-stream',
   '.eml': 'message/rfc822',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
   '.xml': 'application/xml; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8'
 };

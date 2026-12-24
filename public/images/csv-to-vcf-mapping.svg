@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="240" viewBox="0 0 840 240" role="img" aria-label="Diagram showing CSV and Excel columns connected via green live field-mapping lines to vCard 3.0 contact fields inside the browser">
+  <rect width="840" height="240" fill="#FFFFFF" stroke="#D8DEE6" stroke-width="1"/>
+  <rect x="24" y="20" width="230" height="200" fill="#F6F8FA" stroke="#B6C0CE" stroke-width="1"/>
+  <text x="40" y="46" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="700" fill="#17202A">Spreadsheet (CSV / XLSX)</text>
+  <line x1="24" y1="58" x2="254" y2="58" stroke="#D8DEE6" stroke-width="1"/>
+  <rect x="38" y="72" width="202" height="30" fill="#FFFFFF" stroke="#D8DEE6"/>
+  <text x="48" y="92" font-family="ui-monospace, monospace" font-size="12" fill="#17202A">First Name: Priya</text>
+  <rect x="38" y="110" width="202" height="30" fill="#FFFFFF" stroke="#D8DEE6"/>
+  <text x="48" y="130" font-family="ui-monospace, monospace" font-size="12" fill="#17202A">Mobile: +91 98765...</text>
+  <rect x="38" y="148" width="202" height="30" fill="#FFF6EC" stroke="#A65300"/>
+  <text x="48" y="168" font-family="ui-monospace, monospace" font-size="12" fill="#A65300">Work: 9.88E+11 (warn)</text>
+  <rect x="38" y="186" width="202" height="24" fill="#FFFFFF" stroke="#D8DEE6"/>
+  <text x="48" y="202" font-family="ui-monospace, monospace" font-size="11" fill="#4B5563">Internal_Note (skip)</text>
+
+  <text x="420" y="46" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1F4FD8">Live field mapping</text>
+  <text x="420" y="64" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="11" fill="#4B5563">In browser · zero uploads</text>
+
+  <line x1="254" y1="87" x2="586" y2="87" stroke="#0F7B5F" stroke-width="2"/>
+  <circle cx="254" cy="87" r="4" fill="#0F7B5F"/><circle cx="586" cy="87" r="4" fill="#0F7B5F"/>
+  <line x1="254" y1="125" x2="586" y2="125" stroke="#0F7B5F" stroke-width="2"/>
+  <circle cx="254" cy="125" r="4" fill="#0F7B5F"/><circle cx="586" cy="125" r="4" fill="#0F7B5F"/>
+  <line x1="254" y1="163" x2="586" y2="163" stroke="#A65300" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="254" cy="163" r="4" fill="#A65300"/><circle cx="586" cy="163" r="4" fill="#A65300"/>
+  <text x="420" y="156" text-anchor="middle" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="11" font-weight="600" fill="#A65300">Scientific notation flagged</text>
+  <line x1="254" y1="198" x2="360" y2="198" stroke="#B6C0CE" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="370" y="202" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="11" fill="#4B5563">ignored</text>
+
+  <rect x="586" y="20" width="230" height="200" fill="#F6F8FA" stroke="#B6C0CE" stroke-width="1"/>
+  <text x="602" y="46" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="13" font-weight="700" fill="#17202A">Contact card (.vcf 3.0)</text>
+  <line x1="586" y1="58" x2="816" y2="58" stroke="#D8DEE6" stroke-width="1"/>
+  <rect x="600" y="72" width="202" height="30" fill="#ECF7F3" stroke="#0F7B5F"/>
+  <text x="610" y="92" font-family="ui-monospace, monospace" font-size="12" fill="#17202A">N:;Priya;;;</text>
+  <rect x="600" y="110" width="202" height="30" fill="#ECF7F3" stroke="#0F7B5F"/>
+  <text x="610" y="130" font-family="ui-monospace, monospace" font-size="12" fill="#17202A">TEL;TYPE=CELL:+91 98...</text>
+  <rect x="600" y="148" width="202" height="30" fill="#FFF6EC" stroke="#A65300"/>
+  <text x="610" y="168" font-family="ui-monospace, monospace" font-size="12" fill="#A65300">TEL;TYPE=WORK:review</text>
+  <text x="600" y="202" font-family="IBM Plex Sans, system-ui, sans-serif" font-size="11" fill="#4B5563">Single .vcf or ZIP of cards</text>
+</svg>

@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="How to Open Winmail.dat Files on Any Device"
+  description="Learn how to open winmail.dat files in your browser, on Windows, Mac, iPhone, Android, or in Gmail, and how senders stop Outlook sending TNEF files."
+  canonicalPath="/how-to-open-winmail-dat/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'How to open winmail.dat', url: '/how-to-open-winmail-dat/' }
+  ]}
+  articleSchema={{
+    headline: 'How to Open Winmail.dat Files on Any Device',
+    dateModified: '2026-12-25'
+  }}
+>
+  <h1>How to open winmail.dat files</h1>
+  <p class="tool-lead">
+    A practical guide for opening Outlook <code>winmail.dat</code> (and <code>ATT0001.dat</code>) attachments on any device without uploading private files.
+  </p>
+
+  <div class="direct-answer prose">
+    <p>
+      To open a <code>winmail.dat</code> file quickly, save the attachment from your email app and open it in the <a href="/winmail-dat-opener/">browser-based winmail.dat opener</a>, which decodes Microsoft TNEF locally with zero uploads. If you prefer an installed app or want to stop receiving <code>winmail.dat</code> files altogether, follow the platform steps and sender fix below.
+    </p>
+  </div>
+
+  <div class="prose">
+    <p><strong>Jump to:</strong>
+      <a href="#browser">Browser</a> ·
+      <a href="#compare">Compare methods</a> ·
+      <a href="#windows">Windows</a> ·
+      <a href="#mac">Mac</a> ·
+      <a href="#iphone">iPhone</a> ·
+      <a href="#android">Android</a> ·
+      <a href="#gmail">Gmail</a> ·
+      <a href="#sender-fix">Sender fix</a>
+    </p>
+
+    <figure class="diagram-figure">
+      <img
+        src="/images/winmail-tnef-flow.svg"
+        width="840"
+        height="210"
+        loading="lazy"
+        alt="How to open winmail.dat files using the local MS-OXTNEF browser decoder and sandboxed HTML preview"
+      />
+      <figcaption>How ZixTool decodes Microsoft TNEF containers inside a local Web Worker without sending bytes over the network.</figcaption>
+    </figure>
+
+    <h2 id="browser">1. Fastest private method: open in your browser</h2>
+    <ol>
+      <li>Download the <code>winmail.dat</code> or <code>ATT0001.dat</code> attachment from your email app to your device.</li>
+      <li>Open the <a href="/winmail-dat-opener/">ZixTool winmail.dat opener</a>.</li>
+      <li>Drop or select the file to read the message body (sandboxed HTML, plain text, or compressed RTF), inspect embedded calendar invites or contacts, and save attachments individually or as a ZIP.</li>
+    </ol>
+    <p>
+      If you saved the entire email as an <code>.eml</code> file instead, open it directly in the <a href="/eml-viewer/">EML viewer</a> and click <strong>Inspect</strong> beside the nested <code>winmail.dat</code> attachment.
+    </p>
+
+    <h2 id="compare">Compare ways to open winmail.dat</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Where the file goes</th>
+            <th>Install needed</th>
+            <th>Works on</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ZixTool browser opener</td>
+            <td>Stays inside your browser tab (zero upload)</td>
+            <td>No</td>
+            <td>Windows, Mac, Linux, iPhone, Android</td>
+          </tr>
+          <tr>
+            <td>Server-upload websites</td>
+            <td>Uploaded to a third-party server temporarily</td>
+            <td>No</td>
+            <td>Any browser (check privacy policy for confidential files)</td>
+          </tr>
+          <tr>
+            <td>Desktop / mobile apps</td>
+            <td>Processed locally if app works offline</td>
+            <td>Yes</td>
+            <td>Platform-specific (Windows, macOS, iOS, or Android)</td>
+          </tr>
+          <tr>
+            <td>Sync account in Classic Outlook</td>
+            <td>Handled by Outlook mail client</td>
+            <td>Yes</td>
+            <td>Windows / macOS with Outlook configured</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="windows">2. Open on Windows</h2>
+    <ul>
+      <li>Use the browser tool above with no install required.</li>
+      <li>Or install a dedicated TNEF viewer from the Microsoft Store (for example, Winmail.dat Explorer) if you open these files frequently.</li>
+      <li>Note: Classic Outlook reads TNEF messages directly when received inside Outlook, but does not provide a simple double-click extractor for a standalone saved <code>winmail.dat</code> file.</li>
+    </ul>
+
+    <h2 id="mac">3. Open on Mac (macOS)</h2>
+    <ul>
+      <li>Save the attachment and open it with the browser tool above.</li>
+      <li>Or install a macOS TNEF utility from the Mac App Store (such as Letter Opener) and right-click the file → <strong>Open With</strong>.</li>
+      <li>If you use Thunderbird, check whether a TNEF-decoding extension is available for your version.</li>
+    </ul>
+
+    <h2 id="iphone">4. Open on iPhone or iPad</h2>
+    <ul>
+      <li>In Mail, tap the <code>winmail.dat</code> attachment, save it to the <strong>Files</strong> app, then open it in Safari using the ZixTool opener.</li>
+      <li>Or install a local iOS viewer app from the App Store and send the file through the <strong>Share</strong> sheet.</li>
+    </ul>
+
+    <h2 id="android">5. Open on Android</h2>
+    <ul>
+      <li>Download the <code>winmail.dat</code> attachment to device storage, then pick it inside Chrome/Firefox with the ZixTool opener.</li>
+      <li>Or install a TNEF reader app from Google Play if you prefer native file associations.</li>
+    </ul>
+
+    <h2 id="gmail">6. Open in Gmail</h2>
+    <p>
+      Gmail on the web and mobile does not natively unpack TNEF (<code>winmail.dat</code>) attachments. Download the file from Gmail and open it locally with the <a href="/winmail-dat-opener/">winmail.dat opener</a>, or ask the sender to resend in HTML or Plain Text.
+    </p>
+
+    <h2 id="sender-fix">7. Stop Outlook from sending winmail.dat</h2>
+    <p>
+      <code>winmail.dat</code> is created when Microsoft Outlook or Exchange sends mail in Rich Text Format (RTF) using TNEF (documented in Microsoft&rsquo;s <a href="https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxtnef">MS-OXTNEF specification</a> and <a href="https://learn.microsoft.com/en-us/openspecs/exchange_server_protocols/ms-oxrtfcp">MS-OXRTFCP specification</a>). Non-Microsoft mail clients cannot interpret that binary block and display it as <code>winmail.dat</code>.
+    </p>
+    <p><strong>Classic Outlook for Windows (sender steps):</strong></p>
+    <ol>
+      <li>Go to <strong>File → Options → Mail</strong>.</li>
+      <li>Under <strong>Compose messages</strong>, change the format from Rich Text to <strong>HTML</strong> or <strong>Plain Text</strong>.</li>
+      <li>Under <strong>Message format</strong>, set <em>When sending messages in Rich Text format to Internet recipients</em> to <strong>Convert to HTML format</strong> (or Plain Text).</li>
+      <li>If only one recipient keeps getting <code>winmail.dat</code>, open their Outlook contact card, double-click their email address, and change the internet format property away from Rich Text.</li>
+    </ol>
+    <p class="notice">
+      <strong>Note:</strong> Exact menu paths for New Outlook for Windows and current mobile app screenshots are still marked <code>TODO-VERIFY</code>; we will publish dedicated per-platform guides only after verifying each screen hands-on.
+    </p>
+
+    <h2>Related pages</h2>
+    <ul>
+      <li><a href="/winmail-dat-opener/">Winmail.dat opener (browser tool)</a></li>
+      <li><a href="/dat-file-opener/">DAT file opener (checks signature first)</a></li>
+      <li><a href="/eml-viewer/">EML viewer (opens nested winmail.dat)</a></li>
+      <li><a href="/how-we-test/">How ZixTool tests TNEF and security sandboxing</a></li>
+    </ul>
+  </div>
+
+  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+</BaseLayout>

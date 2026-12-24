@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About ZixTool: Browser-Only File Utilities"
+  description="ZixTool builds free browser utilities for contact files and email attachments. Every file stays on your device with zero uploads and zero tracking."
+  canonicalPath="/about/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'About', url: '/about/' }
+  ]}
+  pageType="AboutPage"
+>
+  <h1>About ZixTool</h1>
+  <div class="prose">
+    <p>
+      ZixTool provides free, focused browser utilities for two everyday file tasks that often contain sensitive personal data: converting contact files (<code>CSV</code>, <code>TSV</code>, <code>XLSX</code>, and <code>vCard / .vcf</code>) and inspecting email attachments (<code>winmail.dat</code>, <code>.eml</code>, and generic <code>.dat</code> files).
+    </p>
+    <p>
+      Many free web converters upload spreadsheets, address books, or confidential email attachments to remote servers. ZixTool runs every parser inside your own browser tab using Web Workers, with strict Content Security Policy headers and zero analytics scripts.
+    </p>
+
+    <h2>What ZixTool commits to</h2>
+    <ul>
+      <li><strong>Browser-only processing:</strong> Files never leave your device.</li>
+      <li><strong>Honest limits:</strong> Clear size limits, explicit rejection of genomics <code>##fileformat=VCF</code> files, and honest binary hex previews for unknown <code>.dat</code> formats.</li>
+      <li><strong>Verifiable claims:</strong> Compatibility table cells stay blank until tested hands-on, and presets needing fresh exports are marked <code>TODO-VERIFY</code>.</li>
+      <li><strong>No fabricated metrics:</strong> No invented ratings, testimonials, user counts, personal author bios, or fake SEO scores.</li>
+    </ul>
+
+    <h2>Attribution and source</h2>
+    <p>
+      ZixTool is maintained as a site-level utility project without individual author profiles or personal email listings. Source code, parser tests, and issue tracking live at <a href="https://github.com/devcoder0909/tools">github.com/devcoder0909/tools</a>.
+    </p>
+
+    <h2>Next steps</h2>
+    <ul>
+      <li><a href="/how-we-test/">Read how we test parsers and privacy</a></li>
+      <li><a href="/privacy/">Read the privacy policy</a></li>
+      <li><a href="/contact/">Report a bug or suggest a fix</a></li>
+    </ul>
+  </div>
+
+  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+</BaseLayout>

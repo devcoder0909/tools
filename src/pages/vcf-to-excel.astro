@@ -87,6 +87,17 @@ import ContactsTool from '../components/ContactsTool.astro';
       <a class="btn" href="/samples/sample-contacts.vcf" download>Download sample-contacts.vcf</a>
     </p>
 
+    <figure class="diagram-figure">
+      <img
+        src="/images/vcf-to-csv-flow.svg"
+        width="840"
+        height="200"
+        loading="lazy"
+        alt="VCF to Excel conversion flow storing phone numbers and leading zeros as text cells"
+      />
+      <figcaption>XLSX exports load the Excel writer only when you download and mark every cell with Text format (<code>@</code>).</figcaption>
+    </figure>
+
     <h2>Troubleshooting</h2>
     <ul>
       <li><strong>Embedded photos missing from the Excel sheet:</strong> Binary contact photos are intentionally skipped when building spreadsheet rows to prevent file bloat and parser crashes.</li>
@@ -108,6 +119,7 @@ import ContactsTool from '../components/ContactsTool.astro';
       <li><a href="/vcf-to-csv/">Convert VCF to plain CSV instead</a></li>
       <li><a href="/excel-to-vcf/">Convert an Excel (.xlsx) sheet back to VCF</a></li>
       <li><a href="/csv-to-vcf/">CSV to VCF converter</a></li>
+      <li><a href="/vcard-compatibility/">Check vCard compatibility across apps</a></li>
     </ul>
   </div>
 

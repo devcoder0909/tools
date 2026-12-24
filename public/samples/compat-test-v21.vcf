@@ -1,0 +1,31 @@
+BEGIN:VCARD
+VERSION:2.1
+N:Sharma;Priya;K.;Dr.;
+FN:Priya Sharma (Dummy Test)
+ORG:Arya Tech; Research
+TITLE:Engineer
+TEL;CELL:+91 98765 43210
+TEL;WORK:0044123456
+EMAIL;INTERNET;HOME:priya@example.test
+EMAIL;INTERNET;WORK:priya.work@example.test
+ADR;WORK:;Floor 3;12 MG Road;New Delhi;DL;110001;India
+URL:https://example.test/priya
+BDAY:1992-04-18
+NOTE;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:Multilingual test: =E0=A4=A8=E0=A4=AE=E0=A4=B8=E0=A5=8D=E0=A4=A4=E0=A5=87 =
+=E0=AC=93=E0=AC=A1=E0=AC=BC=E0=AC=BF=E0=AC=86 =D9=85=D8=B1=D8=AD=D8=A8=D8=
+=A7 =E4=B8=AD=E6=96=87 =F0=9F=9A=80
+CATEGORIES:CompatTest
+END:VCARD
+BEGIN:VCARD
+VERSION:2.1
+N:O'Brien;Emma;;;PhD
+FN:Emma O'Brien (Dummy Test)
+ORG:North, West & Co.
+TITLE:Analyst
+TEL;CELL:+1 (555) 234-5678
+EMAIL;INTERNET;WORK:emma@example.test
+ADR;HOME:;;00105 Elm St;Boston;MA;02108;USA
+BDAY:1988-11-02
+NOTE;CHARSET=UTF-8;ENCODING=QUOTED-PRINTABLE:Leading zero ZIP (02108) and escaped punctuation test=3B note=2C line 1=0D=
+=0Aline 2
+END:VCARD

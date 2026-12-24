@@ -83,6 +83,17 @@ import AttachmentTool from '../components/AttachmentTool.astro';
       <a class="btn" href="/samples/sample-unknown.dat" download>Download sample-unknown.dat</a>
     </p>
 
+    <figure class="diagram-figure">
+      <img
+        src="/images/dat-signature-flow.svg"
+        width="840"
+        height="220"
+        loading="lazy"
+        alt="Open DAT file online decision diagram checking magic bytes for TNEF, known headers, text, or unknown binary hex"
+      />
+      <figcaption>Detection relies on opening magic bytes rather than the generic <code>.dat</code> extension.</figcaption>
+    </figure>
+
     <h2>Troubleshooting</h2>
     <ul>
       <li><strong>Why can&rsquo;t a website open my game or app <code>.dat</code> file?</strong> Unlike <code>.pdf</code> or <code>.png</code>, <code>.dat</code> is a generic label used by thousands of programs for unrelated private formats. Only the creating app (or a format-specific tool) knows its internal structure.</li>
@@ -104,6 +115,7 @@ import AttachmentTool from '../components/AttachmentTool.astro';
       <li><a href="/winmail-dat-opener/">Open a winmail.dat (TNEF) email attachment</a></li>
       <li><a href="/eml-viewer/">View an .eml email message</a></li>
       <li><a href="/vcf-to-csv/">Convert a contact .vcf file to CSV</a></li>
+      <li><a href="/how-to-open-winmail-dat/">How to open winmail.dat files on any device</a></li>
     </ul>
   </div>
 

@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Privacy Policy — ZixTool (Zero File Uploads)"
+  description="ZixTool processes every file inside your browser with zero uploads, zero sign-up, zero analytics scripts, and no cookies for tracking visitors."
+  canonicalPath="/privacy/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Privacy policy', url: '/privacy/' }
+  ]}
+>
+  <h1>Privacy policy</h1>
+  <div class="prose">
+    <p>
+      Every file you open or convert on <strong>zixtool.online</strong> is processed strictly inside your web browser using local JavaScript and Web Workers. ZixTool has no backend upload endpoint, no database, and no user accounts.
+    </p>
+
+    <h2>Files and contact data</h2>
+    <ul>
+      <li><strong>Zero uploads:</strong> Selected or dropped files (<code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code>, <code>.vcf</code>, <code>.eml</code>, <code>.dat</code>, and <code>winmail.dat</code>) stay in browser memory on your device.</li>
+      <li><strong>Temporary Blob URLs:</strong> Downloads are generated locally and revoked immediately after download starts.</li>
+      <li><strong>Remote email content blocked:</strong> HTML bodies inside <code>.eml</code> and <code>winmail.dat</code> files are sanitised and placed inside an empty-sandbox iframe so external tracking pixels and scripts cannot contact sender servers.</li>
+    </ul>
+
+    <h2>Analytics, cookies, and local storage</h2>
+    <ul>
+      <li><strong>Analytics:</strong> Zero analytics scripts are loaded at launch.</li>
+      <li><strong>Cookies:</strong> ZixTool sets no tracking or advertising cookies.</li>
+      <li><strong>Local storage:</strong> The single key <code>zixtool-theme</code> stores only your light/dark theme preference on your device.</li>
+      <li><strong>Third-party scripts:</strong> None. Fonts (IBM Plex Sans) are self-hosted and enforced by a strict Content Security Policy (<code>script-src 'self'</code>, <code>connect-src 'self'</code>).</li>
+    </ul>
+
+    <h2>Hosting logs</h2>
+    <p>
+      Static site files (HTML, CSS, JS, fonts, SVGs, and dummy samples) are served via Cloudflare Workers Static Assets. Standard HTTP delivery logs handled by Cloudflare operate at the CDN layer for serving static pages only and never receive your selected file contents.
+    </p>
+
+    <h2>Verification and questions</h2>
+    <p>
+      You can confirm zero file uploads yourself using your browser&rsquo;s Network tab, or review our automated Playwright test described on <a href="/how-we-test/">How we test</a>. Questions can be raised on <a href="/contact/">the contact page</a> (GitHub Issues).
+    </p>
+  </div>
+
+  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+</BaseLayout>
