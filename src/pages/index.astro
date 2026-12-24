@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="ZixTool: Private Browser Tools for Contacts and Email"
+  description="Convert CSV, Excel, and vCard contact files in your browser with zero uploads, zero sign-up, and strict privacy on every tool."
+  canonicalPath="/"
+  breadcrumbs={[{ name: 'Home', url: '/' }]}
+>
+  <h1>Private browser tools for contacts and email attachments</h1>
+  <p class="tool-lead">
+    Every file runs locally inside your browser using Web Workers. No uploads, no sign-up, no analytics scripts, and no contact data ever leaves your device.
+  </p>
+
+  <section class="dir-section">
+    <h2>Contacts tools (CSV, Excel, and vCard)</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>What it converts</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="/csv-to-vcf/">CSV to VCF converter</a></td>
+            <td>Convert CSV, TSV, or XLSX contact sheets to vCard 3.0, 4.0, or 2.1 (or a ZIP of individual cards).</td>
+            <td><span class="tag-live">Live</span></td>
+          </tr>
+          <tr>
+            <td><a href="/excel-to-vcf/">Excel to VCF converter</a></td>
+            <td>Read <code>.xlsx</code> worksheets directly without saving as CSV first; warns on scientific notation.</td>
+            <td><span class="tag-live">Live</span></td>
+          </tr>
+          <tr>
+            <td><a href="/vcf-to-csv/">VCF to CSV converter</a></td>
+            <td>Parse vCard 2.1, 3.0, and 4.0 (including quoted-printable and photos) into formula-safe CSV.</td>
+            <td><span class="tag-live">Live</span></td>
+          </tr>
+          <tr>
+            <td><a href="/vcf-to-excel/">VCF to Excel converter</a></td>
+            <td>Export <code>.vcf</code> contact files to <code>.xlsx</code> with phone numbers and leading zeros stored as text.</td>
+            <td><span class="tag-live">Live</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="dir-section">
+    <h2>Email and DAT attachment tools</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>What it opens</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Winmail.dat opener</td>
+            <td>Parses Microsoft TNEF (<code>0x223E9F78</code>), compressed RTF, attachments, and sandboxed HTML.</td>
+            <td><span class="tag-soon">Planned (Phase 4)</span></td>
+          </tr>
+          <tr>
+            <td>EML viewer</td>
+            <td>Reads RFC 5322 email headers, MIME bodies, attachments, and nested <code>winmail.dat</code>.</td>
+            <td><span class="tag-soon">Planned (Phase 4)</span></td>
+          </tr>
+          <tr>
+            <td>DAT file opener</td>
+            <td>Checks file signature first, decodes TNEF, previews plain text, and explains unknown <code>.dat</code> files honestly.</td>
+            <td><span class="tag-soon">Planned (Phase 4)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="direct-answer prose">
+    <p>
+      ZixTool processes contact lists and email attachments entirely in client-side JavaScript inside your browser tab. If you open developer tools on any converter page, you will see zero network requests carrying file contents.
+    </p>
+  </div>
+
+  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+</BaseLayout>

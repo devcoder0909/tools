@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactsTool from '../components/ContactsTool.astro';
+---
+
+<BaseLayout
+  title="VCF to CSV Converter: Keep All Your Contact Fields"
+  description="Convert VCF (vCard 2.1, 3.0, or 4.0) contact files to CSV in your browser. Zero uploads, column picker, photo-safe parsing, and formula-safe exports."
+  canonicalPath="/vcf-to-csv/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'VCF to CSV', url: '/vcf-to-csv/' }
+  ]}
+  appSchema={{
+    name: 'ZixTool VCF to CSV Converter',
+    description: 'Browser-based vCard (.vcf) to CSV converter supporting vCard 2.1, 3.0, and 4.0 with zero uploads.'
+  }}
+>
+  <h1>VCF to CSV converter</h1>
+  <p class="tool-lead">
+    Runs locally in your browser. Handles multi-contact vCard 2.1, 3.0, and 4.0 files with zero uploads.
+  </p>
+
+  <ContactsTool
+    mode="vcf-to-csv"
+    accept=".vcf,.vcard,text/vcard,text/x-vcard"
+    dropLabel="Drop a contact .vcf (vCard) file here"
+    buttonLabel="Choose VCF file"
+    sampleLabel="Try a sample VCF"
+    limitNote="Limit: 25 MB / 10,000 contacts · Contact vCards only (not genomics ##fileformat=VCF files)."
+  />
+
+  <div class="direct-answer prose">
+    <p>
+      To convert VCF to CSV, drop your <code>.vcf</code> contact file above, select a column preset and the exact fields you want to keep, preview the first five rows, and download a UTF-8 CSV file. Embedded photos are skipped safely so large exports do not break parsing, and spreadsheet formula prefixes are neutralised without modifying <code>+</code> phone numbers.
+    </p>
+  </div>
+
+  <div class="prose">
+    <h2>How to convert VCF to CSV</h2>
+    <ol>
+      <li>Select your <code>.vcf</code> or <code>.vcard</code> file (or load the dummy sample file to inspect vCard 3.0 and Quoted-Printable vCard 2.1 entries).</li>
+      <li>Choose a column preset or tick/untick individual columns in the picker.</li>
+      <li>Check the preview table and any notices (such as skipped photos or fallback encoding).</li>
+      <li>Download the CSV (or export directly as <code>.xlsx</code> if you plan to edit phone numbers in Excel).</li>
+    </ol>
+
+    <h2>Supported vCard versions and safety</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>vCard versions</td>
+            <td>2.1 (including Quoted-Printable UTF-8 soft breaks), 3.0 (RFC 2426), and 4.0 (RFC 6350)</td>
+          </tr>
+          <tr>
+            <td>Photos</td>
+            <td>Base64 <code>PHOTO</code> blocks are detected and skipped from CSV rows so they never crash parsing</td>
+          </tr>
+          <tr>
+            <td>Formula safety</td>
+            <td>Neutralises leading <code>=</code>, <code>-</code>, <code>@</code>, and unsafe <code>+</code> expressions while preserving strict <code>+</code> phone numbers</td>
+          </tr>
+          <tr>
+            <td>Genomics check</td>
+            <td>Rejects bioinformatics files starting with <code>##fileformat=VCF</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked example</h2>
+    <p>
+      The sample file mixes vCard 3.0 and Quoted-Printable vCard 2.1 contacts with Hindi and Odia scripts, multiple phone numbers, and a leading-zero postal code.
+    </p>
+    <p class="sample-dl">
+      <a class="btn" href="/samples/sample-contacts.vcf" download>Download sample-contacts.vcf</a>
+    </p>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>Excel drops leading zeros when opening the CSV:</strong> Download the <code>.xlsx</code> export instead, which tags every cell as Text (<code>@</code>).</li>
+      <li><strong>Preset headers notice:</strong> The Google Contacts and Outlook presets are labelled <code>TODO-VERIFY</code> until re-checked against fresh exports from those apps; verify headers in the preview table before importing.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq-item">
+      <summary>Why do some CSV converters corrupt international phone numbers?</summary>
+      <p>Two reasons: spreadsheets evaluate unquoted <code>+</code> cells as formulas or numbers, and naive CSV exports drop leading zeros. ZixTool quotes every CSV field and allows strict <code>+</code> phone strings through safely.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I convert a single multi-contact VCF from iPhone or Android?</summary>
+      <p>Yes. ZixTool parses every <code>BEGIN:VCARD ... END:VCARD</code> block inside the file up to 10,000 contacts.</p>
+    </details>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="/vcf-to-excel/">Export VCF directly to Excel (.xlsx)</a></li>
+      <li><a href="/csv-to-vcf/">Convert CSV back to VCF</a></li>
+      <li><a href="/excel-to-vcf/">Convert Excel (.xlsx) to VCF</a></li>
+    </ul>
+  </div>
+
+  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+</BaseLayout>

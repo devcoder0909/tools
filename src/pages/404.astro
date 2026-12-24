@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found — ZixTool"
+  description="The page you requested does not exist on ZixTool. Return to the contacts converter tools."
+  canonicalPath="/404/"
+  noindex={true}
+>
+  <h1>Page not found</h1>
+  <p class="tool-lead">That address does not exist on ZixTool. Use one of the contact tools below.</p>
+  <div class="prose">
+    <ul>
+      <li><a href="/csv-to-vcf/">CSV to VCF converter</a></li>
+      <li><a href="/excel-to-vcf/">Excel to VCF converter</a></li>
+      <li><a href="/vcf-to-csv/">VCF to CSV converter</a></li>
+      <li><a href="/vcf-to-excel/">VCF to Excel converter</a></li>
+      <li><a href="/">Return home</a></li>
+    </ul>
+  </div>
+</BaseLayout>

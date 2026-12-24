@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactsTool from '../components/ContactsTool.astro';
+---
+
+<BaseLayout
+  title="CSV to VCF Converter: Free and Private (vCard 3.0)"
+  description="Convert CSV, TSV, or Excel contact files to VCF (vCard 3.0, 4.0, or 2.1) directly in your browser. Zero uploads, live column mapping, and ZIP export."
+  canonicalPath="/csv-to-vcf/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'CSV to VCF', url: '/csv-to-vcf/' }
+  ]}
+  appSchema={{
+    name: 'ZixTool CSV to VCF Converter',
+    description: 'Browser-based CSV and TSV to vCard (.vcf) contact converter with zero server uploads.'
+  }}
+>
+  <h1>CSV to VCF converter</h1>
+  <p class="tool-lead">
+    Runs in your browser. Files never leave this device, and no sign-up is needed.
+  </p>
+
+  <ContactsTool
+    mode="csv-to-vcf"
+    accept=".csv,.tsv,.xlsx,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    dropLabel="Drop a CSV, TSV, or XLSX contact file here"
+    buttonLabel="Choose file"
+    sampleLabel="Try a sample CSV"
+    limitNote="Limit: 25 MB / 10,000 contacts · Contact vCard files only (not genomics Variant Call Format)."
+  />
+
+  <div class="direct-answer prose">
+    <p>
+      To convert CSV to VCF (also called vCard), drop your spreadsheet above, confirm how each column maps to a contact field in the live mapping view, and download either one combined <code>.vcf</code> file or a ZIP of individual cards. ZixTool defaults to vCard 3.0 for broad compatibility across phones and address books, and also exports vCard 4.0 and 2.1.
+    </p>
+  </div>
+
+  <div class="prose">
+    <h2>How to convert CSV to VCF in three steps</h2>
+    <ol>
+      <li>Select a CSV, TSV, or XLSX file (or click <strong>Try a sample CSV</strong> to test the mapper with dummy contacts).</li>
+      <li>Check encoding, delimiter, and the live field-mapping rows. Change any dropdown to reassign phones, emails, addresses, or skip columns.</li>
+      <li>Pick vCard 3.0 (default), 4.0, or 2.1, review any duplicate or scientific-notation notices, then download one <code>.vcf</code> file or a ZIP archive.</li>
+    </ol>
+
+    <p>
+      <strong>Note on file names:</strong> <code>.vcf</code> is the standard filename extension for a vCard contact file, so you do not need a separate &ldquo;vCard to VCF&rdquo; converter. These tools handle contact vCards only, not genomics Variant Call Format files starting with <code>##fileformat=VCF</code>.
+    </p>
+
+    <h2>Supported fields and limits</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Input formats</td>
+            <td>CSV, TSV, and XLSX (Excel workbooks load the parser on demand)</td>
+          </tr>
+          <tr>
+            <td>Encoding &amp; delimiters</td>
+            <td>Auto-detects UTF-8, UTF-16 LE/BE, Windows-1252, and comma/semicolon/tab/pipe with manual override</td>
+          </tr>
+          <tr>
+            <td>Output versions</td>
+            <td>vCard 3.0 (RFC 2426, default), vCard 4.0 (RFC 6350), and vCard 2.1 (Quoted-Printable UTF-8)</td>
+          </tr>
+          <tr>
+            <td>Mapped fields</td>
+            <td>Full name, structured name parts, multiple phones/emails/addresses, org, title, role, URL, birthday, anniversary (4.0), notes, categories</td>
+          </tr>
+          <tr>
+            <td>Browser limits</td>
+            <td>25 MB max file size and 10,000 contacts per run inside a Web Worker</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked example</h2>
+    <p>
+      Download the dummy file below to see how leading zeros (<code>02108</code>, <code>0044123456</code>), international <code>+</code> numbers, quoted newlines, and Hindi, Odia, Arabic, and Chinese names convert cleanly.
+    </p>
+    <p class="sample-dl">
+      <a class="btn" href="/samples/sample-contacts.csv" download>Download sample-contacts.csv</a>
+    </p>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>Scientific notation in phone numbers (e.g. <code>9.88E+11</code>):</strong> Excel already rounded digits when it saved the file. Re-export from the original source as text before converting.</li>
+      <li><strong>Garbled accented or non-Latin text:</strong> Switch the Encoding dropdown to UTF-8 or Windows-1252 and inspect the preview row again.</li>
+      <li><strong>Genomics VCF error:</strong> Files beginning with <code>##fileformat=VCF</code> are bioinformatics files, not contact cards, and are rejected.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq-item">
+      <summary>Are my contacts uploaded to a server?</summary>
+      <p>No. Parsing and vCard generation run entirely inside a local Web Worker in your browser tab.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is CSV to vCard the same as CSV to VCF?</summary>
+      <p>Yes. vCard is the contact format and <code>.vcf</code> is its usual file extension.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Which vCard version should I pick?</summary>
+      <p>Start with vCard 3.0. Choose 4.0 only if your target app explicitly supports RFC 6350, or 2.1 for older phones that require Quoted-Printable encoding.</p>
+    </details>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="/excel-to-vcf/">Convert an .xlsx workbook directly to VCF</a></li>
+      <li><a href="/vcf-to-csv/">Convert a VCF file back to CSV</a></li>
+      <li><a href="/vcf-to-excel/">Export VCF contacts to Excel (.xlsx)</a></li>
+    </ul>
+  </div>
+
+  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+</BaseLayout>

@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactsTool from '../components/ContactsTool.astro';
+---
+
+<BaseLayout
+  title="Excel to VCF Converter: XLSX to vCard in Browser"
+  description="Convert Excel (.xlsx) contact spreadsheets directly to VCF (vCard 3.0, 4.0, or 2.1) in your browser. Zero uploads, worksheet selector, and column mapping."
+  canonicalPath="/excel-to-vcf/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'Excel to VCF', url: '/excel-to-vcf/' }
+  ]}
+  appSchema={{
+    name: 'ZixTool Excel to VCF Converter',
+    description: 'Browser-based Excel (.xlsx) to vCard (.vcf) converter with worksheet picker and zero uploads.'
+  }}
+>
+  <h1>Excel to VCF converter</h1>
+  <p class="tool-lead">
+    Read <code>.xlsx</code> sheets straight in your browser without saving as CSV first. Files stay on your device.
+  </p>
+
+  <ContactsTool
+    mode="excel-to-vcf"
+    accept=".xlsx,.csv,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
+    dropLabel="Drop an Excel (.xlsx) or CSV contact file here"
+    buttonLabel="Choose Excel file"
+    sampleLabel="Try a sample spreadsheet"
+    limitNote="Limit: 25 MB / 10,000 contacts · XLSX reader loads on demand only when you open an Excel file."
+  />
+
+  <div class="direct-answer prose">
+    <p>
+      To turn an Excel workbook into a VCF (vCard) file without breaking UTF-8 text or leading zeros through a CSV export, open your <code>.xlsx</code> file above, pick the worksheet, confirm each column mapping, and download a single <code>.vcf</code> or a ZIP of individual cards.
+    </p>
+  </div>
+
+  <div class="prose">
+    <h2>Steps to convert Excel to VCF</h2>
+    <ol>
+      <li>Choose your <code>.xlsx</code> file. If your workbook has multiple tabs, pick the contacts sheet from the Worksheet menu.</li>
+      <li>Review the live field-mapping panel and adjust phone/email types or skip internal columns.</li>
+      <li>Watch for scientific-notation warnings (if Excel already rounded a phone number into <code>9.88E+11</code>, fix that column as Text in Excel first).</li>
+      <li>Download a combined vCard 3.0/4.0/2.1 file or a ZIP archive.</li>
+    </ol>
+
+    <h2>Supported formats and limits</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Supported files</td>
+            <td><code>.xlsx</code> workbooks (also accepts <code>.csv</code> and <code>.tsv</code>)</td>
+          </tr>
+          <tr>
+            <td>Legacy <code>.xls</code></td>
+            <td>Not parsed directly; save as <code>.xlsx</code> in Excel or LibreOffice first</td>
+          </tr>
+          <tr>
+            <td>Phone formatting</td>
+            <td>Reads raw cell text and preserves leading zeros and <code>+</code> country codes when stored as text</td>
+          </tr>
+          <tr>
+            <td>Browser limits</td>
+            <td>25 MB max file size and 10,000 contacts per run</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>Phone numbers look like <code>9.87654E+11</code>:</strong> ZixTool flags these instead of hiding the corruption. Re-enter the full digits in a Text-formatted column in Excel.</li>
+      <li><strong>Formula cells:</strong> Make sure contacts are plain values rather than formulas that depend on external workbooks.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq-item">
+      <summary>Why is Excel to VCF better than saving as CSV first?</summary>
+      <p>Saving as CSV in Excel often strips leading zeros, switches non-Latin scripts out of UTF-8, and breaks accented names. Reading <code>.xlsx</code> directly avoids that detour.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Does ZixTool keep the Excel library out of initial page load?</summary>
+      <p>Yes. The <code>read-excel-file</code> module loads only inside the Web Worker after you pick an <code>.xlsx</code> file.</p>
+    </details>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="/csv-to-vcf/">CSV and TSV to VCF converter</a></li>
+      <li><a href="/vcf-to-excel/">VCF to Excel (.xlsx) converter</a></li>
+      <li><a href="/vcf-to-csv/">VCF to CSV converter</a></li>
+    </ul>
+  </div>
+
+  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+</BaseLayout>

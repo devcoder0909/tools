@@ -1,0 +1,185 @@
+---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans/700.css';
+import '../styles/global.css';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+  breadcrumbs?: BreadcrumbItem[];
+  appSchema?: {
+    name: string;
+    description: string;
+    category?: string;
+  };
+  articleSchema?: {
+    headline: string;
+    dateModified: string;
+  };
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath,
+  breadcrumbs = [],
+  appSchema,
+  articleSchema,
+  noindex = false
+} = Astro.props;
+
+const siteUrl = 'https://zixtool.online';
+const canonical = canonicalPath === '/' ? `${siteUrl}/` : `${siteUrl}${canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`}`;
+const currentPath = Astro.url.pathname;
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${siteUrl}/#organization`,
+    name: 'ZixTool',
+    url: `${siteUrl}/`
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/#website`,
+    url: `${siteUrl}/`,
+    name: 'ZixTool',
+    publisher: { '@id': `${siteUrl}/#organization` }
+  }
+];
+
+if (breadcrumbs.length > 0) {
+  graph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: item.url.startsWith('http') ? item.url : `${siteUrl}${item.url}`
+    }))
+  });
+}
+
+if (appSchema) {
+  graph.push({
+    '@type': 'WebApplication',
+    name: appSchema.name,
+    url: canonical,
+    description: appSchema.description,
+    applicationCategory: appSchema.category ?? 'UtilitiesApplication',
+    operatingSystem: 'All',
+    browserRequirements: 'Requires JavaScript and Web Workers for local browser file processing.',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD'
+    },
+    publisher: { '@id': `${siteUrl}/#organization` }
+  });
+}
+
+if (articleSchema) {
+  graph.push({
+    '@type': 'Article',
+    headline: articleSchema.headline,
+    dateModified: articleSchema.dateModified,
+    mainEntityOfPage: canonical,
+    publisher: { '@id': `${siteUrl}/#organization` }
+  });
+}
+
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="ZixTool" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={jsonLd} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="wrap header-row">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>ZixTool</span>
+        </a>
+
+        <nav id="site-nav" class="site-nav" data-site-nav aria-label="Primary navigation">
+          <a href="/csv-to-vcf/" aria-current={currentPath === '/csv-to-vcf/' ? 'page' : undefined}>CSV to VCF</a>
+          <a href="/excel-to-vcf/" aria-current={currentPath === '/excel-to-vcf/' ? 'page' : undefined}>Excel to VCF</a>
+          <a href="/vcf-to-csv/" aria-current={currentPath === '/vcf-to-csv/' ? 'page' : undefined}>VCF to CSV</a>
+          <a href="/vcf-to-excel/" aria-current={currentPath === '/vcf-to-excel/' ? 'page' : undefined}>VCF to Excel</a>
+        </nav>
+
+        <div class="nav-group">
+          <button type="button" class="menu-btn" data-menu-toggle aria-expanded="false" aria-controls="site-nav">
+            Menu
+          </button>
+          <button type="button" class="theme-btn" data-theme-toggle aria-pressed="false">
+            Dark theme
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="wrap">
+      {breadcrumbs.length > 1 && (
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          {breadcrumbs.map((crumb, idx) => (
+            <>
+              {idx > 0 && <span aria-hidden="true">/</span>}
+              {idx < breadcrumbs.length - 1 ? (
+                <a href={crumb.url}>{crumb.name}</a>
+              ) : (
+                <span aria-current="page">{crumb.name}</span>
+              )}
+            </>
+          ))}
+        </nav>
+      )}
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-row">
+        <div>
+          <strong>ZixTool</strong> — Private browser tools for contacts and email attachments. Files stay on your device.
+        </div>
+        <div class="footer-links">
+          <a href="/csv-to-vcf/">CSV to VCF</a>
+          <a href="/vcf-to-csv/">VCF to CSV</a>
+          <a href="/vcf-to-excel/">VCF to Excel</a>
+          <a href="/excel-to-vcf/">Excel to VCF</a>
+          <a href="https://github.com/devcoder0909/tools/issues">Report an issue</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/site-ui.js" defer></script>
+  </body>
+</html>

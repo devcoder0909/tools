@@ -1,0 +1,15 @@
+BEGIN:VCARD
+VERSION:4.0
+FN:Dr. Jane\, PhD\; Example
+N:Example;Jane;;Dr.;PhD
+ORG:Acme\, Inc.\; Research
+TITLE:Staff Engineer
+TEL;VALUE=uri;TYPE="voice,cell";PREF=1:tel:+1-555-555-1215;ext=555
+TEL;VALUE=text;TYPE=work:1-800-555-LABS (Ext. 42)
+EMAIL;TYPE="work,internet":jane@example.test
+ADR;TYPE=home:;;123 Main St\, Apt 4;Springfield;IL;01234;USA
+ANNIVERSARY:2020-06-15
+NOTE:First line\nSecond line with emoji 🎉 and Devanagari नमस्ते and Odia ଓଡ଼ି
+ ଆ and Arabic مرحبا and Chinese 中文
+CATEGORIES:Work,VIP\, Friends
+END:VCARD

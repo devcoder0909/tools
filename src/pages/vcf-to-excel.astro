@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactsTool from '../components/ContactsTool.astro';
+---
+
+<BaseLayout
+  title="VCF to Excel Converter: Export Contacts as XLSX"
+  description="Convert VCF (vCard 2.1, 3.0, or 4.0) contact files to Excel (.xlsx) in your browser. Phone numbers stay text, leading zeros survive, and zero uploads."
+  canonicalPath="/vcf-to-excel/"
+  breadcrumbs={[
+    { name: 'Home', url: '/' },
+    { name: 'VCF to Excel', url: '/vcf-to-excel/' }
+  ]}
+  appSchema={{
+    name: 'ZixTool VCF to Excel Converter',
+    description: 'Browser-based vCard (.vcf) to Excel (.xlsx) converter that stores phone numbers strictly as text.'
+  }}
+>
+  <h1>VCF to Excel converter</h1>
+  <p class="tool-lead">
+    Export <code>.vcf</code> contacts straight to <code>.xlsx</code> in your browser. Phone numbers stay text so Excel keeps <code>+</code> and leading zeros.
+  </p>
+
+  <ContactsTool
+    mode="vcf-to-excel"
+    accept=".vcf,.vcard,text/vcard,text/x-vcard"
+    dropLabel="Drop a contact .vcf (vCard) file to export as Excel (.xlsx)"
+    buttonLabel="Choose VCF file"
+    sampleLabel="Try a sample VCF"
+    limitNote="Limit: 25 MB / 10,000 contacts · XLSX writer loads on demand · Zero server uploads."
+  />
+
+  <div class="direct-answer prose">
+    <p>
+      To open a VCF file in Excel without turning phone numbers into scientific notation or losing leading zeros, drop your <code>.vcf</code> file above, pick the columns you need, and download the generated <code>.xlsx</code> workbook. Every cell is written explicitly as Text (<code>@</code>), never as a formula.
+    </p>
+  </div>
+
+  <div class="prose">
+    <h2>Steps to convert VCF to Excel</h2>
+    <ol>
+      <li>Pick your <code>.vcf</code> contact file (supports vCard 2.1, 3.0, and 4.0).</li>
+      <li>Select a column preset and check or uncheck individual fields.</li>
+      <li>Review the first five contacts in the preview table, then click Download to generate the <code>.xlsx</code> file.</li>
+    </ol>
+
+    <h2>Why .xlsx instead of opening a CSV in Excel?</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Behavior</th>
+            <th>Double-clicking CSV in Excel</th>
+            <th>ZixTool <code>.xlsx</code> export</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Leading zeros (<code>02108</code>, <code>0044...</code>)</td>
+            <td>Often stripped to <code>2108</code></td>
+            <td>Preserved as text (<code>@</code> format)</td>
+          </tr>
+          <tr>
+            <td>Long phone numbers</td>
+            <td>Converted to scientific notation (<code>9.88E+11</code>)</td>
+            <td>Preserved verbatim as strings</td>
+          </tr>
+          <tr>
+            <td>Formula injection</td>
+            <td>Cells starting with <code>=</code> or <code>@</code> can run</td>
+            <td>Neutralised and never written as formulas</td>
+          </tr>
+          <tr>
+            <td>Non-Latin scripts</td>
+            <td>Sometimes garbled without import wizard</td>
+            <td>Stored directly as UTF-8 XML strings</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked example</h2>
+    <p>
+      Test with the dummy sample file containing Hindi, Odia, leading zeros, and multi-contact vCard 2.1/3.0 entries:
+    </p>
+    <p class="sample-dl">
+      <a class="btn" href="/samples/sample-contacts.vcf" download>Download sample-contacts.vcf</a>
+    </p>
+
+    <h2>Troubleshooting</h2>
+    <ul>
+      <li><strong>Embedded photos missing from the Excel sheet:</strong> Binary contact photos are intentionally skipped when building spreadsheet rows to prevent file bloat and parser crashes.</li>
+      <li><strong>Genomics VCF file error:</strong> Variant Call Format files starting with <code>##fileformat=VCF</code> are not contact lists and are rejected.</li>
+    </ul>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq-item">
+      <summary>Does ZixTool write Excel formulas?</summary>
+      <p>No. Every cell is written with explicit string type and text format (<code>@</code>), and formula-like prefixes are neutralised.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is the Excel writer loaded before I need it?</summary>
+      <p>No. The <code>write-excel-file</code> module is lazy-loaded inside the Web Worker when you click Download for an <code>.xlsx</code> file.</p>
+    </details>
+
+    <h2>Related tools</h2>
+    <ul>
+      <li><a href="/vcf-to-csv/">Convert VCF to plain CSV instead</a></li>
+      <li><a href="/excel-to-vcf/">Convert an Excel (.xlsx) sheet back to VCF</a></li>
+      <li><a href="/csv-to-vcf/">CSV to VCF converter</a></li>
+    </ul>
+  </div>
+
+  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+</BaseLayout>

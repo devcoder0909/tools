@@ -1,0 +1,33 @@
+{
+  "name": "zixtool-parsers",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-only, zero-upload parsers for CSV/TSV/XLSX, vCard 2.1/3.0/4.0, TNEF (winmail.dat), EML, and DAT files.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "fixtures:huge": "node --experimental-strip-types tests/fixtures/generate-huge.ts",
+    "cf:dev": "wrangler dev",
+    "cf:deploy": "astro build && wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "astro": "7.5.3",
+    "fflate": "0.8.4",
+    "read-excel-file": "9.3.32",
+    "write-excel-file": "4.1.23"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "playwright": "1.66.1",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  }
+}

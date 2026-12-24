@@ -1,0 +1,7 @@
+First Name,Last Name,Mobile Phone,Work Phone,Email,Organization,Job Title,Street,City,Postal Code,Country,Notes
+प्रिया,शर्मा,+91 98765 43210,0044123456,priya@example.test,"आर्य टेक, प्रा. लि.",Engineer,"12, MG Road; Floor 3",नई दिल्ली,110001,India,"नमस्ते 🙏
+Line 2 with ""quotes"" and comma, here"
+ସୁମନ,ପଟ୍ଟନାୟକ,+919437012345,0674-234567,suman@example.test,ଓଡ଼ିଆ ସଫ୍ଟ,Designer,Plot 42,ଭୁବନେଶ୍ୱର,751001,India,ଓଡ଼ିଆ ପରୀକ୍ଷା ✨
+أحمد,علي,+971 50 123 4567,,ahmed@example.test,شركة النور,Manager,شارع الشيخ زايد,دبي,00000,UAE,مرحبا بالعالم 📞
+李,明,+86 138 0013 8000,,liming@example.test,星辰科技,Lead,长安街88号,北京,100000,China,中文测试 🌏
+Emma,O'Brien,+1 (555) 234-5678,+1-555-234-5679,emma@example.test,"North, West & Co.",Analyst,00105 Elm St,Boston,02108,USA,Simple ASCII control row

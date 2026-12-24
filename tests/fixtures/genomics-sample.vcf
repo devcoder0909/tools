@@ -1,0 +1,4 @@
+##fileformat=VCFv4.2
+##source=fixture-generator
+#CHROM	POS	ID	REF	ALT	QUAL	FILTER	INFO
+1	10177	rs367896724	A	AC	100	PASS	AC=1;AF=0.5

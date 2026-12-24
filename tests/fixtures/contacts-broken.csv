@@ -1,0 +1,7 @@
+First Name;Last Name;Mobile;Email;Notes
+=cmd|' /C calc'!A0;Evil;9.87654E+11;bad@example.test;+SUM(1,2)
+@Risk;Formula;-1+2;risk@example.test;Normal note
+Dup;One;+15550001111;dup@example.test;First copy
+Dup;Two;+1 555-000-1111;DUP@EXAMPLE.TEST
+;;;
+Unclosed;"Quote note that never ends

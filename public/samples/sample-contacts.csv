@@ -1,0 +1,6 @@
+First Name,Last Name,Mobile Phone,Work Phone,Email,Organization,City,Postal Code,Country,Notes
+Priya,Sharma,+91 98765 43210,0044123456,priya@example.test,"Arya Tech",New Delhi,110001,India,Sample dummy contact (Hindi: नमस्ते)
+ସୁମନ,ପଟ୍ଟନାୟକ,+919437012345,,suman@example.test,ଓଡ଼ିଆ ସଫ୍ଟ,ଭୁବନେଶ୍ୱର,751001,India,Odia script test
+أحمد,علي,+971 50 123 4567,,ahmed@example.test,شركة النور,دبي,00000,UAE,Arabic RTL test
+李,明,+86 138 0013 8000,,liming@example.test,星辰科技,北京,100000,China,Chinese test
+Emma,O'Brien,+1 (555) 234-5678,,emma@example.test,"North, West & Co.",Boston,02108,USA,Leading zero postal code test
