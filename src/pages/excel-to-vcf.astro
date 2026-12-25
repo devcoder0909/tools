@@ -4,8 +4,8 @@ import ContactsTool from '../components/ContactsTool.astro';
 ---
 
 <BaseLayout
-  title="Excel to VCF Converter: XLSX to vCard in Browser"
-  description="Convert Excel (.xlsx) contact spreadsheets directly to VCF (vCard 3.0, 4.0, or 2.1) in your browser. Zero uploads, worksheet selector, and column mapping."
+  title="Excel to VCF Converter Online Free — XLSX & XLS to vCard"
+  description="Convert Excel .xlsx and .xls spreadsheets to VCF (vCard) online free in your browser. Pick sheets, keep leading zeros, remove duplicates, zero uploads."
   canonicalPath="/excel-to-vcf/"
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -13,99 +13,129 @@ import ContactsTool from '../components/ContactsTool.astro';
   ]}
   appSchema={{
     name: 'ZixTool Excel to VCF Converter',
-    description: 'Browser-based Excel (.xlsx) to vCard (.vcf) converter with worksheet picker and zero uploads.'
+    description: 'Browser-based Excel (.xlsx and .xls) to vCard (.vcf) contact converter with sheet picker, duplicate cleanup, and zero server uploads.'
   }}
 >
   <h1>Excel to VCF converter</h1>
   <p class="tool-lead">
-    Read <code>.xlsx</code> sheets straight in your browser without saving as CSV first. Files stay on your device.
+    Convert Excel (<code>.xlsx</code> and older <code>.xls</code>) workbooks to <code>.vcf</code> online free right in your browser — no need to save as CSV first.
   </p>
 
   <ContactsTool
     mode="excel-to-vcf"
-    accept=".xlsx,.csv,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"
-    dropLabel="Drop an Excel (.xlsx) or CSV contact file here"
-    buttonLabel="Choose a file"
+    accept=".xlsx,.xls,.csv,.tsv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv"
+    dropLabel="Drop an Excel (.xlsx or .xls) contact file here"
+    buttonLabel="Choose Excel file"
     sampleLabel="Try a sample file"
-    limitNote="Up to 25 MB or 10,000 contacts. Everything runs in your browser."
+    limitNote="Up to 25 MB or 10,000 contacts. Both .xlsx and Excel 97–2003 (.xls) supported."
   />
 
   <div class="direct-answer prose">
     <p>
-      To turn an Excel workbook into a VCF (vCard) file without breaking UTF-8 text or leading zeros through a CSV export, open your <code>.xlsx</code> file above, pick the worksheet, confirm each column mapping, and download a single <code>.vcf</code> or a ZIP of individual cards.
+      To turn an Excel workbook into a VCF (vCard) file online free without losing leading zeros or breaking non-Latin names through a CSV export, open your <code>.xlsx</code> or <code>.xls</code> file above, pick the worksheet if there are multiple tabs, review the matched columns and duplicate cleanup list, and download a single <code>.vcf</code> file or a ZIP of individual cards.
     </p>
   </div>
 
   <div class="prose">
-    <h2>Steps to convert Excel to VCF</h2>
+    <h2>Why convert Excel straight to VCF?</h2>
+    <p>
+      Exporting a spreadsheet from Excel as CSV often turns long phone numbers into rounded notation (like <code>9.88E+11</code>), drops leading zeros from postal codes or local numbers, and scrambles Hindi, Arabic, Odia, or Chinese text. Reading <code>.xlsx</code> and <code>.xls</code> directly avoids that extra conversion step.
+    </p>
+
+    <h2>Steps for .xlsx and older .xls workbooks</h2>
     <ol>
-      <li>Choose your <code>.xlsx</code> file. If your workbook has multiple tabs, pick the contacts sheet from the Worksheet menu.</li>
-      <li>Review the live field-mapping panel and adjust phone/email types or skip internal columns.</li>
-      <li>Watch for scientific-notation warnings (if Excel already rounded a phone number into <code>9.88E+11</code>, fix that column as Text in Excel first).</li>
-      <li>Download a combined vCard 3.0/4.0/2.1 file or a ZIP archive.</li>
+      <li>Select your <code>.xlsx</code> or <code>.xls</code> file (both modern Excel workbooks and Excel 97–2003 binary files are read inside your browser).</li>
+      <li>If your workbook has more than one tab, choose the tab containing your contacts from the <strong>Sheet</strong> dropdown.</li>
+      <li>Check column matches and watch for warnings about rounded phone numbers (<code>E+11</code>). Use <strong>Clean up rows</strong> to review and remove duplicates or blank rows, with Undo available before export.</li>
+      <li>Download one combined <code>.vcf</code> file (vCard 3.0 default; switch to 4.0 or 2.1 in <strong>Advanced options</strong>) or a ZIP archive.</li>
     </ol>
 
-    <h2>Supported formats and limits</h2>
+    <h2>Excel format support and limits</h2>
     <div class="table-scroll">
       <table>
         <thead>
           <tr>
-            <th>Item</th>
-            <th>Details</th>
+            <th>Format</th>
+            <th>Support details</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Supported files</td>
-            <td><code>.xlsx</code> workbooks (also accepts <code>.csv</code> and <code>.tsv</code>)</td>
+            <td>Excel <code>.xlsx</code></td>
+            <td>Reads raw cell text and dates directly; preserves <code>+</code> codes and leading zeros stored as text</td>
           </tr>
           <tr>
-            <td>Legacy <code>.xls</code></td>
-            <td>Not parsed directly; save as <code>.xlsx</code> in Excel or LibreOffice first</td>
+            <td>Excel 97–2003 (<code>.xls</code>)</td>
+            <td>Supported using a zero-dependency BIFF8 reader loaded only when you pick a <code>.xls</code> file (up to 500,000 cells)</td>
           </tr>
           <tr>
-            <td>Phone formatting</td>
-            <td>Reads raw cell text and preserves leading zeros and <code>+</code> country codes when stored as text</td>
+            <td>Password-protected files</td>
+            <td>Encrypted workbooks cannot be opened in the browser; remove the password in Excel first</td>
+          </tr>
+          <tr>
+            <td>Older Excel 5.0 / 95</td>
+            <td>Detected and rejected clearly — re-save as <code>.xlsx</code> in Excel or LibreOffice</td>
           </tr>
           <tr>
             <td>Browser limits</td>
-            <td>25 MB max file size and 10,000 contacts per run</td>
+            <td>Up to 25 MB and 10,000 contacts per file</td>
           </tr>
         </tbody>
       </table>
     </div>
 
+    <h2>Import your converted .vcf file on Android and iPhone</h2>
+
+    <h3>Android (Google Contacts app)</h3>
+    <ol>
+      <li>Copy or download the <code>.vcf</code> file onto your Android phone.</li>
+      <li>Open <strong>Google Contacts</strong> → tap <strong>Fix &amp; manage</strong> (or <strong>Organize</strong>) → <strong>Import from file</strong>.</li>
+      <li>Select your Google Account (if prompted) and pick the <code>.vcf</code> file.</li>
+    </ol>
+
+    <h3>iPhone (Mail, Messages, or iCloud.com)</h3>
+    <ol>
+      <li><strong>Small lists on iPhone:</strong> Email or message the <code>.vcf</code> file to your phone, tap the attachment, and tap <strong>Add All Contacts</strong>.</li>
+      <li><strong>Larger lists from a computer:</strong> Sign in at <a href="https://www.icloud.com/contacts" rel="noopener noreferrer">iCloud.com/contacts</a>, open the actions/settings menu → <strong>Import vCard</strong>, and confirm iCloud Contacts is enabled in iPhone Settings (Apple limits: 256 KB per card, 50,000 cards total).</li>
+    </ol>
+
     <figure class="diagram-figure">
       <img
-        src="/images/csv-to-vcf-mapping.svg"
-        width="840"
-        height="240"
+        src="/images/screenshots/excel-to-vcf-preview.webp"
+        width="860"
+        height="526"
         loading="lazy"
-        alt="Excel to VCF live field mapping showing worksheet columns connected to vCard 3.0 fields"
+        alt="ZixTool Excel to VCF converter showing multi-sheet .xls workbook column mapping with dummy contacts"
       />
-      <figcaption>Map Excel columns to contact fields and catch scientific-notation phone cells before exporting.</figcaption>
+      <figcaption>Real browser screenshot using a dummy Excel workbook: switch tabs from the Sheet dropdown and review matched fields.</figcaption>
     </figure>
 
-    <h2>Troubleshooting</h2>
+    <h2>Excel-specific troubleshooting</h2>
     <ul>
-      <li><strong>Phone numbers look like <code>9.87654E+11</code>:</strong> ZixTool flags these instead of hiding the corruption. Re-enter the full digits in a Text-formatted column in Excel.</li>
-      <li><strong>Formula cells:</strong> Make sure contacts are plain values rather than formulas that depend on external workbooks.</li>
+      <li><strong>Phone numbers look like <code>9.87654E+11</code>:</strong> Excel already converted the digits to a rounded floating-point number when the workbook was saved. Re-enter the full digits in a cell formatted as <strong>Text</strong> (or prefix with an apostrophe) in Excel first.</li>
+      <li><strong>Missing leading zeros in <code>.xls</code> numbers:</strong> If a phone number or postal code was saved as a plain numeric cell rather than Text in Excel, Excel does not store the leading zero inside the number itself. Format the column as Text in Excel before saving.</li>
+      <li><strong>Blank spacer rows between contacts:</strong> ZixTool excludes completely empty rows automatically and shows their row numbers under <strong>Clean up rows</strong> with an Undo button if you want them restored.</li>
+      <li><strong>Formulas inside contact cells:</strong> Paste contact names and numbers as plain values rather than formulas referencing external workbooks.</li>
     </ul>
 
     <h2>Frequently asked questions</h2>
     <details class="faq-item">
-      <summary>Why is Excel to VCF better than saving as CSV first?</summary>
-      <p>Saving as CSV in Excel often strips leading zeros, switches non-Latin scripts out of UTF-8, and breaks accented names. Reading <code>.xlsx</code> directly avoids that detour.</p>
+      <summary>Can I convert older .xls files from Excel 97–2003?</summary>
+      <p>Yes. ZixTool loads a lightweight BIFF8 reader inside your browser only when you choose a <code>.xls</code> file. Password-protected files and pre-1997 Excel 5.0/95 files are detected with clear instructions to re-save as <code>.xlsx</code>.</p>
     </details>
     <details class="faq-item">
-      <summary>Does ZixTool keep the Excel library out of initial page load?</summary>
-      <p>Yes. The <code>read-excel-file</code> module loads only inside the Web Worker after you pick an <code>.xlsx</code> file.</p>
+      <summary>What happens when my workbook has multiple worksheets?</summary>
+      <p>A <strong>Sheet</strong> selector appears above the preview so you can switch tabs and map whichever sheet holds your contacts.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is the Excel reader downloaded if I only use CSV?</summary>
+      <p>No. Both the <code>.xlsx</code> and <code>.xls</code> readers load lazily inside the browser worker only when you pick that file type.</p>
     </details>
 
     <h2>Related tools</h2>
     <ul>
       <li><a href="/csv-to-vcf/">CSV and TSV to VCF converter</a></li>
-      <li><a href="/vcf-to-excel/">VCF to Excel (.xlsx) converter</a></li>
+      <li><a href="/vcf-to-excel/">Convert VCF contacts back to Excel (.xlsx)</a></li>
       <li><a href="/vcf-to-csv/">VCF to CSV converter</a></li>
       <li><a href="/vcard-compatibility/">Compare vCard 2.1, 3.0, and 4.0 compatibility</a></li>
     </ul>

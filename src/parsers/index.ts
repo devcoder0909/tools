@@ -3,6 +3,7 @@ export * from './sanitize.ts';
 export * from './encoding.ts';
 export * from './csv.ts';
 export * from './xlsx.ts';
+export * from './xls.ts';
 export * from './mapping.ts';
 export * from './vcard.ts';
 export * from './rtf.ts';

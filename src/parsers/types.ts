@@ -112,7 +112,7 @@ export type VCardVersion = '2.1' | '3.0' | '4.0';
 export type CsvDelimiter = ',' | ';' | '\t' | '|';
 
 export interface ParsedTabularFile {
-  format: 'csv' | 'tsv' | 'xlsx';
+  format: 'csv' | 'tsv' | 'xlsx' | 'xls';
   fileName: string;
   byteLength: number;
   detectedEncoding: string;
@@ -123,6 +123,8 @@ export interface ParsedTabularFile {
   selectedSheet?: string;
   headers: string[];
   rows: string[][];
+  rowNumbers?: number[];
+  emptyRowNumbers?: number[];
   issues: ConversionIssue[];
 }
 

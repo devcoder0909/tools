@@ -78,20 +78,13 @@ async function detectRoute(file: File): Promise<{ match?: RouteMatch; error?: st
     };
   }
 
-  if (ext === '.xlsx') {
+  if (ext === '.xlsx' || ext === '.xls') {
     return {
       match: {
         path: '/excel-to-vcf/',
         label: 'Excel to VCF converter',
         family: 'contacts'
       }
-    };
-  }
-
-  if (ext === '.xls') {
-    return {
-      error:
-        'Older .xls Excel files cannot be opened directly here. Open the file in Excel or LibreOffice, choose File → Save As → Excel Workbook (.xlsx), and drop the new .xlsx file.'
     };
   }
 

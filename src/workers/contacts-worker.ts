@@ -56,13 +56,26 @@ self.addEventListener('message', async (event: MessageEvent<WorkerRequest>) => {
   try {
     if (req.kind === 'parse-tabular') {
       const bytes = new Uint8Array(req.buffer);
-      const isXlsx = req.fileName.toLowerCase().endsWith('.xlsx');
+      const lowerName = req.fileName.toLowerCase();
+      const isXlsx = lowerName.endsWith('.xlsx');
+      const isXls = lowerName.endsWith('.xls');
 
       let tabular: ParsedTabularFile;
       if (isXlsx) {
         // Lazy-load XLSX reader chunk only when user opens an .xlsx file.
         const { parseXlsxBytes } = await import('../parsers/xlsx.ts');
         tabular = await parseXlsxBytes(bytes, {
+          fileName: req.fileName,
+          sheet: req.sheet,
+          signal: controller.signal,
+          onProgress,
+          maxBytes: LIMITS.MAX_CONTACT_FILE_BYTES,
+          maxContacts: LIMITS.MAX_CONTACTS
+        });
+      } else if (isXls) {
+        // Lazy-load zero-dependency BIFF8 .xls reader chunk only when user opens an .xls file.
+        const { parseXlsBytes } = await import('../parsers/xls.ts');
+        tabular = parseXlsBytes(bytes, {
           fileName: req.fileName,
           sheet: req.sheet,
           signal: controller.signal,

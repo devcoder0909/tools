@@ -165,6 +165,9 @@ function friendlyErrorMessage(raw: string): { text: string; linkHref?: string; l
       linkLabel: 'Open CSV to VCF converter'
     };
   }
+  if (lower.includes('.xls')) {
+    return { text: raw };
+  }
   if (lower.includes('exceeds') && lower.includes('limit')) {
     return {
       text: `${raw} Split the file into smaller batches (under 25 MB and 10,000 contacts per file) in Excel or a text editor, then convert each batch.`
@@ -226,6 +229,8 @@ export function mountContactsTool(root: HTMLElement, initialFile?: File): void {
 
   // Post-download confirmation state
   let lastDownload: { fileName: string; count: number; format: 'vcf' | 'csv' | 'xlsx' | 'zip'; neutralized: number } | null = null;
+  let removeDuplicates = false;
+  let keepEmptyRows = false;
 
   const dropzone = root.querySelector<HTMLElement>('[data-dropzone]')!;
   const fileInput = root.querySelector<HTMLInputElement>('[data-file-input]')!;
@@ -333,6 +338,8 @@ export function mountContactsTool(root: HTMLElement, initialFile?: File): void {
         mappings = data.mappings as ColumnMapping[];
         rowCursor = 0;
         lastDownload = null;
+        removeDuplicates = false;
+        keepEmptyRows = false;
 
         const fatal = tabular.issues.find((i) => i.severity === 'error');
         if (fatal) {
@@ -485,6 +492,8 @@ export function mountContactsTool(root: HTMLElement, initialFile?: File): void {
     hideProgress();
     clearError();
     lastDownload = null;
+    removeDuplicates = false;
+    keepEmptyRows = false;
     tabular = null;
     contacts = [];
     mappings = [];
@@ -515,20 +524,22 @@ export function mountContactsTool(root: HTMLElement, initialFile?: File): void {
     );
 
     if (lastDownload.format === 'vcf') {
-      box.append(el('p', {}, 'Verified places to import this .vcf file:'));
+      box.append(el('p', {}, 'Where to import this .vcf file:'));
       const ul = el('ul');
       const gLi = el('li');
-      gLi.append(el('strong', {}, 'Google Contacts (web): '), el('span', {}, 'Import the .vcf file from Google Contacts.'));
+      gLi.append(el('strong', {}, 'Google Contacts (web): '), el('span', {}, 'Go to contacts.google.com → Import → Select file → choose your .vcf file.'));
       const aLi = el('li');
-      aLi.append(el('strong', {}, 'Android Contacts: '), el('span', {}, 'Open Contacts → Fix & manage (or Organize) → Import from file, then select the .vcf file.'));
-      const iLi = el('li');
-      iLi.append(el('strong', {}, 'iCloud (web): '), el('span', {}, 'Sign in at iCloud.com/contacts and import the .vcf file (Apple limits: 256 KB per contact card, 50,000 cards total).'));
-      ul.append(gLi, aLi, iLi);
+      aLi.append(el('strong', {}, 'Android Contacts: '), el('span', {}, 'Open the Contacts app → Fix & manage (or Organize) → Import from file → pick your account and .vcf file.'));
+      const ipLi = el('li');
+      ipLi.append(el('strong', {}, 'iPhone (Mail or Messages): '), el('span', {}, 'Email or send the .vcf file to yourself, tap the attachment, and choose Add Contacts.'));
+      const icLi = el('li');
+      icLi.append(el('strong', {}, 'iPhone bulk import (iCloud web): '), el('span', {}, 'Sign in at iCloud.com/contacts → actions/settings menu → Import vCard (limits: 256 KB per card, 50,000 cards total).'));
+      ul.append(gLi, aLi, ipLi, icLi);
       box.append(ul);
 
       const note = el('p', { class: 'tool-limits' });
       note.append(
-        el('span', {}, 'iPhone app and Outlook bulk .vcf steps are not listed here until verified against current app versions. '),
+        el('span', {}, 'New Outlook bulk .vcf steps are not listed here until verified against current app versions. '),
         el('a', { href: '/vcard-compatibility/' }, 'See compatibility table')
       );
       box.append(note);
@@ -552,31 +563,64 @@ export function mountContactsTool(root: HTMLElement, initialFile?: File): void {
     return box;
   }
 
+  function buildEffectiveTabular(base: ParsedTabularFile, basePreview: ReturnType<typeof rowsToContacts>): ParsedTabularFile {
+    const dupSet = removeDuplicates ? new Set(basePreview.duplicateIndices) : new Set<number>();
+    const combined: { rowNum: number; cells: string[] }[] = [];
+
+    for (let i = 0; i < base.rows.length; i++) {
+      if (dupSet.has(i)) continue;
+      combined.push({
+        rowNum: base.rowNumbers?.[i] ?? i + 2,
+        cells: base.rows[i]!
+      });
+    }
+
+    if (keepEmptyRows && base.emptyRowNumbers && base.emptyRowNumbers.length > 0) {
+      for (const rowNum of base.emptyRowNumbers) {
+        combined.push({
+          rowNum,
+          cells: Array.from({ length: base.headers.length }, () => '')
+        });
+      }
+      combined.sort((a, b) => a.rowNum - b.rowNum);
+    }
+
+    return {
+      ...base,
+      rows: combined.map((entry) => entry.cells),
+      rowNumbers: combined.map((entry) => entry.rowNum)
+    };
+  }
+
   function renderTabularWorkspace(): void {
     if (!tabular) return;
     clear(workspace);
 
-    const preview = rowsToContacts(tabular, mappings);
-    const activeRow = tabular.rows[rowCursor] ?? [];
+    const basePreview = rowsToContacts(tabular, mappings);
+    const effectiveTabular = buildEffectiveTabular(tabular, basePreview);
+    const preview = removeDuplicates || keepEmptyRows ? rowsToContacts(effectiveTabular, mappings) : basePreview;
+    if (rowCursor >= effectiveTabular.rows.length) {
+      rowCursor = Math.max(0, effectiveTabular.rows.length - 1);
+    }
+    const activeRow = effectiveTabular.rows[rowCursor] ?? [];
     const mappedCount = mappings.filter((m) => m.targetField !== null).length;
+    const isSpreadsheet = tabular.format === 'xlsx' || tabular.format === 'xls';
+    const emptyRows = tabular.emptyRowNumbers ?? [];
+    const dupIndices = basePreview.duplicateIndices;
 
     // 1. Compact file summary bar
     const bar = el('div', { class: 'tool-bar' });
     const meta = el('div', { class: 'tool-meta' }, `${tabular.fileName} `);
-    meta.append(
-      el(
-        'span',
-        {},
-        `(${plural(tabular.rows.length, 'contact')} · ${formatBytes(tabular.byteLength)})`
-      )
-    );
+    const metaDetails = [plural(effectiveTabular.rows.length, 'contact'), formatBytes(tabular.byteLength)];
+    if (removeDuplicates && dupIndices.length > 0) metaDetails.push(`${plural(dupIndices.length, 'duplicate')} removed`);
+    meta.append(el('span', {}, `(${metaDetails.join(' · ')})`));
     const changeBtn = el('button', { type: 'button', class: 'btn' }, 'Choose another file');
     changeBtn.addEventListener('click', resetTool);
     bar.append(meta, changeBtn);
     workspace.append(bar);
 
     // Multi-sheet selector stays visible if workbook has >1 sheet.
-    if (tabular.format === 'xlsx' && tabular.sheetNames && tabular.sheetNames.length > 1) {
+    if (isSpreadsheet && tabular.sheetNames && tabular.sheetNames.length > 1) {
       const sheetRow = el('div', { class: 'control-row' });
       const sheetWrap = el('div', { class: 'field' });
       const sheetId = `${mode}-sheet`;
@@ -598,13 +642,13 @@ export function mountContactsTool(root: HTMLElement, initialFile?: File): void {
 
     // 2. Collapsed Advanced options (encoding, separator, vCard version)
     const adv = el('details', { class: 'advanced-panel' });
-    const advSummaryParts = tabular.format === 'xlsx'
-      ? [`Contact card v${selectedVersion}`]
+    const advSummaryParts = isSpreadsheet
+      ? [`${tabular.format.toUpperCase()} workbook`, `vCard ${selectedVersion}`]
       : [tabular.detectedEncoding.toUpperCase(), delimiterLabel(tabular.detectedDelimiter), `vCard ${selectedVersion}`];
     adv.append(el('summary', {}, `Advanced options (${advSummaryParts.join(' · ')})`));
 
     const controls = el('div', { class: 'control-row' });
-    if (tabular.format !== 'xlsx') {
+    if (!isSpreadsheet) {
       const encWrap = el('div', { class: 'field' });
       const encId = `${mode}-enc`;
       encWrap.append(el('label', { for: encId }, 'Text encoding'));
@@ -760,7 +804,7 @@ export function mountContactsTool(root: HTMLElement, initialFile?: File): void {
     });
     workspace.append(mapList);
 
-    if (tabular.rows.length > 1) {
+    if (effectiveTabular.rows.length > 1) {
       const pager = el('div', { class: 'pager-row' });
       const prevBtn = el('button', { type: 'button', class: 'btn' }, 'Previous contact');
       prevBtn.disabled = rowCursor <= 0;
@@ -768,8 +812,8 @@ export function mountContactsTool(root: HTMLElement, initialFile?: File): void {
         rowCursor = Math.max(0, rowCursor - 1);
         renderTabularWorkspace();
       });
-      const info = el('span', {}, `Previewing ${(rowCursor + 1).toLocaleString()} of ${tabular.rows.length.toLocaleString()}`);
-      const totalRows = tabular.rows.length;
+      const info = el('span', {}, `Previewing ${(rowCursor + 1).toLocaleString()} of ${effectiveTabular.rows.length.toLocaleString()}`);
+      const totalRows = effectiveTabular.rows.length;
       const nextBtn = el('button', { type: 'button', class: 'btn' }, 'Next contact');
       nextBtn.disabled = rowCursor >= totalRows - 1;
       nextBtn.addEventListener('click', () => {
@@ -780,18 +824,91 @@ export function mountContactsTool(root: HTMLElement, initialFile?: File): void {
       workspace.append(pager);
     }
 
+    // Clean up rows panel (duplicates + empty rows with preview & undo)
+    if (dupIndices.length > 0 || emptyRows.length > 0) {
+      const cleanup = el('div', { class: 'cleanup-box' });
+      cleanup.append(el('p', { class: 'mapping-title' }, 'Clean up rows'));
+
+      if (dupIndices.length > 0) {
+        const dupRow = el('div', { class: 'cleanup-item' });
+        const dupInfo = el('div', { class: 'cleanup-info' });
+        if (removeDuplicates) {
+          dupInfo.append(el('p', {}, `Removed ${plural(dupIndices.length, 'duplicate contact')} from the preview and download.`));
+          const undoDup = el('button', { type: 'button', class: 'btn btn-sm' }, 'Undo duplicate removal');
+          undoDup.addEventListener('click', () => {
+            removeDuplicates = false;
+            renderTabularWorkspace();
+            announce(`Restored ${plural(dupIndices.length, 'duplicate contact')}.`);
+          });
+          dupRow.append(dupInfo, undoDup);
+        } else {
+          dupInfo.append(el('p', {}, `Found ${plural(dupIndices.length, 'duplicate contact')} (same phone number or email).`));
+          const ul = el('ul', { class: 'cleanup-list' });
+          for (const idx of dupIndices.slice(0, 8)) {
+            const c = basePreview.contacts[idx];
+            if (!c) continue;
+            const detail = c.phones[0]?.value ?? c.emails[0]?.value ?? '';
+            const dupNote = c.issues.find((i) => i.code === 'DUPLICATE_CONTACT')?.message ?? 'Possible duplicate';
+            ul.append(el('li', {}, `Row ${c.sourceRow}: ${c.formattedName || '(no name)'}${detail ? ` (${detail})` : ''} — ${dupNote}`));
+          }
+          if (dupIndices.length > 8) {
+            ul.append(el('li', {}, `...and ${dupIndices.length - 8} more.`));
+          }
+          dupInfo.append(ul);
+          const rmDup = el('button', { type: 'button', class: 'btn btn-sm' }, `Remove ${plural(dupIndices.length, 'duplicate')}`);
+          rmDup.addEventListener('click', () => {
+            removeDuplicates = true;
+            rowCursor = 0;
+            renderTabularWorkspace();
+            announce(`Removed ${plural(dupIndices.length, 'duplicate contact')}. Use Undo to restore.`);
+          });
+          dupRow.append(dupInfo, rmDup);
+        }
+        cleanup.append(dupRow);
+      }
+
+      if (emptyRows.length > 0) {
+        const empRow = el('div', { class: 'cleanup-item' });
+        const empInfo = el('div', { class: 'cleanup-info' });
+        const previewNums = emptyRows.slice(0, 10).join(', ') + (emptyRows.length > 10 ? ', ...' : '');
+        const rowWord = emptyRows.length === 1 ? 'row' : 'rows';
+        if (keepEmptyRows) {
+          empInfo.append(el('p', {}, `Keeping ${plural(emptyRows.length, 'empty row')} (${rowWord} ${previewNums}) in the preview and download.`));
+          const rmEmp = el('button', { type: 'button', class: 'btn btn-sm' }, `Remove ${plural(emptyRows.length, 'empty row')}`);
+          rmEmp.addEventListener('click', () => {
+            keepEmptyRows = false;
+            renderTabularWorkspace();
+            announce(`Removed ${plural(emptyRows.length, 'empty row')}.`);
+          });
+          empRow.append(empInfo, rmEmp);
+        } else {
+          empInfo.append(el('p', {}, `Removed ${plural(emptyRows.length, 'empty row')} (${rowWord} ${previewNums}) so blank contact cards are not created.`));
+          const undoEmp = el('button', { type: 'button', class: 'btn btn-sm' }, 'Undo empty-row removal');
+          undoEmp.addEventListener('click', () => {
+            keepEmptyRows = true;
+            renderTabularWorkspace();
+            announce(`Restored ${plural(emptyRows.length, 'empty row')}.`);
+          });
+          empRow.append(empInfo, undoEmp);
+        }
+        cleanup.append(empRow);
+      }
+
+      workspace.append(cleanup);
+    }
+
     appendIssuesPanel(workspace, preview.issues);
 
     // 4. Download actions (Step 3)
     const actions = el('div', { class: 'action-footer' });
-    const baseName = stripExt(tabular.fileName) || 'contacts';
+    const baseName = stripExt(effectiveTabular.fileName) || 'contacts';
     const dlSingle = el('button', { type: 'button', class: 'btn btn-primary' }, `Download ${baseName}.vcf`);
-    dlSingle.disabled = mappedCount === 0;
-    dlSingle.addEventListener('click', () => triggerVCardExport('single', baseName));
+    dlSingle.disabled = mappedCount === 0 || effectiveTabular.rows.length === 0;
+    dlSingle.addEventListener('click', () => triggerVCardExport('single', baseName, effectiveTabular));
 
-    const dlZip = el('button', { type: 'button', class: 'btn' }, `Download ZIP (${plural(tabular.rows.length, 'card')})`);
-    dlZip.disabled = mappedCount === 0;
-    dlZip.addEventListener('click', () => triggerVCardExport('zip', baseName));
+    const dlZip = el('button', { type: 'button', class: 'btn' }, `Download ZIP (${plural(effectiveTabular.rows.length, 'card')})`);
+    dlZip.disabled = mappedCount === 0 || effectiveTabular.rows.length === 0;
+    dlZip.addEventListener('click', () => triggerVCardExport('zip', baseName, effectiveTabular));
 
     actions.append(dlSingle, dlZip);
     workspace.append(actions);
@@ -800,8 +917,7 @@ export function mountContactsTool(root: HTMLElement, initialFile?: File): void {
     if (postDl) workspace.append(postDl);
   }
 
-  function triggerVCardExport(exportMode: 'single' | 'zip', baseName: string): void {
-    if (!tabular) return;
+  function triggerVCardExport(exportMode: 'single' | 'zip', baseName: string, targetTabular: ParsedTabularFile): void {
     const jobId = nextJobId();
     activeJobId = jobId;
     showProgress(exportMode === 'zip' ? 'Packing ZIP file...' : 'Building contact file...', 0, 1);
@@ -810,7 +926,7 @@ export function mountContactsTool(root: HTMLElement, initialFile?: File): void {
       action: 'convert',
       payload: {
         kind: 'export-vcard',
-        tabular,
+        tabular: targetTabular,
         mappings,
         version: selectedVersion,
         mode: exportMode,

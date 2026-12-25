@@ -559,26 +559,57 @@ export function mountAttachmentTool(root: HTMLElement, initialFile?: File): void
     }
 
     const tabBar = el('div', { class: 'tab-bar', role: 'tablist', 'aria-label': 'File sections' });
-    for (const t of tabs) {
+    const tabButtons: HTMLButtonElement[] = [];
+    const panelId = `${mode}-tabpanel`;
+
+    for (let idx = 0; idx < tabs.length; idx++) {
+      const t = tabs[idx]!;
+      const isSelected = entry.activeTab === t.id;
+      const tabId = `${mode}-tab-${t.id}`;
       const btn = el(
         'button',
         {
+          id: tabId,
           type: 'button',
           role: 'tab',
           class: 'tab-btn',
-          'aria-selected': String(entry.activeTab === t.id)
+          'aria-selected': String(isSelected),
+          'aria-controls': panelId,
+          tabindex: isSelected ? '0' : '-1'
         },
         t.label
       );
       btn.addEventListener('click', () => {
         entry.activeTab = t.id;
         renderCurrent();
+        workspace.querySelector<HTMLButtonElement>(`#${tabId}`)?.focus();
       });
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          const targetTab = tabs[nextIdx]!;
+          entry.activeTab = targetTab.id;
+          renderCurrent();
+          workspace.querySelector<HTMLButtonElement>(`#${mode}-tab-${targetTab.id}`)?.focus();
+        }
+      });
+      tabButtons.push(btn);
       tabBar.append(btn);
     }
     workspace.append(tabBar);
 
-    const panel = el('div', { class: 'tab-panel', role: 'tabpanel' });
+    const panel = el('div', {
+      id: panelId,
+      class: 'tab-panel',
+      role: 'tabpanel',
+      'aria-labelledby': `${mode}-tab-${entry.activeTab}`,
+      tabindex: '0'
+    });
 
     if (entry.activeTab === 'body' && (tnefObj || emlObj)) {
       renderBodyTab(panel, entry, tnefObj, emlObj);

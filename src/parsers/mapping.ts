@@ -228,7 +228,7 @@ export function rowsToContacts(
 
   for (let r = 0; r < tabular.rows.length; r++) {
     const row = tabular.rows[r]!;
-    const sourceRow = r + 2;
+    const sourceRow = tabular.rowNumbers?.[r] ?? r + 2;
     const contactIssues: ConversionIssue[] = [];
 
     const nameParts = { family: '', given: '', additional: '', prefix: '', suffix: '' };

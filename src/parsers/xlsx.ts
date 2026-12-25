@@ -87,11 +87,15 @@ export async function parseXlsxBytes(
   }
 
   const issues: ConversionIssue[] = [];
-  const rawCells = target.cells.filter((row) =>
-    row.some((cell) => formatCellValue(cell).trim().length > 0)
-  );
+  let lastNonEmpty = -1;
+  for (let i = target.cells.length - 1; i >= 0; i--) {
+    if (target.cells[i]!.some((cell) => formatCellValue(cell).trim().length > 0)) {
+      lastNonEmpty = i;
+      break;
+    }
+  }
 
-  if (rawCells.length === 0) {
+  if (lastNonEmpty < 0) {
     return {
       format: 'xlsx',
       fileName,
@@ -104,30 +108,44 @@ export async function parseXlsxBytes(
       selectedSheet: target.sheet,
       headers: [],
       rows: [],
+      emptyRowNumbers: [],
       issues
     };
   }
 
+  const trimmed = target.cells.slice(0, lastNonEmpty + 1);
   const hasHeader = options.hasHeaderRow !== false;
-  const maxCols = rawCells.reduce((m, r) => Math.max(m, r.length), 0);
+  let headerIdx = -1;
+  for (let i = 0; i < trimmed.length; i++) {
+    if (trimmed[i]!.some((cell) => formatCellValue(cell).trim().length > 0)) {
+      headerIdx = i;
+      break;
+    }
+  }
 
-  const headerRow = hasHeader ? rawCells[0]! : [];
+  const maxCols = trimmed.reduce((m, r) => Math.max(m, r.length), 0);
+  const headerRow = hasHeader && headerIdx >= 0 ? trimmed[headerIdx]! : [];
   const headers = Array.from({ length: maxCols }, (_, idx) => {
     const raw = hasHeader ? formatCellValue(headerRow[idx]).trim() : '';
     return raw || `Column ${idx + 1}`;
   });
 
-  const dataRows = hasHeader ? rawCells.slice(1) : rawCells;
+  const dataStart = hasHeader && headerIdx >= 0 ? headerIdx + 1 : 0;
   const rows: string[][] = [];
+  const rowNumbers: number[] = [];
+  const emptyRowNumbers: number[] = [];
+  for (let i = 0; i < Math.max(0, headerIdx); i++) {
+    emptyRowNumbers.push(i + 1);
+  }
 
-  for (let i = 0; i < dataRows.length; i++) {
-    if (i > 0 && i % 500 === 0) {
+  for (let i = dataStart; i < trimmed.length; i++) {
+    if (i > dataStart && (i - dataStart) % 500 === 0) {
       checkAborted(options.signal);
-      options.onProgress?.({ phase: 'parse-xlsx', current: i, total: dataRows.length });
+      options.onProgress?.({ phase: 'parse-xlsx', current: i - dataStart, total: trimmed.length - dataStart });
     }
     if (rows.length >= maxContacts) {
       issues.push({
-        rowIndex: i + (hasHeader ? 2 : 1),
+        rowIndex: i + 1,
         severity: 'warning',
         code: 'ROW_LIMIT_EXCEEDED',
         message: `Reached the ${maxContacts}-contact limit; remaining rows were skipped.`
@@ -135,21 +153,29 @@ export async function parseXlsxBytes(
       break;
     }
 
-    const cellRow = dataRows[i]!;
+    const cellRow = trimmed[i]!;
     const outRow: string[] = [];
 
     for (let col = 0; col < maxCols; col++) {
       const cell = cellRow[col];
-      const str = formatCellValue(cell);
-      outRow.push(str);
+      outRow.push(formatCellValue(cell));
+    }
 
+    if (outRow.every((v) => v.trim() === '')) {
+      emptyRowNumbers.push(i + 1);
+      continue;
+    }
+
+    for (let col = 0; col < maxCols; col++) {
+      const cell = cellRow[col];
+      const str = outRow[col]!;
       const fmt = cell?.format ?? '';
       if (
         looksLikeScientificNotation(str) ||
         (/0\.0+[eE]\+?0/.test(fmt) && /\d/.test(str))
       ) {
         issues.push({
-          rowIndex: i + (hasHeader ? 2 : 1),
+          rowIndex: i + 1,
           columnIndex: col,
           severity: 'warning',
           code: 'SCIENTIFIC_NOTATION',
@@ -159,9 +185,10 @@ export async function parseXlsxBytes(
     }
 
     rows.push(outRow);
+    rowNumbers.push(i + 1);
   }
 
-  options.onProgress?.({ phase: 'parse-xlsx', current: dataRows.length, total: dataRows.length });
+  options.onProgress?.({ phase: 'parse-xlsx', current: trimmed.length - dataStart, total: Math.max(1, trimmed.length - dataStart) });
 
   return {
     format: 'xlsx',
@@ -175,6 +202,8 @@ export async function parseXlsxBytes(
     selectedSheet: target.sheet,
     headers,
     rows,
+    rowNumbers,
+    emptyRowNumbers,
     issues
   };
 }

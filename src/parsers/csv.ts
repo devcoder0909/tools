@@ -203,19 +203,49 @@ export function parseCsvString(
   }
 
   const hasHeader = options.hasHeaderRow !== false;
-  const rawHeaders = hasHeader ? (records[0] ?? []) : (records[0] ?? []).map((_, idx) => `Column ${idx + 1}`);
-  const headers = rawHeaders.map((h, idx) => h.trim() || `Column ${idx + 1}`);
-  const rawRows = hasHeader ? records.slice(1) : records;
-  const rows: string[][] = [];
+  const emptyRowNumbers: number[] = [];
+  let headerIdx = -1;
+  for (let i = 0; i < records.length; i++) {
+    if (records[i]!.some((c) => c.trim() !== '')) {
+      headerIdx = i;
+      break;
+    }
+    emptyRowNumbers.push(i + 1);
+  }
 
-  for (let i = 0; i < rawRows.length; i++) {
-    if (i > 0 && i % 500 === 0) {
+  if (headerIdx < 0) {
+    return {
+      format: options.format ?? (delimiter === '\t' ? 'tsv' : 'csv'),
+      fileName,
+      byteLength,
+      detectedEncoding: options.detectedEncoding ?? 'utf-8',
+      encodingOverridden: options.encodingOverridden ?? false,
+      detectedDelimiter: delimiter,
+      delimiterOverridden: options.delimiterOverridden ?? Boolean(options.delimiter),
+      headers: [],
+      rows: [],
+      rowNumbers: [],
+      emptyRowNumbers,
+      issues
+    };
+  }
+
+  const headerCells = records[headerIdx] ?? [];
+  const rawHeaders = hasHeader ? headerCells : headerCells.map((_, idx) => `Column ${idx + 1}`);
+  const headers = rawHeaders.map((h, idx) => h.trim() || `Column ${idx + 1}`);
+  const dataStart = hasHeader ? headerIdx + 1 : headerIdx;
+  const rows: string[][] = [];
+  const rowNumbers: number[] = [];
+
+  for (let i = dataStart; i < records.length; i++) {
+    const sourceRowNum = i + 1;
+    if (i > dataStart && (i - dataStart) % 500 === 0) {
       checkAborted(options.signal);
-      options.onProgress?.({ phase: 'parse-csv', current: i, total: rawRows.length });
+      options.onProgress?.({ phase: 'parse-csv', current: i - dataStart, total: records.length - dataStart });
     }
     if (rows.length >= maxContacts) {
       issues.push({
-        rowIndex: i + (hasHeader ? 2 : 1),
+        rowIndex: sourceRowNum,
         severity: 'warning',
         code: 'ROW_LIMIT_EXCEEDED',
         message: `Reached the ${maxContacts}-contact limit; remaining rows were skipped.`
@@ -223,12 +253,15 @@ export function parseCsvString(
       break;
     }
 
-    const row = rawRows[i]!;
-    if (row.every((c) => c.trim() === '')) continue;
+    const row = records[i]!;
+    if (row.every((c) => c.trim() === '')) {
+      emptyRowNumbers.push(sourceRowNum);
+      continue;
+    }
 
     if (row.length !== headers.length) {
       issues.push({
-        rowIndex: i + (hasHeader ? 2 : 1),
+        rowIndex: sourceRowNum,
         severity: 'warning',
         code: 'MALFORMED_ROW',
         message: `Row has ${row.length} column(s), expected ${headers.length}. Missing cells padded; extra cells kept.`
@@ -242,7 +275,7 @@ export function parseCsvString(
       const val = padded[col] ?? '';
       if (looksLikeScientificNotation(val)) {
         issues.push({
-          rowIndex: i + (hasHeader ? 2 : 1),
+          rowIndex: sourceRowNum,
           columnIndex: col,
           severity: 'warning',
           code: 'SCIENTIFIC_NOTATION',
@@ -252,9 +285,10 @@ export function parseCsvString(
     }
 
     rows.push(padded);
+    rowNumbers.push(sourceRowNum);
   }
 
-  options.onProgress?.({ phase: 'parse-csv', current: rawRows.length, total: rawRows.length });
+  options.onProgress?.({ phase: 'parse-csv', current: records.length - dataStart, total: Math.max(1, records.length - dataStart) });
 
   return {
     format: options.format ?? (delimiter === '\t' ? 'tsv' : 'csv'),
@@ -266,6 +300,8 @@ export function parseCsvString(
     delimiterOverridden: Boolean(options.delimiter),
     headers,
     rows,
+    rowNumbers,
+    emptyRowNumbers,
     issues
   };
 }
