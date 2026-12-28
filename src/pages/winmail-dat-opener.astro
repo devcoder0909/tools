@@ -78,6 +78,45 @@ import AttachmentTool from '../components/AttachmentTool.astro';
       </table>
     </div>
 
+    <h2>Why your browser tab is safer than upload extractors</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Option</th>
+            <th>Where the file goes</th>
+            <th>Scripts &amp; trackers</th>
+            <th>Install needed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>ZixTool browser opener</td>
+            <td>Stays in this tab (zero server upload)</td>
+            <td>Blocked via strict CSP &amp; empty sandbox</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Server-upload websites</td>
+            <td>Sent to a remote server (for example, some classic services state files are auto-deleted after 20 minutes)</td>
+            <td>Often include third-party ad scripts</td>
+            <td>No</td>
+          </tr>
+          <tr>
+            <td>Desktop / mobile apps</td>
+            <td>Local if the app works without cloud sync</td>
+            <td>Varies by app store vendor</td>
+            <td>Yes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>ATT0001.dat and renamed TNEF files</h2>
+    <p>
+      Some corporate email gateways rename <code>winmail.dat</code> to <code>ATT0001.dat</code> or similar numbered names. ZixTool ignores the filename and inspects the opening 4-byte Microsoft TNEF signature (<code>0x223E9F78</code> / <code>78 9F 3E 22</code>), so renamed Outlook attachments open here the exact same way.
+    </p>
+
     <h2>Worked example</h2>
     <p>
       Download the dummy file below to test extraction of compressed RTF, a path-sanitised text report (<code>../../quarterly-summary.txt</code> becomes <code>quarterly-summary.txt</code>), an embedded vCard, an iCalendar invite, and blocked script/tracking markup.
@@ -101,17 +140,31 @@ import AttachmentTool from '../components/AttachmentTool.astro';
     <ul>
       <li><strong>Invalid TNEF signature error:</strong> Not every <code>.dat</code> file comes from Outlook. Try the <a href="/dat-file-opener/">DAT file opener</a> to check the file signature and inspect plain text or hex bytes.</li>
       <li><strong>Checksum warning:</strong> Some mail gateways alter bytes or truncate streams; ZixTool reports mismatches and still extracts any intact attributes.</li>
-      <li><strong>Stopping future winmail.dat files:</strong> Ask the sender to switch Outlook message format from Rich Text to HTML or Plain Text.</li>
+      <li><strong>Where are calendar invites and contact cards?</strong> Embedded <code>.ics</code> meeting invites and <code>.vcf</code> cards appear under the <strong>Contacts / Invites</strong> tab rather than plain attachments.</li>
+      <li><strong>Browser file picker grays out <code>winmail.dat</code>:</strong> Switch the picker filter to <strong>All files</strong> (especially on some Android browsers); ZixTool reads the binary signature directly.</li>
+      <li><strong>Stopping future winmail.dat files:</strong> See the sender settings for Classic Outlook, New Outlook, and Exchange admins in <a href="/how-to-open-winmail-dat/#sender-fix">How to open winmail.dat</a>.</li>
     </ul>
 
     <h2>Frequently asked questions</h2>
+    <details class="faq-item">
+      <summary>Can this tool open ATT0001.dat files as well as winmail.dat?</summary>
+      <p>Yes. Mail gateways often rename <code>winmail.dat</code> to <code>ATT0001.dat</code>. As long as the file begins with the TNEF signature (<code>78 9F 3E 22</code>), ZixTool decodes it identically.</p>
+    </details>
     <details class="faq-item">
       <summary>Why are remote images blank inside the HTML preview?</summary>
       <p>ZixTool blocks scripts and remote image URLs inside a sandboxed iframe to stop tracking pixels and malicious code. Switch to Plain text if you prefer unformatted reading.</p>
     </details>
     <details class="faq-item">
+      <summary>Why does my email show a winmail.dat instead of PDF or Word files?</summary>
+      <p>The sender&rsquo;s Outlook or Exchange setup sent the email in Microsoft Rich Text Format (TNEF), which non-Microsoft apps like Gmail and Apple Mail cannot unpack natively.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What if a .dat file is encrypted or came from another program?</summary>
+      <p>Non-TNEF files fail the opening signature check with a clear message. Use the <a href="/dat-file-opener/">DAT file opener</a> to check whether it is plain text, a renamed PDF/ZIP/image, or a proprietary binary file.</p>
+    </details>
+    <details class="faq-item">
       <summary>Are my winmail.dat attachments uploaded anywhere?</summary>
-      <p>No. Decoding and ZIP packing run strictly inside a Web Worker in your browser.</p>
+      <p>No. Decoding, filename sanitisation, and ZIP packing run strictly inside a Web Worker in your browser.</p>
     </details>
 
     <h2>Related tools</h2>
@@ -123,5 +176,5 @@ import AttachmentTool from '../components/AttachmentTool.astro';
     </ul>
   </div>
 
-  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+  <p class="meta-line">Last updated: 2026-12-28 · ZixTool</p>
 </BaseLayout>

@@ -4,7 +4,7 @@ import AttachmentTool from '../components/AttachmentTool.astro';
 ---
 
 <BaseLayout
-  title="EML Viewer Online: Read Emails Privately in Browser"
+  title="EML Viewer Online Free: Read Emails & Headers Safely"
   description="Use this browser-based EML viewer to read email headers, plain text, sandboxed HTML, attachments, and nested winmail.dat files with zero server uploads."
   canonicalPath="/eml-viewer/"
   breadcrumbs={[
@@ -82,6 +82,26 @@ import AttachmentTool from '../components/AttachmentTool.astro';
       </table>
     </div>
 
+    <h2>How to save an .eml file from Gmail</h2>
+    <ol>
+      <li>Open the email message in Gmail on a computer browser.</li>
+      <li>Click the <strong>More</strong> icon (three vertical dots) next to the Reply button.</li>
+      <li>Click <strong>Download message</strong> to save the email as a local <code>.eml</code> file, then drop it into the viewer above.</li>
+    </ol>
+    <p>
+      Desktop email apps such as Thunderbird and Apple Mail also let you save individual messages as <code>.eml</code> files via <strong>File &rarr; Save As</strong>.
+    </p>
+
+    <h2>How to inspect email headers for phishing checks</h2>
+    <p>
+      Open the <strong>Details</strong> tab after loading an <code>.eml</code> file to read raw routing headers without risking active scripts or tracking pixels:
+    </p>
+    <ul>
+      <li><strong><code>From</code> vs <code>Reply-To</code> and <code>Return-Path</code>:</strong> Confirm replies and bounce addresses match the organisation claiming to send the email.</li>
+      <li><strong><code>Received</code> lines:</strong> Read from bottom to top to trace the mail servers that handled the message.</li>
+      <li><strong><code>Authentication-Results</code>:</strong> When saved by your mail provider, check whether SPF, DKIM, and DMARC show <code>pass</code> or <code>fail</code>.</li>
+    </ul>
+
     <h2>Worked example</h2>
     <p>
       Download the fictional test email below to see RFC 2047 Hindi subject decoding, RFC 2231 attachment filenames, a safe inline <code>cid:</code> PNG image, a blocked remote tracking pixel, and a nested <code>winmail.dat</code> container.
@@ -105,9 +125,19 @@ import AttachmentTool from '../components/AttachmentTool.astro';
     <ul>
       <li><strong>File is <code>.msg</code> or <code>.mbox</code>:</strong> This viewer supports single <code>.eml</code> (RFC 5322) files only, not Outlook binary <code>.msg</code> or multi-message <code>.mbox</code> archives.</li>
       <li><strong>Missing remote images or logos:</strong> External images are blocked on purpose so senders cannot detect when you open the email.</li>
+      <li><strong>Inline SVG images missing:</strong> Local <code>cid:</code> PNG, JPEG, GIF, and WebP images display safely; embedded SVGs are skipped to prevent script-bearing graphics.</li>
+      <li><strong>Nested <code>winmail.dat</code> attachment inside the email:</strong> Switch to the <strong>Attachments</strong> tab and click <strong>Inspect</strong> beside the attachment to unpack it in the same tab.</li>
     </ul>
 
     <h2>Frequently asked questions</h2>
+    <details class="faq-item">
+      <summary>Can I open an .eml file on Chrome, Mac, or Windows without Outlook?</summary>
+      <p>Yes. Drop any <code>.eml</code> file into the viewer above in Chrome, Edge, Safari, or Firefox — no mail app or sign-up is needed.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do I download an email from Gmail as an .eml file?</summary>
+      <p>Open the message in Gmail on your computer, click the three vertical dots (<strong>More</strong>) beside Reply, and select <strong>Download message</strong>.</p>
+    </details>
     <details class="faq-item">
       <summary>Can this EML viewer open a winmail.dat hidden inside an email?</summary>
       <p>Yes. Open the Attachments tab and click <strong>Inspect</strong> beside the <code>winmail.dat</code> entry to unpack it inside the same browser tab.</p>
@@ -115,6 +145,10 @@ import AttachmentTool from '../components/AttachmentTool.astro';
     <details class="faq-item">
       <summary>Is it safe to open a suspicious phishing .eml file?</summary>
       <p>HTML is sanitised and placed inside a strict sandbox iframe with scripts, forms, and remote fetches blocked. Still avoid downloading or running unfamiliar executable attachments.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Why are .msg and .mbox files not supported here?</summary>
+      <p>Outlook <code>.msg</code> files use a proprietary binary compound format, and <code>.mbox</code> bundles thousands of messages into one archive. Save or export an individual message as <code>.eml</code> to read it here.</p>
     </details>
 
     <h2>Related tools</h2>
@@ -126,5 +160,5 @@ import AttachmentTool from '../components/AttachmentTool.astro';
     </ul>
   </div>
 
-  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+  <p class="meta-line">Last updated: 2026-12-28 · ZixTool</p>
 </BaseLayout>

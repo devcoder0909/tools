@@ -112,11 +112,16 @@ import ContactsTool from '../components/ContactsTool.astro';
 
     <h2>Excel-specific troubleshooting</h2>
     <ul>
-      <li><strong>Phone numbers look like <code>9.87654E+11</code>:</strong> Excel already converted the digits to a rounded floating-point number when the workbook was saved. Re-enter the full digits in a cell formatted as <strong>Text</strong> (or prefix with an apostrophe) in Excel first.</li>
-      <li><strong>Missing leading zeros in <code>.xls</code> numbers:</strong> If a phone number or postal code was saved as a plain numeric cell rather than Text in Excel, Excel does not store the leading zero inside the number itself. Format the column as Text in Excel before saving.</li>
-      <li><strong>Blank spacer rows between contacts:</strong> ZixTool excludes completely empty rows automatically and shows their row numbers under <strong>Clean up rows</strong> with an Undo button if you want them restored.</li>
+      <li><strong>Phone numbers look like <code>9.87654E+11</code>:</strong> Excel&rsquo;s <em>General</em> format switches numbers with 12 or more digits into scientific notation, and numeric cells only store <strong>15 significant digits</strong> (digits past the 15th are permanently rounded to zero per <a href="https://support.microsoft.com/" rel="noopener noreferrer">Microsoft Excel limits</a>). To recover a numeric column that is 15 digits or fewer, insert a blank column beside it, enter <code>=TEXT(A2,"0")</code> (replacing <code>A2</code> with the first phone cell), fill down, copy the new column, right-click the original column &rarr; <strong>Paste As Values</strong>, and delete the helper column. Inspect the last digits first if numbers exceeded 15 digits.</li>
+      <li><strong>Missing leading zeros in <code>.xls</code> numbers:</strong> If a phone number or postal code was saved as a plain numeric cell rather than Text in Excel, Excel does not store the leading zero inside the number itself. Format the column as <strong>Text</strong> (or prefix values with an apostrophe <code>&apos;</code>) before saving.</li>
+      <li><strong>Blank spacer rows between contacts:</strong> ZixTool excludes completely empty rows automatically and shows their original spreadsheet row numbers under <strong>Clean up rows</strong> with an Undo button if you want them restored.</li>
       <li><strong>Formulas inside contact cells:</strong> Paste contact names and numbers as plain values rather than formulas referencing external workbooks.</li>
     </ul>
+
+    <h2>Test with 3 rows before bulk import</h2>
+    <p>
+      When moving hundreds or thousands of Excel contacts onto a phone, export a tiny test workbook (2–3 rows covering an international <code>+</code> number, a leading-zero postal code, and any non-Latin names) and import that small <code>.vcf</code> first. Confirm names and phone labels look right before importing the entire list. For large lists headed to iPhone, Apple&rsquo;s iCloud Contacts limits are <strong>50,000 total cards</strong> and <strong>256 KB per card</strong>; importing via Google Contacts on the web and letting your phone sync is often smoother than opening one multi-thousand-contact file directly on a handset.
+    </p>
 
     <h2>Frequently asked questions</h2>
     <details class="faq-item">
@@ -126,6 +131,14 @@ import ContactsTool from '../components/ContactsTool.astro';
     <details class="faq-item">
       <summary>What happens when my workbook has multiple worksheets?</summary>
       <p>A <strong>Sheet</strong> selector appears above the preview so you can switch tabs and map whichever sheet holds your contacts.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do I stop Excel turning phone numbers into E+11 scientific notation?</summary>
+      <p>Select the phone column before typing or pasting, go to <strong>Home &rarr; Number Format &rarr; Text</strong>, then enter values with their leading <code>0</code> or <code>+</code> country code. If numbers are already saved in scientific notation with 15 or fewer digits, convert them back to text strings with <code>=TEXT(A2,"0")</code> and Paste As Values before converting to <code>.vcf</code>.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Why import a 5,000-contact list through Google Contacts or iCloud instead of tapping on a phone?</summary>
+      <p>Desktop web imports (at <a href="https://contacts.google.com/" rel="noopener noreferrer">contacts.google.com</a> or <a href="https://www.icloud.com/contacts" rel="noopener noreferrer">iCloud.com/contacts</a>) handle large multi-contact <code>.vcf</code> files more reliably than mobile Mail viewers and sync cleanly down to your phone.</p>
     </details>
     <details class="faq-item">
       <summary>Is the Excel reader downloaded if I only use CSV?</summary>
@@ -141,5 +154,5 @@ import ContactsTool from '../components/ContactsTool.astro';
     </ul>
   </div>
 
-  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+  <p class="meta-line">Last updated: 2026-12-28 · ZixTool</p>
 </BaseLayout>

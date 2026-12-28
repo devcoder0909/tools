@@ -926,6 +926,10 @@ tr:last-child td {
   font-size: 0.92rem;
 }
 
+.prose code {
+  overflow-wrap: anywhere;
+}
+
 .notice-error {
   border-left-color: var(--error);
   background: var(--error-tint);

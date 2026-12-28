@@ -74,6 +74,41 @@ import AttachmentTool from '../components/AttachmentTool.astro';
       </table>
     </div>
 
+    <h2>Quick diagnostic: where did your .dat file come from?</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Where you got the file</th>
+            <th>Likely format</th>
+            <th>Best way to open it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Email attachment (<code>winmail.dat</code> or <code>ATT0001.dat</code>)</td>
+            <td>Microsoft Outlook TNEF</td>
+            <td>Drop it above — ZixTool unpacks the message and attachments locally</td>
+          </tr>
+          <tr>
+            <td>Small config, log, or export file</td>
+            <td>Plain text, CSV, or INI</td>
+            <td>Preview text right here (or open in Notepad / TextEdit)</td>
+          </tr>
+          <tr>
+            <td>Large file from a Video CD (for example, <code>AVSEQ01.DAT</code>)</td>
+            <td>VCD MPEG video stream</td>
+            <td>Open with desktop <strong>VLC Media Player</strong> (or rename a copy to <code>.mpg</code>); browsers do not decode VCD reliably</td>
+          </tr>
+          <tr>
+            <td>App, game, or database folder</td>
+            <td>Proprietary binary data</td>
+            <td>Inspect the first 512 bytes in hex here and check the parent folder name to identify the creating program</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
     <h2>Worked examples</h2>
     <p>
       Test with a dummy Outlook TNEF container or a fictional unknown binary header:
@@ -97,13 +132,27 @@ import AttachmentTool from '../components/AttachmentTool.astro';
     <h2>Troubleshooting</h2>
     <ul>
       <li><strong>Why can&rsquo;t a website open my game or app <code>.dat</code> file?</strong> Unlike <code>.pdf</code> or <code>.png</code>, <code>.dat</code> is a generic label used by thousands of programs for unrelated private formats. Only the creating app (or a format-specific tool) knows its internal structure.</li>
-      <li><strong>Renamed PDF or image:</strong> If ZixTool detects <code>%PDF-</code>, PNG, JPEG, or GIF inside a <code>.dat</code> file, rename a <em>copy</em> with the suggested extension and open it normally.</li>
+      <li><strong>Renamed PDF or image:</strong> If ZixTool detects <code>%PDF-</code>, PNG, JPEG, GIF, or ZIP inside a <code>.dat</code> file, rename a <em>copy</em> with the suggested extension and open it normally.</li>
+      <li><strong>Renaming an unknown binary <code>.dat</code> to <code>.txt</code> or <code>.pdf</code> fails:</strong> Changing an extension never converts the underlying bytes. Only rename a copy when the opening signature confirms the real file type.</li>
+      <li><strong>Very large <code>.dat</code> files over 50 MB:</strong> Video CD streams (such as <code>AVSEQ01.DAT</code>) and large game archives exceed browser limits; inspect them offline with VLC or the owning application.</li>
     </ul>
 
     <h2>Frequently asked questions</h2>
     <details class="faq-item">
       <summary>Are all .dat files from Microsoft Outlook?</summary>
-      <p>No. Only files beginning with the TNEF signature (<code>78 9F 3E 22</code> / <code>0x223E9F78</code>) are Outlook <code>winmail.dat</code> containers.</p>
+      <p>No. Only files beginning with the TNEF signature (<code>78 9F 3E 22</code> / <code>0x223E9F78</code>) are Outlook <code>winmail.dat</code> or <code>ATT0001.dat</code> containers.</p>
+    </details>
+    <details class="faq-item">
+      <summary>How do I open a video .dat file like AVSEQ01.DAT?</summary>
+      <p>Video CD <code>.dat</code> files hold MPEG video streams too large and specialised for a standard web viewer. Open the file in desktop VLC Media Player or try renaming a copy to <code>.mpg</code>.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can I convert a proprietary app or game .dat file online?</summary>
+      <p>No — any site claiming to decode every <code>.dat</code> file is guessing. ZixTool shows the first 512 bytes in hex/ASCII so you can look for readable clues (such as <code>SQLite</code>) without uploading anything.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is it safe to inspect an unknown .dat file here?</summary>
+      <p>Yes. ZixTool never executes file contents and renders any detected TNEF email HTML inside a strict sandbox with scripts and remote images blocked.</p>
     </details>
     <details class="faq-item">
       <summary>Does this tool upload my .dat file to check its type?</summary>
@@ -119,5 +168,5 @@ import AttachmentTool from '../components/AttachmentTool.astro';
     </ul>
   </div>
 
-  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+  <p class="meta-line">Last updated: 2026-12-28 · ZixTool</p>
 </BaseLayout>

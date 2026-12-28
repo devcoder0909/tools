@@ -131,7 +131,63 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </section>
 
-    <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+    <section class="dir-section prose">
+      <h2>Why keep file conversion in your browser?</h2>
+      <p>
+        Contact spreadsheets and email attachments often hold phone numbers, home addresses, invoices, or client records. ZixTool runs every parser inside your browser tab using Web Workers so sensitive files never travel to a remote server.
+      </p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Approach</th>
+              <th>Where your file goes</th>
+              <th>Account or install</th>
+              <th>Trackers and ads</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>ZixTool browser tools</td>
+              <td>Stays in this browser tab (zero upload)</td>
+              <td>None needed</td>
+              <td>Zero analytics, zero ad scripts</td>
+            </tr>
+            <tr>
+              <td>Server-upload websites</td>
+              <td>Uploaded to a third-party server for processing</td>
+              <td>Often free with caps or sign-up</td>
+              <td>Varies; check each privacy policy</td>
+            </tr>
+            <tr>
+              <td>Desktop installers</td>
+              <td>Local on your device if offline-capable</td>
+              <td>Requires download and OS support</td>
+              <td>Varies by vendor</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        See how zero-upload behavior and script sandboxing are checked on <a href="/how-we-test/">How we test</a>, review our <a href="/privacy/">Privacy policy</a>, or check which fields phones keep in the <a href="/vcard-compatibility/">vCard compatibility matrix</a>.
+      </p>
+
+      <h2>Common questions</h2>
+      <details class="faq-item">
+        <summary>How can I verify that ZixTool does not upload my files?</summary>
+        <p>Open your browser&rsquo;s Developer Tools, select the <strong>Network</strong> tab, then drop a file into any converter or viewer. No outbound request carries your file bytes; parsing and downloads run locally in memory under a strict Content Security Policy.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What file sizes and contact counts are supported?</summary>
+        <p>Contact converters accept CSV, TSV, Excel (<code>.xlsx</code> and <code>.xls</code>), and vCard (<code>.vcf</code>) files up to 25 MB or 10,000 contacts. Email and attachment viewers (<code>winmail.dat</code>, <code>.eml</code>, and <code>.dat</code>) accept files up to 50 MB.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Which spreadsheet and contact versions work best?</summary>
+        <p>For phone imports, vCard 3.0 is the default across Android, iPhone, iCloud, and Google Contacts, with vCard 4.0 and 2.1 also available. For editing contacts in Excel, exporting straight to <code>.xlsx</code> keeps leading zeros and <code>+</code> country codes stored as text.</p>
+      </details>
+    </section>
+
+    <p class="meta-line">Last updated: 2026-12-28 · ZixTool</p>
   </div>
 
   <script src="../scripts/home-drop.ts"></script>

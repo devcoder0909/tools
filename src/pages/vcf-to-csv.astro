@@ -4,8 +4,8 @@ import ContactsTool from '../components/ContactsTool.astro';
 ---
 
 <BaseLayout
-  title="VCF to CSV Converter: Keep All Your Contact Fields"
-  description="Convert VCF (vCard 2.1, 3.0, or 4.0) contact files to CSV in your browser. Zero uploads, column picker, photo-safe parsing, and formula-safe exports."
+  title="VCF to CSV Converter Online Free — Multi-Card vCard"
+  description="Convert single or multi-contact VCF (vCard 2.1, 3.0, 4.0) files to CSV online free in your browser. Photo-safe, quoted-printable decoding, zero uploads."
   canonicalPath="/vcf-to-csv/"
   breadcrumbs={[
     { name: 'Home', url: '/' },
@@ -75,6 +75,22 @@ import ContactsTool from '../components/ContactsTool.astro';
       </table>
     </div>
 
+    <h2>Google Contacts vs Outlook CSV columns</h2>
+    <p>
+      Address books expect different spreadsheet header names when you re-import a CSV. For example, Google Contacts exports headers such as <code>Given Name</code> or <code>Phone 1 - Value</code>, while Microsoft Outlook templates use labels such as <code>First Name</code>, <code>Mobile Phone</code>, and <code>E-mail Address</code>. Fixed templates can also drop extra phone numbers or secondary email addresses if a contact card holds more than the template defines.
+    </p>
+    <p>
+      Use the column picker above to keep only the fields you need, and inspect the preview table before importing into Google Contacts, Outlook, or a CRM. ZixTool&rsquo;s built-in Google Contacts and Outlook presets are still being re-checked against fresh exports, so double-check header names in the preview whenever a destination requires an exact template.
+    </p>
+
+    <h2>Handling vCard 2.1 Quoted-Printable and contact photos</h2>
+    <p>
+      Older phone backups (especially vCard 2.1 files from legacy Android or Nokia devices) often encode accented or non-Latin names using Quoted-Printable text, where letters appear as equal signs and hex codes such as <code>M=C3=BCller</code> instead of <code>Müller</code>, with trailing <code>=</code> soft line breaks. ZixTool decodes Quoted-Printable UTF-8 sequences automatically so names remain readable in your CSV.
+    </p>
+    <p>
+      Contact files can also embed Base64-encoded profile pictures inside <code>PHOTO</code> blocks. Because spreadsheets cannot render raw multi-kilobyte Base64 strings inside normal cells, ZixTool detects and skips <code>PHOTO</code> data cleanly while keeping the rest of the contact card intact.
+    </p>
+
     <h2>Worked example</h2>
     <p>
       The sample file mixes vCard 3.0 and Quoted-Printable vCard 2.1 contacts with Hindi and Odia scripts, multiple phone numbers, and a leading-zero postal code.
@@ -96,8 +112,11 @@ import ContactsTool from '../components/ContactsTool.astro';
 
     <h2>Troubleshooting</h2>
     <ul>
-      <li><strong>Excel drops leading zeros when opening the CSV:</strong> Download the <code>.xlsx</code> export instead, which tags every cell as Text (<code>@</code>).</li>
-      <li><strong>Preset headers notice:</strong> The Google Contacts and Outlook presets are labelled <code>TODO-VERIFY</code> until re-checked against fresh exports from those apps; verify headers in the preview table before importing.</li>
+      <li><strong>Excel drops leading zeros when opening the CSV:</strong> Double-clicking a CSV tells Excel to treat numeric-looking cells as math numbers. Download the <a href="/vcf-to-excel/"><code>.xlsx</code> export</a> instead, which tags every cell as Text (<code>@</code>).</li>
+      <li><strong>Accented or non-Latin names look garbled in Excel:</strong> Older Excel setups may open plain CSV files using local Windows-1252 encoding instead of UTF-8. Import the CSV via Excel&rsquo;s <strong>Data &rarr; From Text/CSV</strong> wizard with <strong>UTF-8</strong> selected, or use the <code>.xlsx</code> converter.</li>
+      <li><strong>Only one contact appeared in another tool:</strong> Multi-contact <code>.vcf</code> backups stack many <code>BEGIN:VCARD &hellip; END:VCARD</code> blocks in one file. ZixTool reads every card in the file up to 10,000 contacts.</li>
+      <li><strong>Preset headers notice:</strong> Google Contacts and Outlook preset column mappings are still being re-checked against fresh exports from those apps; review column names in the preview table before importing.</li>
+      <li><strong>Re-importing CSV into Outlook:</strong> Classic Outlook uses <strong>File &rarr; Open &amp; Export &rarr; Import/Export</strong> (with Map Custom Fields), while New Outlook for Windows focuses on UTF-8 CSV imports under People.</li>
     </ul>
 
     <h2>Frequently asked questions</h2>
@@ -107,7 +126,19 @@ import ContactsTool from '../components/ContactsTool.astro';
     </details>
     <details class="faq-item">
       <summary>Can I convert a single multi-contact VCF from iPhone or Android?</summary>
-      <p>Yes. ZixTool parses every <code>BEGIN:VCARD ... END:VCARD</code> block inside the file up to 10,000 contacts.</p>
+      <p>Yes. ZixTool parses every <code>BEGIN:VCARD ... END:VCARD</code> block inside the file up to 10,000 contacts and turns each card into its own CSV row.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Why do equal signs like M=C3=BCller appear in my raw .vcf file?</summary>
+      <p>That is Quoted-Printable encoding, common in vCard 2.1 exports for accents and non-Latin scripts. ZixTool decodes Quoted-Printable UTF-8 automatically so the CSV shows readable names.</p>
+    </details>
+    <details class="faq-item">
+      <summary>What happens to embedded contact photos when converting VCF to CSV?</summary>
+      <p>Base64 <code>PHOTO</code> blocks are safely skipped so they never crash parsing or flood spreadsheet cells with huge text strings. Every text field (names, phones, emails, addresses, notes, organization) stays intact.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Are my contacts uploaded to a server during conversion?</summary>
+      <p>No. Parsing, column selection, and CSV download generation run locally in a Web Worker inside your browser tab.</p>
     </details>
 
     <h2>Related tools</h2>
@@ -119,5 +150,5 @@ import ContactsTool from '../components/ContactsTool.astro';
     </ul>
   </div>
 
-  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+  <p class="meta-line">Last updated: 2026-12-28 · ZixTool</p>
 </BaseLayout>

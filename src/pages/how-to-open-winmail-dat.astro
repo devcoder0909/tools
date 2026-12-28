@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="How to Open Winmail.dat Files on Any Device"
+  title="How to Open Winmail.dat Files on Any Device (Free)"
   description="Learn how to open winmail.dat files in your browser, on Windows, Mac, iPhone, Android, or in Gmail, and how senders stop Outlook sending TNEF files."
   canonicalPath="/how-to-open-winmail-dat/"
   breadcrumbs={[
@@ -11,8 +11,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     { name: 'How to open winmail.dat', url: '/how-to-open-winmail-dat/' }
   ]}
   articleSchema={{
-    headline: 'How to Open Winmail.dat Files on Any Device',
-    dateModified: '2026-12-25'
+    headline: 'How to Open Winmail.dat Files on Any Device (Free)',
+    dateModified: '2026-12-28'
   }}
 >
   <h1>How to open winmail.dat files</h1>
@@ -141,9 +141,43 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <li>Under <strong>Message format</strong>, set <em>When sending messages in Rich Text format to Internet recipients</em> to <strong>Convert to HTML format</strong> (or Plain Text).</li>
       <li>If only one recipient keeps getting <code>winmail.dat</code>, open their Outlook contact card, double-click their email address, and change the internet format property away from Rich Text.</li>
     </ol>
-    <p class="notice">
-      <strong>Note:</strong> Exact menu paths for New Outlook for Windows and current mobile app screenshots are still marked <code>TODO-VERIFY</code>; we will publish dedicated per-platform guides only after verifying each screen hands-on.
+    <p><strong>New Outlook for Windows and Outlook on the Web:</strong></p>
+    <ol>
+      <li>Click the <strong>Settings</strong> (gear) icon in the top-right corner.</li>
+      <li>Go to <strong>Mail &rarr; Compose and reply</strong>.</li>
+      <li>Under <strong>Message format</strong>, ensure the default format is set to <strong>HTML</strong>.</li>
+    </ol>
+    <p>
+      <strong>Outlook for Mac:</strong> Replying to or forwarding an older corporate Rich Text thread can sometimes inherit TNEF formatting. When sending attachments to Gmail or Apple Mail users, compose a brand-new message in HTML format.
     </p>
+    <p>
+      <strong>Exchange / Microsoft 365 administrators:</strong> To stop <code>winmail.dat</code> across an entire organisation, adjust <strong>Remote Domains</strong> settings in the Exchange admin center so outbound mail to external domains converts to HTML or Plain Text automatically.
+    </p>
+    <p class="notice">
+      <strong>Advanced Classic Outlook fallback (IT admins only):</strong> If Classic Outlook ignores the Mail options setting, Microsoft documents a Windows Registry value named <code>DisableTNEF</code> (DWORD <code>1</code>) under <code>HKEY_CURRENT_USER\Software\Microsoft\Office\16.0\Outlook\Preferences</code>. Back up the registry before editing; only advanced users or administrators should change registry keys.
+    </p>
+
+    <h2>Frequently asked questions</h2>
+    <details class="faq-item">
+      <summary>Why do I keep receiving winmail.dat attachments from Outlook users?</summary>
+      <p>The sender&rsquo;s Outlook client or Exchange server wrapped the message and attachments in Microsoft Rich Text Format (TNEF). Email apps such as Gmail, Apple Mail, and Thunderbird cannot unpack TNEF natively and show <code>winmail.dat</code> instead.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is ATT0001.dat the same as winmail.dat?</summary>
+      <p>Often yes. Intermediate mail gateways sometimes rename <code>winmail.dat</code> to <code>ATT0001.dat</code>. Both share the same TNEF opening bytes (<code>0x223E9F78</code>) and can be opened identically in the <a href="/winmail-dat-opener/">winmail.dat opener</a>.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Is it safe to open confidential invoices or contracts in ZixTool?</summary>
+      <p>Yes. ZixTool parses TNEF files strictly inside a browser Web Worker with zero server uploads, strict CSP headers, sanitised filenames, and remote images blocked.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Can Apple Mail on Mac open winmail.dat natively?</summary>
+      <p>No. Save the attachment from Apple Mail and drop it into the ZixTool opener in Safari or Chrome, or use a macOS TNEF utility from the App Store.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do I need to install an app on iPhone or Android?</summary>
+      <p>No. Save the attachment to Files (iOS) or Downloads (Android) and open it inside Safari, Chrome, or Firefox using the browser opener.</p>
+    </details>
 
     <h2>Related pages</h2>
     <ul>
@@ -154,5 +188,5 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </ul>
   </div>
 
-  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+  <p class="meta-line">Last updated: 2026-12-28 · ZixTool</p>
 </BaseLayout>

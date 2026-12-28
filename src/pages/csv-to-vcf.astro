@@ -48,6 +48,41 @@ import ContactsTool from '../components/ContactsTool.astro';
       <strong>Why no separate &ldquo;vCard to VCF&rdquo; page?</strong> <code>.vcf</code> is the standard file extension for a vCard contact file. These tools handle contact vCards only, not genetics Variant Call Format files starting with <code>##fileformat=VCF</code>.
     </p>
 
+    <h2>Direct CSV import vs converting CSV to VCF</h2>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Destination</th>
+            <th>Accepts CSV directly?</th>
+            <th>Recommended workflow</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Google Contacts (web)</td>
+            <td>Yes (at contacts.google.com)</td>
+            <td>CSV works directly, or import vCard 3.0 <code>.vcf</code></td>
+          </tr>
+          <tr>
+            <td>Android (Google Contacts app)</td>
+            <td>No native CSV import</td>
+            <td>Convert CSV to <code>.vcf</code> above, then use Import from file</td>
+          </tr>
+          <tr>
+            <td>iPhone / iCloud.com</td>
+            <td>No native CSV import</td>
+            <td>Convert CSV to vCard 3.0 <code>.vcf</code> above</td>
+          </tr>
+          <tr>
+            <td>Classic &amp; New Outlook</td>
+            <td>Yes (UTF-8 CSV)</td>
+            <td>Import CSV directly in Outlook People / Import Wizard</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
     <h2>Import your .vcf file on Android and iPhone</h2>
 
     <h3>Android (Google Contacts app)</h3>
@@ -136,14 +171,23 @@ import ContactsTool from '../components/ContactsTool.astro';
     <h2>CSV troubleshooting</h2>
     <ul>
       <li><strong>All columns appear in one cell:</strong> Open <strong>Advanced options</strong> and switch <strong>Column separator</strong> between Comma, Semicolon, Tab, and Pipe.</li>
-      <li><strong>Accented or non-Latin names look garbled:</strong> Switch <strong>Text encoding</strong> inside <strong>Advanced options</strong> to UTF-8 or Windows text (1252).</li>
+      <li><strong>Accented or non-Latin names look garbled (like <code>Ã©</code>):</strong> Excel&rsquo;s plain &ldquo;CSV&rdquo; save option often uses Windows-1252 instead of UTF-8. Re-save in Excel as <strong>CSV UTF-8 (Comma delimited)</strong>, or switch <strong>Text encoding</strong> inside <strong>Advanced options</strong> between UTF-8 and Windows text (1252).</li>
       <li><strong>Quotes or line breaks inside Notes:</strong> Quoted multi-line fields follow RFC 4180 rules; if a file reports an unclosed quote, check the flagged row in a text editor.</li>
+      <li><strong>Test first before importing thousands of rows:</strong> Convert and import a small 2–3 row CSV first to verify phone labels, leading zeros, and international characters on your phone before importing the full list.</li>
     </ul>
 
     <h2>Frequently asked questions</h2>
     <details class="faq-item">
       <summary>Can I remove duplicate contacts before downloading the VCF?</summary>
-      <p>Yes. When matching phone numbers or email addresses appear on more than one row, a <strong>Clean up rows</strong> panel lists them and lets you remove them with one click. Use <strong>Undo duplicate removal</strong> anytime before downloading.</p>
+      <p>Yes. When matching phone numbers or email addresses appear on more than one row, a <strong>Clean up rows</strong> panel lists them using their original spreadsheet row numbers and lets you remove them with one click. Use <strong>Undo duplicate removal</strong> anytime before downloading.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Do I need to convert CSV to VCF for Google Contacts on a computer?</summary>
+      <p>Not always. Google Contacts on the web (<code>contacts.google.com</code>) accepts CSV files directly. However, Android&rsquo;s Contacts app, iPhone Mail/Files, and iCloud.com require a <code>.vcf</code> file — and converting via ZixTool lets you clean duplicates and verify column matches first.</p>
+    </details>
+    <details class="faq-item">
+      <summary>Why do accented letters turn into weird symbols after saving CSV from Excel?</summary>
+      <p>Excel often writes standard CSV files using local Windows-1252 encoding instead of UTF-8. Choose <strong>CSV UTF-8 (Comma delimited)</strong> when saving, or skip saving as CSV and drop your <code>.xlsx</code> or <code>.xls</code> file directly into <a href="/excel-to-vcf/">Excel to VCF</a>.</p>
     </details>
     <details class="faq-item">
       <summary>Are my CSV contacts uploaded anywhere?</summary>
@@ -163,5 +207,5 @@ import ContactsTool from '../components/ContactsTool.astro';
     </ul>
   </div>
 
-  <p class="meta-line">Last updated: 2026-12-25 · ZixTool</p>
+  <p class="meta-line">Last updated: 2026-12-28 · ZixTool</p>
 </BaseLayout>
